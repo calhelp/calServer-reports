@@ -70,6 +70,12 @@ Neu gegenüber V1 ist `PageNumberShowTotal`: `Y` (Standard) druckt
 „Seite x von y / Page x of y", `N` nur „Seite x / Page x" wie im früheren
 Layout. Links platzierte Seitenzahlen fluchten mit dem Fließtext.
 
+`PageNumberOffsetY` verschiebt die Seitenzahl um die angegebenen Punkte nach
+unten (links/mittig/rechts bleibt bei `PageNumberPosition`); im Kopf rücken
+Trennlinie und Inhalt mit. `CompactHeaderWithoutMark` = `Y` verkürzt den
+Seitenkopf auf Seiten ohne Kalibrierzeichen, der Inhalt beginnt dann rund
+40 pt höher.
+
 **Datenseitige Variablen** (füllen den JSON-Datensatz, Contract v1.2):
 
 | Variable | Wirkung |

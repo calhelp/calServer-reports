@@ -229,6 +229,46 @@
       "default": "Y"
     },
     {
+      "name": "CompactHeaderWithoutMark",
+      "label": {
+        "de": "Seitenkopf ohne Kalibrierzeichen verkürzen",
+        "en": "Shorten page header without calibration mark"
+      },
+      "description": {
+        "de": "Auf Seiten ohne Kalibrierzeichen („Kalibrierzeichen anzeigen“ = ausblenden, oder „Kalibrierzeichen auf Folgeseiten“ = nein ab Seite 2) entfällt der Platz des Kastens: Die Trennlinie sitzt knapp unter der Seitenzahl, der Seiteninhalt beginnt rund 40 pt (14 mm) höher. Vorher prüfen, dass das Briefpapier dort nichts trägt.",
+        "en": "On pages without a calibration mark (\"Show calibration mark\" = hide, or \"Mark on following pages\" = no from page 2) the space of the box is dropped: the separator line sits just below the page number and the page content starts about 40 pt (14 mm) higher. Check first that the letterhead carries nothing there."
+      },
+      "role": "variable",
+      "group": "Kalibrierzeichen",
+      "order": 86,
+      "input": "select",
+      "options": [
+        {
+          "value": "N",
+          "label": {
+            "de": "Höhe behalten",
+            "en": "keep height"
+          },
+          "description": {
+            "de": "Der Seitenkopf bleibt gleich hoch, mit oder ohne Kalibrierzeichen.",
+            "en": "The page header keeps its height, with or without calibration mark."
+          }
+        },
+        {
+          "value": "Y",
+          "label": {
+            "de": "verkürzen",
+            "en": "shorten"
+          },
+          "description": {
+            "de": "Ohne Kalibrierzeichen beginnt der Seiteninhalt direkt unter der Seitenzahl.",
+            "en": "Without calibration mark the page content starts right below the page number."
+          }
+        }
+      ],
+      "default": "N"
+    },
+    {
       "name": "ShowMarkOnFollowingPages",
       "label": {
         "de": "Kalibrierzeichen auf Folgeseiten",
@@ -400,6 +440,22 @@
         }
       ],
       "default": "Y"
+    },
+    {
+      "name": "PageNumberOffsetY",
+      "label": {
+        "de": "Seitenzahl vertikal verschieben (pt)",
+        "en": "Move page number vertically (pt)"
+      },
+      "description": {
+        "de": "Ergänzt „Position der Seitenzahl“ (links, mittig, rechts) um die Höhe: Punkt nach unten, 1 pt = 0,35 mm. 0 = bisherige Lage, 30 etwa auf die Höhe eines Logos im Briefpapier. Im Seitenkopf (bis 300) rücken Trennlinie und Seiteninhalt mit, in der Fußzeile (bis 22) bleibt die Seitenzahl in der Fußzeile.",
+        "en": "Adds the height to \"Page number position\" (left, centre, right): points downwards, 1 pt = 0.35 mm. 0 = previous position, 30 roughly to the height of a logo on the letterhead. In the page header (up to 300) the separator line and the page content move along; in the footer (up to 22) the page number stays inside the footer."
+      },
+      "role": "variable",
+      "group": "Seitenzählung",
+      "order": 126,
+      "input": "number",
+      "default": "0"
     },
     {
       "name": "MeasurementDetails",
