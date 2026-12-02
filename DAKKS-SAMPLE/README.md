@@ -114,6 +114,7 @@ für optionale Parameter.
 | `PageNumberPosition` | ➖ | `HeaderLeft` | Position der Seitenzahl »Seite x von y« (Sprachwahl über `Sprache`). Erlaubte Werte: `HeaderLeft`, `HeaderCenter`, `HeaderRight`, `FooterLeft`, `FooterCenter`, `FooterRight` oder `None` (Seitenzahl ausblenden). `HeaderLeft` (Default) entspricht der bisherigen Anzeige oben links. **`Header*`-Positionen erscheinen erst ab Seite 2** – die Titelseite (Seite 1) hat keinen Seitenkopf und weist dort nur die Gesamtseitenzahl (»Anzahl Seiten des Kalibrierscheins«) aus; **`Footer*`-Positionen** werden auch auf Seite 1 in der Fußzeile gedruckt. |
 | `PageNumberBilingual` | ➖ | `Y` | Zweisprachige Seitenzahl. `Y` (Default) = zweizeilig: primäre Sprache (gemäß `Sprache`) oben, die andere Sprache darunter (kleiner/kursiv), z. B. »Seite 3 von 7« über »Page 3 of 7«. `N` = nur eine Sprache gemäß `Sprache`. Wirkt an der über `PageNumberPosition` gewählten Position; `None` blendet weiterhin alles aus. Wie bei `PageNumberPosition` erscheint die Zahl bei `Header*`-Positionen erst ab Seite 2 (Titelseite ohne Seitenkopf). |
 | `PageNumberShowTotal` | ➖ | `Y` | Gesamtseitenzahl in der Seitenzahl. `Y` (Default) = »Seite x von y / Page x of y«, `N` = nur »Seite x / Page x« wie im früheren Layout. Gilt für alle Positionen aus `PageNumberPosition`. Links platzierte Seitenzahlen fluchten mit dem Fließtext. |
+| `PageNumberOffsetY` | ➖ | `0` | Vertikaler Versatz der Seitenzahl in Punkt (1 pt = 0,35 mm), ergänzt `PageNumberPosition` um die Höhe. `0` (Default) = bisherige Lage, größere Werte schieben nach unten, etwa `30` auf die Höhe eines Logos im Briefpapier. Im Kopf (bis 300) rücken Trennlinie und Seiteninhalt um denselben Betrag mit; im Fuß (bis 22) bleibt die Seitenzahl in der Fußzeile. Leer, negativ oder keine Zahl = `0`. |
 | `PrefixTable` | ➖ | `""` | Tabellen­präfix für mandanten­fähige Installationen (z. B. `cal_`). Wird per `$P!{PrefixTable}` direkt in die SQL-Statements eingesetzt und gilt zugleich für die Unterberichte. |
 | `Sprache` | ➖ | `Deutsch` | Sprache aller Labels und eingebetteten Textbausteine. Erlaubte Werte: exakt `Deutsch` oder `Englisch`; abweichende Werte fallen auf `Deutsch` zurück. |
 | `ReportVersion` | ➖ | `V0.8.2` | Versions­kennzeichnung, die im Titelbereich des Berichts ausgegeben wird. |
@@ -125,6 +126,7 @@ für optionale Parameter.
 | --- | --- | --- | --- |
 | `ShowMarkOnFollowingPages` | ➖ | `Y` | Blendet den Kennzeichnungs-/Akkreditierungsblock (`MarkNumber1`, `MarkNumber2`, Kalibrierdatum oben rechts) auf Folgeseiten ein/aus. `Y` = auf allen Seiten anzeigen (Default). `N` = nur auf Seite 1 anzeigen, ab Seite 2 ausblenden. |
 | `ShowCalibrationMark` | ➖ | `Y` | Steuert den Kalibrierzeichen-Kasten (`MarkNumber1`, `MarkNumber2`, Kalibriermonat) samt Beschriftung „Kalibrierzeichen / Calibration mark“. `Y` = Kasten, Beschriftung und Werte drucken (Default). `V` = nur die drei Werte drucken, ohne Rahmen und Beschriftung: für Briefpapier, das das komplette Kalibrierzeichen (DAkkS-Symbol, Kasten, Beschriftung) mit leerem Kasten trägt. `N` = auf allen Seiten ausblenden, auch auf dem Deckblatt: für Scheine ohne Kalibrierzeichen. `N` hat Vorrang vor `ShowMarkOnFollowingPages`; bei `V` entscheidet `ShowMarkOnFollowingPages` weiter über die Folgeseiten. |
+| `CompactHeaderWithoutMark` | ➖ | `N` | Seitenkopf ohne Kalibrierzeichen verkürzen. `N` (Default) = der Kopf behält seine Höhe. `Y` = auf Seiten ohne Kalibrierzeichen (`ShowCalibrationMark` = `N`, oder `ShowMarkOnFollowingPages` = `N` ab Seite 2) entfällt der Platz des Kastens: Die Trennlinie sitzt knapp unter der Seitenzahl (y 56 statt y 95), der Inhalt beginnt rund 40 pt höher. Mit `PageNumberOffsetY` wandern Seitenzahl, Linie und Inhalt gemeinsam. |
 | `P_Image_Path` | ➖ | `""` | Pfad zu Logos/Siegeln, die im Kopf- und Fußbereich (z. B. DAkkS-Logo) eingeblendet werden. Wird auch an den Subreport `Results` durchgereicht. |
 | `QR_Code_Value` | ➖ | `""` | Inhalt für das QR-/Barcode-Element (z. B. URL zum digitalen Zertifikat). Bleibt der Wert leer, wird kein QR-Code gerendert. |
 | `MarkNumber1` | ➖ | `""` | Laufende Nummer im Kalibrierzeichen. Leer (Default): Die Nummer kommt aus der Kalibrierscheinnummer (`cert_field`, siehe `Cert_field`), jeder Schein trägt damit seine eigene. Ein gesetzter Wert geht vor. In beiden Fällen wird nur der erste durch Leerzeichen getrennte Teil gedruckt, sodass z. B. `123456 (intern)` zu `123456` wird. Vorher war der Standardwert der Platzhalter `123456`. |
@@ -160,7 +162,12 @@ Drei Dinge, die dabei regelmäßig schiefgehen:
   `N` druckt der Bericht die Werte nur auf dem Deckblatt; dann darf die
   Folgeseite des Briefpapiers keinen leeren Kasten tragen.
 * Trägt das Briefpapier auch die Nummern oder soll der Schein gar kein
-  Kalibrierzeichen zeigen, `ShowCalibrationMark` auf `N` setzen.
+  Kalibrierzeichen zeigen, `ShowCalibrationMark` auf `N` setzen. Mit
+  `CompactHeaderWithoutMark` = `Y` gewinnt der Inhalt der Folgeseiten dann den
+  Platz des Kastens (Linie auf y 56 statt y 95).
+* Soll die Seitenzahl auf der Höhe eines Logos stehen, `PageNumberOffsetY`
+  setzen (Punkt nach unten, links/mittig/rechts weiter über
+  `PageNumberPosition`). Linie und Inhalt rücken im Kopf mit.
 * Das Briefpapier liegt unter dem Bericht. Eine Fläche im Briefpapier verdeckt
   nie Berichtstext, ein Logo unter einer Tabelle scheint aber durch.
 

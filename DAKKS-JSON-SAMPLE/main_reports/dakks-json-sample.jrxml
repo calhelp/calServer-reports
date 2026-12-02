@@ -167,6 +167,14 @@
 		<parameterDescription><![CDATA[Gesamtseitenzahl in der Seitenzahl. Y = "Seite x von y / Page x of y" (Standard). N = nur "Seite x / Page x" ohne Gesamtzahl, wie im früheren Layout. Gilt für alle Positionen aus PageNumberPosition.]]></parameterDescription>
 		<defaultValueExpression><![CDATA["Y"]]></defaultValueExpression>
 	</parameter>
+	<parameter name="PageNumberOffsetY" class="java.lang.String">
+		<parameterDescription><![CDATA[Vertikaler Versatz der Seitenzahl in Punkt (1 pt = 0,35 mm), ergänzt PageNumberPosition (links/mittig/rechts, Kopf/Fuß) um die Höhe. 0 (Standard) = bisherige Lage. Größere Werte schieben die Seitenzahl nach unten, z. B. 30 auf die Höhe eines Logos im Briefpapier. Im Seitenkopf (bis 300) rücken Trennlinie und Seiteninhalt um denselben Betrag mit, damit nichts überlappt. In der Fußzeile (bis 22) bleibt die Seitenzahl innerhalb der Fußzeile. Leer, negativ oder keine Zahl = 0.]]></parameterDescription>
+		<defaultValueExpression><![CDATA["0"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="CompactHeaderWithoutMark" class="java.lang.String">
+		<parameterDescription><![CDATA[Seitenkopf ohne Kalibrierzeichen verkürzen. N (Standard) = der Seitenkopf behält seine Höhe, auch wenn das Kalibrierzeichen nicht gedruckt wird. Y = auf Seiten ohne Kalibrierzeichen (ShowCalibrationMark = N, oder ShowMarkOnFollowingPages = N ab Seite 2) entfällt der Platz des Kastens: Die Trennlinie sitzt knapp unter der Seitenzahl, der Seiteninhalt beginnt rund 40 pt (14 mm) höher. Mit PageNumberOffsetY wandern Seitenzahl, Linie und Inhalt gemeinsam nach unten. Vorher prüfen, dass das Briefpapier dort nichts trägt (Logo).]]></parameterDescription>
+		<defaultValueExpression><![CDATA["N"]]></defaultValueExpression>
+	</parameter>
 	<parameter name="ShowMarkOnFollowingPages" class="java.lang.String">
 		<parameterDescription><![CDATA[Steuert die Anzeige des Kennzeichnungs-/Akkreditierungsblocks (Markennummern, DAkkS-Kalibrierzeichen, Kalibrierdatum) auf Folgeseiten. Y = auf allen Seiten anzeigen (Standard). N = nur auf Seite 1 anzeigen, ab Seite 2 ausblenden.]]></parameterDescription>
 		<defaultValueExpression><![CDATA["Y"]]></defaultValueExpression>
@@ -1748,6 +1756,44 @@
 	</title>
 	<pageHeader>
 		<band height="88" splitType="Prevent">
+			<!-- Versatz der Seitenzahl (PageNumberOffsetY): Der Abstandshalter wächst
+			     um den Versatz, Seitenzahl und Trennlinie floaten darunter mit. -->
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Transparent" x="16" y="0" width="534" height="2" forecolor="#FFFFFF" uuid="5e0c7a1d-3b8e-4f52-9a61-0d4c2f8e7a01">
+					<propertyExpression name="net.sf.jasperreports.style.box.topPadding"><![CDATA[String.valueOf(Math.min(300, Math.max(0, Math.min(300, ($P{PageNumberOffsetY} == null || !$P{PageNumberOffsetY}.trim().matches("[0-9]+([.,][0-9]+)?")) ? 0 : (int) Math.round(Double.parseDouble($P{PageNumberOffsetY}.trim().replace(",", ".")))))))]]></propertyExpression>
+					<printWhenExpression><![CDATA[($P{PageNumberPosition} == null || $P{PageNumberPosition}.trim().isEmpty() || $P{PageNumberPosition}.trim().toLowerCase().startsWith("header")) && !(java.util.Arrays.asList("y", "yes", "true", "1", "j", "ja").contains(($P{CompactHeaderWithoutMark} == null ? "n" : $P{CompactHeaderWithoutMark}.toString()).trim().toLowerCase()) && !(!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowCalibrationMark} == null ? "y" : $P{ShowCalibrationMark}.toString()).trim().toLowerCase())
+    && ($V{PAGE_NUMBER} == 1 || !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowMarkOnFollowingPages} == null ? "y" : $P{ShowMarkOnFollowingPages}.toString()).trim().toLowerCase()))))]]></printWhenExpression>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0"/>
+				<textElement>
+					<font size="1"/>
+					<paragraph lineSpacing="Fixed" lineSpacingSize="1.0"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" "]]></textFieldExpression>
+			</textField>
+			<!-- Verkürzter Kopf (CompactHeaderWithoutMark): Ohne Kalibrierzeichen wird
+			     dieser Platzhalter nicht gedruckt und sein Streifen entfällt; die
+			     Kopie von Abstandshalter, Seitenzahl und Linie darunter rückt nach oben. -->
+			<staticText>
+				<reportElement isRemoveLineWhenBlank="true" mode="Transparent" x="0" y="0" width="12" height="42" uuid="5e0c7a1d-3b8e-4f52-9a61-0d4c2f8e7a02">
+					<printWhenExpression><![CDATA[!(java.util.Arrays.asList("y", "yes", "true", "1", "j", "ja").contains(($P{CompactHeaderWithoutMark} == null ? "n" : $P{CompactHeaderWithoutMark}.toString()).trim().toLowerCase()) && !(!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowCalibrationMark} == null ? "y" : $P{ShowCalibrationMark}.toString()).trim().toLowerCase())
+    && ($V{PAGE_NUMBER} == 1 || !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowMarkOnFollowingPages} == null ? "y" : $P{ShowMarkOnFollowingPages}.toString()).trim().toLowerCase()))))]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Transparent" x="16" y="42" width="534" height="2" forecolor="#FFFFFF" uuid="5e0c7a1d-3b8e-4f52-9a61-0d4c2f8e7a04">
+					<propertyExpression name="net.sf.jasperreports.style.box.topPadding"><![CDATA[String.valueOf(Math.min(300, Math.max(0, Math.min(300, ($P{PageNumberOffsetY} == null || !$P{PageNumberOffsetY}.trim().matches("[0-9]+([.,][0-9]+)?")) ? 0 : (int) Math.round(Double.parseDouble($P{PageNumberOffsetY}.trim().replace(",", ".")))))))]]></propertyExpression>
+					<printWhenExpression><![CDATA[($P{PageNumberPosition} == null || $P{PageNumberPosition}.trim().isEmpty() || $P{PageNumberPosition}.trim().toLowerCase().startsWith("header")) && (java.util.Arrays.asList("y", "yes", "true", "1", "j", "ja").contains(($P{CompactHeaderWithoutMark} == null ? "n" : $P{CompactHeaderWithoutMark}.toString()).trim().toLowerCase()) && !(!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowCalibrationMark} == null ? "y" : $P{ShowCalibrationMark}.toString()).trim().toLowerCase())
+    && ($V{PAGE_NUMBER} == 1 || !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowMarkOnFollowingPages} == null ? "y" : $P{ShowMarkOnFollowingPages}.toString()).trim().toLowerCase()))))]]></printWhenExpression>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0"/>
+				<textElement>
+					<font size="1"/>
+					<paragraph lineSpacing="Fixed" lineSpacingSize="1.0"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" "]]></textFieldExpression>
+			</textField>
 			<line>
 				<reportElement x="493" y="7" width="57" height="1" uuid="531f85e8-3ca4-4b8f-b75c-e5133a718333">
 					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
@@ -1814,6 +1860,8 @@
 					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					<printWhenExpression><![CDATA[!(java.util.Arrays.asList("y", "yes", "true", "1", "j", "ja").contains(($P{CompactHeaderWithoutMark} == null ? "n" : $P{CompactHeaderWithoutMark}.toString()).trim().toLowerCase()) && !(!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowCalibrationMark} == null ? "y" : $P{ShowCalibrationMark}.toString()).trim().toLowerCase())
+    && ($V{PAGE_NUMBER} == 1 || !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowMarkOnFollowingPages} == null ? "y" : $P{ShowMarkOnFollowingPages}.toString()).trim().toLowerCase()))))]]></printWhenExpression>
 				</reportElement>
 				<graphicElement>
 					<pen lineWidth="0.5" lineStyle="Solid"/>
@@ -1840,15 +1888,17 @@
     : $P{MarkNumber2}.replace("/n", "\n").replace("\\n", "\n")]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Master">
-				<reportElement x="16" y="8" width="200" height="17" uuid="a1b2c3d4-0001-4a01-8e01-000000000011">
-					<printWhenExpression><![CDATA[($P{PageNumberPosition} == null || $P{PageNumberPosition}.trim().isEmpty() || $P{PageNumberPosition}.trim().equalsIgnoreCase("HeaderLeft"))]]></printWhenExpression>
+				<reportElement positionType="Float" x="16" y="8" width="200" height="17" uuid="a1b2c3d4-0001-4a01-8e01-000000000011">
+					<printWhenExpression><![CDATA[(($P{PageNumberPosition} == null || $P{PageNumberPosition}.trim().isEmpty() || $P{PageNumberPosition}.trim().equalsIgnoreCase("HeaderLeft"))) && !(java.util.Arrays.asList("y", "yes", "true", "1", "j", "ja").contains(($P{CompactHeaderWithoutMark} == null ? "n" : $P{CompactHeaderWithoutMark}.toString()).trim().toLowerCase()) && !(!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowCalibrationMark} == null ? "y" : $P{ShowCalibrationMark}.toString()).trim().toLowerCase())
+    && ($V{PAGE_NUMBER} == 1 || !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowMarkOnFollowingPages} == null ? "y" : $P{ShowMarkOnFollowingPages}.toString()).trim().toLowerCase()))))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left"/>
 				<textFieldExpression><![CDATA[$P{Sprache}.equals("Deutsch") ? ("Seite " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " von " + $V{MASTER_TOTAL_PAGES} : "")) : ("Page " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " of " + $V{MASTER_TOTAL_PAGES} : ""))]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Master">
-				<reportElement x="16" y="25" width="200" height="15" uuid="a2b2c3d4-0001-4a01-8e01-000000000011">
-					<printWhenExpression><![CDATA[($P{PageNumberPosition} == null || $P{PageNumberPosition}.trim().isEmpty() || $P{PageNumberPosition}.trim().equalsIgnoreCase("HeaderLeft")) && !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberBilingual} == null ? "y" : $P{PageNumberBilingual}.toString()).trim().toLowerCase())]]></printWhenExpression>
+				<reportElement positionType="Float" x="16" y="25" width="200" height="15" uuid="a2b2c3d4-0001-4a01-8e01-000000000011">
+					<printWhenExpression><![CDATA[(($P{PageNumberPosition} == null || $P{PageNumberPosition}.trim().isEmpty() || $P{PageNumberPosition}.trim().equalsIgnoreCase("HeaderLeft")) && !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberBilingual} == null ? "y" : $P{PageNumberBilingual}.toString()).trim().toLowerCase())) && !(java.util.Arrays.asList("y", "yes", "true", "1", "j", "ja").contains(($P{CompactHeaderWithoutMark} == null ? "n" : $P{CompactHeaderWithoutMark}.toString()).trim().toLowerCase()) && !(!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowCalibrationMark} == null ? "y" : $P{ShowCalibrationMark}.toString()).trim().toLowerCase())
+    && ($V{PAGE_NUMBER} == 1 || !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowMarkOnFollowingPages} == null ? "y" : $P{ShowMarkOnFollowingPages}.toString()).trim().toLowerCase()))))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left">
 					<font size="8" isItalic="true"/>
@@ -1856,15 +1906,17 @@
 				<textFieldExpression><![CDATA[$P{Sprache}.equals("Deutsch") ? ("Page " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " of " + $V{MASTER_TOTAL_PAGES} : "")) : ("Seite " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " von " + $V{MASTER_TOTAL_PAGES} : ""))]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Master">
-				<reportElement x="130" y="8" width="300" height="17" uuid="a1b2c3d4-0002-4a01-8e01-000000000012">
-					<printWhenExpression><![CDATA[($P{PageNumberPosition} != null && $P{PageNumberPosition}.trim().equalsIgnoreCase("HeaderCenter"))]]></printWhenExpression>
+				<reportElement positionType="Float" x="130" y="8" width="300" height="17" uuid="a1b2c3d4-0002-4a01-8e01-000000000012">
+					<printWhenExpression><![CDATA[(($P{PageNumberPosition} != null && $P{PageNumberPosition}.trim().equalsIgnoreCase("HeaderCenter"))) && !(java.util.Arrays.asList("y", "yes", "true", "1", "j", "ja").contains(($P{CompactHeaderWithoutMark} == null ? "n" : $P{CompactHeaderWithoutMark}.toString()).trim().toLowerCase()) && !(!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowCalibrationMark} == null ? "y" : $P{ShowCalibrationMark}.toString()).trim().toLowerCase())
+    && ($V{PAGE_NUMBER} == 1 || !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowMarkOnFollowingPages} == null ? "y" : $P{ShowMarkOnFollowingPages}.toString()).trim().toLowerCase()))))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$P{Sprache}.equals("Deutsch") ? ("Seite " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " von " + $V{MASTER_TOTAL_PAGES} : "")) : ("Page " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " of " + $V{MASTER_TOTAL_PAGES} : ""))]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Master">
-				<reportElement x="130" y="25" width="300" height="15" uuid="a2b2c3d4-0002-4a01-8e01-000000000012">
-					<printWhenExpression><![CDATA[($P{PageNumberPosition} != null && $P{PageNumberPosition}.trim().equalsIgnoreCase("HeaderCenter")) && !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberBilingual} == null ? "y" : $P{PageNumberBilingual}.toString()).trim().toLowerCase())]]></printWhenExpression>
+				<reportElement positionType="Float" x="130" y="25" width="300" height="15" uuid="a2b2c3d4-0002-4a01-8e01-000000000012">
+					<printWhenExpression><![CDATA[(($P{PageNumberPosition} != null && $P{PageNumberPosition}.trim().equalsIgnoreCase("HeaderCenter")) && !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberBilingual} == null ? "y" : $P{PageNumberBilingual}.toString()).trim().toLowerCase())) && !(java.util.Arrays.asList("y", "yes", "true", "1", "j", "ja").contains(($P{CompactHeaderWithoutMark} == null ? "n" : $P{CompactHeaderWithoutMark}.toString()).trim().toLowerCase()) && !(!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowCalibrationMark} == null ? "y" : $P{ShowCalibrationMark}.toString()).trim().toLowerCase())
+    && ($V{PAGE_NUMBER} == 1 || !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowMarkOnFollowingPages} == null ? "y" : $P{ShowMarkOnFollowingPages}.toString()).trim().toLowerCase()))))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="8" isItalic="true"/>
@@ -1872,15 +1924,83 @@
 				<textFieldExpression><![CDATA[$P{Sprache}.equals("Deutsch") ? ("Page " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " of " + $V{MASTER_TOTAL_PAGES} : "")) : ("Seite " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " von " + $V{MASTER_TOTAL_PAGES} : ""))]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Master">
-				<reportElement x="290" y="8" width="198" height="17" uuid="a1b2c3d4-0003-4a01-8e01-000000000013">
-					<printWhenExpression><![CDATA[($P{PageNumberPosition} != null && $P{PageNumberPosition}.trim().equalsIgnoreCase("HeaderRight"))]]></printWhenExpression>
+				<reportElement positionType="Float" x="290" y="8" width="198" height="17" uuid="a1b2c3d4-0003-4a01-8e01-000000000013">
+					<printWhenExpression><![CDATA[(($P{PageNumberPosition} != null && $P{PageNumberPosition}.trim().equalsIgnoreCase("HeaderRight"))) && !(java.util.Arrays.asList("y", "yes", "true", "1", "j", "ja").contains(($P{CompactHeaderWithoutMark} == null ? "n" : $P{CompactHeaderWithoutMark}.toString()).trim().toLowerCase()) && !(!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowCalibrationMark} == null ? "y" : $P{ShowCalibrationMark}.toString()).trim().toLowerCase())
+    && ($V{PAGE_NUMBER} == 1 || !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowMarkOnFollowingPages} == null ? "y" : $P{ShowMarkOnFollowingPages}.toString()).trim().toLowerCase()))))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Right"/>
 				<textFieldExpression><![CDATA[$P{Sprache}.equals("Deutsch") ? ("Seite " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " von " + $V{MASTER_TOTAL_PAGES} : "")) : ("Page " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " of " + $V{MASTER_TOTAL_PAGES} : ""))]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Master">
-				<reportElement x="290" y="25" width="198" height="15" uuid="a2b2c3d4-0003-4a01-8e01-000000000013">
-					<printWhenExpression><![CDATA[($P{PageNumberPosition} != null && $P{PageNumberPosition}.trim().equalsIgnoreCase("HeaderRight")) && !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberBilingual} == null ? "y" : $P{PageNumberBilingual}.toString()).trim().toLowerCase())]]></printWhenExpression>
+				<reportElement positionType="Float" x="290" y="25" width="198" height="15" uuid="a2b2c3d4-0003-4a01-8e01-000000000013">
+					<printWhenExpression><![CDATA[(($P{PageNumberPosition} != null && $P{PageNumberPosition}.trim().equalsIgnoreCase("HeaderRight")) && !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberBilingual} == null ? "y" : $P{PageNumberBilingual}.toString()).trim().toLowerCase())) && !(java.util.Arrays.asList("y", "yes", "true", "1", "j", "ja").contains(($P{CompactHeaderWithoutMark} == null ? "n" : $P{CompactHeaderWithoutMark}.toString()).trim().toLowerCase()) && !(!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowCalibrationMark} == null ? "y" : $P{ShowCalibrationMark}.toString()).trim().toLowerCase())
+    && ($V{PAGE_NUMBER} == 1 || !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowMarkOnFollowingPages} == null ? "y" : $P{ShowMarkOnFollowingPages}.toString()).trim().toLowerCase()))))]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="8" isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{Sprache}.equals("Deutsch") ? ("Page " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " of " + $V{MASTER_TOTAL_PAGES} : "")) : ("Seite " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " von " + $V{MASTER_TOTAL_PAGES} : ""))]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement positionType="Float" x="15" y="86" width="535" height="1" uuid="203c6e8e-1e07-4bd2-8936-c6e05e7bbcdf">
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					<printWhenExpression><![CDATA[(java.util.Arrays.asList("y", "yes", "true", "1", "j", "ja").contains(($P{CompactHeaderWithoutMark} == null ? "n" : $P{CompactHeaderWithoutMark}.toString()).trim().toLowerCase()) && !(!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowCalibrationMark} == null ? "y" : $P{ShowCalibrationMark}.toString()).trim().toLowerCase())
+    && ($V{PAGE_NUMBER} == 1 || !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowMarkOnFollowingPages} == null ? "y" : $P{ShowMarkOnFollowingPages}.toString()).trim().toLowerCase()))))]]></printWhenExpression>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.5" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<textField evaluationTime="Master">
+				<reportElement positionType="Float" x="16" y="50" width="200" height="17" uuid="a1b2c3d4-0001-4a01-8e01-00000000c011">
+					<printWhenExpression><![CDATA[(($P{PageNumberPosition} == null || $P{PageNumberPosition}.trim().isEmpty() || $P{PageNumberPosition}.trim().equalsIgnoreCase("HeaderLeft"))) && (java.util.Arrays.asList("y", "yes", "true", "1", "j", "ja").contains(($P{CompactHeaderWithoutMark} == null ? "n" : $P{CompactHeaderWithoutMark}.toString()).trim().toLowerCase()) && !(!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowCalibrationMark} == null ? "y" : $P{ShowCalibrationMark}.toString()).trim().toLowerCase())
+    && ($V{PAGE_NUMBER} == 1 || !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowMarkOnFollowingPages} == null ? "y" : $P{ShowMarkOnFollowingPages}.toString()).trim().toLowerCase()))))]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[$P{Sprache}.equals("Deutsch") ? ("Seite " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " von " + $V{MASTER_TOTAL_PAGES} : "")) : ("Page " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " of " + $V{MASTER_TOTAL_PAGES} : ""))]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Master">
+				<reportElement positionType="Float" x="16" y="67" width="200" height="15" uuid="a2b2c3d4-0001-4a01-8e01-00000000c011">
+					<printWhenExpression><![CDATA[(($P{PageNumberPosition} == null || $P{PageNumberPosition}.trim().isEmpty() || $P{PageNumberPosition}.trim().equalsIgnoreCase("HeaderLeft")) && !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberBilingual} == null ? "y" : $P{PageNumberBilingual}.toString()).trim().toLowerCase())) && (java.util.Arrays.asList("y", "yes", "true", "1", "j", "ja").contains(($P{CompactHeaderWithoutMark} == null ? "n" : $P{CompactHeaderWithoutMark}.toString()).trim().toLowerCase()) && !(!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowCalibrationMark} == null ? "y" : $P{ShowCalibrationMark}.toString()).trim().toLowerCase())
+    && ($V{PAGE_NUMBER} == 1 || !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowMarkOnFollowingPages} == null ? "y" : $P{ShowMarkOnFollowingPages}.toString()).trim().toLowerCase()))))]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font size="8" isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{Sprache}.equals("Deutsch") ? ("Page " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " of " + $V{MASTER_TOTAL_PAGES} : "")) : ("Seite " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " von " + $V{MASTER_TOTAL_PAGES} : ""))]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Master">
+				<reportElement positionType="Float" x="130" y="50" width="300" height="17" uuid="a1b2c3d4-0002-4a01-8e01-00000000c012">
+					<printWhenExpression><![CDATA[(($P{PageNumberPosition} != null && $P{PageNumberPosition}.trim().equalsIgnoreCase("HeaderCenter"))) && (java.util.Arrays.asList("y", "yes", "true", "1", "j", "ja").contains(($P{CompactHeaderWithoutMark} == null ? "n" : $P{CompactHeaderWithoutMark}.toString()).trim().toLowerCase()) && !(!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowCalibrationMark} == null ? "y" : $P{ShowCalibrationMark}.toString()).trim().toLowerCase())
+    && ($V{PAGE_NUMBER} == 1 || !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowMarkOnFollowingPages} == null ? "y" : $P{ShowMarkOnFollowingPages}.toString()).trim().toLowerCase()))))]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$P{Sprache}.equals("Deutsch") ? ("Seite " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " von " + $V{MASTER_TOTAL_PAGES} : "")) : ("Page " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " of " + $V{MASTER_TOTAL_PAGES} : ""))]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Master">
+				<reportElement positionType="Float" x="130" y="67" width="300" height="15" uuid="a2b2c3d4-0002-4a01-8e01-00000000c012">
+					<printWhenExpression><![CDATA[(($P{PageNumberPosition} != null && $P{PageNumberPosition}.trim().equalsIgnoreCase("HeaderCenter")) && !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberBilingual} == null ? "y" : $P{PageNumberBilingual}.toString()).trim().toLowerCase())) && (java.util.Arrays.asList("y", "yes", "true", "1", "j", "ja").contains(($P{CompactHeaderWithoutMark} == null ? "n" : $P{CompactHeaderWithoutMark}.toString()).trim().toLowerCase()) && !(!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowCalibrationMark} == null ? "y" : $P{ShowCalibrationMark}.toString()).trim().toLowerCase())
+    && ($V{PAGE_NUMBER} == 1 || !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowMarkOnFollowingPages} == null ? "y" : $P{ShowMarkOnFollowingPages}.toString()).trim().toLowerCase()))))]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="8" isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{Sprache}.equals("Deutsch") ? ("Page " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " of " + $V{MASTER_TOTAL_PAGES} : "")) : ("Seite " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " von " + $V{MASTER_TOTAL_PAGES} : ""))]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Master">
+				<reportElement positionType="Float" x="290" y="50" width="198" height="17" uuid="a1b2c3d4-0003-4a01-8e01-00000000c013">
+					<printWhenExpression><![CDATA[(($P{PageNumberPosition} != null && $P{PageNumberPosition}.trim().equalsIgnoreCase("HeaderRight"))) && (java.util.Arrays.asList("y", "yes", "true", "1", "j", "ja").contains(($P{CompactHeaderWithoutMark} == null ? "n" : $P{CompactHeaderWithoutMark}.toString()).trim().toLowerCase()) && !(!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowCalibrationMark} == null ? "y" : $P{ShowCalibrationMark}.toString()).trim().toLowerCase())
+    && ($V{PAGE_NUMBER} == 1 || !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowMarkOnFollowingPages} == null ? "y" : $P{ShowMarkOnFollowingPages}.toString()).trim().toLowerCase()))))]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$P{Sprache}.equals("Deutsch") ? ("Seite " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " von " + $V{MASTER_TOTAL_PAGES} : "")) : ("Page " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " of " + $V{MASTER_TOTAL_PAGES} : ""))]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Master">
+				<reportElement positionType="Float" x="290" y="67" width="198" height="15" uuid="a2b2c3d4-0003-4a01-8e01-00000000c013">
+					<printWhenExpression><![CDATA[(($P{PageNumberPosition} != null && $P{PageNumberPosition}.trim().equalsIgnoreCase("HeaderRight")) && !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberBilingual} == null ? "y" : $P{PageNumberBilingual}.toString()).trim().toLowerCase())) && (java.util.Arrays.asList("y", "yes", "true", "1", "j", "ja").contains(($P{CompactHeaderWithoutMark} == null ? "n" : $P{CompactHeaderWithoutMark}.toString()).trim().toLowerCase()) && !(!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowCalibrationMark} == null ? "y" : $P{ShowCalibrationMark}.toString()).trim().toLowerCase())
+    && ($V{PAGE_NUMBER} == 1 || !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{ShowMarkOnFollowingPages} == null ? "y" : $P{ShowMarkOnFollowingPages}.toString()).trim().toLowerCase()))))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Right">
 					<font size="8" isItalic="true"/>
@@ -1892,15 +2012,27 @@
 	<pageFooter>
 		<band height="63" splitType="Stretch">
 			<printWhenExpression><![CDATA[$V{PAGE_NUMBER} > 1 || ($P{PageNumberPosition} != null && $P{PageNumberPosition}.trim().toLowerCase().startsWith("footer"))]]></printWhenExpression>
+			<textField textAdjust="StretchHeight">
+				<reportElement mode="Transparent" x="16" y="0" width="545" height="2" forecolor="#FFFFFF" uuid="5e0c7a1d-3b8e-4f52-9a61-0d4c2f8e7a03">
+					<propertyExpression name="net.sf.jasperreports.style.box.topPadding"><![CDATA[String.valueOf(Math.min(22, Math.max(0, Math.min(300, ($P{PageNumberOffsetY} == null || !$P{PageNumberOffsetY}.trim().matches("[0-9]+([.,][0-9]+)?")) ? 0 : (int) Math.round(Double.parseDouble($P{PageNumberOffsetY}.trim().replace(",", ".")))))))]]></propertyExpression>
+					<printWhenExpression><![CDATA[($P{PageNumberPosition} != null && $P{PageNumberPosition}.trim().toLowerCase().startsWith("footer"))]]></printWhenExpression>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0"/>
+				<textElement>
+					<font size="1"/>
+					<paragraph lineSpacing="Fixed" lineSpacingSize="1.0"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" "]]></textFieldExpression>
+			</textField>
 			<textField evaluationTime="Master">
-				<reportElement x="16" y="8" width="200" height="17" uuid="a1b2c3d4-0004-4a01-8e01-000000000014">
+				<reportElement positionType="Float" x="16" y="8" width="200" height="17" uuid="a1b2c3d4-0004-4a01-8e01-000000000014">
 					<printWhenExpression><![CDATA[($P{PageNumberPosition} != null && $P{PageNumberPosition}.trim().equalsIgnoreCase("FooterLeft"))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left"/>
 				<textFieldExpression><![CDATA[$P{Sprache}.equals("Deutsch") ? ("Seite " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " von " + $V{MASTER_TOTAL_PAGES} : "")) : ("Page " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " of " + $V{MASTER_TOTAL_PAGES} : ""))]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Master">
-				<reportElement x="16" y="25" width="200" height="15" uuid="a2b2c3d4-0004-4a01-8e01-000000000014">
+				<reportElement positionType="Float" x="16" y="25" width="200" height="15" uuid="a2b2c3d4-0004-4a01-8e01-000000000014">
 					<printWhenExpression><![CDATA[($P{PageNumberPosition} != null && $P{PageNumberPosition}.trim().equalsIgnoreCase("FooterLeft")) && !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberBilingual} == null ? "y" : $P{PageNumberBilingual}.toString()).trim().toLowerCase())]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left">
@@ -1909,14 +2041,14 @@
 				<textFieldExpression><![CDATA[$P{Sprache}.equals("Deutsch") ? ("Page " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " of " + $V{MASTER_TOTAL_PAGES} : "")) : ("Seite " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " von " + $V{MASTER_TOTAL_PAGES} : ""))]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Master">
-				<reportElement x="130" y="8" width="300" height="17" uuid="a1b2c3d4-0005-4a01-8e01-000000000015">
+				<reportElement positionType="Float" x="130" y="8" width="300" height="17" uuid="a1b2c3d4-0005-4a01-8e01-000000000015">
 					<printWhenExpression><![CDATA[($P{PageNumberPosition} != null && $P{PageNumberPosition}.trim().equalsIgnoreCase("FooterCenter"))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$P{Sprache}.equals("Deutsch") ? ("Seite " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " von " + $V{MASTER_TOTAL_PAGES} : "")) : ("Page " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " of " + $V{MASTER_TOTAL_PAGES} : ""))]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Master">
-				<reportElement x="130" y="25" width="300" height="15" uuid="a2b2c3d4-0005-4a01-8e01-000000000015">
+				<reportElement positionType="Float" x="130" y="25" width="300" height="15" uuid="a2b2c3d4-0005-4a01-8e01-000000000015">
 					<printWhenExpression><![CDATA[($P{PageNumberPosition} != null && $P{PageNumberPosition}.trim().equalsIgnoreCase("FooterCenter")) && !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberBilingual} == null ? "y" : $P{PageNumberBilingual}.toString()).trim().toLowerCase())]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -1925,14 +2057,14 @@
 				<textFieldExpression><![CDATA[$P{Sprache}.equals("Deutsch") ? ("Page " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " of " + $V{MASTER_TOTAL_PAGES} : "")) : ("Seite " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " von " + $V{MASTER_TOTAL_PAGES} : ""))]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Master">
-				<reportElement x="361" y="8" width="200" height="17" uuid="a1b2c3d4-0006-4a01-8e01-000000000016">
+				<reportElement positionType="Float" x="361" y="8" width="200" height="17" uuid="a1b2c3d4-0006-4a01-8e01-000000000016">
 					<printWhenExpression><![CDATA[($P{PageNumberPosition} != null && $P{PageNumberPosition}.trim().equalsIgnoreCase("FooterRight"))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Right"/>
 				<textFieldExpression><![CDATA[$P{Sprache}.equals("Deutsch") ? ("Seite " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " von " + $V{MASTER_TOTAL_PAGES} : "")) : ("Page " + $V{MASTER_CURRENT_PAGE} + (!java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberShowTotal} == null ? "y" : $P{PageNumberShowTotal}.toString()).trim().toLowerCase()) ? " of " + $V{MASTER_TOTAL_PAGES} : ""))]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Master">
-				<reportElement x="361" y="25" width="200" height="15" uuid="a2b2c3d4-0006-4a01-8e01-000000000016">
+				<reportElement positionType="Float" x="361" y="25" width="200" height="15" uuid="a2b2c3d4-0006-4a01-8e01-000000000016">
 					<printWhenExpression><![CDATA[($P{PageNumberPosition} != null && $P{PageNumberPosition}.trim().equalsIgnoreCase("FooterRight")) && !java.util.Arrays.asList("n", "no", "false", "0").contains(($P{PageNumberBilingual} == null ? "y" : $P{PageNumberBilingual}.toString()).trim().toLowerCase())]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Right">
