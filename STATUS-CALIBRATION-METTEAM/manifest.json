@@ -1,0 +1,35 @@
+{
+  "$schema": "https://calhelp.github.io/calServer-reports/schema/status-package.schema.json",
+  "format": "calserver.status-package",
+  "format_version": 1,
+  "name": "Status: Kalibrierung mit MET/TEAM-Abgleich",
+  "document": {
+    "format": "calserver.statuses",
+    "version": 1
+  },
+  "content": {
+    "statuses": 6,
+    "field_rules": 7,
+    "types": [
+      "calibration"
+    ],
+    "transitions": 0,
+    "processing_times": 1
+  },
+  "generator": "calserver-reports",
+  "files": [
+    {
+      "path": "statuses.json",
+      "sha256": "d83fd7e34570b3a0df8b4aa0e1a204b5e6a64aa6a7e6d6ca7f8d8ad9b4977386",
+      "size_bytes": 4297
+    },
+    {
+      "path": "README.md",
+      "sha256": "dc6232bc8e2bb0a31fbae855ccfe755c9c8661a7fd87fd7c17d877f4b386502d",
+      "size_bytes": 3438
+    }
+  ],
+  "description": "Statusmodell des Kalibrierbereichs mit Prüfentscheid, Kalibrierdatum und Scheinnummer als Pflichtfelder im Status „Abgeschlossen“.",
+  "created_at": "2026-08-15T12:00:00+00:00",
+  "locale": "de"
+}
