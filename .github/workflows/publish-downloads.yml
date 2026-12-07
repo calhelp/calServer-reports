@@ -117,6 +117,7 @@ jobs:
           get_last_modified "CATEGORY-INVENTORY-DAKKS" "category-inventory-dakks"
           get_last_modified "STATUS-CALIBRATION-DAKKS" "status-calibration-dakks"
           get_last_modified "STATUS-CALIBRATION-METTEAM" "status-calibration-metteam"
+          get_last_modified "STATUS-CALIBRATION-METTEAM-MINIMAL" "status-calibration-metteam-minimal"
           get_last_modified "STATUS-INVENTORY-DAKKS" "status-inventory-dakks"
           get_last_modified "STATUS-REPAIR-DAKKS" "status-repair-dakks"
           get_last_modified "STATUS-BOOKING-DAKKS" "status-booking-dakks"
@@ -249,6 +250,7 @@ jobs:
               "category-inventory-dakks":           "CATEGORY-INVENTORY-DAKKS/README.md",
               "status-calibration-dakks":           "STATUS-CALIBRATION-DAKKS/README.md",
               "status-calibration-metteam":         "STATUS-CALIBRATION-METTEAM/README.md",
+              "status-calibration-metteam-minimal": "STATUS-CALIBRATION-METTEAM-MINIMAL/README.md",
               "status-inventory-dakks":             "STATUS-INVENTORY-DAKKS/README.md",
               "status-repair-dakks":                "STATUS-REPAIR-DAKKS/README.md",
               "status-booking-dakks":               "STATUS-BOOKING-DAKKS/README.md",
@@ -298,6 +300,7 @@ jobs:
               "category-inventory-dakks":           "Kategorien: Inventar für Kalibrierlabore (DAkkS)",
               "status-calibration-dakks":           "Status: Kalibrierung für akkreditierte Labore",
               "status-calibration-metteam":         "Status: Kalibrierung mit MET/TEAM-Abgleich",
+              "status-calibration-metteam-minimal": "Status: Kalibrierung mit MET/TEAM-Abgleich (minimal)",
               "status-inventory-dakks":             "Status: Geräte-Lebenszyklus für Kalibrierlabore",
               "status-repair-dakks":                "Status: Reparatur für Kalibrierlabore",
               "status-booking-dakks":               "Status: Aufträge für Kalibrierlabore",

@@ -3,7 +3,8 @@
 Startvorlage für Labore, deren calServer mit MET/TEAM abgleicht und dabei
 führt. Dieselben Status und Feldfunktionen wie die DAkkS-Vorlage
 (`STATUS-CALIBRATION-DAKKS`), dazu je Status der MET/TEAM-Status, den das
-verknüpfte CallSheet bekommt (`CallSheets.cCallSheetStatus`).
+verknüpfte CallSheet bekommt (`CallSheets.cCallSheetStatus`). Die Fassung
+mit nur drei Status liegt in `STATUS-CALIBRATION-METTEAM-MINIMAL`.
 
 ## Der Ablauf
 

@@ -25,8 +25,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "dc6232bc8e2bb0a31fbae855ccfe755c9c8661a7fd87fd7c17d877f4b386502d",
-      "size_bytes": 3438
+      "sha256": "36f119b6bbb56ad318adb404178f28513a0a2e63dfa37317cf15b1758b1b5e06",
+      "size_bytes": 3517
     }
   ],
   "description": "Statusmodell des Kalibrierbereichs mit Prüfentscheid, Kalibrierdatum und Scheinnummer als Pflichtfelder im Status „Abgeschlossen“.",
