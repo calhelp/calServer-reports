@@ -306,6 +306,20 @@ jobs:
           path: STATUS-CALIBRATION-DAKKS
           if-no-files-found: error
 
+      - name: Upload STATUS-CALIBRATION-METTEAM as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: STATUS-CALIBRATION-METTEAM
+          path: STATUS-CALIBRATION-METTEAM
+          if-no-files-found: error
+
+      - name: Upload STATUS-CALIBRATION-METTEAM-MINIMAL as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: STATUS-CALIBRATION-METTEAM-MINIMAL
+          path: STATUS-CALIBRATION-METTEAM-MINIMAL
+          if-no-files-found: error
+
       - name: Upload STATUS-INVENTORY-DAKKS as artifact
         uses: actions/upload-artifact@v4
         with:
@@ -618,6 +632,8 @@ jobs:
 
           create_config_zip "CATEGORY-INVENTORY-DAKKS" "category-inventory-dakks" "categories.json"
           create_config_zip "STATUS-CALIBRATION-DAKKS" "status-calibration-dakks" "statuses.json"
+          create_config_zip "STATUS-CALIBRATION-METTEAM" "status-calibration-metteam" "statuses.json"
+          create_config_zip "STATUS-CALIBRATION-METTEAM-MINIMAL" "status-calibration-metteam-minimal" "statuses.json"
           create_config_zip "STATUS-INVENTORY-DAKKS" "status-inventory-dakks" "statuses.json"
           create_config_zip "STATUS-REPAIR-DAKKS" "status-repair-dakks" "statuses.json"
           create_config_zip "STATUS-BOOKING-DAKKS" "status-booking-dakks" "statuses.json"
@@ -675,6 +691,8 @@ jobs:
           unzip -l zip_output/wiki-iso-17025-calserver.zip
           unzip -l zip_output/category-inventory-dakks.zip
           unzip -l zip_output/status-calibration-dakks.zip
+          unzip -l zip_output/status-calibration-metteam.zip
+          unzip -l zip_output/status-calibration-metteam-minimal.zip
           unzip -l zip_output/status-inventory-dakks.zip
           unzip -l zip_output/status-repair-dakks.zip
           unzip -l zip_output/status-booking-dakks.zip
