@@ -1,0 +1,134 @@
+{
+  "$comment": "Engine-Vergleich: je Typst-Paket (<NAME>-CALSERVER) die Jasper-Vorlage, gegen die es abgenommen wird, und die Fälle. Siehe engine-compare/README.md.",
+  "pairs": [
+    {
+      "typst": "DAKKS-CALSERVER",
+      "jasper": "DAKKS-JSON-SAMPLE",
+      "jasper_main": "main_reports/dakks-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel-de",
+          "note": "Beispieldaten des Pakets, deutsch.",
+          "data": "DAKKS-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {
+            "Sprache": "Deutsch"
+          }
+        },
+        {
+          "name": "beispiel-en",
+          "note": "Beispieldaten des Pakets, englische Fassung.",
+          "data": "DAKKS-CALSERVER/sample-data.json",
+          "locale": "en-US",
+          "params": {
+            "Sprache": "Englisch"
+          }
+        },
+        {
+          "name": "variante-1",
+          "note": "Messwertvariante 1 (MeasurementDetails), erweiterte Messzeilen.",
+          "data": "engine-compare/data/dakks-rich.json",
+          "locale": "de-DE",
+          "params": {
+            "Sprache": "Deutsch",
+            "MeasurementDetails": "1"
+          }
+        },
+        {
+          "name": "variante-2",
+          "note": "Messwertvariante 2 (MeasurementDetails), erweiterte Messzeilen.",
+          "data": "engine-compare/data/dakks-rich.json",
+          "locale": "de-DE",
+          "params": {
+            "Sprache": "Deutsch",
+            "MeasurementDetails": "2"
+          }
+        },
+        {
+          "name": "variante-21",
+          "note": "Messwertvariante 21 (MeasurementDetails), erweiterte Messzeilen.",
+          "data": "engine-compare/data/dakks-rich.json",
+          "locale": "de-DE",
+          "params": {
+            "Sprache": "Deutsch",
+            "MeasurementDetails": "21"
+          }
+        },
+        {
+          "name": "variante-22",
+          "note": "Messwertvariante 22 (MeasurementDetails), erweiterte Messzeilen.",
+          "data": "engine-compare/data/dakks-rich.json",
+          "locale": "de-DE",
+          "params": {
+            "Sprache": "Deutsch",
+            "MeasurementDetails": "22"
+          }
+        },
+        {
+          "name": "variante-3",
+          "note": "Messwertvariante 3 (MeasurementDetails), erweiterte Messzeilen.",
+          "data": "engine-compare/data/dakks-rich.json",
+          "locale": "de-DE",
+          "params": {
+            "Sprache": "Deutsch",
+            "MeasurementDetails": "3"
+          }
+        },
+        {
+          "name": "variante-4",
+          "note": "Messwertvariante 4 (MeasurementDetails), erweiterte Messzeilen.",
+          "data": "engine-compare/data/dakks-rich.json",
+          "locale": "de-DE",
+          "params": {
+            "Sprache": "Deutsch",
+            "MeasurementDetails": "4"
+          }
+        },
+        {
+          "name": "variante-5",
+          "note": "Messwertvariante 5 (MeasurementDetails), erweiterte Messzeilen.",
+          "data": "engine-compare/data/dakks-rich.json",
+          "locale": "de-DE",
+          "params": {
+            "Sprache": "Deutsch",
+            "MeasurementDetails": "5"
+          }
+        },
+        {
+          "name": "variante-51",
+          "note": "Messwertvariante 51 (MeasurementDetails), erweiterte Messzeilen.",
+          "data": "engine-compare/data/dakks-rich.json",
+          "locale": "de-DE",
+          "params": {
+            "Sprache": "Deutsch",
+            "MeasurementDetails": "51"
+          }
+        },
+        {
+          "name": "variante-52",
+          "note": "Messwertvariante 52 (MeasurementDetails), erweiterte Messzeilen.",
+          "data": "engine-compare/data/dakks-rich.json",
+          "locale": "de-DE",
+          "params": {
+            "Sprache": "Deutsch",
+            "MeasurementDetails": "52"
+          }
+        }
+      ],
+      "accepted": false,
+      "known_differences": [
+        {
+          "only_jasper": [
+            "Multifunktionskalibra",
+            "tor"
+          ],
+          "only_typst": [
+            "Multifunktionskalibrator"
+          ],
+          "reason": "Jasper bricht „Multifunktionskalibrator“ in der schmalen Spalte der Normale-Tabelle mitten im Wort um, Typst setzt es in eine Zeile."
+        }
+      ]
+    }
+  ]
+}

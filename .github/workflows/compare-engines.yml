@@ -1,0 +1,93 @@
+---
+name: Compare Engines
+
+# Etappe 3 „Runner mit zwei Engines“: Jede Typst-Vorlage (<NAME>-CALSERVER)
+# wird mit ihrer Jasper-Vorlage verglichen, Fall für Fall aus
+# engine-compare/cases.json. Der Bericht steht in der Zusammenfassung des
+# Laufs, Vergleichsbilder je Seite im Artefakt „engine-compare“.
+# Rot bricht den Lauf nur, wenn eine Vorlage nicht rendert oder ein
+# abgenommenes Paket (accepted: true) seine Grenzen reißt.
+
+on:
+  pull_request:
+    paths:
+      - '*-CALSERVER/**'
+      - '**/*.jrxml'
+      - '**/parameters.json'
+      - 'engine-compare/**'
+      - 'scripts/compare_engines.py'
+      - '.github/workflows/compare-engines.yml'
+  push:
+    branches: [main]
+    paths:
+      - '*-CALSERVER/**'
+      - '**/*.jrxml'
+      - '**/parameters.json'
+      - 'engine-compare/**'
+      - 'scripts/compare_engines.py'
+      - '.github/workflows/compare-engines.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Dieselbe Fassung wie im report-runner (calServer-yii,
+  # report-runner/Dockerfile, Stufe „typst“). Beim Heben dort hier mitziehen.
+  TYPST_IMAGE: ghcr.io/typst/typst:0.15.1@sha256:032e292249bcd378480cc7c142cfa324b63ef8aadeb88d7e7230320c4c9c422f
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q poppler-utils
+          pip install numpy pillow
+
+      # Das statische typst-Programm aus demselben Image wie im Runner.
+      - name: Fetch typst
+        run: |
+          docker pull "${TYPST_IMAGE}"
+          id=$(docker create "${TYPST_IMAGE}")
+          sudo docker cp "${id}:/bin/typst" /usr/local/bin/typst
+          docker rm "${id}"
+          typst --version
+
+      - name: Build Jasper renderer
+        run: mvn -B -q -f engine-compare/jasper/pom.xml package
+
+      - name: Compare
+        run: |
+          set +e
+          python3 scripts/compare_engines.py \
+            --typst typst \
+            --jasper-cp "engine-compare/jasper/target/classes:engine-compare/jasper/target/lib/*" \
+            --out engine-compare-out
+          rc=$?
+          cat engine-compare-out/report.md >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+
+      - name: Upload comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: engine-compare
+          path: engine-compare-out/
+          retention-days: 14

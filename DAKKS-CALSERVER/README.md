@@ -1,4 +1,4 @@
-# DAKKS-TYPST: DAkkS-Kalibrierschein als Typst-Vorlage
+# DAKKS-CALSERVER: DAkkS-Kalibrierschein als Typst-Vorlage
 
 Der DAkkS-Kalibrierschein aus `DAKKS-JSON-SAMPLE` (V0.8.2), neu gesetzt in
 [Typst](https://typst.app) für die zweite Engine des report-runners (ab Runner 2.5.0,

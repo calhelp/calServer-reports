@@ -1238,7 +1238,7 @@
       "role": "variable",
       "group": "Ergebnistabelle",
       "order": 170,
-      "default": "---Ende des Ergebnisberichts--"
+      "default": "---Ende des Ergebnisberichts---"
     },
     {
       "name": "ShowGroup1CalibrationItem",

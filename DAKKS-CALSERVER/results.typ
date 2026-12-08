@@ -387,10 +387,15 @@
   for r in rows {
     if type(r) != dictionary { continue }
     if has-data(r) {
-      // Schmale Spalten (% Tol) brechen wie Jasper auch mitten im Wort (">5/00").
+      // Schmale Spalten (% Tol) brechen wie Jasper mitten im Wort, aber nur,
+      // wenn der Wert nicht in die Spalte passt (">500" passt, Jasper setzt es
+      // in eine Zeile; Maßstab ist die Spaltenbreite wie bei Jasper, nicht
+      // die Breite abzüglich des Zellabstands).
       body += cols.map(c => {
         let cell = c.at(4)(r)
-        if c.at(0) < 30 and type(cell) == str and cell.clusters().len() > 3 { cell.clusters().join("\u{200B}") } else { cell }
+        if c.at(0) < 30 and type(cell) == str and cell.clusters().len() > 3 {
+          context if measure(cell).width > c.at(0) * 1pt + 0.5pt { cell.clusters().join("\u{200B}") } else { cell }
+        } else { cell }
       })
     } else if filled(fld(r, "remark")) {
       let fsc = upper(fld(r, "fsc"))
