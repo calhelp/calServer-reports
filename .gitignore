@@ -4,3 +4,7 @@
 # Python bytecode caches (scripts/)
 __pycache__/
 *.pyc
+
+# Engine-Vergleich (engine-compare/README.md)
+engine-compare/jasper/target/
+engine-compare-out/

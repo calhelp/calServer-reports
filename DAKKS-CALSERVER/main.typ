@@ -1,4 +1,4 @@
-// DAkkS-Kalibrierschein als Typst-Vorlage (calServer-reports DAKKS-TYPST).
+// DAkkS-Kalibrierschein als Typst-Vorlage (calServer-reports DAKKS-CALSERVER).
 // Nachbau von DAKKS-JSON-SAMPLE (V0.8.2), Standardvariante, für die zweite
 // Engine des report-runners (ADR 2026-12-08-report-runner-zweite-engine-typst).
 // Daten: JSON-Vertrag "calibration-certificate" (ab 1.2). Der Runner legt den
@@ -108,8 +108,15 @@
   if p.len() != 3 { return s }
   p.at(2) + "." + p.at(1) + "." + p.at(0)
 }
-#let monate = ("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli",
-  "August", "September", "Oktober", "November", "Dezember")
+// Monatsnamen nach der Locale des Auftrags, wie Jasper sie über
+// REPORT_LOCALE formatiert (nicht nach dem Parameter Sprache).
+#let monate = if lower(sys.inputs.at("locale", default: "de")).starts-with("en") {
+  ("January", "February", "March", "April", "May", "June", "July",
+   "August", "September", "October", "November", "December")
+} else {
+  ("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli",
+   "August", "September", "Oktober", "November", "Dezember")
+}
 #let month-name(s) = {
   if type(s) != str or s.len() < 7 { return "" }
   let p = s.split("-")
@@ -231,7 +238,8 @@
     ..cover-row("Datum der Kalibrierung", "Date of calibration", iso-date(get("calibration.calibration_date"))),
     ..cover-row("Auftragsnummer", "Order No.", get("calibration.custom_fields.C2314")),
     ..cover-row("Anzahl Seiten des Kalibrierscheins", "Number of Pages of the certificate",
-      context [- #counter(page).final().first() -]),
+      // Als Zeichenkette: in Markup wäre "- " der Anfang einer Aufzählung.
+      context ("-" + str(counter(page).final().first()) + "-")),
   ),
   [],
   {
@@ -409,7 +417,8 @@ results are documented.]]))
     ..range(n).map(i => (html(legend-symbols.at(i, default: "")), html(legend-texts.at(i, default: "")))).flatten())
 ])
 
-#pagebreak(weak: true)
+// Kein Seitenwechsel davor: im JRXML fließt der Abschnitt hinter die
+// Konformität und bricht nur um, wenn die Seite voll ist.
 #group("ShowGroup1AdditionalInformation", "Weitere Hinweise", "Additional information",
   text-or("Additional_information", if not de [The Deutsche Akkreditierungsstelle GmbH is a
     signatory to the EA and ILAC agreements on mutual recognition of calibration certificates.
