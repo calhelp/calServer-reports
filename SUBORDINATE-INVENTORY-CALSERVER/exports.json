@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "title": {
+    "de": "Untergeordnete Geräte",
+    "en": "Subordinate devices"
+  },
+  "rows": "children",
+  "columns": [
+    {
+      "label": {
+        "de": "Übergeordnet",
+        "en": "Parent"
+      },
+      "value": "$.device.asset_number"
+    },
+    {
+      "label": {
+        "de": "Ebene",
+        "en": "Level"
+      },
+      "value": "level",
+      "type": "number"
+    },
+    {
+      "label": {
+        "de": "Inventarnummer",
+        "en": "Asset number"
+      },
+      "value": "asset_number"
+    },
+    {
+      "label": {
+        "de": "Seriennummer",
+        "en": "Serial number"
+      },
+      "value": "serial_number"
+    },
+    {
+      "label": {
+        "de": "Beschreibung",
+        "en": "Description"
+      },
+      "value": "description"
+    },
+    {
+      "label": {
+        "de": "Hersteller",
+        "en": "Manufacturer"
+      },
+      "value": "manufacturer"
+    },
+    {
+      "label": {
+        "de": "Modell",
+        "en": "Model"
+      },
+      "value": "model"
+    },
+    {
+      "label": {
+        "de": "Standort",
+        "en": "Location"
+      },
+      "value": "location"
+    },
+    {
+      "label": {
+        "de": "Nächste Kalibrierung",
+        "en": "Next calibration"
+      },
+      "value": "next_calibration_date",
+      "type": "date"
+    }
+  ]
+}

@@ -10,6 +10,7 @@ Engine-Vergleich (`engine-compare/cases.json`) hält beide gleich. Die Kalibrier
 | `jr.typ` | gemeinsame Bausteine aller `*-CALSERVER`-Pakete (Kopie von `engine-compare/typst-lib/jr.typ`, nicht hier ändern) |
 | `parameters.json` | Parameter-Katalog (`Company_footer`) |
 | `sample-data.json` | Beispieldatensatz |
+| `exports.json` | Zeilen und Spalten für CSV, CSVMeta und XLSX (schreibt calServer selbst, Typst setzt nur PDF) |
 
 In calServer: Bericht mit Grid `inventory` anlegen, das ZIP dieses Ordners hochladen; der Dialog
 **Report-Paket** zeigt „Typst“. Nur PDF (PDF/UA-1).

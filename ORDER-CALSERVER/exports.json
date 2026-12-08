@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "title": {
+    "de": "Positionen",
+    "en": "Items"
+  },
+  "rows": "positions",
+  "columns": [
+    {
+      "label": {
+        "de": "Beleg",
+        "en": "Document"
+      },
+      "value": "$.document.number"
+    },
+    {
+      "label": {
+        "de": "Belegart",
+        "en": "Document type"
+      },
+      "value": "$.document.type_label"
+    },
+    {
+      "label": {
+        "de": "Datum",
+        "en": "Date"
+      },
+      "value": "$.document.date",
+      "type": "date"
+    },
+    {
+      "label": {
+        "de": "Kundennummer",
+        "en": "Customer number"
+      },
+      "value": "$.customer.customer_number"
+    },
+    {
+      "label": {
+        "de": "Kunde",
+        "en": "Customer"
+      },
+      "value": "$.customer.name"
+    },
+    {
+      "label": {
+        "de": "Pos.",
+        "en": "Item"
+      },
+      "value": "pos_number",
+      "type": "number"
+    },
+    {
+      "label": {
+        "de": "Bezeichnung",
+        "en": "Description"
+      },
+      "value": "name"
+    },
+    {
+      "label": {
+        "de": "Menge",
+        "en": "Quantity"
+      },
+      "value": "quantity",
+      "type": "number"
+    },
+    {
+      "label": {
+        "de": "Einheit",
+        "en": "Unit"
+      },
+      "value": "unit"
+    },
+    {
+      "label": {
+        "de": "Einzelpreis",
+        "en": "Unit price"
+      },
+      "value": "price",
+      "type": "number"
+    },
+    {
+      "label": {
+        "de": "Rabatt %",
+        "en": "Discount %"
+      },
+      "value": "discount",
+      "type": "number"
+    },
+    {
+      "label": {
+        "de": "MwSt. %",
+        "en": "VAT %"
+      },
+      "value": "tax",
+      "type": "number"
+    },
+    {
+      "label": {
+        "de": "Netto",
+        "en": "Net"
+      },
+      "value": "line_net",
+      "type": "number"
+    }
+  ]
+}

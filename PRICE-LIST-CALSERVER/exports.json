@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "sheets": [
+    {
+      "title": {
+        "de": "Kalibrierpreise",
+        "en": "Calibration prices"
+      },
+      "rows": "list.calibration",
+      "columns": [
+        {
+          "label": {
+            "de": "Nummer",
+            "en": "Number"
+          },
+          "value": "number"
+        },
+        {
+          "label": {
+            "de": "Bezeichnung",
+            "en": "Description"
+          },
+          "value": "name"
+        },
+        {
+          "label": {
+            "de": "Bezeichnung (2. Sprache)",
+            "en": "Description (2nd language)"
+          },
+          "value": "name_secondary"
+        },
+        {
+          "label": {
+            "de": "Ebene",
+            "en": "Level"
+          },
+          "value": "depth",
+          "type": "number"
+        },
+        {
+          "label": {
+            "de": "Preis",
+            "en": "Price"
+          },
+          "value": "amount",
+          "type": "number"
+        },
+        {
+          "label": {
+            "de": "Währung",
+            "en": "Currency"
+          },
+          "value": "$.list.currency"
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Zusatzleistungen",
+        "en": "Additional services"
+      },
+      "rows": "list.services",
+      "columns": [
+        {
+          "label": {
+            "de": "Bezeichnung",
+            "en": "Description"
+          },
+          "value": "name"
+        },
+        {
+          "label": {
+            "de": "Bezeichnung (2. Sprache)",
+            "en": "Description (2nd language)"
+          },
+          "value": "name_secondary"
+        },
+        {
+          "label": {
+            "de": "Preis",
+            "en": "Price"
+          },
+          "value": "amount",
+          "type": "number"
+        },
+        {
+          "label": {
+            "de": "Währung",
+            "en": "Currency"
+          },
+          "value": "$.list.currency"
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Standardartikel",
+        "en": "Standard articles"
+      },
+      "rows": "list.articles",
+      "columns": [
+        {
+          "label": {
+            "de": "Bezeichnung",
+            "en": "Description"
+          },
+          "value": "name"
+        },
+        {
+          "label": {
+            "de": "Bezeichnung (2. Sprache)",
+            "en": "Description (2nd language)"
+          },
+          "value": "name_secondary"
+        },
+        {
+          "label": {
+            "de": "Preis",
+            "en": "Price"
+          },
+          "value": "amount",
+          "type": "number"
+        },
+        {
+          "label": {
+            "de": "Einheit",
+            "en": "Unit"
+          },
+          "value": "unit"
+        },
+        {
+          "label": {
+            "de": "Währung",
+            "en": "Currency"
+          },
+          "value": "$.list.currency"
+        }
+      ]
+    }
+  ]
+}
