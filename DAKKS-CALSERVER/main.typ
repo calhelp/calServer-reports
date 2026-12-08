@@ -9,6 +9,7 @@
 // die Erzeugung abzubrechen.
 
 #import "results.typ": results-table
+#import "kalibriermarke.typ": dakks-mark
 
 #let d = json(sys.inputs.at("data", default: "sample-data.json"))
 
@@ -162,6 +163,35 @@
 }
 #let mark-on-following = mark-mode != "N" and on("ShowMarkOnFollowingPages")
 
+// DAkkS-Kalibriermarke statt des Kastens (Gruppe Kalibriermarke im Katalog).
+// Gilt nur bei „Kalibrierzeichen anzeigen“ = Y; „nur Werte“ bleibt für
+// Briefpapier mit gedrucktem Kasten beim alten Feldsatz.
+#let mark-style = {
+  let v = lower(param("CalibrationMarkStyle", fallback: "classic"))
+  if mark-mode == "Y" and v in ("horizontal", "vertical") { v } else { "classic" }
+}
+#let mark-symbol = {
+  let v = lower(param("CalibrationMarkSymbol", fallback: "color"))
+  if v in ("color", "black", "none") { v } else { "color" }
+}
+#let ym(s) = if type(s) == str and s.len() >= 7 { s.slice(0, 7) } else { "" }
+#let mark-next = if on("CalibrationMarkNextCalibration") and ym(get("calibration.next_calibration_date")) != "" {
+  ym(get("calibration.next_calibration_date"))
+}
+// QR-Inhalt: Gerätenummer oder Geräte-QR-Link (der öffentliche Deep-Link,
+// den auch der Geräteaufkleber trägt). Ohne Wert kein QR-Code.
+#let mark-qr = {
+  let v = lower(param("CalibrationMarkQr", fallback: "none"))
+  let value = if v == "asset_number" { get("device.asset_number") } else if v == "device_link" { get("qr.url") } else { "" }
+  if type(value) == str and value.trim() != "" { value.trim() }
+}
+#let new-mark(form, qr: none, s: 0.6pt) = dakks-mark(
+  html(get("calibration.certificate_display")),
+  html(param("MarkNumber2", fallback: "D-K-<br>YYYYY-ZZ-N").replace("\n", "<br>").replace("\\n", "<br>")),
+  get("calibration.calibration_month"),
+  next: mark-next, qr: qr, form: form, symbol: mark-symbol,
+  labels: (tr("Kalibrierdatum", "Calibration date"), tr("Nächste Kalibrierung", "Next calibration")), s: s)
+
 // ---------- Dokument und Seiten ----------
 #set document(title: tr("Kalibrierschein ", "Calibration certificate ") + get("calibration.certificate_display", fallback: tr("ohne Nummer", "without number")),
   author: if lab-name != "" { lab-name } else { () })
@@ -208,7 +238,15 @@
   }
 }
 #let follow-header(n) = {
-  if mark-on-following {
+  if mark-on-following and mark-style != "classic" {
+    // Folgeseiten: die Marke quer und ohne QR-Code, auf die Höhe des
+    // Kastens (74 pt) skaliert, rechtsbündig.
+    context {
+      let h = measure(new-mark("horizontal", s: 1pt)).height
+      place(top + left, dx: 33pt, dy: 19pt, box(width: 534pt, height: 74pt,
+        align(right + horizon, new-mark("horizontal", s: 1pt * (74pt / h)))))
+    }
+  } else if mark-on-following {
     let stroke = if mark-mode == "V" { none } else { 0.75pt }
     if stroke != none {
       place(top + left, dx: 510pt, dy: 19pt, rect(width: 57pt, height: 74pt, stroke: stroke))
@@ -270,14 +308,18 @@
 #field(0pt, 0pt, 100pt, 10pt, 8pt, version, va: top, fill: rgb("#808080"))
 
 // Kalibrierzeichen: Kasten 57 × 74 mit Scheinnummer, Akkreditierungszeichen, Monat.
-#if mark-mode == "Y" {
+#if mark-style != "classic" {
+  // DAkkS-Kalibriermarke rechts über der Linie, unten bündig mit dem alten Kasten.
+  at(16pt, 120pt, box(width: 535pt, height: 213pt, align(right + bottom,
+    new-mark(mark-style, qr: mark-qr, s: if mark-style == "vertical" { 0.5pt } else { 0.6pt }))))
+} else if mark-mode == "Y" {
   hline(495pt, 259pt, 57pt); hline(495pt, 332pt, 57pt)
   vline(495pt, 259pt, 74pt); vline(551pt, 259pt, 74pt)
   hline(495pt, 279pt, 57pt); hline(495pt, 312pt, 57pt)
   field(395pt, 296pt, 90pt, 14pt, 10pt, [Kalibrierzeichen])
   field(395pt, 310pt, 90pt, 12pt, 8pt, [Calibration mark], va: top, style: "italic")
 }
-#if mark-mode != "N" {
+#if mark-mode != "N" and mark-style == "classic" {
   at(498pt, 261pt, jr-fit(51pt, 17pt, 10pt, html(get("calibration.certificate_display"))))
   at(498pt, 284pt, jr-fit(51pt, 25pt, 10pt,
     html(param("MarkNumber2", fallback: "D-K-<br>YYYYY-ZZ-N").replace("\n", "<br>").replace("\\n", "<br>"))))

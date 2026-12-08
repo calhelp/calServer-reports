@@ -56,6 +56,11 @@
     "accuracy_class": "2026-06-25",
     "custom_fields": {}
   },
+  "qr": {
+    "enabled": true,
+    "target": "inventory",
+    "url": "https://demo.calserver.com/v2/qr/0b8f6a52-3c1e-4f7a-9d2b-5e6f7a8b9c0d"
+  },
   "customer": {
     "name": "Muster GmbH",
     "customer_number": "Muster GmbH",
