@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "title": {
+    "de": "Versandschein",
+    "en": "Shipping note"
+  },
+  "rows": "devices",
+  "columns": [
+    {
+      "label": {
+        "de": "Versandschein",
+        "en": "Shipping note"
+      },
+      "value": "$.document.number"
+    },
+    {
+      "label": {
+        "de": "Datum",
+        "en": "Date"
+      },
+      "value": "$.document.date",
+      "type": "date"
+    },
+    {
+      "label": {
+        "de": "Inventarnummer",
+        "en": "Asset number"
+      },
+      "value": "asset_number"
+    },
+    {
+      "label": {
+        "de": "Seriennummer",
+        "en": "Serial number"
+      },
+      "value": "serial_number"
+    },
+    {
+      "label": {
+        "de": "Beschreibung",
+        "en": "Description"
+      },
+      "value": "description"
+    },
+    {
+      "label": {
+        "de": "Hersteller",
+        "en": "Manufacturer"
+      },
+      "value": "manufacturer"
+    },
+    {
+      "label": {
+        "de": "Modell",
+        "en": "Model"
+      },
+      "value": "model"
+    },
+    {
+      "label": {
+        "de": "Nächste Kalibrierung",
+        "en": "Next calibration"
+      },
+      "value": "next_calibration_date",
+      "type": "date"
+    }
+  ]
+}

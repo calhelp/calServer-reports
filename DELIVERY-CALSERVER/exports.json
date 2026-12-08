@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "title": {
+    "de": "Lieferschein",
+    "en": "Delivery note"
+  },
+  "rows": "positions",
+  "columns": [
+    {
+      "label": {
+        "de": "Lieferschein",
+        "en": "Delivery note"
+      },
+      "value": "$.document.number"
+    },
+    {
+      "label": {
+        "de": "Datum",
+        "en": "Date"
+      },
+      "value": "$.document.date",
+      "type": "date"
+    },
+    {
+      "label": {
+        "de": "Kundennummer",
+        "en": "Customer number"
+      },
+      "value": "$.customer.customer_number"
+    },
+    {
+      "label": {
+        "de": "Kunde",
+        "en": "Customer"
+      },
+      "value": "$.customer.name"
+    },
+    {
+      "label": {
+        "de": "Pos.",
+        "en": "Item"
+      },
+      "value": "pos_number",
+      "type": "number"
+    },
+    {
+      "label": {
+        "de": "Bezeichnung",
+        "en": "Description"
+      },
+      "value": "name"
+    },
+    {
+      "label": {
+        "de": "Menge",
+        "en": "Quantity"
+      },
+      "value": "quantity",
+      "type": "number"
+    },
+    {
+      "label": {
+        "de": "Einheit",
+        "en": "Unit"
+      },
+      "value": "unit"
+    }
+  ]
+}

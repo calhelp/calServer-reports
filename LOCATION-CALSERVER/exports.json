@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "title": {
+    "de": "Leihschein",
+    "en": "Loan receipt"
+  },
+  "rows": "devices",
+  "columns": [
+    {
+      "label": {
+        "de": "Standort 1",
+        "en": "Location 1"
+      },
+      "value": "$.location.location_1"
+    },
+    {
+      "label": {
+        "de": "Standort 2",
+        "en": "Location 2"
+      },
+      "value": "$.location.location_2"
+    },
+    {
+      "label": {
+        "de": "Standort 3",
+        "en": "Location 3"
+      },
+      "value": "$.location.location_3"
+    },
+    {
+      "label": {
+        "de": "Datum",
+        "en": "Date"
+      },
+      "value": "$.location.location_date",
+      "type": "date"
+    },
+    {
+      "label": {
+        "de": "Leihende",
+        "en": "Rental end"
+      },
+      "value": "$.location.rental_end",
+      "type": "date"
+    },
+    {
+      "label": {
+        "de": "Kunde",
+        "en": "Customer"
+      },
+      "value": "$.customer.name"
+    },
+    {
+      "label": {
+        "de": "Inventarnummer",
+        "en": "Asset number"
+      },
+      "value": "asset_number"
+    },
+    {
+      "label": {
+        "de": "Seriennummer",
+        "en": "Serial number"
+      },
+      "value": "serial_number"
+    },
+    {
+      "label": {
+        "de": "Beschreibung",
+        "en": "Description"
+      },
+      "value": "description"
+    },
+    {
+      "label": {
+        "de": "Hersteller",
+        "en": "Manufacturer"
+      },
+      "value": "manufacturer"
+    },
+    {
+      "label": {
+        "de": "Modell",
+        "en": "Model"
+      },
+      "value": "model"
+    },
+    {
+      "label": {
+        "de": "Nächste Kalibrierung",
+        "en": "Next calibration"
+      },
+      "value": "next_calibration_date",
+      "type": "date"
+    }
+  ]
+}

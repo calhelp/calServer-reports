@@ -13,6 +13,7 @@ Stempelplätze für die Freigabe ab Runner 2.6.0; ADR `2026-12-08-report-runner-
 | `vendor/tiaoma/` | QR-Code-Erzeugung: Typst-Paket tiaoma 0.4.0 (MIT und BSD-3-Clause, zint als WebAssembly), unverändert aus typst/packages |
 | `parameters.json` | Parameter-Katalog, nur die Parameter, die die Vorlage wirklich liest |
 | `sample-data.json` | Beispieldatensatz (Vertrag `calibration-certificate`), für den Bau ohne calServer |
+| `exports.json` | Zeilen und Spalten für CSV, CSVMeta und XLSX (schreibt calServer selbst, Typst setzt nur PDF) |
 
 ## In calServer einsetzen
 

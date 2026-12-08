@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "title": {
+    "de": "Kalibrierhistorie",
+    "en": "Calibration history"
+  },
+  "rows": "calibrations",
+  "columns": [
+    {
+      "label": {
+        "de": "Inventarnummer",
+        "en": "Asset number"
+      },
+      "value": "$.device.asset_number"
+    },
+    {
+      "label": {
+        "de": "Seriennummer",
+        "en": "Serial number"
+      },
+      "value": "$.device.serial_number"
+    },
+    {
+      "label": {
+        "de": "Kalibrierdatum",
+        "en": "Calibration date"
+      },
+      "value": "calibration_date",
+      "type": "date"
+    },
+    {
+      "label": {
+        "de": "Nächste Kalibrierung",
+        "en": "Next calibration"
+      },
+      "value": "next_calibration_date",
+      "type": "date"
+    },
+    {
+      "label": {
+        "de": "Scheinnummer",
+        "en": "Certificate number"
+      },
+      "value": "certificate_number"
+    },
+    {
+      "label": {
+        "de": "Techniker",
+        "en": "Technician"
+      },
+      "value": "technician"
+    }
+  ]
+}

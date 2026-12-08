@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "sheets": [
+    {
+      "title": {
+        "de": "Gerät",
+        "en": "Device"
+      },
+      "columns": [
+        {
+          "label": {
+            "de": "Inventarnummer",
+            "en": "Asset number"
+          },
+          "value": "device.asset_number"
+        },
+        {
+          "label": {
+            "de": "Seriennummer",
+            "en": "Serial number"
+          },
+          "value": "device.serial_number"
+        },
+        {
+          "label": {
+            "de": "Beschreibung",
+            "en": "Description"
+          },
+          "value": "device.description"
+        },
+        {
+          "label": {
+            "de": "Hersteller",
+            "en": "Manufacturer"
+          },
+          "value": "device.manufacturer"
+        },
+        {
+          "label": {
+            "de": "Modell",
+            "en": "Model"
+          },
+          "value": "device.model"
+        },
+        {
+          "label": {
+            "de": "Typ",
+            "en": "Type"
+          },
+          "value": "device.type_code"
+        },
+        {
+          "label": {
+            "de": "Standort",
+            "en": "Location"
+          },
+          "value": "device.location"
+        },
+        {
+          "label": {
+            "de": "Intervall (Monate)",
+            "en": "Interval (months)"
+          },
+          "value": "device.calibration_interval",
+          "type": "number"
+        },
+        {
+          "label": {
+            "de": "Nächste Kalibrierung",
+            "en": "Next calibration"
+          },
+          "value": "device.next_calibration_date",
+          "type": "date"
+        },
+        {
+          "label": {
+            "de": "Kunde",
+            "en": "Customer"
+          },
+          "value": "customer.name"
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Kalibrierungen",
+        "en": "Calibrations"
+      },
+      "rows": "calibrations",
+      "columns": [
+        {
+          "label": {
+            "de": "Inventarnummer",
+            "en": "Asset number"
+          },
+          "value": "$.device.asset_number"
+        },
+        {
+          "label": {
+            "de": "Kalibrierdatum",
+            "en": "Calibration date"
+          },
+          "value": "calibration_date",
+          "type": "date"
+        },
+        {
+          "label": {
+            "de": "Nächste Kalibrierung",
+            "en": "Next calibration"
+          },
+          "value": "next_calibration_date",
+          "type": "date"
+        },
+        {
+          "label": {
+            "de": "Scheinnummer",
+            "en": "Certificate number"
+          },
+          "value": "certificate_number"
+        },
+        {
+          "label": {
+            "de": "Techniker",
+            "en": "Technician"
+          },
+          "value": "technician"
+        }
+      ]
+    }
+  ]
+}

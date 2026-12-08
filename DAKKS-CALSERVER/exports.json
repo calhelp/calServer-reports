@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "title": {
+    "de": "Messergebnisse",
+    "en": "Measurement results"
+  },
+  "rows": "results",
+  "columns": [
+    {
+      "label": {
+        "de": "Scheinnummer",
+        "en": "Certificate number"
+      },
+      "value": "$.calibration.certificate_number"
+    },
+    {
+      "label": {
+        "de": "Kalibrierdatum",
+        "en": "Calibration date"
+      },
+      "value": "$.calibration.calibration_date",
+      "type": "date"
+    },
+    {
+      "label": {
+        "de": "Inventarnummer",
+        "en": "Asset number"
+      },
+      "value": "$.device.asset_number"
+    },
+    {
+      "label": {
+        "de": "Schritt",
+        "en": "Step"
+      },
+      "value": "test_step"
+    },
+    {
+      "label": {
+        "de": "Prüfpunkt",
+        "en": "Test point"
+      },
+      "value": "test_desc"
+    },
+    {
+      "label": {
+        "de": "Sollwert",
+        "en": "Nominal"
+      },
+      "value": "fixq"
+    },
+    {
+      "label": {
+        "de": "Einheit",
+        "en": "Unit"
+      },
+      "value": "fixq_u"
+    },
+    {
+      "label": {
+        "de": "Anzeige",
+        "en": "Reading"
+      },
+      "value": "uut_ind"
+    },
+    {
+      "label": {
+        "de": "Untere Grenze",
+        "en": "Lower limit"
+      },
+      "value": "lower_limit"
+    },
+    {
+      "label": {
+        "de": "Obere Grenze",
+        "en": "Upper limit"
+      },
+      "value": "upper_limit"
+    },
+    {
+      "label": {
+        "de": "Messunsicherheit",
+        "en": "Uncertainty"
+      },
+      "value": "exp_uncert"
+    },
+    {
+      "label": {
+        "de": "MU-Präfix",
+        "en": "MU prefix"
+      },
+      "value": "exp_uncert_p"
+    },
+    {
+      "label": {
+        "de": "Konformität",
+        "en": "Conformity"
+      },
+      "value": "pass_fail"
+    },
+    {
+      "label": {
+        "de": "Bemerkung",
+        "en": "Remark"
+      },
+      "value": "remark"
+    }
+  ]
+}

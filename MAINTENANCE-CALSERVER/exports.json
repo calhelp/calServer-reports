@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "title": {
+    "de": "Wartungspunkte",
+    "en": "Maintenance points"
+  },
+  "rows": "maintenance.run.points",
+  "columns": [
+    {
+      "label": {
+        "de": "Inventarnummer",
+        "en": "Asset number"
+      },
+      "value": "$.device.asset_number"
+    },
+    {
+      "label": {
+        "de": "Prüfplan",
+        "en": "Checklist"
+      },
+      "value": "$.maintenance.run.checklist"
+    },
+    {
+      "label": {
+        "de": "Abgeschlossen",
+        "en": "Completed"
+      },
+      "value": "$.maintenance.run.completed_at",
+      "type": "datetime"
+    },
+    {
+      "label": {
+        "de": "Nr.",
+        "en": "No."
+      },
+      "value": "number"
+    },
+    {
+      "label": {
+        "de": "Abschnitt",
+        "en": "Section"
+      },
+      "value": "section"
+    },
+    {
+      "label": {
+        "de": "Prüfpunkt",
+        "en": "Check"
+      },
+      "value": "description"
+    },
+    {
+      "label": {
+        "de": "Wert",
+        "en": "Value"
+      },
+      "value": "value"
+    },
+    {
+      "label": {
+        "de": "Ergebnis",
+        "en": "Result"
+      },
+      "value": "status_label"
+    },
+    {
+      "label": {
+        "de": "Bemerkung",
+        "en": "Remark"
+      },
+      "value": "remark"
+    }
+  ]
+}
