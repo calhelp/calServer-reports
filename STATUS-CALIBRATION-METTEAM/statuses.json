@@ -76,21 +76,22 @@
       "sort_order": 40,
       "active": true,
       "hide": false,
-      "metteam_callsheet_status": "In Work"
+      "metteam_callsheet_status": "Complete"
     },
     {
       "key": "calibration-abgeschlossen",
       "type": "calibration",
       "title": "Abgeschlossen",
       "short_title": "ABG",
-      "description": "Kalibrierschein erstellt und freigegeben.",
+      "description": "Kalibrierschein erstellt und freigegeben. Gibt das CallSheet in MET/TEAM zurück (Closed).",
       "color": "#15803D",
       "text_color": "#FFFFFF",
       "icon": "pi pi-check",
       "sort_order": 50,
       "active": true,
       "hide": false,
-      "metteam_callsheet_status": "Complete",
+      "metteam_callsheet_status": "Closed",
+      "metteam_return": true,
       "field_rules": [
         {
           "field": "cal_result",

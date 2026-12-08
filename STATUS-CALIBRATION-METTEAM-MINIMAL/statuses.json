@@ -7,32 +7,77 @@
   ],
   "statuses": [
     {
+      "key": "calibration-eingegangen",
+      "type": "calibration",
+      "title": "Eingegangen",
+      "short_title": "EIN",
+      "description": "Gerät im Labor angenommen, Messung steht aus. MET/TEAM: Received.",
+      "color": "#64748B",
+      "text_color": "#FFFFFF",
+      "icon": "pi pi-inbox",
+      "sort_order": 10,
+      "active": true,
+      "hide": false,
+      "metteam_callsheet_status": "Received"
+    },
+    {
       "key": "calibration-in-arbeit",
       "type": "calibration",
       "title": "In Arbeit",
       "short_title": "ARB",
-      "description": "Auftrag angenommen oder in Messung. MET/TEAM: In Work.",
+      "description": "Messung läuft. MET/TEAM: In Work.",
       "color": "#0369A1",
       "text_color": "#FFFFFF",
       "icon": "pi pi-cog",
-      "sort_order": 10,
+      "sort_order": 20,
       "active": true,
       "hide": false,
       "metteam_callsheet_status": "In Work"
+    },
+    {
+      "key": "calibration-messung-abgeschlossen",
+      "type": "calibration",
+      "title": "Messung abgeschlossen",
+      "short_title": "MES",
+      "description": "Messwerte erfasst. MET/TEAM: Complete.",
+      "color": "#7C3AED",
+      "text_color": "#FFFFFF",
+      "icon": "pi pi-check-square",
+      "sort_order": 30,
+      "active": true,
+      "hide": false,
+      "metteam_callsheet_status": "Complete",
+      "field_rules": [
+        {
+          "field": "calibration_date",
+          "edit_visible": true,
+          "edit_mandatory": true,
+          "view_visible": true,
+          "display_order": 10
+        },
+        {
+          "field": "technician",
+          "edit_visible": true,
+          "edit_mandatory": true,
+          "view_visible": true,
+          "display_order": 20
+        }
+      ]
     },
     {
       "key": "calibration-abgeschlossen",
       "type": "calibration",
       "title": "Abgeschlossen",
       "short_title": "ABG",
-      "description": "Kalibrierschein erstellt und freigegeben.",
+      "description": "Kalibrierschein erstellt und freigegeben. Gibt das CallSheet in MET/TEAM zurück (Closed).",
       "color": "#15803D",
       "text_color": "#FFFFFF",
       "icon": "pi pi-check",
-      "sort_order": 20,
+      "sort_order": 50,
       "active": true,
       "hide": false,
-      "metteam_callsheet_status": "Complete",
+      "metteam_callsheet_status": "Closed",
+      "metteam_return": true,
       "field_rules": [
         {
           "field": "cal_result",
@@ -70,7 +115,7 @@
     {
       "variable_name": "Durchlaufzeit Kalibrierung",
       "table_name": "calibration",
-      "start_key": "calibration-in-arbeit",
+      "start_key": "calibration-eingegangen",
       "stop_key": "calibration-abgeschlossen",
       "format": "d:h:m"
     }

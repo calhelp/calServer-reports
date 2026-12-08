@@ -8,8 +8,8 @@
     "version": 1
   },
   "content": {
-    "statuses": 2,
-    "field_rules": 4,
+    "statuses": 4,
+    "field_rules": 6,
     "types": [
       "calibration"
     ],
@@ -20,13 +20,13 @@
   "files": [
     {
       "path": "statuses.json",
-      "sha256": "75b77d6c8862726310ed1832f8df2d1cbf14403a65214382d1cbc0efaff70017",
-      "size_bytes": 2013
+      "sha256": "7809ec2e1216f9b0e2e4aac2f754543e8bf8a7452c2d2f24493db52cb5e4af12",
+      "size_bytes": 3330
     },
     {
       "path": "README.md",
-      "sha256": "39a4170afe1cd7d1f7f92d534c8e22548783b0c2cfdcec657496d035d61d6d9c",
-      "size_bytes": 2128
+      "sha256": "6197deb12782fd21283b98a11f77ab74ce73a1b571f1e749f2a9fe780eaeb8ed",
+      "size_bytes": 2653
     }
   ],
   "description": "Statusmodell des Kalibrierbereichs mit Prüfentscheid, Kalibrierdatum und Scheinnummer als Pflichtfelder im Status „Abgeschlossen“.",
