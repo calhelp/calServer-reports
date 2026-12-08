@@ -136,7 +136,9 @@ def page_text(pdf: Path, page: int) -> str:
 
 
 _LETTER = r"[^\W\d_]"
-_HYPHEN_BREAK = re.compile(rf"(?<={_LETTER})[-\u00ad][ \t]*\n\s*(?={_LETTER})")
+# pdftotext fügt "INV-" am Zeilenende und "9000" darunter zu "INV9000" zusammen;
+# dieselbe Regel für beide Engines (Buchstabe vor, Buchstabe oder Ziffer nach dem Umbruch).
+_HYPHEN_BREAK = re.compile(rf"(?<={_LETTER})[-\u00ad][ \t]*\n\s*(?=({_LETTER}|[0-9]))")
 _INNER_HYPHEN = re.compile(rf"(?<={_LETTER})-(?={_LETTER})")
 _SENTENCE = re.compile(r"(?<=[a-zäöüß][.:;])(?=[A-ZÄÖÜ])")
 _BULLETS = set("•◦▪‣–-·*")

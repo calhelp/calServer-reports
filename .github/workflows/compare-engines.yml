@@ -16,6 +16,7 @@ on:
       - '**/parameters.json'
       - 'engine-compare/**'
       - 'scripts/compare_engines.py'
+      - 'scripts/sync_typst_lib.py'
       - '.github/workflows/compare-engines.yml'
   push:
     branches: [main]
@@ -25,6 +26,7 @@ on:
       - '**/parameters.json'
       - 'engine-compare/**'
       - 'scripts/compare_engines.py'
+      - 'scripts/sync_typst_lib.py'
       - '.github/workflows/compare-engines.yml'
   workflow_dispatch:
 
@@ -42,6 +44,11 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+
+      # Gemeinsame Bausteine (engine-compare/typst-lib/jr.typ): jedes Paket
+      # trägt eine Kopie, die gleich der Quelle sein muss.
+      - name: Check shared Typst library
+        run: python3 scripts/sync_typst_lib.py --check
 
       - name: Set up Java
         uses: actions/setup-java@v4

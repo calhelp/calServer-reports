@@ -148,7 +148,7 @@ jobs:
       - name: Package Typst templates
         run: |
           set -euo pipefail
-          for bundle in DAKKS-CALSERVER; do
+          for bundle in *-CALSERVER; do
             name="$(echo "${bundle}" | tr '[:upper:]' '[:lower:]')"
             (cd "${bundle}" && zip -r "../output/${name}.zip" . -x '*.pdf')
           done

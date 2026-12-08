@@ -149,6 +149,82 @@
           "reason": "Bei Jasper stößt die Einheit an die Nachbarspalte, pdftotext liest beides als ein Wort; Typst setzt den Wert verkleinert mit Abstand."
         }
       ]
+    },
+    {
+      "typst": "REPAIR-CALSERVER",
+      "jasper": "REPAIR-JSON-SAMPLE",
+      "jasper_main": "main_reports/repair-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "Beispieldaten des Pakets.",
+          "data": "REPAIR-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "fusszeile",
+          "note": "Mit Fußzeile und langer Fehlerbeschreibung.",
+          "data": "engine-compare/data/repair-long.json",
+          "locale": "de-DE",
+          "params": {
+            "Company_footer": "Musterfirma GmbH · Musterstraße 1 · 12345 Musterstadt · info@musterfirma.de"
+          }
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "typst": "KALIBRIERKONTROLLBLATT-CALSERVER",
+      "jasper": "KALIBRIERKONTROLLBLATT-JSON-SAMPLE",
+      "jasper_main": "main_reports/kalibrierkontrollblatt-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "Beispieldaten des Pakets.",
+          "data": "KALIBRIERKONTROLLBLATT-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "lange-historie",
+          "note": "70 Kalibrierungen, Seitenumbruch in der Historie, mit Fußzeile.",
+          "data": "engine-compare/data/kalibrierkontrollblatt-lang.json",
+          "locale": "de-DE",
+          "params": {
+            "Company_footer": "Musterfirma GmbH · Kalibrierlabor"
+          }
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "typst": "DELIVERY-CALSERVER",
+      "jasper": "DELIVERY-JSON-SAMPLE",
+      "jasper_main": "main_reports/delivery-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "Beispieldaten des Pakets.",
+          "data": "DELIVERY-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "viele-positionen",
+          "note": "45 Positionen über mehrere Seiten, Mengen mit Nachkommastellen und Tausendern, Land abweichend, ohne Ansprechpartner, ohne Falzmarken, mit Fußzeile.",
+          "data": "engine-compare/data/delivery-viele-positionen.json",
+          "locale": "de-DE",
+          "params": {
+            "Show_fold_marks": "0",
+            "Company_footer": "Musterfirma GmbH · USt-IdNr. DE123456789"
+          }
+        }
+      ],
+      "accepted": true
     }
   ]
 }

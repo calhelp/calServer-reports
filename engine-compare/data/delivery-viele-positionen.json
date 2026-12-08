@@ -1,0 +1,568 @@
+{
+  "meta": {
+    "contract": "order-document",
+    "schema_version": "1.0",
+    "generated_at": "2026-07-15T10:00:00+00:00",
+    "locale": "de-DE"
+  },
+  "document": {
+    "number": "LI-2026-0042",
+    "date": "2026-07-20",
+    "status": "Lieferung",
+    "comment": "Lieferung zu Auftrag AU-2026-0042.",
+    "delivery_condition": "frei Haus",
+    "delivery_costs": 0,
+    "description": null,
+    "custom_fields": {
+      "W4109": "2026-07-20"
+    }
+  },
+  "supplier": {
+    "name": "calServer Musterfirma GmbH",
+    "sender_line": "calServer Musterfirma GmbH · Musterstraße 1 · 12345 Musterstadt",
+    "street": "Musterstraße 1",
+    "zip": "12345",
+    "city": "Musterstadt",
+    "country": "DE"
+  },
+  "customer": {
+    "name": "Muster GmbH",
+    "customer_number": "K-1001",
+    "street": "Musterstraße 1",
+    "zip": "54321",
+    "city": "Beispielstadt",
+    "country": "DE",
+    "contact": {
+      "name": "Hans Muster",
+      "email": "einkauf@muster.example",
+      "phone": "+49 30 1234501"
+    }
+  },
+  "delivery": {
+    "name": "Muster GmbH",
+    "customer_number": "K-1001",
+    "street": "Wareneingang, Tor 3",
+    "zip": "54321",
+    "city": "Beispielstadt",
+    "country": "AT",
+    "contact": {
+      "name": "",
+      "email": "erika@muster.example",
+      "phone": "+49 30 1234500"
+    }
+  },
+  "invoice": {
+    "name": "Muster GmbH",
+    "customer_number": "K-1001",
+    "street": "Musterstraße 1",
+    "zip": "54321",
+    "city": "Beispielstadt",
+    "country": "DE"
+  },
+  "positions": [
+    {
+      "pos_number": 1,
+      "name": "Referenz-Kalibrator mit Zubehör, Netzteil, Prüfkabelsatz und Transportkoffer (INV-9000)",
+      "article_type": "inventory",
+      "quantity": 1,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 2,
+      "name": "Digitalmultimeter Fluke 87V (INV-9001)",
+      "article_type": "inventory",
+      "quantity": 2.5,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 3,
+      "name": "Digitalmultimeter Fluke 87V (INV-9002)",
+      "article_type": "inventory",
+      "quantity": 1234,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 4,
+      "name": "Digitalmultimeter Fluke 87V (INV-9003)",
+      "article_type": "inventory",
+      "quantity": 0.125,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 5,
+      "name": "Digitalmultimeter Fluke 87V (INV-9004)",
+      "article_type": "inventory",
+      "quantity": 1,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 6,
+      "name": "Referenz-Kalibrator mit Zubehör, Netzteil, Prüfkabelsatz und Transportkoffer (INV-9005)",
+      "article_type": "inventory",
+      "quantity": 2.5,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 7,
+      "name": "Digitalmultimeter Fluke 87V (INV-9006)",
+      "article_type": "inventory",
+      "quantity": 1234,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 8,
+      "name": "Digitalmultimeter Fluke 87V (INV-9007)",
+      "article_type": "inventory",
+      "quantity": 0.125,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 9,
+      "name": "Digitalmultimeter Fluke 87V (INV-9008)",
+      "article_type": "inventory",
+      "quantity": 1,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 10,
+      "name": "Digitalmultimeter Fluke 87V (INV-9009)",
+      "article_type": "inventory",
+      "quantity": 2.5,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 11,
+      "name": "Referenz-Kalibrator mit Zubehör, Netzteil, Prüfkabelsatz und Transportkoffer (INV-9010)",
+      "article_type": "inventory",
+      "quantity": 1234,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 12,
+      "name": "Digitalmultimeter Fluke 87V (INV-9011)",
+      "article_type": "inventory",
+      "quantity": 0.125,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 13,
+      "name": "Digitalmultimeter Fluke 87V (INV-9012)",
+      "article_type": "inventory",
+      "quantity": 1,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 14,
+      "name": "Digitalmultimeter Fluke 87V (INV-9013)",
+      "article_type": "inventory",
+      "quantity": 2.5,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 15,
+      "name": "Digitalmultimeter Fluke 87V (INV-9014)",
+      "article_type": "inventory",
+      "quantity": 1234,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 16,
+      "name": "Referenz-Kalibrator mit Zubehör, Netzteil, Prüfkabelsatz und Transportkoffer (INV-9015)",
+      "article_type": "inventory",
+      "quantity": 0.125,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 17,
+      "name": "Digitalmultimeter Fluke 87V (INV-9016)",
+      "article_type": "inventory",
+      "quantity": 1,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 18,
+      "name": "Digitalmultimeter Fluke 87V (INV-9017)",
+      "article_type": "inventory",
+      "quantity": 2.5,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 19,
+      "name": "Digitalmultimeter Fluke 87V (INV-9018)",
+      "article_type": "inventory",
+      "quantity": 1234,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 20,
+      "name": "Digitalmultimeter Fluke 87V (INV-9019)",
+      "article_type": "inventory",
+      "quantity": 0.125,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 21,
+      "name": "Referenz-Kalibrator mit Zubehör, Netzteil, Prüfkabelsatz und Transportkoffer (INV-9020)",
+      "article_type": "inventory",
+      "quantity": 1,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 22,
+      "name": "Digitalmultimeter Fluke 87V (INV-9021)",
+      "article_type": "inventory",
+      "quantity": 2.5,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 23,
+      "name": "Digitalmultimeter Fluke 87V (INV-9022)",
+      "article_type": "inventory",
+      "quantity": 1234,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 24,
+      "name": "Digitalmultimeter Fluke 87V (INV-9023)",
+      "article_type": "inventory",
+      "quantity": 0.125,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 25,
+      "name": "Digitalmultimeter Fluke 87V (INV-9024)",
+      "article_type": "inventory",
+      "quantity": 1,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 26,
+      "name": "Referenz-Kalibrator mit Zubehör, Netzteil, Prüfkabelsatz und Transportkoffer (INV-9025)",
+      "article_type": "inventory",
+      "quantity": 2.5,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 27,
+      "name": "Digitalmultimeter Fluke 87V (INV-9026)",
+      "article_type": "inventory",
+      "quantity": 1234,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 28,
+      "name": "Digitalmultimeter Fluke 87V (INV-9027)",
+      "article_type": "inventory",
+      "quantity": 0.125,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 29,
+      "name": "Digitalmultimeter Fluke 87V (INV-9028)",
+      "article_type": "inventory",
+      "quantity": 1,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 30,
+      "name": "Digitalmultimeter Fluke 87V (INV-9029)",
+      "article_type": "inventory",
+      "quantity": 2.5,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 31,
+      "name": "Referenz-Kalibrator mit Zubehör, Netzteil, Prüfkabelsatz und Transportkoffer (INV-9030)",
+      "article_type": "inventory",
+      "quantity": 1234,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 32,
+      "name": "Digitalmultimeter Fluke 87V (INV-9031)",
+      "article_type": "inventory",
+      "quantity": 0.125,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 33,
+      "name": "Digitalmultimeter Fluke 87V (INV-9032)",
+      "article_type": "inventory",
+      "quantity": 1,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 34,
+      "name": "Digitalmultimeter Fluke 87V (INV-9033)",
+      "article_type": "inventory",
+      "quantity": 2.5,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 35,
+      "name": "Digitalmultimeter Fluke 87V (INV-9034)",
+      "article_type": "inventory",
+      "quantity": 1234,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 36,
+      "name": "Referenz-Kalibrator mit Zubehör, Netzteil, Prüfkabelsatz und Transportkoffer (INV-9035)",
+      "article_type": "inventory",
+      "quantity": 0.125,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 37,
+      "name": "Digitalmultimeter Fluke 87V (INV-9036)",
+      "article_type": "inventory",
+      "quantity": 1,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 38,
+      "name": "Digitalmultimeter Fluke 87V (INV-9037)",
+      "article_type": "inventory",
+      "quantity": 2.5,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 39,
+      "name": "Digitalmultimeter Fluke 87V (INV-9038)",
+      "article_type": "inventory",
+      "quantity": 1234,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 40,
+      "name": "Digitalmultimeter Fluke 87V (INV-9039)",
+      "article_type": "inventory",
+      "quantity": 0.125,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 41,
+      "name": "Referenz-Kalibrator mit Zubehör, Netzteil, Prüfkabelsatz und Transportkoffer (INV-9040)",
+      "article_type": "inventory",
+      "quantity": 1,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 42,
+      "name": "Digitalmultimeter Fluke 87V (INV-9041)",
+      "article_type": "inventory",
+      "quantity": 2.5,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 43,
+      "name": "Digitalmultimeter Fluke 87V (INV-9042)",
+      "article_type": "inventory",
+      "quantity": 1234,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 44,
+      "name": "Digitalmultimeter Fluke 87V (INV-9043)",
+      "article_type": "inventory",
+      "quantity": 0.125,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    },
+    {
+      "pos_number": 45,
+      "name": "Digitalmultimeter Fluke 87V (INV-9044)",
+      "article_type": "inventory",
+      "quantity": 1,
+      "unit": "Stk",
+      "price": 0.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "line_net": 0.0
+    }
+  ],
+  "statistics": {
+    "tax_groups": [],
+    "net_total": 0.0,
+    "order_discount_percent": 0.0,
+    "discount_amount": 0.0,
+    "net_after_discount": 0.0,
+    "vat_total": 0.0,
+    "gross_total": 0.0
+  }
+}
