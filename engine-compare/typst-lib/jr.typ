@@ -165,7 +165,27 @@
 // Höhe, die ein Element mit seinem Inhalt braucht (nur bei stretch größer).
 #let _need(e) = {
   if not e.stretch or e.kind not in ("text", "box") { return e.h }
-  calc.max(e.h, measure(box(width: e.w, _content(e))).height)
+  // Jasper rundet die gemessene Texthöhe auf ganze Punkt auf.
+  calc.max(e.h, calc.ceil(measure(box(width: e.w, _content(e))).height / 1pt - 0.001) * 1pt)
+}
+
+// Ein Textfeld ohne Stretch zeigt bei Jasper nur die Zeilen, die ganz in
+// seine Höhe passen; der Rest fehlt (nicht nur unsichtbar). Gleiche Zeilen
+// wie beim vollen Text, weil der Umbruch gierig ist: längster Wortanfang,
+// der noch passt.
+#let _fit(e) = {
+  if e.kind != "text" or e.stretch or type(e.body) != str { return e }
+  let t = _jbreaks(e.body.trim(at: end))
+  let tall(s) = measure(box(width: e.w, jr(e.size, s, ..e.style))).height > e.h + 0.01pt
+  if not tall(t) { return e }
+  let cuts = t.matches(regex("[ \n\u{200B}]")).map(m => m.start)
+  let (lo, hi) = (0, cuts.len())  // lo passt (leer), hi ungeprüft
+  while lo < hi {
+    let mid = calc.div-euclid(lo + hi + 1, 2)
+    if tall(t.slice(0, cuts.at(mid - 1))) { hi = mid - 1 } else { lo = mid }
+  }
+  let body = if lo == 0 { "" } else { t.slice(0, cuts.at(lo - 1)).trim(at: end) }
+  (..e, body: body)
 }
 
 // Inhalt eines Elements an seiner Stelle; h ist die gewachsene Höhe.
@@ -183,7 +203,7 @@
     let f = calc.min(1.0, e.h / calc.max(m.height, 0.01pt))
     box(width: e.w, height: h, align(e.ha + e.va, jr(e.size * f, e.body, ..e.style)))
   } else {
-    box(width: e.w, height: h, align(e.ha + e.va, _content(e)))
+    box(width: e.w, height: h, align(e.ha + e.va, _content(_fit(e))))
   }
 }
 
@@ -237,7 +257,11 @@
 }
 // Unterbericht mit columnHeader: Kopfband wiederholt sich auf jeder Seite,
 // Zeilenbänder darunter (wie Jasper ein Unterbericht über den Seitenwechsel).
-#let rows-with-header(header, rows) = table(columns: 1, inset: 0pt, stroke: none,
-  row-gutter: 0pt, table.header(header), ..rows)
+// reserve: Platz, den Jasper unter dem Unterbericht je Seite frei hält (etwa
+// die Höhe weggefallener Zeilen darüber, isRemoveLineWhenBlank). Als leerer
+// Fuß der Tabelle wiederholt.
+#let rows-with-header(header, rows, reserve: 0pt) = table(columns: 1, inset: 0pt, stroke: none,
+  row-gutter: 0pt, table.header(header), ..rows,
+  ..if reserve > 0pt { (table.footer(block(height: reserve, above: 0pt, below: 0pt)),) } else { () })
 #let page-no() = context str(here().page())
 #let page-total() = context str(counter(page).final().first())

@@ -225,6 +225,82 @@
         }
       ],
       "accepted": true
+    },
+    {
+      "typst": "INVENTORY-CALSERVER",
+      "jasper": "INVENTORY-JSON-SAMPLE",
+      "jasper_main": "main_reports/inventory-json-sample.jrxml",
+      "limits": {},
+      "known_differences": [
+        {
+          "reason": "Titelzusatz „(V2 · JSON-Datasource)“ des Beispielpakets entfällt.",
+          "only_jasper": [
+            "(V2",
+            "·",
+            "JSONDatasource)"
+          ]
+        },
+        {
+          "reason": "Jasper druckt ein fehlendes Feld ohne isBlankWhenNull als „null“, Typst lässt es leer.",
+          "only_jasper": [
+            "null"
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "Beispieldaten des Pakets.",
+          "data": "INVENTORY-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "lang",
+          "note": "80 Kalibrierungen über mehrere Seiten (Kopfzeile wiederholt), lange Bezeichnung, ohne Zusatzfeld und Ort.",
+          "data": "engine-compare/data/inventory-lang.json",
+          "locale": "de-DE",
+          "params": {}
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "typst": "SUBORDINATE-INVENTORY-CALSERVER",
+      "jasper": "SUBORDINATE-INVENTORY-JSON-SAMPLE",
+      "jasper_main": "main_reports/subordinate-inventory-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "Beispieldaten des Pakets, mit Elterngerät.",
+          "data": "SUBORDINATE-INVENTORY-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "lang",
+          "note": "70 untergeordnete Geräte über mehrere Seiten, ohne Elterngerät und Ort, lange Beschreibungen.",
+          "data": "engine-compare/data/subordinate-inventory-lang.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "lang-mit-eltern",
+          "note": "Wie lang, mit Elterngerät: ohne weggefallene Zeile hält Jasper unten nichts frei.",
+          "data": "engine-compare/data/subordinate-inventory-lang-eltern.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "ohne-kinder",
+          "note": "Keine untergeordneten Geräte: noData-Zeile.",
+          "data": "engine-compare/data/subordinate-inventory-ohne-kinder.json",
+          "locale": "de-DE",
+          "params": {}
+        }
+      ],
+      "accepted": true
     }
   ]
 }
