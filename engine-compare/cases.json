@@ -369,6 +369,59 @@
         }
       ],
       "accepted": true
+    },
+    {
+      "typst": "ORDER-CALSERVER",
+      "jasper": "ORDER-JSON-SAMPLE",
+      "jasper_main": "main_reports/order-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "Auftragsbestätigung aus den Beispieldaten.",
+          "data": "ORDER-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "sammelbeleg",
+          "note": "Sammelbeleg mit Gruppen je Quellauftrag.",
+          "data": "ORDER-CALSERVER/sample-data-collective.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "rechnung-lang",
+          "note": "Rechnung, 48 Positionen über mehrere Seiten, Rabatt, drei Steuergruppen, ohne Kommentar und Lieferkosten, Zahlungsbedingungen.",
+          "data": "engine-compare/data/order-rechnung-lang.json",
+          "locale": "de-DE",
+          "params": {
+            "Company_footer": "Musterfirma GmbH · Geschäftsführer Max Mustermann"
+          }
+        },
+        {
+          "name": "lieferschein-lang",
+          "note": "Lieferschein, 40 Positionen, ohne Summen, Zusatzfelder und Beschreibung, mit Kontakt, Empfangsbestätigung, ohne Lieferantenfuß und Falzmarken.",
+          "data": "engine-compare/data/order-lieferschein-lang.json",
+          "locale": "de-DE",
+          "params": {
+            "Show_supplier_footer": "0",
+            "Show_fold_marks": "0"
+          }
+        }
+      ],
+      "accepted": true,
+      "known_differences": [
+        {
+          "reason": "Rabattsatz: Jasper hängt den Double roh an („5.0 %“, Punkt auch bei de-DE), Typst formatiert nach Locale („5 %“, „5,5 %“).",
+          "only_jasper": [
+            "5.0"
+          ],
+          "only_typst": [
+            "5"
+          ]
+        }
+      ]
     }
   ]
 }

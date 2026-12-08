@@ -77,15 +77,15 @@
   let fp = calc.rem(n, int(f))
   let fs = if max-dec > 0 { str(fp + int(f)).slice(1) } else { "" }
   while fs.len() > min-dec and fs.ends-with("0") { fs = fs.slice(0, fs.len() - 1) }
-  let is = str(ip)
+  let ints = str(ip)
   let (gs, ds) = if de { (".", ",") } else { (",", ".") }
-  if group and is.len() > 3 {
+  if group and ints.len() > 3 {
     let parts = ()
-    while is.len() > 3 { parts.insert(0, is.slice(is.len() - 3)); is = is.slice(0, is.len() - 3) }
-    parts.insert(0, is)
-    is = parts.join(gs)
+    while ints.len() > 3 { parts.insert(0, ints.slice(ints.len() - 3)); ints = ints.slice(0, ints.len() - 3) }
+    parts.insert(0, ints)
+    ints = parts.join(gs)
   }
-  (if neg and (ip != 0 or fs != "") { "-" } else { "" }) + is + (if fs != "" { ds + fs } else { "" })
+  (if neg and (ip != 0 or fs != "") { "-" } else { "" }) + ints + (if fs != "" { ds + fs } else { "" })
 }
 
 // HTML aus Textbausteinen (markup="html" bei Jasper): Absatz, Zeilenumbruch,
@@ -218,7 +218,10 @@
     let off = 0pt
     if e.float {
       for p in placed {
-        if p.e.y + p.e.h <= e.y { off = calc.max(off, p.off + p.grow) }
+        // Jasper schiebt nur, was darunter liegt und sich waagerecht mit
+        // dem schiebenden Element überschneidet (setDependentElements).
+        let overlap = p.e.w + e.w > calc.max(p.e.x + p.e.w, e.x + e.w) - calc.min(p.e.x, e.x)
+        if p.e.y + p.e.h <= e.y and overlap { off = calc.max(off, p.off + p.grow) }
       }
     }
     let need = _need(e)
