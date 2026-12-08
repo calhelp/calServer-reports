@@ -99,22 +99,11 @@ jobs:
           get_last_modified "TRACE-FORWARD" "trace-forward"
           get_last_modified "TRACE-BACKWARD" "trace-backward"
           get_last_modified "STICKERS/Sticker_Vorlage" "sticker-vorlage"
-          get_last_modified "DAKKS-JSON-SAMPLE" "dakks-json-sample"
-          get_last_modified "INVENTORY-JSON-SAMPLE" "inventory-json-sample"
-          get_last_modified "SUBORDINATE-INVENTORY-JSON-SAMPLE" "subordinate-inventory-json-sample"
-          get_last_modified "KALIBRIERKONTROLLBLATT-JSON-SAMPLE" "kalibrierkontrollblatt-json-sample"
-          get_last_modified "STICKER-DAKKS-12MM-JSON-SAMPLE" "sticker-dakks-12mm-json-sample"
-          get_last_modified "STICKER-DAKKS-18MM-JSON-SAMPLE" "sticker-dakks-18mm-json-sample"
-          get_last_modified "STICKER-DAKKS-40X30MM-QR-JSON-SAMPLE" "sticker-dakks-40x30mm-qr-json-sample"
-          get_last_modified "STICKER-CAL-INV-ZEBRA-JSON-SAMPLE" "sticker-cal-inv-zebra-json-sample"
-          get_last_modified "STICKER-INV-40X30MM-QR-JSON-SAMPLE" "sticker-inv-40x30mm-qr-json-sample"
-          get_last_modified "ORDER-JSON-SAMPLE" "order-json-sample"
-          get_last_modified "DELIVERY-JSON-SAMPLE" "delivery-json-sample"
-          get_last_modified "REPAIR-JSON-SAMPLE" "repair-json-sample"
-          get_last_modified "MAINTENANCE-JSON-SAMPLE" "maintenance-json-sample"
-          get_last_modified "LOCATION-JSON-SAMPLE" "location-json-sample"
-          get_last_modified "PRICE-LIST-JSON-SAMPLE" "price-list-json-sample"
-          get_last_modified "FREE-DELIVERY-JSON-SAMPLE" "free-delivery-json-sample"
+          # V2-Standardberichte: jedes Typst-Paket <NAME>-CALSERVER (Ordner mit main.typ).
+          for main_typ in *-CALSERVER/main.typ; do
+            bundle="$(dirname "${main_typ}")"
+            get_last_modified "${bundle}" "$(echo "${bundle}" | tr '[:upper:]' '[:lower:]')"
+          done
           get_last_modified "CATEGORY-INVENTORY-DAKKS" "category-inventory-dakks"
           get_last_modified "STATUS-CALIBRATION-DAKKS" "status-calibration-dakks"
           get_last_modified "STATUS-CALIBRATION-METTEAM" "status-calibration-metteam"
@@ -229,22 +218,6 @@ jobs:
               "delivery-standalone":"DELIVERY-STANDALONE/README.md",
               "trace-forward":     "TRACE-FORWARD/main_reports/README.md",
               "trace-backward":    "TRACE-BACKWARD/main_reports/README.md",
-              "dakks-json-sample":     "DAKKS-JSON-SAMPLE/README.md",
-              "inventory-json-sample": "INVENTORY-JSON-SAMPLE/README.md",
-              "subordinate-inventory-json-sample": "SUBORDINATE-INVENTORY-JSON-SAMPLE/README.md",
-              "kalibrierkontrollblatt-json-sample": "KALIBRIERKONTROLLBLATT-JSON-SAMPLE/README.md",
-              "sticker-dakks-12mm-json-sample":     "STICKER-DAKKS-12MM-JSON-SAMPLE/README.md",
-              "sticker-dakks-18mm-json-sample":     "STICKER-DAKKS-18MM-JSON-SAMPLE/README.md",
-              "sticker-dakks-40x30mm-qr-json-sample": "STICKER-DAKKS-40X30MM-QR-JSON-SAMPLE/README.md",
-              "sticker-cal-inv-zebra-json-sample":  "STICKER-CAL-INV-ZEBRA-JSON-SAMPLE/README.md",
-              "sticker-inv-40x30mm-qr-json-sample": "STICKER-INV-40X30MM-QR-JSON-SAMPLE/README.md",
-              "order-json-sample":                  "ORDER-JSON-SAMPLE/README.md",
-              "delivery-json-sample":               "DELIVERY-JSON-SAMPLE/README.md",
-              "repair-json-sample":                 "REPAIR-JSON-SAMPLE/README.md",
-              "maintenance-json-sample":            "MAINTENANCE-JSON-SAMPLE/README.md",
-              "location-json-sample":               "LOCATION-JSON-SAMPLE/README.md",
-              "price-list-json-sample":             "PRICE-LIST-JSON-SAMPLE/README.md",
-              "free-delivery-json-sample":          "FREE-DELIVERY-JSON-SAMPLE/README.md",
               "pruefplan-fluke-23":                 "PRUEFPLAN-FLUKE-23/README.md",
               "pruefplan-messschieber-150mm":       "PRUEFPLAN-MESSSCHIEBER-150MM/README.md",
               "wiki-iso-17025":                     "WIKI-ISO-17025/README.md",
@@ -261,6 +234,11 @@ jobs:
               "ticket-config-dakks":                "TICKET-CONFIG-DAKKS/README.md",
               "ticket-config-dakks-3d":             "TICKET-CONFIG-DAKKS-3D/README.md",
           }
+
+          # V2-Standardberichte (Typst-Pakete <NAME>-CALSERVER): README an der
+          # Paketwurzel, Artefaktname = Ordnername klein.
+          for main_typ in sorted(Path(".").glob("*-CALSERVER/main.typ")):
+              README_MAP[main_typ.parent.name.lower()] = f"{main_typ.parent.name}/README.md"
 
           SCHEMA_MAP = {
               "dakks-sample": "DAKKS-SAMPLE/schema.json",
@@ -280,22 +258,22 @@ jobs:
               "delivery-standalone":    "Lieferschein – Standalone (calServer V1)",
               "trace-forward":          "Trace-Forward – Wirkungsanalyse (calServer V1)",
               "trace-backward":         "Trace-Backward – Rückführungskette (calServer V1)",
-              "dakks-json-sample":      "DAkkS-Kalibrierschein",
-              "inventory-json-sample":  "Geräte-Datenblatt",
-              "subordinate-inventory-json-sample": "Gerät mit untergeordneten Geräten",
-              "kalibrierkontrollblatt-json-sample": "Kalibrierkontrollblatt",
-              "sticker-dakks-12mm-json-sample":     "DAkkS-Aufkleber 12 mm",
-              "sticker-dakks-18mm-json-sample":     "DAkkS-Aufkleber 18 mm",
-              "sticker-dakks-40x30mm-qr-json-sample": "DAkkS-Aufkleber 40×30 mm mit QR",
-              "sticker-cal-inv-zebra-json-sample":  "Zebra Inventar-/Kalibrier-Sticker",
-              "sticker-inv-40x30mm-qr-json-sample": "Geräteetikett 40×30 mm mit QR",
-              "order-json-sample":                  "Auftragsbeleg",
-              "delivery-json-sample":               "Lieferschein",
-              "repair-json-sample":                 "Reparaturbericht",
-              "maintenance-json-sample":            "Wartungsprotokoll",
-              "location-json-sample":               "Standort-/Leihbericht",
-              "price-list-json-sample":             "Preisliste",
-              "free-delivery-json-sample":          "Versandschein (ohne Auftrag)",
+              "dakks-calserver":                    "DAkkS-Kalibrierschein",
+              "inventory-calserver":                "Geräte-Datenblatt",
+              "subordinate-inventory-calserver":    "Gerät mit untergeordneten Geräten",
+              "kalibrierkontrollblatt-calserver":   "Kalibrierkontrollblatt",
+              "sticker-dakks-12mm-calserver":       "DAkkS-Aufkleber 12 mm",
+              "sticker-dakks-18mm-calserver":       "DAkkS-Aufkleber 18 mm",
+              "sticker-dakks-40x30mm-qr-calserver": "DAkkS-Aufkleber 40×30 mm mit QR",
+              "sticker-cal-inv-zebra-calserver":    "Zebra Inventar-/Kalibrier-Sticker",
+              "sticker-inv-40x30mm-qr-calserver":   "Geräteetikett 40×30 mm mit QR",
+              "order-calserver":                    "Auftragsbeleg",
+              "delivery-calserver":                 "Lieferschein",
+              "repair-calserver":                   "Reparaturbericht",
+              "maintenance-calserver":              "Wartungsprotokoll",
+              "location-calserver":                 "Standort-/Leihbericht",
+              "price-list-calserver":               "Preisliste",
+              "free-delivery-calserver":            "Versandschein (ohne Auftrag)",
               "pruefplan-fluke-23":                 "Prüfplan: Fluke 23 Series II mit Fluke 5520A",
               "pruefplan-messschieber-150mm":       "Prüfplan: Messschieber 150 mm mit Endmaßsatz",
               "wiki-iso-17025":                     "Wiki: QM-Handbuch nach ISO/IEC 17025 (Startvorlage)",

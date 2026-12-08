@@ -13,7 +13,7 @@
           <p class="page__eyebrow">Immer der aktuelle Build</p>
           <h1>Vorlagen für calServer</h1>
           <p class="page__subhead">
-            Fertige Vorlagenpakete für <a href="https://calserver.com">calServer</a>: Berichte, Sticker und Etiketten, Prüfpläne, Kategoriebäume, Statusmodelle und Wiki-Vorlagen. Jedes Paket wird im passenden Bereich von calServer importiert und dort weiter angepasst; die Info-Seiten nennen die verfügbaren Parameter. Standard ist calServer V2. Die V1-Vorlagen mit eingebettetem SQL stehen gesammelt in der Kategorie „calServer V1 (Legacy)“.
+            Fertige Vorlagenpakete für <a href="https://calserver.com">calServer</a>: Berichte, Sticker und Etiketten, Prüfpläne, Kategoriebäume, Statusmodelle und Wiki-Vorlagen. Jedes Paket wird im passenden Bereich von calServer importiert und dort weiter angepasst; die Info-Seiten nennen die verfügbaren Parameter. Standard ist calServer V2 mit Typst-Vorlagen (Pakete *-CALSERVER). Die V1-Vorlagen mit eingebettetem SQL stehen gesammelt in der Kategorie „calServer V1 (Legacy)“.
           </p>
         </div>
         <div class="page__meta" id="page-meta"></div>
@@ -126,12 +126,12 @@
         if (name.startsWith("status-")) return "Status";
         if (name.startsWith("ticket-config-")) return "Ticketmanagement";
 
-        // Alles Übrige ist ein Report-Bundle. V2 (JSON-Datenquelle, Suffix
-        // -json-sample) ist der Standard und wird thematisch einsortiert,
+        // Alles Übrige ist ein Report-Bundle. V2 (Typst-Vorlage, Suffix
+        // -calserver) ist der Standard und wird thematisch einsortiert,
         // V1 (eingebettetes SQL über JDBC) landet gesammelt im Legacy-Block.
-        if (!name.includes("-json-sample")) return LEGACY_CATEGORY;
+        if (!name.endsWith("-calserver")) return LEGACY_CATEGORY;
 
-        // Sticker zuerst: sticker-dakks-*-json-sample trägt sonst die
+        // Sticker zuerst: sticker-dakks-*-calserver trägt sonst die
         // dakks-Regel davon.
         if (name.includes("sticker")) return "Sticker & Etiketten";
         if (name.includes("dakks") || name.includes("kalibrierkontrollblatt")) {
@@ -190,12 +190,14 @@
             <div class="collection__text">
               <h2>Alle Berichte als ein Paket</h2>
               <p>
-                ${count} Berichtspakete (V2 und V1 Legacy) in einem ZIP, immer der
-                aktuelle Stand dieser Seite. In calServer unter Administration ›
-                Berichte › „Alle Berichtsdateien aktualisieren“ hochladen: die
-                Vorschau ordnet jedes Paket über den Dateinamen dem passenden
-                Bericht zu, geschrieben wird erst nach Bestätigung. Prüfpläne,
-                Wiki-, Kategorie-, Status- und Ticket-Pakete sind nicht enthalten.
+                Alle ${count} Standardberichte von calServer V2 in einem ZIP,
+                immer der aktuelle Stand dieser Seite. In calServer unter
+                Administration › Berichte › „Alle Berichtsdateien aktualisieren“
+                hochladen: die Vorschau ordnet jedes Paket über den Dateinamen
+                dem passenden Bericht zu (auch Berichte, die noch ein altes
+                *-JSON-SAMPLE-Paket tragen), geschrieben wird erst nach
+                Bestätigung. V1-Vorlagen, Prüfpläne, Wiki-, Kategorie-, Status-
+                und Ticket-Pakete sind nicht enthalten.
               </p>
               <p class="collection__meta">
                 <code>${collection.filename}</code> · ${bytesToSize(

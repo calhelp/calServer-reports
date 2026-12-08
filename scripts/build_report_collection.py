@@ -3,19 +3,22 @@
 
     build_report_collection.py ZIP_DIR OUTPUT_ZIP [--commit SHA] [--json META_JSON]
 
-Legt jedes Berichtspaket aus ZIP_DIR flach in OUTPUT_ZIP ab
-(`dakks-json-sample.zip`, `order-json-sample.zip`, …). Ein Berichtspaket ist
-ein ZIP mit `main_reports/` darin; Prüfpläne, Wiki-, Kategorie-, Status- und
-Ticket-Pakete haben keins und bleiben draußen, weil sie nicht in die
-Berichtsverwaltung gehören.
+Legt jedes V2-Berichtspaket aus ZIP_DIR flach in OUTPUT_ZIP ab
+(`dakks-calserver.zip`, `order-calserver.zip`, …). Ein V2-Berichtspaket ist
+seit 2026-12 eine Typst-Vorlage (`<NAME>-CALSERVER`): ein ZIP mit `main.typ`
+an der Wurzel. Die V1-Pakete (JRXML unter `main_reports/`), Prüfpläne,
+Wiki-, Kategorie-, Status- und Ticket-Pakete bleiben draußen: das Sammelpaket
+ist der Stand von calServer V2, und nur der.
 
 Das Ergebnis nimmt calServer V2 unter Administration › Berichte ›
 „Alle Berichtsdateien aktualisieren“ direkt an (Form „Sammlung“ in
 laravel/app/Services/Report/ReportPackageBatchService.php, calhelp/calServer-yii):
 jedes innere ZIP ist ein Paket, zugeordnet wird über den Dateinamen ohne
 Endung — gegen den Namen des Pakets, das am Bericht hängt, und bei den fest
-zugewiesenen Berichten gegen das Referenz-Bundle (SystemReportCatalog). Die
-Paketnamen hier dürfen sich deshalb nicht ändern.
+zugewiesenen Berichten gegen das Referenz-Bundle (SystemReportCatalog). Ein
+Bericht, der noch das alte `<NAME>-JSON-SAMPLE` trägt, wird dem neuen
+`<name>-calserver` zugeordnet. Die Paketnamen hier dürfen sich deshalb nicht
+ändern.
 
 Dazu kommt LIESMICH.txt mit Stand und Inhaltsliste; der Import überspringt
 alles, was weder .zip noch .jrxml ist.
@@ -40,12 +43,10 @@ UPLOAD_LIMIT_BYTES = 20 * 1024 * 1024
 
 
 def is_report_bundle(path: Path) -> bool:
+    """Typst-Berichtspaket: main.typ an der ZIP-Wurzel."""
     try:
         with zipfile.ZipFile(path) as zf:
-            return any(
-                name.replace("\\", "/").startswith("main_reports/")
-                for name in zf.namelist()
-            )
+            return "main.typ" in {name.replace("\\", "/") for name in zf.namelist()}
     except zipfile.BadZipFile:
         return False
 
@@ -65,14 +66,14 @@ def main() -> int:
         if p.resolve() != output and is_report_bundle(p)
     )
     if not bundles:
-        print(f"Keine Berichtspakete (ZIP mit main_reports/) in {args.zip_dir}.", file=sys.stderr)
+        print(f"Keine V2-Berichtspakete (ZIP mit main.typ) in {args.zip_dir}.", file=sys.stderr)
         return 1
 
     built_at = datetime.now(timezone.utc).replace(microsecond=0)
     names = [p.name for p in bundles]
     readme = "\n".join(
         [
-            "calServer – alle Berichtspakete",
+            "calServer V2 – alle Standardberichte (Typst-Vorlagen)",
             "",
             f"Stand: {built_at.isoformat()}"
             + (f" (calServer-reports {args.commit[:7]})" if args.commit else ""),

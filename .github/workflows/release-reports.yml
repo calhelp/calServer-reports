@@ -37,11 +37,6 @@ jobs:
               allowed_patterns+=('*.properties')
             elif [ "$sample" = "DCC" ]; then
               allowed_patterns+=('*.xsd' '*.json')
-            elif [[ "$sample" == *-JSON-SAMPLE ]]; then
-              # V2 (APEX) bundles ship a JSON data-adapter sample (sample-data.json)
-              # plus a Jaspersoft Studio data-adapter (*.xml) so the report
-              # previews out-of-the-box — keep both in the ZIP.
-              allowed_patterns+=('*.json' '*.xml')
             fi
 
             rm -rf "${stage_dir}"
@@ -65,8 +60,8 @@ jobs:
               cp "${sample}/README.md" "${stage_dir}/README.md"
             fi
 
-            # Parameter-Manifest an der Bundle-Wurzel mitnehmen (nur V2-JSON-
-            # Bundles pflegen eins; calServer liest daraus den Parameter-Katalog).
+            # Parameter-Manifest an der Bundle-Wurzel mitnehmen, falls vorhanden
+            # (calServer liest daraus den Parameter-Katalog).
             if [ -f "${sample}/parameters.json" ]; then
               cp "${sample}/parameters.json" "${stage_dir}/parameters.json"
             fi
@@ -121,42 +116,23 @@ jobs:
           create_zip "TRACE-BACKWARD" "trace-backward"
           create_zip "STICKERS/Sticker_Vorlage" "sticker-vorlage"
 
-          # V2 (APEX) — JSON-Datasource-Bundles (readable api_name fields, no SQL).
-          # Gleiche Liste wie in package-reports.yml; ein Release ohne sie wäre
-          # nur der halbe Stand.
-          create_zip "DAKKS-JSON-SAMPLE" "dakks-json-sample"
-          create_zip "INVENTORY-JSON-SAMPLE" "inventory-json-sample"
-          create_zip "SUBORDINATE-INVENTORY-JSON-SAMPLE" "subordinate-inventory-json-sample"
-          create_zip "KALIBRIERKONTROLLBLATT-JSON-SAMPLE" "kalibrierkontrollblatt-json-sample"
-          create_zip "STICKER-DAKKS-12MM-JSON-SAMPLE" "sticker-dakks-12mm-json-sample"
-          create_zip "STICKER-DAKKS-18MM-JSON-SAMPLE" "sticker-dakks-18mm-json-sample"
-          create_zip "STICKER-DAKKS-40X30MM-QR-JSON-SAMPLE" "sticker-dakks-40x30mm-qr-json-sample"
-          create_zip "STICKER-CAL-INV-ZEBRA-JSON-SAMPLE" "sticker-cal-inv-zebra-json-sample"
-          create_zip "STICKER-INV-40X30MM-QR-JSON-SAMPLE" "sticker-inv-40x30mm-qr-json-sample"
-          create_zip "ORDER-JSON-SAMPLE" "order-json-sample"
-          create_zip "DELIVERY-JSON-SAMPLE" "delivery-json-sample"
-          create_zip "REPAIR-JSON-SAMPLE" "repair-json-sample"
-          create_zip "MAINTENANCE-JSON-SAMPLE" "maintenance-json-sample"
-          create_zip "LOCATION-JSON-SAMPLE" "location-json-sample"
-          create_zip "PRICE-LIST-JSON-SAMPLE" "price-list-json-sample"
-          create_zip "FREE-DELIVERY-JSON-SAMPLE" "free-delivery-json-sample"
-
-      # Typst-Pakete (zweite Engine des report-runners, Name <NAME>-CALSERVER)
-      # sind flach: main.typ,
-      # parameters.json, Beispieldaten an der ZIP-Wurzel, kein main_reports/.
-      # Darum ein eigener Schritt und (noch) nicht im Sammelpaket: der
-      # Sammel-Import in calServer kennt nur JRXML-Pakete.
+      # V2-Standardberichte: Typst-Pakete <NAME>-CALSERVER, flach (main.typ,
+      # parameters.json, Beispieldaten an der ZIP-Wurzel, kein main_reports/).
+      # Gleiche Regel wie in package-reports.yml: ein Paket ist ein Ordner mit
+      # main.typ (WIKI-ISO-17025-CALSERVER ist ein Wiki-Paket).
       - name: Package Typst templates
         run: |
           set -euo pipefail
-          for bundle in *-CALSERVER; do
+          for main_typ in *-CALSERVER/main.typ; do
+            bundle="$(dirname "${main_typ}")"
             name="$(echo "${bundle}" | tr '[:upper:]' '[:lower:]')"
             (cd "${bundle}" && zip -r "../output/${name}.zip" . -x '*.pdf')
           done
 
-      # Sammelpaket aller Berichtspakete, wie auf der Downloads-Seite
-      # (scripts/build_report_collection.py): ein Upload in calServer V2 unter
-      # Administration › Berichte › „Alle Berichtsdateien aktualisieren“.
+      # Sammelpaket aller V2-Berichtspakete (nur Typst), wie auf der
+      # Downloads-Seite (scripts/build_report_collection.py): ein Upload in
+      # calServer V2 unter Administration › Berichte › „Alle Berichtsdateien
+      # aktualisieren“.
       - name: Build report collection
         run: python3 scripts/build_report_collection.py output output/all-reports.zip --commit "${GITHUB_SHA}"
 

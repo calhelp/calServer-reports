@@ -155,148 +155,10 @@ jobs:
             STICKERS/Sticker_Vorlage/subreports
           if-no-files-found: error
 
-      # V2 (APEX) — JSON-Datasource-Bundles
-      - name: Upload DAKKS-JSON-SAMPLE as artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: DAKKS-JSON-SAMPLE
-          path: |
-            DAKKS-JSON-SAMPLE/main_reports
-            DAKKS-JSON-SAMPLE/subreports
-            DAKKS-JSON-SAMPLE/parameters.json
-          if-no-files-found: error
-
-      - name: Upload INVENTORY-JSON-SAMPLE as artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: INVENTORY-JSON-SAMPLE
-          path: |
-            INVENTORY-JSON-SAMPLE/main_reports
-            INVENTORY-JSON-SAMPLE/subreports
-          if-no-files-found: error
-
-      - name: Upload SUBORDINATE-INVENTORY-JSON-SAMPLE as artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: SUBORDINATE-INVENTORY-JSON-SAMPLE
-          path: |
-            SUBORDINATE-INVENTORY-JSON-SAMPLE/main_reports
-            SUBORDINATE-INVENTORY-JSON-SAMPLE/subreports
-            SUBORDINATE-INVENTORY-JSON-SAMPLE/parameters.json
-          if-no-files-found: error
-
-      - name: Upload KALIBRIERKONTROLLBLATT-JSON-SAMPLE as artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: KALIBRIERKONTROLLBLATT-JSON-SAMPLE
-          path: |
-            KALIBRIERKONTROLLBLATT-JSON-SAMPLE/main_reports
-            KALIBRIERKONTROLLBLATT-JSON-SAMPLE/subreports
-            KALIBRIERKONTROLLBLATT-JSON-SAMPLE/parameters.json
-          if-no-files-found: error
-
-      - name: Upload STICKER-DAKKS-12MM-JSON-SAMPLE as artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: STICKER-DAKKS-12MM-JSON-SAMPLE
-          path: STICKER-DAKKS-12MM-JSON-SAMPLE/main_reports
-          if-no-files-found: error
-
-      - name: Upload STICKER-DAKKS-18MM-JSON-SAMPLE as artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: STICKER-DAKKS-18MM-JSON-SAMPLE
-          path: STICKER-DAKKS-18MM-JSON-SAMPLE/main_reports
-          if-no-files-found: error
-
-      - name: Upload STICKER-DAKKS-40X30MM-QR-JSON-SAMPLE as artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: STICKER-DAKKS-40X30MM-QR-JSON-SAMPLE
-          path: STICKER-DAKKS-40X30MM-QR-JSON-SAMPLE/main_reports
-          if-no-files-found: error
-
-      - name: Upload STICKER-INV-40X30MM-QR-JSON-SAMPLE as artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: STICKER-INV-40X30MM-QR-JSON-SAMPLE
-          path: STICKER-INV-40X30MM-QR-JSON-SAMPLE/main_reports
-          if-no-files-found: error
-
-      - name: Upload STICKER-CAL-INV-ZEBRA-JSON-SAMPLE as artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: STICKER-CAL-INV-ZEBRA-JSON-SAMPLE
-          path: STICKER-CAL-INV-ZEBRA-JSON-SAMPLE/main_reports
-          if-no-files-found: error
-
-      - name: Upload ORDER-JSON-SAMPLE as artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: ORDER-JSON-SAMPLE
-          path: |
-            ORDER-JSON-SAMPLE/main_reports
-            ORDER-JSON-SAMPLE/subreports
-            ORDER-JSON-SAMPLE/parameters.json
-          if-no-files-found: error
-
-      - name: Upload DELIVERY-JSON-SAMPLE as artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: DELIVERY-JSON-SAMPLE
-          path: |
-            DELIVERY-JSON-SAMPLE/main_reports
-            DELIVERY-JSON-SAMPLE/subreports
-            DELIVERY-JSON-SAMPLE/parameters.json
-          if-no-files-found: error
-
-      - name: Upload REPAIR-JSON-SAMPLE as artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: REPAIR-JSON-SAMPLE
-          path: |
-            REPAIR-JSON-SAMPLE/main_reports
-            REPAIR-JSON-SAMPLE/parameters.json
-          if-no-files-found: error
-
-      - name: Upload MAINTENANCE-JSON-SAMPLE as artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: MAINTENANCE-JSON-SAMPLE
-          path: |
-            MAINTENANCE-JSON-SAMPLE/main_reports
-            MAINTENANCE-JSON-SAMPLE/subreports
-            MAINTENANCE-JSON-SAMPLE/parameters.json
-          if-no-files-found: error
-
-      - name: Upload LOCATION-JSON-SAMPLE as artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: LOCATION-JSON-SAMPLE
-          path: |
-            LOCATION-JSON-SAMPLE/main_reports
-            LOCATION-JSON-SAMPLE/parameters.json
-          if-no-files-found: error
-
-      - name: Upload PRICE-LIST-JSON-SAMPLE as artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: PRICE-LIST-JSON-SAMPLE
-          path: |
-            PRICE-LIST-JSON-SAMPLE/main_reports
-            PRICE-LIST-JSON-SAMPLE/subreports
-            PRICE-LIST-JSON-SAMPLE/parameters.json
-          if-no-files-found: error
-
-      - name: Upload FREE-DELIVERY-JSON-SAMPLE as artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: FREE-DELIVERY-JSON-SAMPLE
-          path: |
-            FREE-DELIVERY-JSON-SAMPLE/main_reports
-            FREE-DELIVERY-JSON-SAMPLE/subreports
-            FREE-DELIVERY-JSON-SAMPLE/parameters.json
-          if-no-files-found: error
+      # V2-Berichte sind seit 2026-12 Typst-Pakete (<NAME>-CALSERVER); sie
+      # werden unten im Schritt "Create ZIPs" gepackt. Die *-JSON-SAMPLE-
+      # Ordner (Jasper) bleiben nur als Vergleichsorakel für
+      # compare-engines.yml im Repository und werden nicht mehr veröffentlicht.
 
       # Konfigurationspakete (calserver.category-package /
       # calserver.status-package / calserver.ticket-config-package,
@@ -451,11 +313,6 @@ jobs:
               allowed_patterns+=('*.properties')
             elif [ "$sample" = "DCC" ]; then
               allowed_patterns+=('*.xsd' '*.json')
-            elif [[ "$sample" == *-JSON-SAMPLE ]]; then
-              # V2 (APEX) bundles ship a JSON data-adapter sample (sample-data.json)
-              # plus a Jaspersoft Studio data-adapter (*.xml) so the report
-              # previews out-of-the-box — keep both in the ZIP.
-              allowed_patterns+=('*.json' '*.xml')
             fi
 
             rm -rf "${stage_dir}"
@@ -479,8 +336,8 @@ jobs:
               cp "${sample}/README.md" "${stage_dir}/README.md"
             fi
 
-            # Parameter-Manifest an der Bundle-Wurzel mitnehmen (nur V2-JSON-
-            # Bundles pflegen eins; calServer liest daraus den Parameter-Katalog).
+            # Parameter-Manifest an der Bundle-Wurzel mitnehmen, falls vorhanden
+            # (calServer liest daraus den Parameter-Katalog).
             if [ -f "${sample}/parameters.json" ]; then
               cp "${sample}/parameters.json" "${stage_dir}/parameters.json"
             fi
@@ -652,23 +509,22 @@ jobs:
           create_config_zip "TICKET-CONFIG-DAKKS" "ticket-config-dakks" "ticket-config.json"
           create_config_zip "TICKET-CONFIG-DAKKS-3D" "ticket-config-dakks-3d" "ticket-config.json"
 
-          # V2 (APEX) — JSON-Datasource-Bundles (readable api_name fields, no SQL)
-          create_zip "DAKKS-JSON-SAMPLE" "dakks-json-sample"
-          create_zip "INVENTORY-JSON-SAMPLE" "inventory-json-sample"
-          create_zip "SUBORDINATE-INVENTORY-JSON-SAMPLE" "subordinate-inventory-json-sample"
-          create_zip "KALIBRIERKONTROLLBLATT-JSON-SAMPLE" "kalibrierkontrollblatt-json-sample"
-          create_zip "STICKER-DAKKS-12MM-JSON-SAMPLE" "sticker-dakks-12mm-json-sample"
-          create_zip "STICKER-DAKKS-18MM-JSON-SAMPLE" "sticker-dakks-18mm-json-sample"
-          create_zip "STICKER-DAKKS-40X30MM-QR-JSON-SAMPLE" "sticker-dakks-40x30mm-qr-json-sample"
-          create_zip "STICKER-CAL-INV-ZEBRA-JSON-SAMPLE" "sticker-cal-inv-zebra-json-sample"
-          create_zip "STICKER-INV-40X30MM-QR-JSON-SAMPLE" "sticker-inv-40x30mm-qr-json-sample"
-          create_zip "ORDER-JSON-SAMPLE" "order-json-sample"
-          create_zip "DELIVERY-JSON-SAMPLE" "delivery-json-sample"
-          create_zip "REPAIR-JSON-SAMPLE" "repair-json-sample"
-          create_zip "MAINTENANCE-JSON-SAMPLE" "maintenance-json-sample"
-          create_zip "LOCATION-JSON-SAMPLE" "location-json-sample"
-          create_zip "PRICE-LIST-JSON-SAMPLE" "price-list-json-sample"
-          create_zip "FREE-DELIVERY-JSON-SAMPLE" "free-delivery-json-sample"
+          # V2-Standardberichte: Typst-Pakete <NAME>-CALSERVER, flach (main.typ,
+          # jr.typ, parameters.json, sample-data.json, README.md, bei Etiketten
+          # codes.typ und vendor/tiaoma/). Ein Paket ist ein Ordner mit main.typ
+          # (WIKI-ISO-17025-CALSERVER trägt denselben Suffix, ist aber ein
+          # Wiki-Paket). Der ganze Ordner ist das Paket, nur PDFs bleiben draußen.
+          found=0
+          for main_typ in *-CALSERVER/main.typ; do
+            bundle="$(dirname "${main_typ}")"
+            name="$(echo "${bundle}" | tr '[:upper:]' '[:lower:]')"
+            (cd "${bundle}" && zip -r "../zip_output/${name}.zip" . -x '*.pdf')
+            found=$((found + 1))
+          done
+          if [ "${found}" -eq 0 ]; then
+            echo "❌ Keine Typst-Pakete (*-CALSERVER/main.typ) gefunden" >&2
+            exit 1
+          fi
 
 
       - name: Upload report ZIPs as artifact

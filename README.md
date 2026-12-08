@@ -191,15 +191,15 @@ Im Ordner `scripts` findest du neben dem Batch-Skript `dakks_upload_sample.bat` 
 - `dcc_upload_sample.bat` zeigt einen Upload-Workflow für DCC-Reports.
 - `dcc_xml_writer.py` unterstützt bei der Erzeugung von DCC-XML.
 
-### Parameter beschreiben (`parameters.json`, nur V2-JSON-Bundles)
+### Parameter beschreiben (`parameters.json`, nur V2-Pakete)
 
-V2-JSON-Bundles (Bundles **ohne eingebettetes SQL**, die der report-runner aus
-einem JSON-Datensatz füllt — erkennbar am Suffix `-JSON-SAMPLE`) können ihre
+V2-Pakete (Pakete **ohne eingebettetes SQL**, die der report-runner aus
+einem JSON-Datensatz füllt, erkennbar am Suffix `-CALSERVER`) können ihre
 konfigurierbaren Parameter in einem **Manifest `parameters.json`** an der
 Bundle-Wurzel beschreiben (gleiche Ebene wie die README). calServer V2 liest
 das Manifest direkt aus dem hochgeladenen ZIP und bietet die Parameter beim
 Anlegen von Berichtsvariablen mit Label, Beschreibung, Typ und Standardwert
-zur Auswahl an. Referenzbeispiel: [`DAKKS-JSON-SAMPLE/parameters.json`](DAKKS-JSON-SAMPLE/parameters.json).
+zur Auswahl an. Referenzbeispiel: [`DAKKS-CALSERVER/parameters.json`](DAKKS-CALSERVER/parameters.json).
 
 **Wichtig:** Klassische V1/JDBC-Bundles (mit eingebettetem SQL) bekommen
 **kein** Manifest — calServer ignoriert es dort, und der CI-Check bricht mit
@@ -283,7 +283,7 @@ Die [Downloads-Seite](https://calhelp.github.io/calServer-reports/downloads/) is
 Alle aktuellen und früheren ZIP-Archive stehen zusätzlich als Release-Pakete zur Verfügung:
 
 - [Latest Downloads (immer aktuelle Artefakte)](https://calhelp.github.io/calServer-reports/downloads/)
-- [Alle Berichtspakete als ein ZIP (immer aktuell)](https://calhelp.github.io/calServer-reports/downloads/files/all-reports.zip): alle Berichts- und Sticker-Pakete (V2 und V1 Legacy) flach in einem Archiv, ohne Prüfpläne, Wiki-, Kategorie-, Status- und Ticket-Pakete. In calServer V2 unter Administration › Berichte › „Alle Berichtsdateien aktualisieren“ hochladen; zugeordnet wird über den Dateinamen. Gebaut von `scripts/build_report_collection.py` im Workflow `publish-downloads`, dasselbe Archiv hängt als `all-reports.zip` an jedem Release.
+- [Alle Berichtspakete als ein ZIP (immer aktuell)](https://calhelp.github.io/calServer-reports/downloads/files/all-reports.zip): alle V2-Standardberichte und -Etiketten (Typst-Pakete `*-CALSERVER`) flach in einem Archiv, ohne V1-Vorlagen, Prüfpläne, Wiki-, Kategorie-, Status- und Ticket-Pakete. In calServer V2 unter Administration › Berichte › „Alle Berichtsdateien aktualisieren“ hochladen; zugeordnet wird über den Dateinamen. Gebaut von `scripts/build_report_collection.py` im Workflow `publish-downloads`, dasselbe Archiv hängt als `all-reports.zip` an jedem Release.
 - [Letztes Release herunterladen (empfohlen)](https://github.com/calhelp/calServer-reports/releases/latest)
 - [Alle Releases durchsuchen](https://github.com/calhelp/calServer-reports/releases)
 
@@ -304,18 +304,28 @@ Für Entwickler:innen und zum Testen der jeweils frisch gebauten Version gibt es
 calServer V2 verwendet ein neues Datenbankschema mit **lesbaren Feldnamen** (`serial_number`, `next_calibration_date`) statt der bisherigen Metrologie-Codes (`I4202`, `C2303`). Für die Reportvorlagen bedeutet das:
 
 - **Die bestehenden Bundles in diesem Repository bleiben der stabile V1-Stand** (eingebettetes SQL über JDBC mit den Codespalten). Sie laufen unverändert auf allen V1-Systemen und werden weiter mit Bugfixes gepflegt.
-- **V2-Bundles** (Ordner mit Endung `-JSON-SAMPLE`, z. B. `DAKKS-JSON-SAMPLE`, `INVENTORY-JSON-SAMPLE`) nutzen eine **JSON-Datasource** mit lesbaren API-Feldnamen (`$F{serial_number}` statt `$F{I4202}`). Die Daten liefert das calServer-Backend als berichtsförmiges JSON-Paket — die Vorlagen enthalten kein eigenes SQL mehr und funktionieren dadurch unabhängig vom Datenbank-Backend (MySQL, PostgreSQL, MSSQL). Auf der [Downloads-Seite](https://calhelp.github.io/calServer-reports/downloads/) sind sie der Standardfall und deshalb nicht als V2 gekennzeichnet: Sie stehen thematisch einsortiert (Kalibrier- & Zertifikatsberichte, Geräte & Inventar, Aufträge & Belege, Sticker & Etiketten). Die V1-Vorlagen sammeln sich am Seitenende in der Kategorie **„calServer V1 (Legacy)"**.
-- **Systemberichte:** Ein paar Berichte erzeugt calServer V2 von sich aus, ohne dass jemand sie aus einem Menü wählt. Für jeden davon gibt es auf jeder Installation eine feste, nicht löschbare Zeile in der Berichtsverwaltung — den Platzhalter, der auf sein Bundle wartet. Welches Bundle wohin gehört:
+- **V2-Standardberichte sind Typst-Vorlagen** (`<NAME>-CALSERVER`, seit 2026-12; zweite Engine des report-runners ab 2.5.0). Sie lesen denselben berichtsförmigen JSON-Datensatz mit lesbaren API-Feldnamen, den calServer V2 liefert, enthalten kein SQL und sind damit unabhängig vom Datenbank-Backend (MySQL, PostgreSQL, MSSQL). Ein Typst-Paket ist flach (`main.typ`, `jr.typ`, `parameters.json`, `sample-data.json`, README; Etiketten zusätzlich `codes.typ` und `vendor/tiaoma/` für Barcodes und QR) und erzeugt nur getaggtes PDF (PDF/UA-1). Auf der [Downloads-Seite](https://calhelp.github.io/calServer-reports/downloads/) sind sie der Standardfall und thematisch einsortiert (Kalibrier- & Zertifikatsberichte, Geräte & Inventar, Aufträge & Belege, Sticker & Etiketten); das Sammelpaket `all-reports.zip` enthält genau diese Pakete. Die V1-Vorlagen sammeln sich am Seitenende in der Kategorie **„calServer V1 (Legacy)"**.
 
-  | Systembericht | Bundle | Wann calServer ihn erzeugt |
-  |---------------|--------|-----------------------------|
-  | Leihschein | [`LOCATION-JSON-SAMPLE`](LOCATION-JSON-SAMPLE/) | Beim Buchen einer Ausleihe, als Anhang der Leihschein-E-Mail |
-  | Preisliste | [`PRICE-LIST-JSON-SAMPLE`](PRICE-LIST-JSON-SAMPLE/) | Auf der Preislisten-Seite, je Preisgruppe und Stichtag |
-  | Auftragsbeleg | [`ORDER-JSON-SAMPLE`](ORDER-JSON-SAMPLE/) | Angebot, Auftragsbestätigung, Lieferschein und Rechnung aus dem Auftrag — und die Quelle der E-Rechnung nach ZUGFeRD/EN 16931 |
-  | Versandschein | [`FREE-DELIVERY-JSON-SAMPLE`](FREE-DELIVERY-JSON-SAMPLE/) | Im Arbeitsplatz „Schnellerfassung > Versandschein": das Lieferpapier für Geräte **ohne** Auftrag (V2-Nachfolger von [`DELIVERY-STANDALONE`](DELIVERY-STANDALONE/)) |
+  | V2-Bericht | Paket | abgelöst |
+  |------------|-------|----------|
+  | DAkkS-Kalibrierschein | [`DAKKS-CALSERVER`](DAKKS-CALSERVER/) | `DAKKS-JSON-SAMPLE` |
+  | Kalibrierkontrollblatt | [`KALIBRIERKONTROLLBLATT-CALSERVER`](KALIBRIERKONTROLLBLATT-CALSERVER/) | `KALIBRIERKONTROLLBLATT-JSON-SAMPLE` |
+  | Geräte-Datenblatt | [`INVENTORY-CALSERVER`](INVENTORY-CALSERVER/) | `INVENTORY-JSON-SAMPLE` |
+  | Gerät mit untergeordneten Geräten | [`SUBORDINATE-INVENTORY-CALSERVER`](SUBORDINATE-INVENTORY-CALSERVER/) | `SUBORDINATE-INVENTORY-JSON-SAMPLE` |
+  | Auftragsbeleg (Angebot, Bestätigung, Lieferschein, Rechnung) | [`ORDER-CALSERVER`](ORDER-CALSERVER/) | `ORDER-JSON-SAMPLE` |
+  | Lieferschein | [`DELIVERY-CALSERVER`](DELIVERY-CALSERVER/) | `DELIVERY-JSON-SAMPLE` |
+  | Versandschein (ohne Auftrag) | [`FREE-DELIVERY-CALSERVER`](FREE-DELIVERY-CALSERVER/) | `FREE-DELIVERY-JSON-SAMPLE` |
+  | Leihschein | [`LOCATION-CALSERVER`](LOCATION-CALSERVER/) | `LOCATION-JSON-SAMPLE` |
+  | Preisliste | [`PRICE-LIST-CALSERVER`](PRICE-LIST-CALSERVER/) | `PRICE-LIST-JSON-SAMPLE` |
+  | Reparaturbericht | [`REPAIR-CALSERVER`](REPAIR-CALSERVER/) | `REPAIR-JSON-SAMPLE` |
+  | Wartungsprotokoll | [`MAINTENANCE-CALSERVER`](MAINTENANCE-CALSERVER/) | `MAINTENANCE-JSON-SAMPLE` |
+  | DAkkS-Aufkleber 12 / 18 mm | [`STICKER-DAKKS-12MM-CALSERVER`](STICKER-DAKKS-12MM-CALSERVER/), [`STICKER-DAKKS-18MM-CALSERVER`](STICKER-DAKKS-18MM-CALSERVER/) | `STICKER-DAKKS-12MM/18MM-JSON-SAMPLE` |
+  | DAkkS-Aufkleber 40×30 mm mit QR | [`STICKER-DAKKS-40X30MM-QR-CALSERVER`](STICKER-DAKKS-40X30MM-QR-CALSERVER/) | `STICKER-DAKKS-40X30MM-QR-JSON-SAMPLE` |
+  | Geräteetikett 40×30 mm mit QR | [`STICKER-INV-40X30MM-QR-CALSERVER`](STICKER-INV-40X30MM-QR-CALSERVER/) | `STICKER-INV-40X30MM-QR-JSON-SAMPLE` |
+  | Zebra Inventar-/Kalibrier-Sticker | [`STICKER-CAL-INV-ZEBRA-CALSERVER`](STICKER-CAL-INV-ZEBRA-CALSERVER/) | `STICKER-CAL-INV-ZEBRA-JSON-SAMPLE` |
 
-  Details: [Systemberichte](https://github.com/calhelp/calServer-yii/blob/develop/docs-v2/admin/berichte/systemberichte.md).
-- **Typst-Vorlagen** (zweite Engine des report-runners ab 2.5.0) heißen `<NAME>-CALSERVER`: [`DAKKS-CALSERVER`](DAKKS-CALSERVER/) setzt den DAkkS-Kalibrierschein in [Typst](https://typst.app) statt JRXML, mit demselben JSON-Datensatz und Parameter-Katalog. Ein Typst-Paket ist flach (`main.typ`, `parameters.json`, Beispieldaten an der Wurzel), erzeugt nur getaggtes PDF (PDF/UA-1) und steht als eigenes ZIP im Release, noch nicht im Sammelpaket. Jedes Typst-Paket wird in der CI gegen seine Jasper-Vorlage verglichen, siehe [`engine-compare`](engine-compare/).
+  Die abgelösten `*-JSON-SAMPLE`-Pakete (JasperReports mit JSON-Datasource) werden nicht weitergeführt und nicht mehr veröffentlicht. Sie bleiben nur als Vergleichsorakel im Repository: jedes Typst-Paket wird in der CI gegen seine Jasper-Vorlage verglichen ([`engine-compare`](engine-compare/), Workflow `compare-engines`). Gemeinsame Bausteine liegen in [`engine-compare/typst-lib/`](engine-compare/typst-lib/) und werden mit `scripts/sync_typst_lib.py` in die Pakete kopiert.
+- **Systemberichte:** Ein paar Berichte erzeugt calServer V2 von sich aus, ohne dass jemand sie aus einem Menü wählt. Für jeden davon gibt es auf jeder Installation eine feste, nicht löschbare Zeile in der Berichtsverwaltung — den Platzhalter, der auf sein Paket wartet: Leihschein (`LOCATION-CALSERVER`), Preisliste (`PRICE-LIST-CALSERVER`), Auftragsbeleg (`ORDER-CALSERVER`, auch Quelle der E-Rechnung nach ZUGFeRD/EN 16931) und Versandschein (`FREE-DELIVERY-CALSERVER`). Details: [Systemberichte](https://github.com/calhelp/calServer-yii/blob/develop/docs-v2/admin/berichte/systemberichte.md).
 - Bestehende Vorlagen bitte **nicht** auf das V2-Schema-SQL umschreiben — die Strategie und der Migrationspfad sind hier dokumentiert: [Evaluierung: JasperReports-Strategie für calServer V2](https://github.com/calhelp/calServer-yii/blob/develop/docs/evaluierung-jasper-reports-v2.md).
 - Als Übersetzungshilfe zwischen alten Codes und neuen Feldnamen dient weiterhin der [FIELD-NAMES-Report](FIELD-NAMES/) sowie die Mapping-Referenz in der Strategie-Dokumentation.
 
