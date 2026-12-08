@@ -259,6 +259,24 @@
     }
   })
 }
+// Wachsendes Textfeld in einem teilbaren Band (splitType="Stretch"), das
+// eigenständig untereinander steht: Jasper bricht es zeilenweise auf die
+// nächste Seite um, ohne Schusterjungen-Regel. Mindesthöhe ist die
+// Entwurfshöhe, die gemessene Höhe rundet Jasper auf ganze Punkt auf.
+#let flow-text(e) = context {
+  let need = _need(e)
+  if need <= e.h {
+    block(width: 100%, height: e.h, breakable: false, above: 0pt, below: 0pt,
+      place(top + left, dx: e.x, box(width: e.w, _content(e))))
+  } else {
+    let real = measure(box(width: e.w, _content(e))).height
+    set text(costs: (orphan: 0%, widow: 0%))
+    block(width: 100%, breakable: true, above: 0pt, below: 0pt, inset: (left: e.x), {
+      block(width: e.w, breakable: true, above: 0pt, below: 0pt, _content(e))
+      v(need - real)
+    })
+  }
+}
 // Platzhalter eines nicht gedruckten Elements mit isRemoveLineWhenBlank.
 #let gap(x, y, w, h, float: false) = el(x, y, w, h, none, kind: "gap", float: float)
 

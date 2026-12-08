@@ -449,6 +449,50 @@
         }
       ],
       "accepted": true
+    },
+    {
+      "typst": "MAINTENANCE-CALSERVER",
+      "jasper": "MAINTENANCE-JSON-SAMPLE",
+      "jasper_main": "main_reports/maintenance-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "Jahreswartung mit sechs Prüfpunkten in drei Abschnitten, Ergebnis bedingt.",
+          "data": "MAINTENANCE-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "lang",
+          "note": "48 Prüfpunkte in sechs Abschnitten über mehrere Seiten, alle Status, umbrechende Beschreibungen und Bemerkungen.",
+          "data": "engine-compare/data/maintenance-lang.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "ohne-lauf",
+          "note": "Wartung ohne erfassten Lauf und ohne Bemerkungen.",
+          "data": "engine-compare/data/maintenance-ohne-lauf.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "offen",
+          "note": "Laufender Lauf, drei offene Punkte, Plan mit Hinweis.",
+          "data": "engine-compare/data/maintenance-offen.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "ohne-punkte",
+          "note": "Lauf ohne Prüfpunkte.",
+          "data": "engine-compare/data/maintenance-ohne-punkte.json",
+          "locale": "de-DE",
+          "params": {}
+        }
+      ],
+      "accepted": true
     }
   ]
 }
