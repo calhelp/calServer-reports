@@ -4,7 +4,7 @@ Startvorlage für Labore, deren calServer mit MET/TEAM abgleicht und dabei
 führt. Dieselben Status und Feldfunktionen wie die DAkkS-Vorlage
 (`STATUS-CALIBRATION-DAKKS`), dazu je Status der MET/TEAM-Status, den das
 verknüpfte CallSheet bekommt (`CallSheets.cCallSheetStatus`). Die Fassung
-mit nur drei Status liegt in `STATUS-CALIBRATION-METTEAM-MINIMAL`.
+mit nur vier Status liegt in `STATUS-CALIBRATION-METTEAM-MINIMAL`.
 
 ## Der Ablauf
 
@@ -13,10 +13,9 @@ mit nur drei Status liegt in `STATUS-CALIBRATION-METTEAM-MINIMAL`.
 | 10 | Eingegangen | `Received` | — |
 | 20 | In Arbeit | `In Work` | — |
 | 30 | Messung abgeschlossen | `In Work` | Kalibrierdatum, Techniker |
-| 40 | Freigabe ausstehend | `In Work` | — |
-| 50 | Abgeschlossen | `Complete` | **Prüfentscheid**, Kalibrierdatum, Kalibrierscheinnummer |
+| 40 | Freigabe ausstehend | `Complete` | — |
+| 50 | Abgeschlossen (METTEAM Rückgabe) | `Closed` | **Prüfentscheid**, Kalibrierdatum, Kalibrierscheinnummer |
 | 60 | Storniert | unverändert | Bemerkung |
-| — | METTEAM Rückgabe (mitgeliefert) | `Closed` | Kalibrierscheinnummer, Folgetermin |
 
 Dazu die Zeitvariable **Durchlaufzeit Kalibrierung** von „Eingegangen" bis
 „Abgeschlossen" (Format `d:h:m`).
@@ -28,10 +27,12 @@ Dazu die Zeitvariable **Durchlaufzeit Kalibrierung** von „Eingegangen" bis
   Status, und der Abruf aus MET/TEAM übersieht es.
 - **Bei jedem Statuswechsel** schreibt calServer den zugeordneten Wert. Ein
   geschlossenes CallSheet bleibt unberührt.
-- **`Closed`** setzt nur der Rückgabe-Status „METTEAM Rückgabe": er schließt
-  das CallSheet über `spl_CallSheets_CLOSE`, mit „Returned by" und
-  Rückgabedatum. Der Status ist in calServer mitgeliefert, aber ab Werk
-  deaktiviert; unter **Administration → Statusverwaltung** freischalten.
+- **`Closed`** setzt nur der Rückgabe-Status. In dieser Vorlage ist das
+  „Abgeschlossen“ (Haken **METTEAM Rückgabe**, `metteam_return`): der Wechsel
+  dorthin schließt das CallSheet über `spl_CallSheets_CLOSE`, mit „Returned
+  by“ und Rückgabedatum. Es darf nur einen aktiven Rückgabe-Status geben; ist
+  schon ein anderer aktiv, setzt der Import den Haken nicht und nennt den
+  Grund.
 - **Leer** heißt: calServer lässt den MET/TEAM-Status unverändert
   („Storniert").
 
@@ -42,9 +43,10 @@ Schreibweise, die MET/TEAM selbst verwendet. Wer andere führt, prüft vorher:
 SELECT cCallSheetStatus, COUNT(*) AS n FROM CallSheets GROUP BY cCallSheetStatus ORDER BY n DESC
 ```
 
-**Abruf aus MET/TEAM:** Der Abgleich holt ab Werk nur CallSheets im Status
-`Complete` oder `Closed` (Einstellung `IN_condition`). Die Zwischenstände
-`Received` und `In Work` gehen nur nach MET/TEAM, nicht zurück.
+**Abruf aus MET/TEAM:** Neue CallSheets holt der Abgleich ab Werk erst im
+Status `Complete` oder `Closed` (Einstellung `IN_condition`). Verknüpfte
+CallSheets verfolgt er bei jedem Wechsel: Ändert jemand den Status in
+MET/TEAM, bekommt die Kalibrierung den ersten Status mit diesem Wert.
 
 ## Import
 

@@ -20,13 +20,13 @@
   "files": [
     {
       "path": "statuses.json",
-      "sha256": "d83fd7e34570b3a0df8b4aa0e1a204b5e6a64aa6a7e6d6ca7f8d8ad9b4977386",
-      "size_bytes": 4297
+      "sha256": "5f926964ad3c18d56681f9894d05ac99f77a14193988f6b04d1f1f7ff6255bb2",
+      "size_bytes": 4375
     },
     {
       "path": "README.md",
-      "sha256": "36f119b6bbb56ad318adb404178f28513a0a2e63dfa37317cf15b1758b1b5e06",
-      "size_bytes": 3517
+      "sha256": "0eefd8480201e2d1a72025aef99474b2afee81b35b8623a99c4272fad9080ad5",
+      "size_bytes": 3620
     }
   ],
   "description": "Statusmodell des Kalibrierbereichs mit Prüfentscheid, Kalibrierdatum und Scheinnummer als Pflichtfelder im Status „Abgeschlossen“.",
