@@ -1,7 +1,7 @@
 {
   "meta": {
     "contract": "repair-report",
-    "schema_version": "1.0",
+    "schema_version": "1.1",
     "generated_at": "2026-07-16T10:00:00+00:00",
     "locale": "de-DE"
   },
@@ -31,5 +31,6 @@
     "zip": "54321",
     "city": "Beispielstadt",
     "custom_fields": {}
-  }
+  },
+  "maintenance": {}
 }

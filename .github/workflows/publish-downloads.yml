@@ -111,6 +111,7 @@ jobs:
           get_last_modified "ORDER-JSON-SAMPLE" "order-json-sample"
           get_last_modified "DELIVERY-JSON-SAMPLE" "delivery-json-sample"
           get_last_modified "REPAIR-JSON-SAMPLE" "repair-json-sample"
+          get_last_modified "MAINTENANCE-JSON-SAMPLE" "maintenance-json-sample"
           get_last_modified "LOCATION-JSON-SAMPLE" "location-json-sample"
           get_last_modified "PRICE-LIST-JSON-SAMPLE" "price-list-json-sample"
           get_last_modified "FREE-DELIVERY-JSON-SAMPLE" "free-delivery-json-sample"
@@ -240,6 +241,7 @@ jobs:
               "order-json-sample":                  "ORDER-JSON-SAMPLE/README.md",
               "delivery-json-sample":               "DELIVERY-JSON-SAMPLE/README.md",
               "repair-json-sample":                 "REPAIR-JSON-SAMPLE/README.md",
+              "maintenance-json-sample":            "MAINTENANCE-JSON-SAMPLE/README.md",
               "location-json-sample":               "LOCATION-JSON-SAMPLE/README.md",
               "price-list-json-sample":             "PRICE-LIST-JSON-SAMPLE/README.md",
               "free-delivery-json-sample":          "FREE-DELIVERY-JSON-SAMPLE/README.md",
@@ -290,6 +292,7 @@ jobs:
               "order-json-sample":                  "Auftragsbeleg",
               "delivery-json-sample":               "Lieferschein",
               "repair-json-sample":                 "Reparaturbericht",
+              "maintenance-json-sample":            "Wartungsprotokoll",
               "location-json-sample":               "Standort-/Leihbericht",
               "price-list-json-sample":             "Preisliste",
               "free-delivery-json-sample":          "Versandschein (ohne Auftrag)",

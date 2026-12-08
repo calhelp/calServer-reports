@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 7.0.2.final using JasperReports Library version 6.20.6  -->
+<!--
+  V2 Prüfpunkte-Subreport des Wartungsprotokolls (Contract repair-report v1.1):
+  bekommt das Array maintenance.run.points über
+  subDataSource("maintenance.run.points").
+
+  Jede Zeile ist ein abgearbeiteter Punkt des Prüfplans: Nummer, Text, der
+  erfasste Wert (Messwert mit Einheit, Ja/Nein, Bewertung), das Urteil je Punkt
+  und die Bemerkung des Technikers. Gruppiert nach Abschnitt des Prüfplans.
+
+  Die Spaltenköpfe liegen im columnHeader dieses Subreports und nicht im
+  Hauptbericht: ein langer Prüfplan läuft über den Seitenumbruch und hätte auf
+  Seite 2 sonst keinen Kopf.
+-->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="points" pageWidth="561" pageHeight="842" columnWidth="561" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="e8eef700-0601-4e80-af70-000000000601">
+	<style name="UnicodeDefault" isDefault="true" fontName="DejaVu Sans" pdfFontName="DejaVu Sans" pdfEncoding="Identity-H" isPdfEmbedded="false" fontSize="9"/>
+	<style name="Label" fontSize="8" isBold="true"/>
+	<style name="Small" fontSize="8"/>
+	<!--
+	  Urteil je Punkt: „nicht in Ordnung“ rot und fett, „bedingt“ dunkles
+	  Ocker, „offen“ grau kursiv. Die Farbe trägt nie allein: der Text
+	  („nicht in Ordnung“, „bedingt“, „offen“) steht immer daneben.
+	-->
+	<style name="Status" fontSize="8">
+		<conditionalStyle>
+			<conditionExpression><![CDATA["failed".equals($F{status})]]></conditionExpression>
+			<style forecolor="#B00020" isBold="true"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA["conditional".equals($F{status})]]></conditionExpression>
+			<style forecolor="#8A5A00" isBold="true"/>
+		</conditionalStyle>
+		<conditionalStyle>
+			<conditionExpression><![CDATA["open".equals($F{status})]]></conditionExpression>
+			<style forecolor="#5F5F5F" isItalic="true"/>
+		</conditionalStyle>
+	</style>
+	<field name="number" class="java.lang.String"><fieldDescription><![CDATA[number]]></fieldDescription></field>
+	<field name="section" class="java.lang.String"><fieldDescription><![CDATA[section]]></fieldDescription></field>
+	<field name="description" class="java.lang.String"><fieldDescription><![CDATA[description]]></fieldDescription></field>
+	<field name="kind" class="java.lang.String"><fieldDescription><![CDATA[kind]]></fieldDescription></field>
+	<field name="value" class="java.lang.String"><fieldDescription><![CDATA[value]]></fieldDescription></field>
+	<field name="status" class="java.lang.String"><fieldDescription><![CDATA[status]]></fieldDescription></field>
+	<field name="status_label" class="java.lang.String"><fieldDescription><![CDATA[status_label]]></fieldDescription></field>
+	<field name="remark" class="java.lang.String"><fieldDescription><![CDATA[remark]]></fieldDescription></field>
+	<group name="section" minHeightToStartNewPage="40">
+		<groupExpression><![CDATA[$F{section}]]></groupExpression>
+		<groupHeader>
+			<band height="18">
+				<printWhenExpression><![CDATA[$F{section} != null && !$F{section}.isEmpty()]]></printWhenExpression>
+				<textField>
+					<reportElement style="Label" mode="Opaque" x="0" y="2" width="561" height="14" backcolor="#EEEEEE"/>
+					<textElement verticalAlignment="Middle"><paragraph leftIndent="4"/></textElement>
+					<textFieldExpression><![CDATA[$F{section}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+	</group>
+	<columnHeader>
+		<band height="16">
+			<staticText><reportElement style="Label" x="0" y="0" width="36" height="13"/><text><![CDATA[Nr.]]></text></staticText>
+			<staticText><reportElement style="Label" x="36" y="0" width="205" height="13"/><text><![CDATA[Prüfpunkt]]></text></staticText>
+			<staticText><reportElement style="Label" x="241" y="0" width="90" height="13"/><text><![CDATA[Wert]]></text></staticText>
+			<staticText><reportElement style="Label" x="331" y="0" width="80" height="13"/><text><![CDATA[Urteil]]></text></staticText>
+			<staticText><reportElement style="Label" x="411" y="0" width="150" height="13"/><text><![CDATA[Bemerkung]]></text></staticText>
+			<line><reportElement x="0" y="14" width="561" height="1"/></line>
+		</band>
+	</columnHeader>
+	<!--
+	  splitType="Prevent": Ein Punkt mit langer Bemerkung darf nicht in der
+	  Mitte umbrechen, sonst steht die zweite Hälfte ohne Nummer und Urteil auf
+	  der Folgeseite.
+	-->
+	<detail>
+		<band height="17" splitType="Prevent">
+			<textField isBlankWhenNull="true"><reportElement style="Small" x="0" y="1" width="36" height="13"/><textFieldExpression><![CDATA[$F{number}]]></textFieldExpression></textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true"><reportElement style="Small" x="36" y="1" width="201" height="13"/><textFieldExpression><![CDATA[$F{description}]]></textFieldExpression></textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true"><reportElement style="Small" x="241" y="1" width="86" height="13"/><textFieldExpression><![CDATA[$F{value}]]></textFieldExpression></textField>
+			<textField isBlankWhenNull="true"><reportElement style="Status" x="331" y="1" width="80" height="13"/><textFieldExpression><![CDATA[$F{status_label}]]></textFieldExpression></textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true"><reportElement style="Small" x="411" y="1" width="150" height="13"/><textFieldExpression><![CDATA[$F{remark}]]></textFieldExpression></textField>
+			<line><reportElement positionType="Float" x="0" y="16" width="561" height="1" forecolor="#CCCCCC"/><graphicElement><pen lineWidth="0.5"/></graphicElement></line>
+		</band>
+	</detail>
+</jasperReport>
