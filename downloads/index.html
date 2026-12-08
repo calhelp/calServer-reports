@@ -76,7 +76,7 @@
         },
         {
           name: "Aufträge & Belege",
-          note: "Auftragsbeleg, Lieferschein, Reparaturbericht, Preisliste und Leihschein.",
+          note: "Auftragsbeleg, Lieferschein, Reparaturbericht, Wartungsprotokoll, Preisliste und Leihschein.",
         },
         {
           name: "Sticker & Etiketten",
@@ -142,6 +142,7 @@
           name.includes("order") ||
           name.includes("delivery") ||
           name.includes("repair") ||
+          name.includes("maintenance") ||
           name.includes("price-list") ||
           name.includes("location")
         ) {

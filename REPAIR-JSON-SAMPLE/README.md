@@ -15,7 +15,7 @@ Fehlerbeschreibung, Reparaturaktion, Datum/Status und Signaturzeilen.
 | Datei | Zweck |
 |-------|-------|
 | `main_reports/repair-json-sample.jrxml` | Hauptbericht: Kopf mit Prüfmittel-Grid (Inventar-/Serien-Nr., Hersteller/Typ, nächste Kalibrierung, Kunde), Reparaturdatum + Status, Abschnitte Fehlerbeschreibung (`repair.description`) und Reparaturaktion (`repair.notes`), Signaturzeilen, Seiten-Footer |
-| `main_reports/sample-data.json` | Beispiel-Datensatz (Contract `repair-report` **v1.0**) |
+| `main_reports/sample-data.json` | Beispiel-Datensatz (Contract `repair-report` **v1.1**, Reparatur ohne Wartungsplan) |
 | `main_reports/repair-json-sample_adapter.xml` | Mitgelieferter Jaspersoft-Studio-**JSON-Data-Adapter** auf `sample-data.json` — macht die Vorschau turnkey (siehe „Vorschau ohne Backend") |
 
 ## ⚠️ Warum ein leeres/weißes Blatt erscheinen kann
@@ -55,7 +55,7 @@ Aktivierung in calServer: dem Report-Setting (grid_name `repair`, Ordner
 `repairs`) eine Report-Variable `data_contract = repair-report` zuweisen
 (Details siehe V2-Doku „V2-Berichte mit JSON-Datenquelle").
 
-## Contract `repair-report` (v1.0)
+## Contract `repair-report` (v1.1)
 
 | Block | Felder |
 |-------|--------|
@@ -63,6 +63,7 @@ Aktivierung in calServer: dem Report-Setting (grid_name `repair`, Ordner
 | `repair` | `description`, `notes`, `repair_date`, `repair_time`, `status_code`, `status`, `custom_fields{}` |
 | `device` | `asset_number`, `serial_number`, `description`, `manufacturer`, `model`, `type_code`, `next_calibration_date`, `custom_fields{}` (`{}` wenn kein Gerät verknüpft) |
 | `customer` | `name`, `customer_number`, `street`, `zip`, `city`, `custom_fields{}` (`{}` wenn kein Kunde verknüpft) |
+| `maintenance` | ab v1.1: Wartungsplan (`plan`) und Wartungslauf (`run`) samt Prüfpunkten, `{}` bei einer Reparatur ohne Wartungsplan. Felder und Layout siehe [`MAINTENANCE-JSON-SAMPLE`](../MAINTENANCE-JSON-SAMPLE/README.md) (Wartungsprotokoll) |
 
 > **Status:** Referenz-/Beispielvorlage. JasperReports **6.20.6** bleibt
 > verbindlich (siehe `robots.md`).

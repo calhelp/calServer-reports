@@ -259,6 +259,16 @@ jobs:
             REPAIR-JSON-SAMPLE/parameters.json
           if-no-files-found: error
 
+      - name: Upload MAINTENANCE-JSON-SAMPLE as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MAINTENANCE-JSON-SAMPLE
+          path: |
+            MAINTENANCE-JSON-SAMPLE/main_reports
+            MAINTENANCE-JSON-SAMPLE/subreports
+            MAINTENANCE-JSON-SAMPLE/parameters.json
+          if-no-files-found: error
+
       - name: Upload LOCATION-JSON-SAMPLE as artifact
         uses: actions/upload-artifact@v4
         with:
@@ -655,6 +665,7 @@ jobs:
           create_zip "ORDER-JSON-SAMPLE" "order-json-sample"
           create_zip "DELIVERY-JSON-SAMPLE" "delivery-json-sample"
           create_zip "REPAIR-JSON-SAMPLE" "repair-json-sample"
+          create_zip "MAINTENANCE-JSON-SAMPLE" "maintenance-json-sample"
           create_zip "LOCATION-JSON-SAMPLE" "location-json-sample"
           create_zip "PRICE-LIST-JSON-SAMPLE" "price-list-json-sample"
           create_zip "FREE-DELIVERY-JSON-SAMPLE" "free-delivery-json-sample"
