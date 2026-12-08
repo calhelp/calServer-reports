@@ -116,7 +116,7 @@
           }
         }
       ],
-      "accepted": false,
+      "accepted": true,
       "known_differences": [
         {
           "only_jasper": [
@@ -127,6 +127,26 @@
             "Multifunktionskalibrator"
           ],
           "reason": "Jasper bricht „Multifunktionskalibrator“ in der schmalen Spalte der Normale-Tabelle mitten im Wort um, Typst setzt es in eine Zeile."
+        },
+        {
+          "only_jasper": [
+            "00",
+            ">5"
+          ],
+          "only_typst": [
+            ">500"
+          ],
+          "reason": "Lange Messwerte setzt Typst kleiner statt sie in der schmalen Spalte umzubrechen (René, 2026-12-08: Jasper-Schrift dort zu groß)."
+        },
+        {
+          "only_jasper": [
+            "kΩ>500"
+          ],
+          "only_typst": [
+            "kΩ",
+            ">500"
+          ],
+          "reason": "Bei Jasper stößt die Einheit an die Nachbarspalte, pdftotext liest beides als ein Wort; Typst setzt den Wert verkleinert mit Abstand."
         }
       ]
     }

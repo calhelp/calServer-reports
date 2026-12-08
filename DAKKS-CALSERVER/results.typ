@@ -356,6 +356,24 @@
   else { base-cols }
 }
 
+// Messwerte brechen nicht um: passt ein Wert nicht in seine Spalte, wird die
+// Schrift kleiner (bis 5 pt). Bewusste Abweichung vom JRXML, das lange Zahlen
+// umbrach (René, 2026-12-08).
+#let shrink(cell, avail) = context {
+  let w = measure(cell).width
+  if w <= avail { cell } else {
+    let f = calc.max(5 / 8, avail / w)
+    text(size: 8pt * f, cell)
+  }
+}
+
+// Zeile wie das detail-Band: mindestens 14 pt, Text oben ohne Innenabstand,
+// länger wird sie nur, wenn ein Feld umbricht (StretchHeight).
+#let jr-row(width: 0pt, body) = context {
+  let h = measure(block(width: width, body)).height
+  block(width: width, height: calc.max(14pt, h), body)
+}
+
 // Die Tabelle. `variant` ist der Parameter MeasurementDetails (Text), unbekannte
 // Werte fallen wie im JRXML auf Variante 1 zurück; `modern` = ModernResultsHeader.
 #let results-table(rows, variant: "1", modern: true) = {
@@ -367,6 +385,12 @@
   let head-rows = if met { 2 } else { 1 }
   // Kopf wie im JRXML: deutsch fett 6 pt, darunter englisch kursiv 5 pt.
   let head(de, en) = block(inset: (y: 4pt))[#text(size: 6pt, weight: "bold", de) #std.v(6pt, weak: true) #text(size: 5pt, style: "italic", en)]
+  // Grundvarianten: Kopf wie das columnHeader-Band, deutsch in 21 pt, englisch
+  // in 19 pt, beide mittig; das Band ist 54 pt hoch (Rest bleibt frei).
+  let head-fixed(de, en) = std.stack(
+    box(height: 21pt, width: 100%, align(center + horizon, text(size: 6pt, weight: "bold", de))),
+    box(height: 19pt, width: 100%, align(center + horizon, text(size: 5pt, style: "italic", en))),
+  )
   // MET-Layouts fassen Anzeige bis Abweichung (bzw. % Tol.) unter
   // „Kalibriergegenstand / unit under test" zusammen; der Hinweis teilt sich
   // bei 5/52 den Kopf mit „% Tol. / Hinweise".
@@ -381,7 +405,8 @@
       }).filter(c => c != none),
       ..cols.slice(3, 3 + span).map(c => head(c.at(2), c.at(3))),
     )
-  } else { cols.map(c => head(c.at(2), c.at(3))) }
+  } else if modern { cols.map(c => table.cell(inset: 0pt, head-fixed(c.at(2), c.at(3)))) }
+  else { cols.map(c => head(c.at(2), c.at(3))) }
 
   let body = ()
   for r in rows {
@@ -391,35 +416,38 @@
       // wenn der Wert nicht in die Spalte passt (">500" passt, Jasper setzt es
       // in eine Zeile; Maßstab ist die Spaltenbreite wie bei Jasper, nicht
       // die Breite abzüglich des Zellabstands).
-      body += cols.map(c => {
+      body += cols.enumerate().map(((i, c)) => {
         let cell = c.at(4)(r)
-        if c.at(0) < 30 and type(cell) == str and cell.clusters().len() > 3 {
-          context if measure(cell).width > c.at(0) * 1pt + 0.5pt { cell.clusters().join("\u{200B}") } else { cell }
-        } else { cell }
+        jr-row(width: c.at(0) * 1pt - 4pt, if i > 0 and type(cell) == str { shrink(cell, c.at(0) * 1pt - 4pt) } else { cell })
       })
     } else if filled(fld(r, "remark")) {
       let fsc = upper(fld(r, "fsc"))
       let pf = if filled(fld(r, "pass_fail")) and (fsc.contains("EVAL") or fsc.contains("PICE")) { fld(r, "pass_fail") } else { "" }
       // Bemerkungszeile über die ganze Breite, Spalten wie im JRXML fest
       // (Text, bei EVAL/PICE das Urteil, Akkreditierungszeichen).
-      body.push(table.cell(colspan: n, align: left, if met {
+      body.push(table.cell(colspan: n, align: left, jr-row(width: 531pt, if met {
         grid(columns: (497pt - 4pt, 38pt), align: (left, right), fld(r, "remark"), accred-mark(r))
       } else {
         set text(weight: "bold")
         grid(columns: (442pt - 4pt, 55pt, 38pt), align: (left, center, right),
           text(size: 9pt, fld(r, "remark")), pf, accred-mark(r))
-      }))
+      })))
     }
   }
 
-  set text(size: 8pt)
+  set text(size: 8pt, top-edge: 0.928em, bottom-edge: -0.236em)
+  set par(leading: 0pt)
   table(
     columns: cols.map(c => c.at(0) * 1pt),
     align: (x, y) => if y < head-rows { center + horizon } else { cols.at(x).at(1) + top },
     stroke: if modern { none } else { 0.5pt },
-    inset: (x: 2pt, y: 3pt),
+    // Zeilenhöhe macht jr-row (detail-Band), hier nur der seitliche Rand.
+    inset: (x: 2pt, y: 0pt),
     fill: (x, y) => if modern and y < head-rows { rgb("#F5F7FA") },
-    table.header(..header, ..if modern { (table.hline(stroke: line),) } else { () }),
+    table.header(..header, ..if modern {
+      (table.hline(stroke: line),)
+      (table.cell(colspan: n, inset: 0pt, box(height: 14pt)),)
+    } else { () }),
     ..body,
   )
 }
