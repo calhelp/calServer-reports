@@ -1,0 +1,47 @@
+{
+ "meta": {
+  "contract": "repair-report",
+  "schema_version": "1.1",
+  "generated_at": "2026-12-08T10:20:00+01:00",
+  "locale": "de-DE"
+ },
+ "repair": {
+  "description": "Jahreswartung nach Wartungsplan",
+  "notes": null,
+  "repair_date": "2026-12-08",
+  "repair_time": "08:30:00",
+  "status_code": "C",
+  "status": "erledigt",
+  "custom_fields": {}
+ },
+ "device": {
+  "asset_number": "INV-4711",
+  "serial_number": "KMF-115-20931",
+  "description": "Klimaprüfschrank",
+  "manufacturer": "Binder",
+  "model": "KMF 115",
+  "type_code": "KLIMA",
+  "next_calibration_date": "2027-05-31",
+  "custom_fields": {}
+ },
+ "customer": {
+  "name": "Muster GmbH",
+  "customer_number": "K-1001",
+  "street": "Musterstraße 1",
+  "zip": "54321",
+  "city": "Beispielstadt",
+  "custom_fields": {}
+ },
+ "maintenance": {
+  "plan": {
+   "procedure": "Jahreswartung Klimaprüfschrank",
+   "interval": "12 Monate",
+   "interval_count": 12,
+   "interval_unit": "months",
+   "last_done_on": "2026-12-08",
+   "next_due_on": "2027-12-08",
+   "notes": null
+  },
+  "run": null
+ }
+}

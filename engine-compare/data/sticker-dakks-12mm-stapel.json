@@ -1,0 +1,114 @@
+{
+ "meta": {
+  "contract": "calibration-certificate",
+  "schema_version": "1.1",
+  "generated_at": "2026-07-15T10:00:00+00:00",
+  "locale": "de-DE",
+  "certificate_number": "DAkkS-K-2026-0042"
+ },
+ "stickers": [
+  {
+   "meta": {
+    "contract": "calibration-certificate",
+    "schema_version": "1.1",
+    "generated_at": "2026-07-15T10:00:00+00:00",
+    "locale": "de-DE",
+    "certificate_number": "DAkkS-K-2026-0042"
+   },
+   "accreditation": {
+    "mark_number_1": "123456",
+    "mark_number_2": "D-K-\n15208-01-00",
+    "calibration_mark": "DAkkS-K-0815"
+   },
+   "calibration": {
+    "certificate_display": "K-2026-0042",
+    "calibration_date": "2026-06-30",
+    "next_calibration_date": "2027-06-30"
+   },
+   "device": {
+    "asset_number": "INV-9001"
+   }
+  },
+  {
+   "meta": {
+    "contract": "calibration-certificate",
+    "schema_version": "1.1",
+    "generated_at": "2026-07-15T10:00:00+00:00",
+    "locale": "de-DE",
+    "certificate_number": "DAkkS-K-2026-0042"
+   },
+   "accreditation": {
+    "mark_number_1": null,
+    "mark_number_2": null
+   },
+   "calibration": {
+    "certificate_display": "K-2026-0042",
+    "calibration_date": "2026-06-30",
+    "next_calibration_date": "2027-06-30"
+   },
+   "device": {
+    "asset_number": "INV-9001"
+   }
+  },
+  {
+   "meta": {
+    "contract": "calibration-certificate",
+    "schema_version": "1.1",
+    "generated_at": "2026-07-15T10:00:00+00:00",
+    "locale": "de-DE",
+    "certificate_number": "DAkkS-K-2026-0042"
+   },
+   "accreditation": {
+    "mark_number_1": "  D-K-15208-01-00  Zusatz",
+    "mark_number_2": "D-K-15208-01-00/nLabor Musterstadt"
+   },
+   "calibration": {
+    "certificate_display": "K-2026-004711-LANG",
+    "calibration_date": "2026-06-30",
+    "next_calibration_date": "2027-06-30"
+   },
+   "device": {
+    "asset_number": "INV-9001"
+   }
+  },
+  {
+   "meta": {
+    "contract": "calibration-certificate",
+    "schema_version": "1.1",
+    "generated_at": "2026-07-15T10:00:00+00:00",
+    "locale": "de-DE",
+    "certificate_number": "DAkkS-K-2026-0042"
+   },
+   "accreditation": {},
+   "calibration": {
+    "certificate_display": "",
+    "calibration_date": "2026",
+    "next_calibration_date": null
+   },
+   "device": {
+    "asset_number": "INV-9001"
+   }
+  },
+  {
+   "meta": {
+    "contract": "calibration-certificate",
+    "schema_version": "1.1",
+    "generated_at": "2026-07-15T10:00:00+00:00",
+    "locale": "de-DE",
+    "certificate_number": "DAkkS-K-2026-0042"
+   },
+   "accreditation": {
+    "mark_number_1": "",
+    "mark_number_2": "Sehr langer Text ohne Umbruch der schrumpfen muss"
+   },
+   "calibration": {
+    "certificate_display": "K-2026-0042",
+    "calibration_date": "2026-06-30",
+    "next_calibration_date": "2027-06-30"
+   },
+   "device": {
+    "asset_number": "INV-9001"
+   }
+  }
+ ]
+}

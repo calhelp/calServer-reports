@@ -1,0 +1,377 @@
+{
+  "meta": {
+    "contract": "price-list",
+    "schema_version": "1.6",
+    "generated_at": "2026-08-10T09:00:00+02:00",
+    "locale": "de-DE"
+  },
+  "list": {
+    "group": {
+      "id": "g-1",
+      "name": "Händler"
+    },
+    "date": "2026-08-10",
+    "currency": "EUR",
+    "language": {
+      "mode": "both",
+      "primary": "de",
+      "primary_label": "Deutsch",
+      "secondary": "en",
+      "secondary_label": "English"
+    },
+    "captions": {
+      "title": "Preisliste",
+      "title_secondary": "Price list",
+      "group": "Preisgruppe",
+      "group_secondary": "Price group",
+      "list_prices": "Listenpreise",
+      "list_prices_secondary": "List prices",
+      "date": "Stichtag",
+      "date_secondary": "Reference date",
+      "currency": "Währung",
+      "currency_secondary": "Currency",
+      "language": "Sprache",
+      "language_secondary": "Language",
+      "section_calibration": "Kalibrierpreise",
+      "section_calibration_secondary": "Calibration prices",
+      "section_services": "Zusatzleistungen",
+      "section_services_secondary": "Additional services",
+      "section_articles": "Standardartikel",
+      "section_articles_secondary": "Standard articles",
+      "conditions": "Konditionen",
+      "conditions_secondary": "Terms",
+      "amount": "Betrag",
+      "amount_secondary": "Amount",
+      "standard": "Standard",
+      "standard_secondary": null,
+      "page": "Seite",
+      "page_secondary": "Page",
+      "derivation": "Diese Gruppe leitet vom Listenpreis ab:",
+      "derivation_secondary": "This group is derived from the list price:",
+      "derived": "abgel.",
+      "derived_secondary": "derived",
+      "inherited": "geerbt",
+      "inherited_secondary": "inherited",
+      "scale_from": "ab",
+      "scale_from_secondary": "from",
+      "truncated": "Weitere Kalibrierarten sind gepflegt, aber auf diesem Dokument nicht abgebildet. Die vollständige Aufstellung liefert der CSV-Export.",
+      "truncated_secondary": "Further calibration types are maintained but not shown on this document. The CSV export contains the complete list."
+    },
+    "derivation": {
+      "mode": "percent",
+      "value": -15
+    },
+    "complexities": [
+      {
+        "value": "ISO",
+        "label": "ISO-Kalibrierung"
+      },
+      {
+        "value": "DAkkS",
+        "label": "DAkkS-Kalibrierung"
+      }
+    ],
+    "complexities_truncated": false,
+    "base_column_label": "Standard",
+    "amount_block_slot": 2,
+    "slot_1_label": "",
+    "slot_2_label": "Standard (EUR)",
+    "slot_3_label": "ISO-Kalibrierung",
+    "slot_4_label": "DAkkS-Kalibrierung",
+    "complexity_1_label": "ISO-Kalibrierung",
+    "complexity_2_label": "DAkkS-Kalibrierung",
+    "complexity_3_label": "",
+    "surcharges": [
+      {
+        "reference_id": "DAkkS",
+        "mode": "percent",
+        "value": 45,
+        "price_class_id": null,
+        "price_class_label": null
+      },
+      {
+        "reference_id": "Vor-Ort",
+        "mode": "absolute",
+        "value": 120,
+        "price_class_id": "pk-200",
+        "price_class_label": "Temperatur"
+      }
+    ],
+    "calibration": [
+      {
+        "id": "pk-100",
+        "number": "PK100",
+        "name": "Elektrische Messgeräte",
+        "name_secondary": "Electrical instruments",
+        "parent_id": null,
+        "depth": 0,
+        "amount": null,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "scales": [],
+        "amounts": {},
+        "amount_1": null,
+        "amount_2": null,
+        "amount_3": null,
+        "slot_1": null,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "id": "pk-100-01",
+        "number": "PK100.01",
+        "name": "Multimeter handheld",
+        "name_secondary": "Handheld multimeter",
+        "parent_id": "pk-100",
+        "depth": 1,
+        "amount": 84.15,
+        "derived": true,
+        "inherited_from": null,
+        "exceptions": [
+          {
+            "type_id": "T-1",
+            "type_label": "Keithley DMM6500",
+            "amount": 110.0,
+            "derived": false,
+            "scales": [],
+            "amounts": {
+              "DAkkS": {
+                "amount": 209.0,
+                "derived": false,
+                "inherited_from": null
+              }
+            },
+            "amount_1": null,
+            "amount_2": 209.0,
+            "amount_3": null,
+            "slot_1": null,
+            "slot_2": 110.0,
+            "slot_3": null,
+            "slot_4": 209.0
+          }
+        ],
+        "scales": [],
+        "amounts": {
+          "ISO": {
+            "amount": 75.74,
+            "derived": false,
+            "inherited_from": null
+          },
+          "DAkkS": {
+            "amount": 176.72,
+            "derived": false,
+            "inherited_from": null
+          }
+        },
+        "amount_1": 75.74,
+        "amount_2": 176.72,
+        "amount_3": null,
+        "slot_1": null,
+        "slot_2": 84.15,
+        "slot_3": 75.74,
+        "slot_4": 176.72
+      },
+      {
+        "id": "pk-100-02",
+        "number": "PK100.02",
+        "name": "Multimeter Tischgerät",
+        "name_secondary": "Benchtop multimeter",
+        "parent_id": "pk-100",
+        "depth": 1,
+        "amount": 101.15,
+        "derived": true,
+        "inherited_from": null,
+        "exceptions": [],
+        "scales": [
+          {
+            "min_quantity": 5,
+            "price": null,
+            "discount": 10
+          }
+        ],
+        "amounts": {
+          "DAkkS": {
+            "amount": 212.42,
+            "derived": false,
+            "inherited_from": null
+          }
+        },
+        "amount_1": null,
+        "amount_2": 212.42,
+        "amount_3": null,
+        "slot_1": null,
+        "slot_2": 101.15,
+        "slot_3": null,
+        "slot_4": 212.42
+      },
+      {
+        "id": "pk-200",
+        "number": "PK200",
+        "name": "Temperatur",
+        "name_secondary": "Temperature",
+        "parent_id": null,
+        "depth": 0,
+        "amount": null,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "scales": [],
+        "amounts": {},
+        "amount_1": null,
+        "amount_2": null,
+        "amount_3": null,
+        "slot_1": null,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "id": "pk-200-01",
+        "number": "PK200.01",
+        "name": "Temperaturfühler",
+        "name_secondary": "Temperature sensor",
+        "parent_id": "pk-200",
+        "depth": 1,
+        "amount": 50.15,
+        "derived": true,
+        "inherited_from": null,
+        "exceptions": [],
+        "scales": [],
+        "amounts": {
+          "DAkkS": {
+            "amount": 105.31,
+            "derived": false,
+            "inherited_from": null
+          }
+        },
+        "amount_1": null,
+        "amount_2": 105.31,
+        "amount_3": null,
+        "slot_1": null,
+        "slot_2": 50.15,
+        "slot_3": null,
+        "slot_4": 105.31
+      },
+      {
+        "id": "pk-200-02",
+        "number": "PK200.02",
+        "name": "Klimaschrank / Ofen",
+        "name_secondary": null,
+        "parent_id": "pk-200",
+        "depth": 1,
+        "amount": 296.65,
+        "derived": false,
+        "inherited_from": {
+          "id": "pk-200",
+          "name": "Temperatur",
+          "name_secondary": "Temperature"
+        },
+        "exceptions": [],
+        "scales": [],
+        "amounts": {
+          "DAkkS": {
+            "amount": 622.97,
+            "derived": false,
+            "inherited_from": null
+          }
+        },
+        "amount_1": null,
+        "amount_2": 622.97,
+        "amount_3": null,
+        "slot_1": null,
+        "slot_2": 296.65,
+        "slot_3": null,
+        "slot_4": 622.97
+      }
+    ],
+    "other_type_prices": {
+      "count": 0,
+      "truncated": false,
+      "entries": []
+    },
+    "services": [
+      {
+        "id": "sv-1",
+        "name": "Zusätzlicher Messpunkt",
+        "name_secondary": "Additional measuring point",
+        "amount": 25.0,
+        "variants": [],
+        "scales": [
+          {
+            "min_quantity": 5,
+            "price": null,
+            "discount": 10
+          },
+          {
+            "min_quantity": 10,
+            "price": null,
+            "discount": 20
+          }
+        ],
+        "amounts": {
+          "DAkkS": {
+            "amount": 42.5,
+            "derived": false,
+            "inherited_from": null
+          }
+        },
+        "amount_1": null,
+        "amount_2": 42.5,
+        "amount_3": null,
+        "slot_1": null,
+        "slot_2": 25.0,
+        "slot_3": null,
+        "slot_4": 42.5
+      },
+      {
+        "id": "sv-2",
+        "name": "Express-Bearbeitung",
+        "name_secondary": null,
+        "amount": 60.0,
+        "variants": [],
+        "scales": [],
+        "amounts": {
+          "DAkkS": {
+            "amount": 102.0,
+            "derived": false,
+            "inherited_from": null
+          }
+        },
+        "amount_1": null,
+        "amount_2": 102.0,
+        "amount_3": null,
+        "slot_1": null,
+        "slot_2": 60.0,
+        "slot_3": null,
+        "slot_4": 102.0
+      }
+    ],
+    "articles": [
+      {
+        "id": "a-1",
+        "name": "Gerät reinigen",
+        "name_secondary": "Device cleaning",
+        "amount": 12.0,
+        "unit": "EA"
+      },
+      {
+        "id": "a-2",
+        "name": "Versandpauschale",
+        "name_secondary": "Shipping flat rate",
+        "amount": 9.5,
+        "unit": "EA"
+      }
+    ],
+    "counts": {
+      "categories": 6,
+      "categories_priced": 4,
+      "type_exceptions": 1,
+      "other_type_prices": 0,
+      "services": 2,
+      "services_unnamed": 0,
+      "articles": 2
+    }
+  }
+}

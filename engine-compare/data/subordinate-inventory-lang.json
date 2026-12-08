@@ -1,0 +1,606 @@
+{
+  "meta": {
+    "contract": "inventory-datasheet",
+    "schema_version": "1.2",
+    "generated_at": "2026-07-24T10:00:00+00:00",
+    "locale": "de-DE"
+  },
+  "device": {
+    "asset_number": "INV-9001",
+    "serial_number": "SN-12345",
+    "description": "Prüfplatz Elektrik A",
+    "manufacturer": "Fluke",
+    "model": "87V",
+    "type_code": "DMM",
+    "accuracy_class": "2026-01-15",
+    "location": "Labor 1 / Schrank A",
+    "active_location": {},
+    "cost_center": "CC-4711",
+    "status": 1,
+    "calibration_interval": 12,
+    "last_calibration_date": "2026-06-30",
+    "next_calibration_date": "2027-06-30",
+    "custom_fields": {
+      "customer_tag": "KND-DMM-7"
+    }
+  },
+  "customer": {
+    "name": "Muster GmbH",
+    "customer_number": "K-1001",
+    "street": "Musterstraße 1",
+    "zip": "12345",
+    "city": null,
+    "custom_fields": {}
+  },
+  "calibrations": [
+    {
+      "calibration_date": "2026-06-30",
+      "next_calibration_date": "2027-06-30",
+      "certificate_number": "DAkkS-K-2026-0042",
+      "technician": "Erika Musterfrau"
+    }
+  ],
+  "parent": {},
+  "children": [
+    {
+      "level": 1,
+      "asset_number": "INV-9001-1",
+      "serial_number": "SN-90000",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-01-01"
+    },
+    {
+      "level": 2,
+      "asset_number": "INV-9001-2-1",
+      "serial_number": "SN-90001",
+      "description": "Netzteil",
+      "location": "Labor 1 / Schrank B / Fach 3 unten links",
+      "next_calibration_date": "2027-02-01"
+    },
+    {
+      "level": 3,
+      "asset_number": "INV-9001-3-1-1",
+      "serial_number": "SN-90002",
+      "description": "Messleitungssatz mit Krokodilklemmen und Prüfspitzen, Kategorie CAT IV",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-03-01"
+    },
+    {
+      "level": 1,
+      "asset_number": "INV-9001-4",
+      "serial_number": "SN-90003",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-04-01"
+    },
+    {
+      "level": 2,
+      "asset_number": "INV-9001-5-1",
+      "serial_number": "SN-90004",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-05-01"
+    },
+    {
+      "level": 3,
+      "asset_number": "INV-9001-6-1-1",
+      "serial_number": "SN-90005",
+      "description": "Netzteil",
+      "location": "Labor 1 / Schrank B / Fach 3 unten links",
+      "next_calibration_date": "2027-06-01"
+    },
+    {
+      "level": 1,
+      "asset_number": "INV-9001-7",
+      "serial_number": "SN-90006",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-07-01"
+    },
+    {
+      "level": 2,
+      "asset_number": "INV-9001-8-1",
+      "serial_number": "SN-90007",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-08-01"
+    },
+    {
+      "level": 3,
+      "asset_number": "INV-9001-9-1-1",
+      "serial_number": "SN-90008",
+      "description": "Messleitungssatz mit Krokodilklemmen und Prüfspitzen, Kategorie CAT IV",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-09-01"
+    },
+    {
+      "level": 1,
+      "asset_number": "INV-9001-10",
+      "serial_number": "SN-90009",
+      "description": "Netzteil",
+      "location": "Labor 1 / Schrank B / Fach 3 unten links",
+      "next_calibration_date": "2027-10-01"
+    },
+    {
+      "level": 2,
+      "asset_number": "INV-9001-11-1",
+      "serial_number": "SN-90010",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-11-01"
+    },
+    {
+      "level": 3,
+      "asset_number": "INV-9001-12-1-1",
+      "serial_number": "SN-90011",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-12-01"
+    },
+    {
+      "level": 1,
+      "asset_number": "INV-9001-13",
+      "serial_number": "SN-90012",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-01-01"
+    },
+    {
+      "level": 2,
+      "asset_number": "INV-9001-14-1",
+      "serial_number": "SN-90013",
+      "description": "Netzteil",
+      "location": "Labor 1 / Schrank B / Fach 3 unten links",
+      "next_calibration_date": "2027-02-01"
+    },
+    {
+      "level": 3,
+      "asset_number": "INV-9001-15-1-1",
+      "serial_number": "SN-90014",
+      "description": "Messleitungssatz mit Krokodilklemmen und Prüfspitzen, Kategorie CAT IV",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-03-01"
+    },
+    {
+      "level": 1,
+      "asset_number": "INV-9001-16",
+      "serial_number": "SN-90015",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-04-01"
+    },
+    {
+      "level": 2,
+      "asset_number": "INV-9001-17-1",
+      "serial_number": "SN-90016",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-05-01"
+    },
+    {
+      "level": 3,
+      "asset_number": "INV-9001-18-1-1",
+      "serial_number": "SN-90017",
+      "description": "Netzteil",
+      "location": "Labor 1 / Schrank B / Fach 3 unten links",
+      "next_calibration_date": "2027-06-01"
+    },
+    {
+      "level": 1,
+      "asset_number": "INV-9001-19",
+      "serial_number": "SN-90018",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-07-01"
+    },
+    {
+      "level": 2,
+      "asset_number": "INV-9001-20-1",
+      "serial_number": "SN-90019",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-08-01"
+    },
+    {
+      "level": 3,
+      "asset_number": "INV-9001-21-1-1",
+      "serial_number": "SN-90020",
+      "description": "Messleitungssatz mit Krokodilklemmen und Prüfspitzen, Kategorie CAT IV",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-09-01"
+    },
+    {
+      "level": 1,
+      "asset_number": "INV-9001-22",
+      "serial_number": "SN-90021",
+      "description": "Netzteil",
+      "location": "Labor 1 / Schrank B / Fach 3 unten links",
+      "next_calibration_date": "2027-10-01"
+    },
+    {
+      "level": 2,
+      "asset_number": "INV-9001-23-1",
+      "serial_number": "SN-90022",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-11-01"
+    },
+    {
+      "level": 3,
+      "asset_number": "INV-9001-24-1-1",
+      "serial_number": "SN-90023",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-12-01"
+    },
+    {
+      "level": 1,
+      "asset_number": "INV-9001-25",
+      "serial_number": "SN-90024",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-01-01"
+    },
+    {
+      "level": 2,
+      "asset_number": "INV-9001-26-1",
+      "serial_number": "SN-90025",
+      "description": "Netzteil",
+      "location": "Labor 1 / Schrank B / Fach 3 unten links",
+      "next_calibration_date": "2027-02-01"
+    },
+    {
+      "level": 3,
+      "asset_number": "INV-9001-27-1-1",
+      "serial_number": "SN-90026",
+      "description": "Messleitungssatz mit Krokodilklemmen und Prüfspitzen, Kategorie CAT IV",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-03-01"
+    },
+    {
+      "level": 1,
+      "asset_number": "INV-9001-28",
+      "serial_number": "SN-90027",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-04-01"
+    },
+    {
+      "level": 2,
+      "asset_number": "INV-9001-29-1",
+      "serial_number": "SN-90028",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-05-01"
+    },
+    {
+      "level": 3,
+      "asset_number": "INV-9001-30-1-1",
+      "serial_number": "SN-90029",
+      "description": "Netzteil",
+      "location": "Labor 1 / Schrank B / Fach 3 unten links",
+      "next_calibration_date": "2027-06-01"
+    },
+    {
+      "level": 1,
+      "asset_number": "INV-9001-31",
+      "serial_number": "SN-90030",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-07-01"
+    },
+    {
+      "level": 2,
+      "asset_number": "INV-9001-32-1",
+      "serial_number": "SN-90031",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-08-01"
+    },
+    {
+      "level": 3,
+      "asset_number": "INV-9001-33-1-1",
+      "serial_number": "SN-90032",
+      "description": "Messleitungssatz mit Krokodilklemmen und Prüfspitzen, Kategorie CAT IV",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-09-01"
+    },
+    {
+      "level": 1,
+      "asset_number": "INV-9001-34",
+      "serial_number": "SN-90033",
+      "description": "Netzteil",
+      "location": "Labor 1 / Schrank B / Fach 3 unten links",
+      "next_calibration_date": "2027-10-01"
+    },
+    {
+      "level": 2,
+      "asset_number": "INV-9001-35-1",
+      "serial_number": "SN-90034",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-11-01"
+    },
+    {
+      "level": 3,
+      "asset_number": "INV-9001-36-1-1",
+      "serial_number": "SN-90035",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-12-01"
+    },
+    {
+      "level": 1,
+      "asset_number": "INV-9001-37",
+      "serial_number": "SN-90036",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-01-01"
+    },
+    {
+      "level": 2,
+      "asset_number": "INV-9001-38-1",
+      "serial_number": "SN-90037",
+      "description": "Netzteil",
+      "location": "Labor 1 / Schrank B / Fach 3 unten links",
+      "next_calibration_date": "2027-02-01"
+    },
+    {
+      "level": 3,
+      "asset_number": "INV-9001-39-1-1",
+      "serial_number": "SN-90038",
+      "description": "Messleitungssatz mit Krokodilklemmen und Prüfspitzen, Kategorie CAT IV",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-03-01"
+    },
+    {
+      "level": 1,
+      "asset_number": "INV-9001-40",
+      "serial_number": "SN-90039",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-04-01"
+    },
+    {
+      "level": 2,
+      "asset_number": "INV-9001-41-1",
+      "serial_number": "SN-90040",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-05-01"
+    },
+    {
+      "level": 3,
+      "asset_number": "INV-9001-42-1-1",
+      "serial_number": "SN-90041",
+      "description": "Netzteil",
+      "location": "Labor 1 / Schrank B / Fach 3 unten links",
+      "next_calibration_date": "2027-06-01"
+    },
+    {
+      "level": 1,
+      "asset_number": "INV-9001-43",
+      "serial_number": "SN-90042",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-07-01"
+    },
+    {
+      "level": 2,
+      "asset_number": "INV-9001-44-1",
+      "serial_number": "SN-90043",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-08-01"
+    },
+    {
+      "level": 3,
+      "asset_number": "INV-9001-45-1-1",
+      "serial_number": "SN-90044",
+      "description": "Messleitungssatz mit Krokodilklemmen und Prüfspitzen, Kategorie CAT IV",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-09-01"
+    },
+    {
+      "level": 1,
+      "asset_number": "INV-9001-46",
+      "serial_number": "SN-90045",
+      "description": "Netzteil",
+      "location": "Labor 1 / Schrank B / Fach 3 unten links",
+      "next_calibration_date": "2027-10-01"
+    },
+    {
+      "level": 2,
+      "asset_number": "INV-9001-47-1",
+      "serial_number": "SN-90046",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-11-01"
+    },
+    {
+      "level": 3,
+      "asset_number": "INV-9001-48-1-1",
+      "serial_number": "SN-90047",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-12-01"
+    },
+    {
+      "level": 1,
+      "asset_number": "INV-9001-49",
+      "serial_number": "SN-90048",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-01-01"
+    },
+    {
+      "level": 2,
+      "asset_number": "INV-9001-50-1",
+      "serial_number": "SN-90049",
+      "description": "Netzteil",
+      "location": "Labor 1 / Schrank B / Fach 3 unten links",
+      "next_calibration_date": "2027-02-01"
+    },
+    {
+      "level": 3,
+      "asset_number": "INV-9001-51-1-1",
+      "serial_number": "SN-90050",
+      "description": "Messleitungssatz mit Krokodilklemmen und Prüfspitzen, Kategorie CAT IV",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-03-01"
+    },
+    {
+      "level": 1,
+      "asset_number": "INV-9001-52",
+      "serial_number": "SN-90051",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-04-01"
+    },
+    {
+      "level": 2,
+      "asset_number": "INV-9001-53-1",
+      "serial_number": "SN-90052",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-05-01"
+    },
+    {
+      "level": 3,
+      "asset_number": "INV-9001-54-1-1",
+      "serial_number": "SN-90053",
+      "description": "Netzteil",
+      "location": "Labor 1 / Schrank B / Fach 3 unten links",
+      "next_calibration_date": "2027-06-01"
+    },
+    {
+      "level": 1,
+      "asset_number": "INV-9001-55",
+      "serial_number": "SN-90054",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-07-01"
+    },
+    {
+      "level": 2,
+      "asset_number": "INV-9001-56-1",
+      "serial_number": "SN-90055",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-08-01"
+    },
+    {
+      "level": 3,
+      "asset_number": "INV-9001-57-1-1",
+      "serial_number": "SN-90056",
+      "description": "Messleitungssatz mit Krokodilklemmen und Prüfspitzen, Kategorie CAT IV",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-09-01"
+    },
+    {
+      "level": 1,
+      "asset_number": "INV-9001-58",
+      "serial_number": "SN-90057",
+      "description": "Netzteil",
+      "location": "Labor 1 / Schrank B / Fach 3 unten links",
+      "next_calibration_date": "2027-10-01"
+    },
+    {
+      "level": 2,
+      "asset_number": "INV-9001-59-1",
+      "serial_number": "SN-90058",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-11-01"
+    },
+    {
+      "level": 3,
+      "asset_number": "INV-9001-60-1-1",
+      "serial_number": "SN-90059",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-12-01"
+    },
+    {
+      "level": 1,
+      "asset_number": "INV-9001-61",
+      "serial_number": "SN-90060",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-01-01"
+    },
+    {
+      "level": 2,
+      "asset_number": "INV-9001-62-1",
+      "serial_number": "SN-90061",
+      "description": "Netzteil",
+      "location": "Labor 1 / Schrank B / Fach 3 unten links",
+      "next_calibration_date": "2027-02-01"
+    },
+    {
+      "level": 3,
+      "asset_number": "INV-9001-63-1-1",
+      "serial_number": "SN-90062",
+      "description": "Messleitungssatz mit Krokodilklemmen und Prüfspitzen, Kategorie CAT IV",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-03-01"
+    },
+    {
+      "level": 1,
+      "asset_number": "INV-9001-64",
+      "serial_number": "SN-90063",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-04-01"
+    },
+    {
+      "level": 2,
+      "asset_number": "INV-9001-65-1",
+      "serial_number": "SN-90064",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-05-01"
+    },
+    {
+      "level": 3,
+      "asset_number": "INV-9001-66-1-1",
+      "serial_number": "SN-90065",
+      "description": "Netzteil",
+      "location": "Labor 1 / Schrank B / Fach 3 unten links",
+      "next_calibration_date": "2027-06-01"
+    },
+    {
+      "level": 1,
+      "asset_number": "INV-9001-67",
+      "serial_number": "SN-90066",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-07-01"
+    },
+    {
+      "level": 2,
+      "asset_number": "INV-9001-68-1",
+      "serial_number": "SN-90067",
+      "description": "Netzteil",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-08-01"
+    },
+    {
+      "level": 3,
+      "asset_number": "INV-9001-69-1-1",
+      "serial_number": "SN-90068",
+      "description": "Messleitungssatz mit Krokodilklemmen und Prüfspitzen, Kategorie CAT IV",
+      "location": "Labor 2",
+      "next_calibration_date": "2027-09-01"
+    },
+    {
+      "level": 1,
+      "asset_number": "INV-9001-70",
+      "serial_number": "SN-90069",
+      "description": "Netzteil",
+      "location": "Labor 1 / Schrank B / Fach 3 unten links",
+      "next_calibration_date": "2027-10-01"
+    }
+  ]
+}

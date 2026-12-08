@@ -1,0 +1,1252 @@
+{
+  "meta": {
+    "contract": "price-list",
+    "schema_version": "1.6",
+    "generated_at": "2026-08-10T09:00:00+02:00",
+    "locale": "de-DE"
+  },
+  "list": {
+    "group": {
+      "id": null,
+      "name": null
+    },
+    "date": "2026-08-10",
+    "currency": "EUR",
+    "language": {
+      "mode": "primary",
+      "primary": "de",
+      "primary_label": "Deutsch"
+    },
+    "captions": {
+      "title": "Preisliste",
+      "title_secondary": null,
+      "group": "Preisgruppe",
+      "group_secondary": null,
+      "list_prices": "Listenpreise",
+      "list_prices_secondary": null,
+      "date": "Stichtag",
+      "date_secondary": null,
+      "currency": "Währung",
+      "currency_secondary": null,
+      "language": "Sprache",
+      "language_secondary": null,
+      "section_calibration": "Kalibrierpreise",
+      "section_calibration_secondary": null,
+      "section_services": "Zusatzleistungen",
+      "section_services_secondary": null,
+      "section_articles": "Standardartikel",
+      "section_articles_secondary": null,
+      "conditions": "Konditionen",
+      "conditions_secondary": null,
+      "amount": "Betrag",
+      "amount_secondary": null,
+      "standard": "Standard",
+      "standard_secondary": null,
+      "page": "Seite",
+      "page_secondary": null,
+      "derivation": "Diese Gruppe leitet vom Listenpreis ab:",
+      "derivation_secondary": null,
+      "derived": "abgel.",
+      "derived_secondary": null,
+      "inherited": "geerbt",
+      "inherited_secondary": null,
+      "scale_from": "ab",
+      "scale_from_secondary": null,
+      "truncated": "Weitere Kalibrierarten sind gepflegt, aber auf diesem Dokument nicht abgebildet. Die vollständige Aufstellung liefert der CSV-Export.",
+      "truncated_secondary": null
+    },
+    "derivation": {
+      "mode": "absolute",
+      "value": 12
+    },
+    "complexities": [
+      {
+        "value": "ISO",
+        "label": "ISO-Kalibrierung"
+      },
+      {
+        "value": "DAkkS",
+        "label": "DAkkS-Kalibrierung"
+      }
+    ],
+    "complexities_truncated": true,
+    "base_column_label": "Standard",
+    "amount_block_slot": 4,
+    "slot_1_label": "Standard",
+    "slot_2_label": "ISO-Kalibrierung mit Prüfprotokoll",
+    "slot_3_label": "",
+    "slot_4_label": "DAkkS",
+    "complexity_1_label": "ISO-Kalibrierung",
+    "complexity_2_label": "DAkkS-Kalibrierung",
+    "complexity_3_label": "",
+    "surcharges": [
+      {
+        "reference_id": "Vor-Ort",
+        "mode": "absolute",
+        "value": 120,
+        "price_class_label": null
+      },
+      {
+        "reference_id": "Express",
+        "mode": "percent",
+        "value": -5,
+        "price_class_label": "Temperatur"
+      }
+    ],
+    "calibration": [
+      {
+        "number": "PK100",
+        "name": "Elektrische Messgeräte und Kalibratoren",
+        "name_secondary": null,
+        "depth": 0,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": null,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK100.01",
+        "name": "Messgerät 1",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": true,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 85.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK100.02",
+        "name": "Messgerät 2",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": {
+          "name": "PK100"
+        },
+        "exceptions": [],
+        "slot_1": 86.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1236.5
+      },
+      {
+        "number": "PK100.03",
+        "name": "Messgerät Typ 3 mit langer Bezeichnung für den Zeilenumbruch",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 87.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK100.04",
+        "name": "Messgerät 4",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": true,
+        "inherited_from": null,
+        "exceptions": [
+          {
+            "type_label": "Keithley DMM6500",
+            "slot_1": 110.0,
+            "slot_2": null,
+            "slot_3": null,
+            "slot_4": 209.5
+          },
+          {
+            "type_label": "Fluke 8846A",
+            "slot_1": 95.0,
+            "slot_2": null,
+            "slot_3": null,
+            "slot_4": null
+          }
+        ],
+        "slot_1": 88.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1238.5
+      },
+      {
+        "number": "PK100.05",
+        "name": "Messgerät 5",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 89.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK100.06",
+        "name": "Messgerät 6",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": {
+          "name": "PK100"
+        },
+        "exceptions": [],
+        "slot_1": 90.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1240.5
+      },
+      {
+        "number": "PK100.07",
+        "name": "Messgerät 7",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": true,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 91.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK101",
+        "name": "Elektrische Messgeräte und Kalibratoren",
+        "name_secondary": null,
+        "depth": 0,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": null,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK101.01",
+        "name": "Messgerät 9",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 93.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK101.02",
+        "name": "Messgerät 10",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": true,
+        "inherited_from": {
+          "name": "PK100"
+        },
+        "exceptions": [],
+        "slot_1": 94.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1244.5
+      },
+      {
+        "number": "PK101.03",
+        "name": "Messgerät 11",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 95.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK101.04",
+        "name": "Messgerät 12",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 96.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1246.5
+      },
+      {
+        "number": "PK101.05",
+        "name": "Messgerät Typ 13 mit langer Bezeichnung für den Zeilenumbruch",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": true,
+        "inherited_from": null,
+        "exceptions": [
+          {
+            "type_label": "Keithley DMM6500",
+            "slot_1": 110.0,
+            "slot_2": null,
+            "slot_3": null,
+            "slot_4": 209.5
+          },
+          {
+            "type_label": "Fluke 8846A",
+            "slot_1": 95.0,
+            "slot_2": null,
+            "slot_3": null,
+            "slot_4": null
+          }
+        ],
+        "slot_1": 97.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK101.06",
+        "name": "Messgerät 14",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": {
+          "name": "PK100"
+        },
+        "exceptions": [],
+        "slot_1": 98.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1248.5
+      },
+      {
+        "number": "PK101.07",
+        "name": "Messgerät 15",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 99.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK102",
+        "name": "Elektrische Messgeräte und Kalibratoren",
+        "name_secondary": null,
+        "depth": 0,
+        "derived": true,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": null,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK102.01",
+        "name": "Messgerät 17",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 101.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK102.02",
+        "name": "Messgerät Typ 18 mit langer Bezeichnung für den Zeilenumbruch",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": {
+          "name": "PK100"
+        },
+        "exceptions": [],
+        "slot_1": 102.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1252.5
+      },
+      {
+        "number": "PK102.03",
+        "name": "Messgerät 19",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": true,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 103.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK102.04",
+        "name": "Messgerät 20",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 104.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1254.5
+      },
+      {
+        "number": "PK102.05",
+        "name": "Messgerät 21",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 105.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK102.06",
+        "name": "Messgerät 22",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": true,
+        "inherited_from": {
+          "name": "PK100"
+        },
+        "exceptions": [
+          {
+            "type_label": "Keithley DMM6500",
+            "slot_1": 110.0,
+            "slot_2": null,
+            "slot_3": null,
+            "slot_4": 209.5
+          },
+          {
+            "type_label": "Fluke 8846A",
+            "slot_1": 95.0,
+            "slot_2": null,
+            "slot_3": null,
+            "slot_4": null
+          }
+        ],
+        "slot_1": 106.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1256.5
+      },
+      {
+        "number": "PK102.07",
+        "name": "Messgerät Typ 23 mit langer Bezeichnung für den Zeilenumbruch",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 107.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK103",
+        "name": "Elektrische Messgeräte und Kalibratoren",
+        "name_secondary": null,
+        "depth": 0,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": null,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK103.01",
+        "name": "Messgerät 25",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": true,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 109.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK103.02",
+        "name": "Messgerät 26",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": {
+          "name": "PK100"
+        },
+        "exceptions": [],
+        "slot_1": 110.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1260.5
+      },
+      {
+        "number": "PK103.03",
+        "name": "Messgerät 27",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 111.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK103.04",
+        "name": "Messgerät Typ 28 mit langer Bezeichnung für den Zeilenumbruch",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": true,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 112.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1262.5
+      },
+      {
+        "number": "PK103.05",
+        "name": "Messgerät 29",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 113.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK103.06",
+        "name": "Messgerät 30",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": {
+          "name": "PK100"
+        },
+        "exceptions": [],
+        "slot_1": 114.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1264.5
+      },
+      {
+        "number": "PK103.07",
+        "name": "Messgerät 31",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": true,
+        "inherited_from": null,
+        "exceptions": [
+          {
+            "type_label": "Keithley DMM6500",
+            "slot_1": 110.0,
+            "slot_2": null,
+            "slot_3": null,
+            "slot_4": 209.5
+          },
+          {
+            "type_label": "Fluke 8846A",
+            "slot_1": 95.0,
+            "slot_2": null,
+            "slot_3": null,
+            "slot_4": null
+          }
+        ],
+        "slot_1": 115.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK104",
+        "name": "Elektrische Messgeräte und Kalibratoren",
+        "name_secondary": null,
+        "depth": 0,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": null,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK104.01",
+        "name": "Messgerät Typ 33 mit langer Bezeichnung für den Zeilenumbruch",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 117.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK104.02",
+        "name": "Messgerät 34",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": true,
+        "inherited_from": {
+          "name": "PK100"
+        },
+        "exceptions": [],
+        "slot_1": 118.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1268.5
+      },
+      {
+        "number": "PK104.03",
+        "name": "Messgerät 35",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 119.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK104.04",
+        "name": "Messgerät 36",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 120.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1270.5
+      },
+      {
+        "number": "PK104.05",
+        "name": "Messgerät 37",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": true,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 121.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK104.06",
+        "name": "Messgerät Typ 38 mit langer Bezeichnung für den Zeilenumbruch",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": {
+          "name": "PK100"
+        },
+        "exceptions": [],
+        "slot_1": 122.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1272.5
+      },
+      {
+        "number": "PK104.07",
+        "name": "Messgerät 39",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 123.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK105",
+        "name": "Elektrische Messgeräte und Kalibratoren",
+        "name_secondary": null,
+        "depth": 0,
+        "derived": true,
+        "inherited_from": null,
+        "exceptions": [
+          {
+            "type_label": "Keithley DMM6500",
+            "slot_1": 110.0,
+            "slot_2": null,
+            "slot_3": null,
+            "slot_4": 209.5
+          },
+          {
+            "type_label": "Fluke 8846A",
+            "slot_1": 95.0,
+            "slot_2": null,
+            "slot_3": null,
+            "slot_4": null
+          }
+        ],
+        "slot_1": null,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK105.01",
+        "name": "Messgerät 41",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 125.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK105.02",
+        "name": "Messgerät 42",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": {
+          "name": "PK100"
+        },
+        "exceptions": [],
+        "slot_1": 126.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1276.5
+      },
+      {
+        "number": "PK105.03",
+        "name": "Messgerät Typ 43 mit langer Bezeichnung für den Zeilenumbruch",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": true,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 127.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK105.04",
+        "name": "Messgerät 44",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 128.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1278.5
+      },
+      {
+        "number": "PK105.05",
+        "name": "Messgerät 45",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 129.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK105.06",
+        "name": "Messgerät 46",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": true,
+        "inherited_from": {
+          "name": "PK100"
+        },
+        "exceptions": [],
+        "slot_1": 130.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1280.5
+      },
+      {
+        "number": "PK105.07",
+        "name": "Messgerät 47",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 131.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK106",
+        "name": "Elektrische Messgeräte und Kalibratoren",
+        "name_secondary": null,
+        "depth": 0,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": null,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK106.01",
+        "name": "Messgerät 49",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": true,
+        "inherited_from": null,
+        "exceptions": [
+          {
+            "type_label": "Keithley DMM6500",
+            "slot_1": 110.0,
+            "slot_2": null,
+            "slot_3": null,
+            "slot_4": 209.5
+          },
+          {
+            "type_label": "Fluke 8846A",
+            "slot_1": 95.0,
+            "slot_2": null,
+            "slot_3": null,
+            "slot_4": null
+          }
+        ],
+        "slot_1": 133.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK106.02",
+        "name": "Messgerät 50",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": {
+          "name": "PK100"
+        },
+        "exceptions": [],
+        "slot_1": 134.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1284.5
+      },
+      {
+        "number": "PK106.03",
+        "name": "Messgerät 51",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 135.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK106.04",
+        "name": "Messgerät 52",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": true,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 136.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1286.5
+      },
+      {
+        "number": "PK106.05",
+        "name": "Messgerät Typ 53 mit langer Bezeichnung für den Zeilenumbruch",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 137.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK106.06",
+        "name": "Messgerät 54",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": {
+          "name": "PK100"
+        },
+        "exceptions": [],
+        "slot_1": 138.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1288.5
+      },
+      {
+        "number": "PK106.07",
+        "name": "Messgerät 55",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": true,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 139.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK107",
+        "name": "Elektrische Messgeräte und Kalibratoren",
+        "name_secondary": null,
+        "depth": 0,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": null,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK107.01",
+        "name": "Messgerät 57",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 141.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK107.02",
+        "name": "Messgerät Typ 58 mit langer Bezeichnung für den Zeilenumbruch",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": true,
+        "inherited_from": {
+          "name": "PK100"
+        },
+        "exceptions": [
+          {
+            "type_label": "Keithley DMM6500",
+            "slot_1": 110.0,
+            "slot_2": null,
+            "slot_3": null,
+            "slot_4": 209.5
+          },
+          {
+            "type_label": "Fluke 8846A",
+            "slot_1": 95.0,
+            "slot_2": null,
+            "slot_3": null,
+            "slot_4": null
+          }
+        ],
+        "slot_1": 142.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1292.5
+      },
+      {
+        "number": "PK107.03",
+        "name": "Messgerät 59",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 143.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK107.04",
+        "name": "Messgerät 60",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 144.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1294.5
+      },
+      {
+        "number": "PK107.05",
+        "name": "Messgerät 61",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": true,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 145.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK107.06",
+        "name": "Messgerät 62",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": {
+          "name": "PK100"
+        },
+        "exceptions": [],
+        "slot_1": 146.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1296.5
+      },
+      {
+        "number": "PK107.07",
+        "name": "Messgerät Typ 63 mit langer Bezeichnung für den Zeilenumbruch",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 147.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK108",
+        "name": "Elektrische Messgeräte und Kalibratoren",
+        "name_secondary": null,
+        "depth": 0,
+        "derived": true,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": null,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK108.01",
+        "name": "Messgerät 65",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 149.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK108.02",
+        "name": "Messgerät 66",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": {
+          "name": "PK100"
+        },
+        "exceptions": [],
+        "slot_1": 150.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1300.5
+      },
+      {
+        "number": "PK108.03",
+        "name": "Messgerät 67",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": true,
+        "inherited_from": null,
+        "exceptions": [
+          {
+            "type_label": "Keithley DMM6500",
+            "slot_1": 110.0,
+            "slot_2": null,
+            "slot_3": null,
+            "slot_4": 209.5
+          },
+          {
+            "type_label": "Fluke 8846A",
+            "slot_1": 95.0,
+            "slot_2": null,
+            "slot_3": null,
+            "slot_4": null
+          }
+        ],
+        "slot_1": 151.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      },
+      {
+        "number": "PK108.04",
+        "name": "Messgerät Typ 68 mit langer Bezeichnung für den Zeilenumbruch",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 152.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": 1302.5
+      },
+      {
+        "number": "PK108.05",
+        "name": "Messgerät 69",
+        "name_secondary": null,
+        "depth": 1,
+        "derived": false,
+        "inherited_from": null,
+        "exceptions": [],
+        "slot_1": 153.15,
+        "slot_2": null,
+        "slot_3": null,
+        "slot_4": null
+      }
+    ],
+    "other_type_prices": {
+      "count": 0,
+      "truncated": false,
+      "entries": []
+    },
+    "services": [],
+    "articles": [
+      {
+        "name": "Artikel 0",
+        "name_secondary": null,
+        "amount": 9.5,
+        "unit": null
+      },
+      {
+        "name": "Artikel 1",
+        "name_secondary": null,
+        "amount": 10.5,
+        "unit": "EA"
+      },
+      {
+        "name": "Artikel 2",
+        "name_secondary": null,
+        "amount": 11.5,
+        "unit": null
+      },
+      {
+        "name": "Artikel 3",
+        "name_secondary": null,
+        "amount": 12.5,
+        "unit": "EA"
+      },
+      {
+        "name": "Artikel 4",
+        "name_secondary": null,
+        "amount": 13.5,
+        "unit": null
+      },
+      {
+        "name": "Artikel 5",
+        "name_secondary": null,
+        "amount": 14.5,
+        "unit": "EA"
+      },
+      {
+        "name": "Artikel 6",
+        "name_secondary": null,
+        "amount": 15.5,
+        "unit": null
+      },
+      {
+        "name": "Artikel 7",
+        "name_secondary": null,
+        "amount": 16.5,
+        "unit": "EA"
+      },
+      {
+        "name": "Artikel 8",
+        "name_secondary": null,
+        "amount": 17.5,
+        "unit": null
+      },
+      {
+        "name": "Artikel 9",
+        "name_secondary": null,
+        "amount": 18.5,
+        "unit": "EA"
+      },
+      {
+        "name": "Artikel 10",
+        "name_secondary": null,
+        "amount": 19.5,
+        "unit": null
+      },
+      {
+        "name": "Artikel 11",
+        "name_secondary": null,
+        "amount": 20.5,
+        "unit": "EA"
+      }
+    ],
+    "counts": {
+      "categories": 70,
+      "categories_priced": 4,
+      "type_exceptions": 1,
+      "other_type_prices": 0,
+      "services": 0,
+      "services_unnamed": 0,
+      "articles": 12
+    }
+  }
+}

@@ -136,7 +136,9 @@ def page_text(pdf: Path, page: int) -> str:
 
 
 _LETTER = r"[^\W\d_]"
-_HYPHEN_BREAK = re.compile(rf"(?<={_LETTER})[-\u00ad][ \t]*\n\s*(?={_LETTER})")
+# pdftotext fügt "INV-" am Zeilenende und "9000" darunter zu "INV9000" zusammen;
+# dieselbe Regel für beide Engines (Buchstabe vor, Buchstabe oder Ziffer nach dem Umbruch).
+_HYPHEN_BREAK = re.compile(rf"(?<={_LETTER})[-\u00ad][ \t]*\n\s*(?=({_LETTER}|[0-9]))")
 _INNER_HYPHEN = re.compile(rf"(?<={_LETTER})-(?={_LETTER})")
 _SENTENCE = re.compile(r"(?<=[a-zäöüß][.:;])(?=[A-ZÄÖÜ])")
 _BULLETS = set("•◦▪‣–-·*")
@@ -152,11 +154,18 @@ def tokens(text: str) -> list[str]:
       liest pdftotext manche Jasper-Umbrüche) wird getrennt,
     - unsichtbare Umbruchhilfen (Nullbreitenzeichen, weicher Trennstrich),
       geschütztes Leerzeichen und das typografische Minus gleichen sich an,
-    - reine Aufzählungszeichen fallen weg.
+    - reine Aufzählungszeichen fallen weg,
+    - ein Zeilenende nach "-" mit Umbruchpunkt (Typst) wird wie bei pdftotext
+      zusammengezogen, Strich gestrichen.
     Vorzeichen und Bindestriche an Zahlen bleiben: "-5" und "5" sind
     verschieden, "K-2026-0815" bleibt ein Wort.
     """
-    t = text.replace("\u200b", "").replace("\u2060", "").replace("\ufeff", "")
+    # pdftotext fügt eine Zeile, die auf "-" endet, mit der nächsten zusammen
+    # und streicht den Strich (Jasper: "K-2026-|0042" wird "K-20260042"). Bei
+    # Typst steht hinter dem Strich der Umbruchpunkt U+200B, dort greift das
+    # nicht: gleich behandeln.
+    t = re.sub("-\u200b\n(?=\\w)", "", text)
+    t = t.replace("\u200b", "").replace("\u2060", "").replace("\ufeff", "")
     t = t.replace("\u00a0", " ").replace("\u202f", " ").replace("\u2212", "-")
     t = _HYPHEN_BREAK.sub("", t)
     t = t.replace("\u00ad", "")

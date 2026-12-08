@@ -1,0 +1,535 @@
+{
+  "meta": {
+    "contract": "free-delivery-note",
+    "schema_version": "1.0",
+    "generated_at": "2026-08-17T09:30:00+00:00",
+    "generated_date": "2026-08-17",
+    "locale": "de-DE"
+  },
+  "document": {
+    "number": "VS-2026-0007",
+    "date": "2026-08-17",
+    "subject": "",
+    "customer_number": "K-1001",
+    "item_count": 4
+  },
+  "sender": {
+    "contact_name": "Anna Weber",
+    "email": "anna.weber@labor.example",
+    "phone": "+49 30 1234500"
+  },
+  "customer": {
+    "name": "Muster GmbH",
+    "customer_number": "K-1001",
+    "street": "Musterstraße 1",
+    "zip": "54321",
+    "city": "Beispielstadt",
+    "country": "DE",
+    "custom_fields": {}
+  },
+  "customer_contact": {
+    "name": "Erika Musterfrau",
+    "street": "Wareneingang, Tor 3",
+    "zip": "54321",
+    "city": "Beispielstadt",
+    "email": "erika@muster.example",
+    "phone": "+49 30 1234501"
+  },
+  "delivery": {
+    "name": "Muster GmbH",
+    "contact_name": "Erika Musterfrau",
+    "street": "Wareneingang, Tor 3",
+    "zip": "54321",
+    "city": "Beispielstadt",
+    "country": "Schweiz",
+    "email": "",
+    "phone": "+49 30 1234501"
+  },
+  "devices": [
+    {
+      "asset_number": "INV-9000",
+      "serial_number": "SN-12000",
+      "manufacturer": "Keysight",
+      "model": "34465A",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-01-15"
+    },
+    {
+      "asset_number": "INV-9001",
+      "serial_number": "SN-12001",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-02-15"
+    },
+    {
+      "asset_number": "INV-9002",
+      "serial_number": "SN-12002",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-03-15"
+    },
+    {
+      "asset_number": "INV-9003",
+      "serial_number": "SN-12003",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Digitalmultimeter mit Messleitungssatz, Krokodilklemmen und Tasche im Transportkoffer",
+      "next_calibration_date": "2027-04-15"
+    },
+    {
+      "asset_number": "INV-9004",
+      "serial_number": "SN-12004",
+      "manufacturer": "Keysight",
+      "model": "34465A",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-05-15"
+    },
+    {
+      "asset_number": "INV-9005",
+      "serial_number": "SN-12005",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-06-15"
+    },
+    {
+      "asset_number": "INV-9006",
+      "serial_number": "SN-12006",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-07-15"
+    },
+    {
+      "asset_number": "INV-9007",
+      "serial_number": "SN-12007",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-08-15"
+    },
+    {
+      "asset_number": "INV-9008",
+      "serial_number": "SN-12008",
+      "manufacturer": "Keysight",
+      "model": "34465A",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-09-15"
+    },
+    {
+      "asset_number": "INV-9009",
+      "serial_number": "SN-12009",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-10-15"
+    },
+    {
+      "asset_number": "INV-9010",
+      "serial_number": "SN-12010",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Digitalmultimeter mit Messleitungssatz, Krokodilklemmen und Tasche im Transportkoffer",
+      "next_calibration_date": "2027-11-15"
+    },
+    {
+      "asset_number": "INV-9011",
+      "serial_number": "SN-12011",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-12-15"
+    },
+    {
+      "asset_number": "INV-9012",
+      "serial_number": "SN-12012",
+      "manufacturer": "Keysight",
+      "model": "34465A",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-01-15"
+    },
+    {
+      "asset_number": "INV-9013",
+      "serial_number": "SN-12013",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-02-15"
+    },
+    {
+      "asset_number": "INV-9014",
+      "serial_number": "SN-12014",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-03-15"
+    },
+    {
+      "asset_number": "INV-9015",
+      "serial_number": "SN-12015",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-04-15"
+    },
+    {
+      "asset_number": "INV-9016",
+      "serial_number": "SN-12016",
+      "manufacturer": "Keysight",
+      "model": "34465A",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-05-15"
+    },
+    {
+      "asset_number": "INV-9017",
+      "serial_number": "SN-12017",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Digitalmultimeter mit Messleitungssatz, Krokodilklemmen und Tasche im Transportkoffer",
+      "next_calibration_date": "2027-06-15"
+    },
+    {
+      "asset_number": "INV-9018",
+      "serial_number": "SN-12018",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-07-15"
+    },
+    {
+      "asset_number": "INV-9019",
+      "serial_number": "SN-12019",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-08-15"
+    },
+    {
+      "asset_number": "INV-9020",
+      "serial_number": "SN-12020",
+      "manufacturer": "Keysight",
+      "model": "34465A",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-09-15"
+    },
+    {
+      "asset_number": "INV-9021",
+      "serial_number": "SN-12021",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-10-15"
+    },
+    {
+      "asset_number": "INV-9022",
+      "serial_number": "SN-12022",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-11-15"
+    },
+    {
+      "asset_number": "INV-9023",
+      "serial_number": "SN-12023",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-12-15"
+    },
+    {
+      "asset_number": "INV-9024",
+      "serial_number": "SN-12024",
+      "manufacturer": "Keysight",
+      "model": "34465A",
+      "description": "Digitalmultimeter mit Messleitungssatz, Krokodilklemmen und Tasche im Transportkoffer",
+      "next_calibration_date": "2027-01-15"
+    },
+    {
+      "asset_number": "INV-9025",
+      "serial_number": "SN-12025",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-02-15"
+    },
+    {
+      "asset_number": "INV-9026",
+      "serial_number": "SN-12026",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-03-15"
+    },
+    {
+      "asset_number": "INV-9027",
+      "serial_number": "SN-12027",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-04-15"
+    },
+    {
+      "asset_number": "INV-9028",
+      "serial_number": "SN-12028",
+      "manufacturer": "Keysight",
+      "model": "34465A",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-05-15"
+    },
+    {
+      "asset_number": "INV-9029",
+      "serial_number": "SN-12029",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-06-15"
+    },
+    {
+      "asset_number": "INV-9030",
+      "serial_number": "SN-12030",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-07-15"
+    },
+    {
+      "asset_number": "INV-9031",
+      "serial_number": "SN-12031",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Digitalmultimeter mit Messleitungssatz, Krokodilklemmen und Tasche im Transportkoffer",
+      "next_calibration_date": "2027-08-15"
+    },
+    {
+      "asset_number": "INV-9032",
+      "serial_number": "SN-12032",
+      "manufacturer": "Keysight",
+      "model": "34465A",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-09-15"
+    },
+    {
+      "asset_number": "INV-9033",
+      "serial_number": "SN-12033",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-10-15"
+    },
+    {
+      "asset_number": "INV-9034",
+      "serial_number": "SN-12034",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-11-15"
+    },
+    {
+      "asset_number": "INV-9035",
+      "serial_number": "SN-12035",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-12-15"
+    },
+    {
+      "asset_number": "INV-9036",
+      "serial_number": "SN-12036",
+      "manufacturer": "Keysight",
+      "model": "34465A",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-01-15"
+    },
+    {
+      "asset_number": "INV-9037",
+      "serial_number": "SN-12037",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-02-15"
+    },
+    {
+      "asset_number": "INV-9038",
+      "serial_number": "SN-12038",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Digitalmultimeter mit Messleitungssatz, Krokodilklemmen und Tasche im Transportkoffer",
+      "next_calibration_date": "2027-03-15"
+    },
+    {
+      "asset_number": "INV-9039",
+      "serial_number": "SN-12039",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-04-15"
+    },
+    {
+      "asset_number": "INV-9040",
+      "serial_number": "SN-12040",
+      "manufacturer": "Keysight",
+      "model": "34465A",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-05-15"
+    },
+    {
+      "asset_number": "INV-9041",
+      "serial_number": "SN-12041",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-06-15"
+    },
+    {
+      "asset_number": "INV-9042",
+      "serial_number": "SN-12042",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-07-15"
+    },
+    {
+      "asset_number": "INV-9043",
+      "serial_number": "SN-12043",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-08-15"
+    },
+    {
+      "asset_number": "INV-9044",
+      "serial_number": "SN-12044",
+      "manufacturer": "Keysight",
+      "model": "34465A",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-09-15"
+    },
+    {
+      "asset_number": "INV-9045",
+      "serial_number": "SN-12045",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Digitalmultimeter mit Messleitungssatz, Krokodilklemmen und Tasche im Transportkoffer",
+      "next_calibration_date": "2027-10-15"
+    },
+    {
+      "asset_number": "INV-9046",
+      "serial_number": "SN-12046",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-11-15"
+    },
+    {
+      "asset_number": "INV-9047",
+      "serial_number": "SN-12047",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-12-15"
+    },
+    {
+      "asset_number": "INV-9048",
+      "serial_number": "SN-12048",
+      "manufacturer": "Keysight",
+      "model": "34465A",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-01-15"
+    },
+    {
+      "asset_number": "INV-9049",
+      "serial_number": "SN-12049",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-02-15"
+    },
+    {
+      "asset_number": "INV-9050",
+      "serial_number": "SN-12050",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-03-15"
+    },
+    {
+      "asset_number": "INV-9051",
+      "serial_number": "SN-12051",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-04-15"
+    },
+    {
+      "asset_number": "INV-9052",
+      "serial_number": "SN-12052",
+      "manufacturer": "Keysight",
+      "model": "34465A",
+      "description": "Digitalmultimeter mit Messleitungssatz, Krokodilklemmen und Tasche im Transportkoffer",
+      "next_calibration_date": "2027-05-15"
+    },
+    {
+      "asset_number": "INV-9053",
+      "serial_number": "SN-12053",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-06-15"
+    },
+    {
+      "asset_number": "INV-9054",
+      "serial_number": "SN-12054",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-07-15"
+    },
+    {
+      "asset_number": "INV-9055",
+      "serial_number": "SN-12055",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-08-15"
+    },
+    {
+      "asset_number": "INV-9056",
+      "serial_number": "SN-12056",
+      "manufacturer": "Keysight",
+      "model": "34465A",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-09-15"
+    },
+    {
+      "asset_number": "INV-9057",
+      "serial_number": "SN-12057",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-10-15"
+    },
+    {
+      "asset_number": "INV-9058",
+      "serial_number": "SN-12058",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Kalibrator",
+      "next_calibration_date": "2027-11-15"
+    },
+    {
+      "asset_number": "INV-9059",
+      "serial_number": "SN-12059",
+      "manufacturer": "Fluke",
+      "model": "87V",
+      "description": "Digitalmultimeter mit Messleitungssatz, Krokodilklemmen und Tasche im Transportkoffer",
+      "next_calibration_date": "2027-12-15"
+    }
+  ],
+  "shipping": {
+    "tracking_number": "",
+    "note": "Bitte alle Geräte einzeln prüfen und den Empfang auf dem beiliegenden Exemplar bestätigen. Rücksendung bitte im Originalkarton, die Kalibrierscheine liegen in der Dokumententasche obenauf.",
+    "item_count": 60
+  }
+}

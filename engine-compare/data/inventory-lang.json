@@ -1,0 +1,512 @@
+{
+  "meta": {
+    "contract": "inventory-datasheet",
+    "schema_version": "1.0",
+    "generated_at": "2026-07-15T10:00:00+00:00",
+    "locale": "de-DE"
+  },
+  "device": {
+    "asset_number": "INV-9001",
+    "serial_number": "SN-12345",
+    "description": "Digitalmultimeter mit sehr langer Bezeichnung für den Zeilenumbruch-Test Fluke 87V True-RMS Industrial",
+    "manufacturer": "Fluke",
+    "model": "87V",
+    "type_code": "DMM",
+    "accuracy_class": "0.05",
+    "location": "Labor 1 / Schrank A",
+    "status": 1,
+    "calibration_interval": 12,
+    "next_calibration_date": "2027-06-30",
+    "custom_fields": {}
+  },
+  "customer": {
+    "name": "Muster GmbH",
+    "customer_number": "K-1001",
+    "street": "Musterstraße 1",
+    "zip": "12345",
+    "city": null,
+    "custom_fields": []
+  },
+  "calibrations": [
+    {
+      "calibration_date": "2026-01-15",
+      "next_calibration_date": "2027-01-15",
+      "certificate_number": "DAkkS-K-2026-0000",
+      "technician": "Erika Musterfrau-Langname von Beispielhausen"
+    },
+    {
+      "calibration_date": "2026-02-15",
+      "next_calibration_date": "2027-02-15",
+      "certificate_number": "DAkkS-K-2026-0001",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2025-03-15",
+      "next_calibration_date": "2026-03-15",
+      "certificate_number": "DAkkS-K-2025-0002",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2025-04-15",
+      "next_calibration_date": "2026-04-15",
+      "certificate_number": "DAkkS-K-2025-0003 Nachtrag zur Kalibrierung mit Ergänzung",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2024-05-15",
+      "next_calibration_date": "2025-05-15",
+      "certificate_number": "DAkkS-K-2024-0004",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2024-06-15",
+      "next_calibration_date": "2025-06-15",
+      "certificate_number": "DAkkS-K-2024-0005",
+      "technician": "Erika Musterfrau-Langname von Beispielhausen"
+    },
+    {
+      "calibration_date": "2023-07-15",
+      "next_calibration_date": "2024-07-15",
+      "certificate_number": "DAkkS-K-2023-0006",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2023-08-15",
+      "next_calibration_date": "2024-08-15",
+      "certificate_number": "DAkkS-K-2023-0007",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2022-09-15",
+      "next_calibration_date": "2023-09-15",
+      "certificate_number": "DAkkS-K-2022-0008",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2022-10-15",
+      "next_calibration_date": "2023-10-15",
+      "certificate_number": "DAkkS-K-2022-0009",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2021-11-15",
+      "next_calibration_date": "2022-11-15",
+      "certificate_number": "DAkkS-K-2021-0010 Nachtrag zur Kalibrierung mit Ergänzung",
+      "technician": "Erika Musterfrau-Langname von Beispielhausen"
+    },
+    {
+      "calibration_date": "2021-12-15",
+      "next_calibration_date": "2022-12-15",
+      "certificate_number": "DAkkS-K-2021-0011",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2020-01-15",
+      "next_calibration_date": "2021-01-15",
+      "certificate_number": "DAkkS-K-2020-0012",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2020-02-15",
+      "next_calibration_date": "2021-02-15",
+      "certificate_number": "DAkkS-K-2020-0013",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2019-03-15",
+      "next_calibration_date": "2020-03-15",
+      "certificate_number": "DAkkS-K-2019-0014",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2019-04-15",
+      "next_calibration_date": "2020-04-15",
+      "certificate_number": "DAkkS-K-2019-0015",
+      "technician": "Erika Musterfrau-Langname von Beispielhausen"
+    },
+    {
+      "calibration_date": "2018-05-15",
+      "next_calibration_date": "2019-05-15",
+      "certificate_number": "DAkkS-K-2018-0016",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2018-06-15",
+      "next_calibration_date": "2019-06-15",
+      "certificate_number": "DAkkS-K-2018-0017 Nachtrag zur Kalibrierung mit Ergänzung",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2017-07-15",
+      "next_calibration_date": "2018-07-15",
+      "certificate_number": "DAkkS-K-2017-0018",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2017-08-15",
+      "next_calibration_date": "2018-08-15",
+      "certificate_number": "DAkkS-K-2017-0019",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2016-09-15",
+      "next_calibration_date": "2017-09-15",
+      "certificate_number": "DAkkS-K-2016-0020",
+      "technician": "Erika Musterfrau-Langname von Beispielhausen"
+    },
+    {
+      "calibration_date": "2016-10-15",
+      "next_calibration_date": "2017-10-15",
+      "certificate_number": "DAkkS-K-2016-0021",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2015-11-15",
+      "next_calibration_date": "2016-11-15",
+      "certificate_number": "DAkkS-K-2015-0022",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2015-12-15",
+      "next_calibration_date": "2016-12-15",
+      "certificate_number": "DAkkS-K-2015-0023",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2014-01-15",
+      "next_calibration_date": "2015-01-15",
+      "certificate_number": "DAkkS-K-2014-0024 Nachtrag zur Kalibrierung mit Ergänzung",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2014-02-15",
+      "next_calibration_date": "2015-02-15",
+      "certificate_number": "DAkkS-K-2014-0025",
+      "technician": "Erika Musterfrau-Langname von Beispielhausen"
+    },
+    {
+      "calibration_date": "2013-03-15",
+      "next_calibration_date": "2014-03-15",
+      "certificate_number": "DAkkS-K-2013-0026",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2013-04-15",
+      "next_calibration_date": "2014-04-15",
+      "certificate_number": "DAkkS-K-2013-0027",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2012-05-15",
+      "next_calibration_date": "2013-05-15",
+      "certificate_number": "DAkkS-K-2012-0028",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2012-06-15",
+      "next_calibration_date": "2013-06-15",
+      "certificate_number": "DAkkS-K-2012-0029",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2011-07-15",
+      "next_calibration_date": "2012-07-15",
+      "certificate_number": "DAkkS-K-2011-0030",
+      "technician": "Erika Musterfrau-Langname von Beispielhausen"
+    },
+    {
+      "calibration_date": "2011-08-15",
+      "next_calibration_date": "2012-08-15",
+      "certificate_number": "DAkkS-K-2011-0031 Nachtrag zur Kalibrierung mit Ergänzung",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2010-09-15",
+      "next_calibration_date": "2011-09-15",
+      "certificate_number": "DAkkS-K-2010-0032",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2010-10-15",
+      "next_calibration_date": "2011-10-15",
+      "certificate_number": "DAkkS-K-2010-0033",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2009-11-15",
+      "next_calibration_date": "2010-11-15",
+      "certificate_number": "DAkkS-K-2009-0034",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2009-12-15",
+      "next_calibration_date": "2010-12-15",
+      "certificate_number": "DAkkS-K-2009-0035",
+      "technician": "Erika Musterfrau-Langname von Beispielhausen"
+    },
+    {
+      "calibration_date": "2008-01-15",
+      "next_calibration_date": "2009-01-15",
+      "certificate_number": "DAkkS-K-2008-0036",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2008-02-15",
+      "next_calibration_date": "2009-02-15",
+      "certificate_number": "DAkkS-K-2008-0037",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2007-03-15",
+      "next_calibration_date": "2008-03-15",
+      "certificate_number": "DAkkS-K-2007-0038 Nachtrag zur Kalibrierung mit Ergänzung",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2007-04-15",
+      "next_calibration_date": "2008-04-15",
+      "certificate_number": "DAkkS-K-2007-0039",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2006-05-15",
+      "next_calibration_date": "2007-05-15",
+      "certificate_number": "DAkkS-K-2006-0040",
+      "technician": "Erika Musterfrau-Langname von Beispielhausen"
+    },
+    {
+      "calibration_date": "2006-06-15",
+      "next_calibration_date": "2007-06-15",
+      "certificate_number": "DAkkS-K-2006-0041",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2005-07-15",
+      "next_calibration_date": "2006-07-15",
+      "certificate_number": "DAkkS-K-2005-0042",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2005-08-15",
+      "next_calibration_date": "2006-08-15",
+      "certificate_number": "DAkkS-K-2005-0043",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2004-09-15",
+      "next_calibration_date": "2005-09-15",
+      "certificate_number": "DAkkS-K-2004-0044",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2004-10-15",
+      "next_calibration_date": "2005-10-15",
+      "certificate_number": "DAkkS-K-2004-0045 Nachtrag zur Kalibrierung mit Ergänzung",
+      "technician": "Erika Musterfrau-Langname von Beispielhausen"
+    },
+    {
+      "calibration_date": "2003-11-15",
+      "next_calibration_date": "2004-11-15",
+      "certificate_number": "DAkkS-K-2003-0046",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2003-12-15",
+      "next_calibration_date": "2004-12-15",
+      "certificate_number": "DAkkS-K-2003-0047",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2002-01-15",
+      "next_calibration_date": "2003-01-15",
+      "certificate_number": "DAkkS-K-2002-0048",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2002-02-15",
+      "next_calibration_date": "2003-02-15",
+      "certificate_number": "DAkkS-K-2002-0049",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2001-03-15",
+      "next_calibration_date": "2002-03-15",
+      "certificate_number": "DAkkS-K-2001-0050",
+      "technician": "Erika Musterfrau-Langname von Beispielhausen"
+    },
+    {
+      "calibration_date": "2001-04-15",
+      "next_calibration_date": "2002-04-15",
+      "certificate_number": "DAkkS-K-2001-0051",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2000-05-15",
+      "next_calibration_date": "2001-05-15",
+      "certificate_number": "DAkkS-K-2000-0052 Nachtrag zur Kalibrierung mit Ergänzung",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "2000-06-15",
+      "next_calibration_date": "2001-06-15",
+      "certificate_number": "DAkkS-K-2000-0053",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "1999-07-15",
+      "next_calibration_date": "2000-07-15",
+      "certificate_number": "DAkkS-K-1999-0054",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "1999-08-15",
+      "next_calibration_date": "2000-08-15",
+      "certificate_number": "DAkkS-K-1999-0055",
+      "technician": "Erika Musterfrau-Langname von Beispielhausen"
+    },
+    {
+      "calibration_date": "1998-09-15",
+      "next_calibration_date": "1999-09-15",
+      "certificate_number": "DAkkS-K-1998-0056",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "1998-10-15",
+      "next_calibration_date": "1999-10-15",
+      "certificate_number": "DAkkS-K-1998-0057",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "1997-11-15",
+      "next_calibration_date": "1998-11-15",
+      "certificate_number": "DAkkS-K-1997-0058",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "1997-12-15",
+      "next_calibration_date": "1998-12-15",
+      "certificate_number": "DAkkS-K-1997-0059 Nachtrag zur Kalibrierung mit Ergänzung",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "1996-01-15",
+      "next_calibration_date": "1997-01-15",
+      "certificate_number": "DAkkS-K-1996-0060",
+      "technician": "Erika Musterfrau-Langname von Beispielhausen"
+    },
+    {
+      "calibration_date": "1996-02-15",
+      "next_calibration_date": "1997-02-15",
+      "certificate_number": "DAkkS-K-1996-0061",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "1995-03-15",
+      "next_calibration_date": "1996-03-15",
+      "certificate_number": "DAkkS-K-1995-0062",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "1995-04-15",
+      "next_calibration_date": "1996-04-15",
+      "certificate_number": "DAkkS-K-1995-0063",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "1994-05-15",
+      "next_calibration_date": "1995-05-15",
+      "certificate_number": "DAkkS-K-1994-0064",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "1994-06-15",
+      "next_calibration_date": "1995-06-15",
+      "certificate_number": "DAkkS-K-1994-0065",
+      "technician": "Erika Musterfrau-Langname von Beispielhausen"
+    },
+    {
+      "calibration_date": "1993-07-15",
+      "next_calibration_date": "1994-07-15",
+      "certificate_number": "DAkkS-K-1993-0066 Nachtrag zur Kalibrierung mit Ergänzung",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "1993-08-15",
+      "next_calibration_date": "1994-08-15",
+      "certificate_number": "DAkkS-K-1993-0067",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "1992-09-15",
+      "next_calibration_date": "1993-09-15",
+      "certificate_number": "DAkkS-K-1992-0068",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "1992-10-15",
+      "next_calibration_date": "1993-10-15",
+      "certificate_number": "DAkkS-K-1992-0069",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "1991-11-15",
+      "next_calibration_date": "1992-11-15",
+      "certificate_number": "DAkkS-K-1991-0070",
+      "technician": "Erika Musterfrau-Langname von Beispielhausen"
+    },
+    {
+      "calibration_date": "1991-12-15",
+      "next_calibration_date": "1992-12-15",
+      "certificate_number": "DAkkS-K-1991-0071",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "1990-01-15",
+      "next_calibration_date": "1991-01-15",
+      "certificate_number": "DAkkS-K-1990-0072",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "1990-02-15",
+      "next_calibration_date": "1991-02-15",
+      "certificate_number": "DAkkS-K-1990-0073 Nachtrag zur Kalibrierung mit Ergänzung",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "1989-03-15",
+      "next_calibration_date": "1990-03-15",
+      "certificate_number": "DAkkS-K-1989-0074",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "1989-04-15",
+      "next_calibration_date": "1990-04-15",
+      "certificate_number": "DAkkS-K-1989-0075",
+      "technician": "Erika Musterfrau-Langname von Beispielhausen"
+    },
+    {
+      "calibration_date": "1988-05-15",
+      "next_calibration_date": "1989-05-15",
+      "certificate_number": "DAkkS-K-1988-0076",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "1988-06-15",
+      "next_calibration_date": "1989-06-15",
+      "certificate_number": "DAkkS-K-1988-0077",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "1987-07-15",
+      "next_calibration_date": "1988-07-15",
+      "certificate_number": "DAkkS-K-1987-0078",
+      "technician": "Max Mustermann"
+    },
+    {
+      "calibration_date": "1987-08-15",
+      "next_calibration_date": "1988-08-15",
+      "certificate_number": "DAkkS-K-1987-0079",
+      "technician": "Max Mustermann"
+    }
+  ]
+}

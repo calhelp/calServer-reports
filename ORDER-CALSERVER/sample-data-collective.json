@@ -1,0 +1,239 @@
+{
+  "meta": {
+    "contract": "order-document",
+    "schema_version": "1.8",
+    "generated_at": "2026-07-15T10:00:00+00:00",
+    "locale": "de-DE"
+  },
+  "document": {
+    "number": "SR-2026-0001",
+    "date": "2026-07-15",
+    "invoice_number": "RE-2026-0118",
+    "due_date": "2026-08-14",
+    "delivery_date": "2026-07-10",
+    "buyer_reference": "BST-2026-9911",
+    "status": "Auftrag",
+    "type": "order_confirmation",
+    "type_label": "Auftragsbestätigung",
+    "comment": "Vielen Dank für Ihren Auftrag.",
+    "delivery_condition": "frei Haus",
+    "delivery_costs": 12.5,
+    "description": "Es gelten unsere Allgemeinen Geschäftsbedingungen.",
+    "custom_fields": {
+      "W4104": "12345",
+      "W4105": "2026-07-10",
+      "W4109": "2026-07-20"
+    },
+    "custom_fields_list": [
+      {
+        "key": "W4104",
+        "label": "Ihre Bestellnummer",
+        "value": "12345"
+      },
+      {
+        "key": "W4105",
+        "label": "Bestelldatum",
+        "value": "2026-07-10"
+      },
+      {
+        "key": "W4109",
+        "label": "Liefertermin",
+        "value": "2026-07-20"
+      }
+    ]
+  },
+  "supplier": {
+    "name": "calServer Musterfirma GmbH",
+    "sender_line": "calServer Musterfirma GmbH · Musterstraße 1 · 12345 Musterstadt",
+    "street": "Musterstraße 1",
+    "zip": "12345",
+    "city": "Musterstadt",
+    "country": "DE",
+    "phone": "+49 30 1234567",
+    "email": "info@musterfirma.example",
+    "web": "www.musterfirma.example",
+    "tax_number": "12/345/67890",
+    "vat_id": "DE123456789",
+    "commercial_register": "Amtsgericht Musterstadt HRB 12345",
+    "managing_director": "Max Mustermann",
+    "bank_name": "Musterbank",
+    "iban": "DE02 1203 0000 0000 2020 51",
+    "bic": "BYLADEM1001",
+    "payment_terms": "Zahlbar innerhalb von 14 Tagen ohne Abzug.",
+    "country_code": "DE"
+  },
+  "customer": {
+    "name": "Muster GmbH",
+    "customer_number": "K-1001",
+    "street": "Musterstraße 1",
+    "zip": "54321",
+    "city": "Beispielstadt",
+    "country": "DE",
+    "contact": {
+      "name": "Erika Musterfrau",
+      "street": "Musterstraße 1",
+      "zip": "54321",
+      "city": "Beispielstadt",
+      "email": "erika@muster.example",
+      "phone": "+49 30 1234500"
+    },
+    "country_code": "DE"
+  },
+  "delivery": {
+    "name": "Muster GmbH – Wareneingang",
+    "customer_number": "K-1001-L",
+    "street": "Wareneingang, Tor 3",
+    "zip": "54322",
+    "city": "Beispielstadt-Industriegebiet",
+    "country": "DE",
+    "country_code": "DE"
+  },
+  "invoice": {
+    "name": "Muster GmbH – Buchhaltung",
+    "customer_number": "K-1001-R",
+    "street": "Rechnungsstelle, Postfach 90",
+    "zip": "54320",
+    "city": "Beispielstadt",
+    "country": "DE",
+    "country_code": "DE"
+  },
+  "recipient": {
+    "role": "customer",
+    "name": "Muster GmbH",
+    "customer_number": "K-1001",
+    "street": "Musterstraße 1",
+    "zip": "54321",
+    "city": "Beispielstadt",
+    "country": "DE",
+    "contact": {
+      "name": "Erika Musterfrau",
+      "street": "Musterstraße 1",
+      "zip": "54321",
+      "city": "Beispielstadt",
+      "email": "erika@muster.example",
+      "phone": "+49 30 1234500"
+    },
+    "country_code": "DE"
+  },
+  "collective": {
+    "is_collective": true,
+    "invoice_order_id": "b1a7c0de-0000-4000-a000-000000000001",
+    "source_orders": [
+      {
+        "id": "b1a7c0de-0000-4000-a000-000000000001",
+        "number": "SR-2026-0001",
+        "date": "2026-07-15",
+        "customer": {
+          "name": "Muster GmbH",
+          "customer_number": "K-1001"
+        },
+        "delivery_recipient": {
+          "name": "Muster GmbH – Wareneingang",
+          "customer_number": "K-1001-L"
+        },
+        "position_count": 2,
+        "line_net": 245.0
+      },
+      {
+        "id": "b1a7c0de-0000-4000-a000-000000000042",
+        "number": "AU-2026-0042",
+        "date": "2026-07-02",
+        "customer": {
+          "name": "Muster GmbH",
+          "customer_number": "K-1001"
+        },
+        "delivery_recipient": {
+          "name": "Werk Nord GmbH",
+          "customer_number": "KD-0009"
+        },
+        "position_count": 1,
+        "line_net": 80.0
+      }
+    ]
+  },
+  "positions": [
+    {
+      "line_id": 1,
+      "pos_number": 1,
+      "name": "Kalibrierung Gleichspannung",
+      "article_type": "article",
+      "quantity": 2,
+      "unit": "Stk",
+      "unit_code": "H87",
+      "price": 100.0,
+      "discount": 0.0,
+      "tax": 19.0,
+      "line_net": 200.0,
+      "source_order": {
+        "id": "b1a7c0de-0000-4000-a000-000000000001",
+        "number": "SR-2026-0001",
+        "delivery_recipient": "Muster GmbH – Wareneingang"
+      }
+    },
+    {
+      "line_id": 2,
+      "pos_number": 2,
+      "name": "Versand",
+      "article_type": "article",
+      "quantity": 1,
+      "unit": "Stk",
+      "unit_code": "H87",
+      "price": 50.0,
+      "discount": 10.0,
+      "tax": 7.0,
+      "line_net": 45.0,
+      "source_order": {
+        "id": "b1a7c0de-0000-4000-a000-000000000001",
+        "number": "SR-2026-0001",
+        "delivery_recipient": "Muster GmbH – Wareneingang"
+      }
+    },
+    {
+      "line_id": 3,
+      "pos_number": 1,
+      "name": "Kalibrierung Widerstand",
+      "article_type": "article",
+      "quantity": 1,
+      "unit": "Stk",
+      "unit_code": "H87",
+      "price": 80.0,
+      "discount": 0.0,
+      "tax": 19.0,
+      "line_net": 80.0,
+      "source_order": {
+        "id": "b1a7c0de-0000-4000-a000-000000000042",
+        "number": "AU-2026-0042",
+        "delivery_recipient": "Werk Nord GmbH"
+      }
+    }
+  ],
+  "statistics": {
+    "tax_groups": [
+      {
+        "rate": 7,
+        "line_net": 45,
+        "allowance": 0,
+        "charge": 0,
+        "net": 45,
+        "vat": 3.15
+      },
+      {
+        "rate": 19,
+        "line_net": 280,
+        "allowance": 0,
+        "charge": 0,
+        "net": 280,
+        "vat": 53.2
+      }
+    ],
+    "net_total": 325,
+    "order_discount_percent": 0,
+    "discount_amount": 0,
+    "net_after_discount": 325,
+    "charge_total": 0,
+    "net_taxable": 325,
+    "vat_total": 56.35,
+    "gross_total": 381.35,
+    "currency": "EUR"
+  }
+}

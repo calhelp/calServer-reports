@@ -1,0 +1,418 @@
+{
+  "meta": {
+    "contract": "order-document",
+    "schema_version": "1.8",
+    "generated_at": "2026-07-15T10:00:00+00:00",
+    "locale": "de-DE"
+  },
+  "document": {
+    "number": "AU-2026-0042",
+    "date": "2026-07-15",
+    "invoice_number": "RE-2026-0117",
+    "due_date": "2026-08-14",
+    "delivery_date": "2026-07-10",
+    "buyer_reference": "BST-2026-9911",
+    "status": "Auftrag",
+    "type": "delivery_note",
+    "type_label": "Lieferschein",
+    "comment": "Vielen Dank für Ihren Auftrag.",
+    "delivery_condition": "frei Haus",
+    "delivery_costs": 12.5,
+    "description": "",
+    "custom_fields": {
+      "W4104": "12345",
+      "W4105": "2026-07-10",
+      "W4109": "2026-07-20"
+    },
+    "custom_fields_list": []
+  },
+  "supplier": {
+    "name": "calServer Musterfirma GmbH",
+    "sender_line": "calServer Musterfirma GmbH · Musterstraße 1 · 12345 Musterstadt",
+    "street": "Musterstraße 1",
+    "zip": "12345",
+    "city": "Musterstadt",
+    "country": "DE",
+    "phone": "+49 30 1234567",
+    "email": "info@musterfirma.example",
+    "web": "www.musterfirma.example",
+    "tax_number": "12/345/67890",
+    "vat_id": "DE123456789",
+    "commercial_register": "Amtsgericht Musterstadt HRB 12345",
+    "managing_director": "Max Mustermann",
+    "bank_name": "Musterbank",
+    "iban": "DE02 1203 0000 0000 2020 51",
+    "bic": "BYLADEM1001",
+    "payment_terms": "Zahlbar innerhalb von 14 Tagen ohne Abzug.",
+    "country_code": "DE"
+  },
+  "customer": {
+    "name": "Muster GmbH",
+    "customer_number": "K-1001",
+    "street": "Musterstraße 1",
+    "zip": "54321",
+    "city": "Beispielstadt",
+    "country": "DE",
+    "contact": {
+      "name": "Hans Beispiel",
+      "street": "Musterstraße 1",
+      "zip": "54321",
+      "city": "Beispielstadt",
+      "email": "erika@muster.example",
+      "phone": "+49 30 1234500"
+    },
+    "country_code": "DE"
+  },
+  "delivery": {
+    "name": "Muster GmbH – Wareneingang",
+    "customer_number": "K-1001-L",
+    "street": "Wareneingang, Tor 3",
+    "zip": "54322",
+    "city": "Beispielstadt-Industriegebiet",
+    "country": "DE",
+    "country_code": "DE"
+  },
+  "invoice": {
+    "name": "Muster GmbH – Buchhaltung",
+    "customer_number": "K-1001-R",
+    "street": "Rechnungsstelle, Postfach 90",
+    "zip": "54320",
+    "city": "Beispielstadt",
+    "country": "DE",
+    "country_code": "DE"
+  },
+  "recipient": {
+    "role": "customer",
+    "name": "Muster GmbH",
+    "customer_number": "K-1001",
+    "street": "Musterstraße 1",
+    "zip": "54321",
+    "city": "Beispielstadt",
+    "country": "DE",
+    "contact": {
+      "name": "Erika Musterfrau",
+      "street": "Musterstraße 1",
+      "zip": "54321",
+      "city": "Beispielstadt",
+      "email": "erika@muster.example",
+      "phone": "+49 30 1234500"
+    },
+    "country_code": "DE"
+  },
+  "collective": {
+    "is_collective": false,
+    "invoice_order_id": "b1a7c0de-0000-4000-a000-000000000001",
+    "source_orders": []
+  },
+  "positions": [
+    {
+      "pos_number": 1,
+      "name": "Digitalmultimeter",
+      "quantity": 1,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 2,
+      "name": "Digitalmultimeter",
+      "quantity": 2,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 3,
+      "name": "Digitalmultimeter",
+      "quantity": 3,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 4,
+      "name": "Messleitungssatz mit Krokodilklemmen und Prüfspitzen in der Transporttasche, vollständig",
+      "quantity": 4,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 5,
+      "name": "Digitalmultimeter",
+      "quantity": 5,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 6,
+      "name": "Digitalmultimeter",
+      "quantity": 6,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 7,
+      "name": "Digitalmultimeter",
+      "quantity": 7,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 8,
+      "name": "Digitalmultimeter",
+      "quantity": 8,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 9,
+      "name": "Digitalmultimeter",
+      "quantity": 9,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 10,
+      "name": "Digitalmultimeter",
+      "quantity": 10,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 11,
+      "name": "Messleitungssatz mit Krokodilklemmen und Prüfspitzen in der Transporttasche, vollständig",
+      "quantity": 11,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 12,
+      "name": "Digitalmultimeter",
+      "quantity": 12,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 13,
+      "name": "Digitalmultimeter",
+      "quantity": 13,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 14,
+      "name": "Digitalmultimeter",
+      "quantity": 14,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 15,
+      "name": "Digitalmultimeter",
+      "quantity": 15,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 16,
+      "name": "Digitalmultimeter",
+      "quantity": 16,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 17,
+      "name": "Digitalmultimeter",
+      "quantity": 17,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 18,
+      "name": "Messleitungssatz mit Krokodilklemmen und Prüfspitzen in der Transporttasche, vollständig",
+      "quantity": 18,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 19,
+      "name": "Digitalmultimeter",
+      "quantity": 19,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 20,
+      "name": "Digitalmultimeter",
+      "quantity": 20,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 21,
+      "name": "Digitalmultimeter",
+      "quantity": 21,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 22,
+      "name": "Digitalmultimeter",
+      "quantity": 22,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 23,
+      "name": "Digitalmultimeter",
+      "quantity": 23,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 24,
+      "name": "Digitalmultimeter",
+      "quantity": 24,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 25,
+      "name": "Messleitungssatz mit Krokodilklemmen und Prüfspitzen in der Transporttasche, vollständig",
+      "quantity": 25,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 26,
+      "name": "Digitalmultimeter",
+      "quantity": 26,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 27,
+      "name": "Digitalmultimeter",
+      "quantity": 27,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 28,
+      "name": "Digitalmultimeter",
+      "quantity": 28,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 29,
+      "name": "Digitalmultimeter",
+      "quantity": 29,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 30,
+      "name": "Digitalmultimeter",
+      "quantity": 30,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 31,
+      "name": "Digitalmultimeter",
+      "quantity": 31,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 32,
+      "name": "Messleitungssatz mit Krokodilklemmen und Prüfspitzen in der Transporttasche, vollständig",
+      "quantity": 32,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 33,
+      "name": "Digitalmultimeter",
+      "quantity": 33,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 34,
+      "name": "Digitalmultimeter",
+      "quantity": 34,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 35,
+      "name": "Digitalmultimeter",
+      "quantity": 35,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 36,
+      "name": "Digitalmultimeter",
+      "quantity": 36,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 37,
+      "name": "Digitalmultimeter",
+      "quantity": 37,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 38,
+      "name": "Digitalmultimeter",
+      "quantity": 38,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 39,
+      "name": "Messleitungssatz mit Krokodilklemmen und Prüfspitzen in der Transporttasche, vollständig",
+      "quantity": 39,
+      "unit": "Stk",
+      "source_order": {}
+    },
+    {
+      "pos_number": 40,
+      "name": "Digitalmultimeter",
+      "quantity": 40,
+      "unit": "Stk",
+      "source_order": {}
+    }
+  ],
+  "statistics": {
+    "tax_groups": [
+      {
+        "rate": 7,
+        "line_net": 45,
+        "allowance": 0,
+        "charge": 0,
+        "net": 45,
+        "vat": 3.15
+      },
+      {
+        "rate": 19,
+        "line_net": 200,
+        "allowance": 0,
+        "charge": 0,
+        "net": 200,
+        "vat": 38
+      }
+    ],
+    "net_total": 245,
+    "order_discount_percent": 0,
+    "discount_amount": 0,
+    "net_after_discount": 245,
+    "charge_total": 0,
+    "net_taxable": 245,
+    "vat_total": 41.15,
+    "gross_total": 286.15,
+    "currency": "EUR"
+  }
+}

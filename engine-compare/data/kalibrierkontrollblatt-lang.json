@@ -1,0 +1,462 @@
+{
+  "meta": {
+    "contract": "inventory-datasheet",
+    "schema_version": "1.1",
+    "generated_at": "2026-07-15T10:00:00+00:00",
+    "locale": "de-DE"
+  },
+  "device": {
+    "asset_number": "INV-9001",
+    "serial_number": "SN-12345",
+    "description": "Digitalmultimeter Fluke 87V",
+    "manufacturer": "Fluke",
+    "model": "87V",
+    "type_code": "DMM",
+    "accuracy_class": "0.05",
+    "location": "Labor 1",
+    "active_location": {
+      "location_1": "Gebäude A",
+      "location_2": "Raum 101",
+      "location_3": "Regal 3",
+      "custom_fields": {}
+    },
+    "cost_center": "K-42",
+    "status": 1,
+    "calibration_interval": 12,
+    "last_calibration_date": "2026-06-30",
+    "next_calibration_date": "2027-06-30",
+    "custom_fields": {
+      "customer_tag": "KND-DMM-7"
+    }
+  },
+  "customer": {
+    "name": "Muster GmbH",
+    "customer_number": "K-1001",
+    "street": "Musterstraße 1",
+    "zip": "54321",
+    "city": "Beispielstadt",
+    "custom_fields": {}
+  },
+  "calibrations": [
+    {
+      "calibration_date": "2026-06-15",
+      "next_calibration_date": "2027-06-15",
+      "certificate_number": "K-2026-1000",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2026-12-15",
+      "next_calibration_date": "2027-12-15",
+      "certificate_number": "K-2026-1001",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2025-06-15",
+      "next_calibration_date": "2026-06-15",
+      "certificate_number": "K-2025-1002",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2025-12-15",
+      "next_calibration_date": "2026-12-15",
+      "certificate_number": "K-2025-1003",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2024-06-15",
+      "next_calibration_date": "2025-06-15",
+      "certificate_number": "K-2024-1004",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2024-12-15",
+      "next_calibration_date": "2025-12-15",
+      "certificate_number": "K-2024-1005",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2023-06-15",
+      "next_calibration_date": "2024-06-15",
+      "certificate_number": "K-2023-1006",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2023-12-15",
+      "next_calibration_date": "2024-12-15",
+      "certificate_number": "K-2023-1007",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2022-06-15",
+      "next_calibration_date": "2023-06-15",
+      "certificate_number": "K-2022-1008",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2022-12-15",
+      "next_calibration_date": "2023-12-15",
+      "certificate_number": "K-2022-1009",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2021-06-15",
+      "next_calibration_date": "2022-06-15",
+      "certificate_number": "K-2021-1010",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2021-12-15",
+      "next_calibration_date": "2022-12-15",
+      "certificate_number": "K-2021-1011",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2020-06-15",
+      "next_calibration_date": "2021-06-15",
+      "certificate_number": "K-2020-1012",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2020-12-15",
+      "next_calibration_date": "2021-12-15",
+      "certificate_number": "K-2020-1013",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2019-06-15",
+      "next_calibration_date": "2020-06-15",
+      "certificate_number": "K-2019-1014",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2019-12-15",
+      "next_calibration_date": "2020-12-15",
+      "certificate_number": "K-2019-1015",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2018-06-15",
+      "next_calibration_date": "2019-06-15",
+      "certificate_number": "K-2018-1016",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2018-12-15",
+      "next_calibration_date": "2019-12-15",
+      "certificate_number": "K-2018-1017",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2017-06-15",
+      "next_calibration_date": "2018-06-15",
+      "certificate_number": "K-2017-1018",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2017-12-15",
+      "next_calibration_date": "2018-12-15",
+      "certificate_number": "K-2017-1019",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2016-06-15",
+      "next_calibration_date": "2017-06-15",
+      "certificate_number": "K-2016-1020",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2016-12-15",
+      "next_calibration_date": "2017-12-15",
+      "certificate_number": "K-2016-1021",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2015-06-15",
+      "next_calibration_date": "2016-06-15",
+      "certificate_number": "K-2015-1022",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2015-12-15",
+      "next_calibration_date": "2016-12-15",
+      "certificate_number": "K-2015-1023",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2014-06-15",
+      "next_calibration_date": "2015-06-15",
+      "certificate_number": "K-2014-1024",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2014-12-15",
+      "next_calibration_date": "2015-12-15",
+      "certificate_number": "K-2014-1025",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2013-06-15",
+      "next_calibration_date": "2014-06-15",
+      "certificate_number": "K-2013-1026",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2013-12-15",
+      "next_calibration_date": "2014-12-15",
+      "certificate_number": "K-2013-1027",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2012-06-15",
+      "next_calibration_date": "2013-06-15",
+      "certificate_number": "K-2012-1028",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2012-12-15",
+      "next_calibration_date": "2013-12-15",
+      "certificate_number": "K-2012-1029",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2011-06-15",
+      "next_calibration_date": "2012-06-15",
+      "certificate_number": "K-2011-1030",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2011-12-15",
+      "next_calibration_date": "2012-12-15",
+      "certificate_number": "K-2011-1031",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2010-06-15",
+      "next_calibration_date": "2011-06-15",
+      "certificate_number": "K-2010-1032",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2010-12-15",
+      "next_calibration_date": "2011-12-15",
+      "certificate_number": "K-2010-1033",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2009-06-15",
+      "next_calibration_date": "2010-06-15",
+      "certificate_number": "K-2009-1034",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2009-12-15",
+      "next_calibration_date": "2010-12-15",
+      "certificate_number": "K-2009-1035",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2008-06-15",
+      "next_calibration_date": "2009-06-15",
+      "certificate_number": "K-2008-1036",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2008-12-15",
+      "next_calibration_date": "2009-12-15",
+      "certificate_number": "K-2008-1037",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2007-06-15",
+      "next_calibration_date": "2008-06-15",
+      "certificate_number": "K-2007-1038",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2007-12-15",
+      "next_calibration_date": "2008-12-15",
+      "certificate_number": "K-2007-1039",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2006-06-15",
+      "next_calibration_date": "2007-06-15",
+      "certificate_number": "K-2006-1040",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2006-12-15",
+      "next_calibration_date": "2007-12-15",
+      "certificate_number": "K-2006-1041",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2005-06-15",
+      "next_calibration_date": "2006-06-15",
+      "certificate_number": "K-2005-1042",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2005-12-15",
+      "next_calibration_date": "2006-12-15",
+      "certificate_number": "K-2005-1043",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2004-06-15",
+      "next_calibration_date": "2005-06-15",
+      "certificate_number": "K-2004-1044",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2004-12-15",
+      "next_calibration_date": "2005-12-15",
+      "certificate_number": "K-2004-1045",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2003-06-15",
+      "next_calibration_date": "2004-06-15",
+      "certificate_number": "K-2003-1046",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2003-12-15",
+      "next_calibration_date": "2004-12-15",
+      "certificate_number": "K-2003-1047",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2002-06-15",
+      "next_calibration_date": "2003-06-15",
+      "certificate_number": "K-2002-1048",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2002-12-15",
+      "next_calibration_date": "2003-12-15",
+      "certificate_number": "K-2002-1049",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2001-06-15",
+      "next_calibration_date": "2002-06-15",
+      "certificate_number": "K-2001-1050",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2001-12-15",
+      "next_calibration_date": "2002-12-15",
+      "certificate_number": "K-2001-1051",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2000-06-15",
+      "next_calibration_date": "2001-06-15",
+      "certificate_number": "K-2000-1052",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "2000-12-15",
+      "next_calibration_date": "2001-12-15",
+      "certificate_number": "K-2000-1053",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "1999-06-15",
+      "next_calibration_date": "2000-06-15",
+      "certificate_number": "K-1999-1054",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "1999-12-15",
+      "next_calibration_date": "2000-12-15",
+      "certificate_number": "K-1999-1055",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "1998-06-15",
+      "next_calibration_date": "1999-06-15",
+      "certificate_number": "K-1998-1056",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "1998-12-15",
+      "next_calibration_date": "1999-12-15",
+      "certificate_number": "K-1998-1057",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "1997-06-15",
+      "next_calibration_date": "1998-06-15",
+      "certificate_number": "K-1997-1058",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "1997-12-15",
+      "next_calibration_date": "1998-12-15",
+      "certificate_number": "K-1997-1059",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "1996-06-15",
+      "next_calibration_date": "1997-06-15",
+      "certificate_number": "K-1996-1060",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "1996-12-15",
+      "next_calibration_date": "1997-12-15",
+      "certificate_number": "K-1996-1061",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "1995-06-15",
+      "next_calibration_date": "1996-06-15",
+      "certificate_number": "K-1995-1062",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "1995-12-15",
+      "next_calibration_date": "1996-12-15",
+      "certificate_number": "K-1995-1063",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "1994-06-15",
+      "next_calibration_date": "1995-06-15",
+      "certificate_number": "K-1994-1064",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "1994-12-15",
+      "next_calibration_date": "1995-12-15",
+      "certificate_number": "K-1994-1065",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "1993-06-15",
+      "next_calibration_date": "1994-06-15",
+      "certificate_number": "K-1993-1066",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "1993-12-15",
+      "next_calibration_date": "1994-12-15",
+      "certificate_number": "K-1993-1067",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "1992-06-15",
+      "next_calibration_date": "1993-06-15",
+      "certificate_number": "K-1992-1068",
+      "technician": "Erika Musterfrau"
+    },
+    {
+      "calibration_date": "1992-12-15",
+      "next_calibration_date": "1993-12-15",
+      "certificate_number": "K-1992-1069",
+      "technician": "Erika Musterfrau"
+    }
+  ]
+}

@@ -149,6 +149,485 @@
           "reason": "Bei Jasper stößt die Einheit an die Nachbarspalte, pdftotext liest beides als ein Wort; Typst setzt den Wert verkleinert mit Abstand."
         }
       ]
+    },
+    {
+      "typst": "REPAIR-CALSERVER",
+      "jasper": "REPAIR-JSON-SAMPLE",
+      "jasper_main": "main_reports/repair-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "Beispieldaten des Pakets.",
+          "data": "REPAIR-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "fusszeile",
+          "note": "Mit Fußzeile und langer Fehlerbeschreibung.",
+          "data": "engine-compare/data/repair-long.json",
+          "locale": "de-DE",
+          "params": {
+            "Company_footer": "Musterfirma GmbH · Musterstraße 1 · 12345 Musterstadt · info@musterfirma.de"
+          }
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "typst": "KALIBRIERKONTROLLBLATT-CALSERVER",
+      "jasper": "KALIBRIERKONTROLLBLATT-JSON-SAMPLE",
+      "jasper_main": "main_reports/kalibrierkontrollblatt-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "Beispieldaten des Pakets.",
+          "data": "KALIBRIERKONTROLLBLATT-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "lange-historie",
+          "note": "70 Kalibrierungen, Seitenumbruch in der Historie, mit Fußzeile.",
+          "data": "engine-compare/data/kalibrierkontrollblatt-lang.json",
+          "locale": "de-DE",
+          "params": {
+            "Company_footer": "Musterfirma GmbH · Kalibrierlabor"
+          }
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "typst": "DELIVERY-CALSERVER",
+      "jasper": "DELIVERY-JSON-SAMPLE",
+      "jasper_main": "main_reports/delivery-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "Beispieldaten des Pakets.",
+          "data": "DELIVERY-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "viele-positionen",
+          "note": "45 Positionen über mehrere Seiten, Mengen mit Nachkommastellen und Tausendern, Land abweichend, ohne Ansprechpartner, ohne Falzmarken, mit Fußzeile.",
+          "data": "engine-compare/data/delivery-viele-positionen.json",
+          "locale": "de-DE",
+          "params": {
+            "Show_fold_marks": "0",
+            "Company_footer": "Musterfirma GmbH · USt-IdNr. DE123456789"
+          }
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "typst": "INVENTORY-CALSERVER",
+      "jasper": "INVENTORY-JSON-SAMPLE",
+      "jasper_main": "main_reports/inventory-json-sample.jrxml",
+      "limits": {},
+      "known_differences": [
+        {
+          "reason": "Titelzusatz „(V2 · JSON-Datasource)“ des Beispielpakets entfällt.",
+          "only_jasper": [
+            "(V2",
+            "·",
+            "JSONDatasource)"
+          ]
+        },
+        {
+          "reason": "Jasper druckt ein fehlendes Feld ohne isBlankWhenNull als „null“, Typst lässt es leer.",
+          "only_jasper": [
+            "null"
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "Beispieldaten des Pakets.",
+          "data": "INVENTORY-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "lang",
+          "note": "80 Kalibrierungen über mehrere Seiten (Kopfzeile wiederholt), lange Bezeichnung, ohne Zusatzfeld und Ort.",
+          "data": "engine-compare/data/inventory-lang.json",
+          "locale": "de-DE",
+          "params": {}
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "typst": "SUBORDINATE-INVENTORY-CALSERVER",
+      "jasper": "SUBORDINATE-INVENTORY-JSON-SAMPLE",
+      "jasper_main": "main_reports/subordinate-inventory-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "Beispieldaten des Pakets, mit Elterngerät.",
+          "data": "SUBORDINATE-INVENTORY-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "lang",
+          "note": "70 untergeordnete Geräte über mehrere Seiten, ohne Elterngerät und Ort, lange Beschreibungen.",
+          "data": "engine-compare/data/subordinate-inventory-lang.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "lang-mit-eltern",
+          "note": "Wie lang, mit Elterngerät: ohne weggefallene Zeile hält Jasper unten nichts frei.",
+          "data": "engine-compare/data/subordinate-inventory-lang-eltern.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "ohne-kinder",
+          "note": "Keine untergeordneten Geräte: noData-Zeile.",
+          "data": "engine-compare/data/subordinate-inventory-ohne-kinder.json",
+          "locale": "de-DE",
+          "params": {}
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "typst": "LOCATION-CALSERVER",
+      "jasper": "LOCATION-JSON-SAMPLE",
+      "jasper_main": "main_reports/location-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "Beispieldaten des Pakets mit Absender aus Parametern.",
+          "data": "LOCATION-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {
+            "Company_name": "Musterlabor GmbH",
+            "Company_street": "Laborweg 5",
+            "Company_zip": "12345",
+            "Company_city": "Musterstadt",
+            "Company_country": "DE"
+          }
+        },
+        {
+          "name": "lang",
+          "note": "55 Geräte über mehrere Seiten, ohne Hinweis (Zeile fällt weg), ohne Sendungsnummer, Lieferkontakt und Uhrzeit, Land abweichend, ohne Falzmarken, mit Fußzeile und eigener Absenderzeile.",
+          "data": "engine-compare/data/location-lang.json",
+          "locale": "de-DE",
+          "params": {
+            "Company_sender_line": "Musterlabor GmbH · Postfach 12 · 12345 Musterstadt",
+            "Company_country": "DE",
+            "Show_fold_marks": "0",
+            "Company_footer": "Musterlabor GmbH · USt-IdNr. DE123456789"
+          }
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "typst": "FREE-DELIVERY-CALSERVER",
+      "jasper": "FREE-DELIVERY-JSON-SAMPLE",
+      "jasper_main": "main_reports/free-delivery-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "Beispieldaten des Pakets mit Absender aus Parametern.",
+          "data": "FREE-DELIVERY-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {
+            "Company_name": "Musterlabor GmbH",
+            "Company_street": "Laborweg 5",
+            "Company_zip": "12345",
+            "Company_city": "Musterstadt",
+            "Company_country": "DE"
+          }
+        },
+        {
+          "name": "lang",
+          "note": "60 Geräte, ohne Betreff (Zeile fällt weg), langer Hinweis, ohne Sendungsnummer und Rückfrage-Mail, Land abweichend, eigener Titel, Fußzeile.",
+          "data": "engine-compare/data/free-delivery-lang.json",
+          "locale": "de-DE",
+          "params": {
+            "Document_title": "Rücksendeschein",
+            "Company_country": "DE",
+            "Company_footer": "Musterlabor GmbH · USt-IdNr. DE123456789",
+            "Company_name": "Musterlabor GmbH"
+          }
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "typst": "ORDER-CALSERVER",
+      "jasper": "ORDER-JSON-SAMPLE",
+      "jasper_main": "main_reports/order-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "Auftragsbestätigung aus den Beispieldaten.",
+          "data": "ORDER-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "sammelbeleg",
+          "note": "Sammelbeleg mit Gruppen je Quellauftrag.",
+          "data": "ORDER-CALSERVER/sample-data-collective.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "rechnung-lang",
+          "note": "Rechnung, 48 Positionen über mehrere Seiten, Rabatt, drei Steuergruppen, ohne Kommentar und Lieferkosten, Zahlungsbedingungen.",
+          "data": "engine-compare/data/order-rechnung-lang.json",
+          "locale": "de-DE",
+          "params": {
+            "Company_footer": "Musterfirma GmbH · Geschäftsführer Max Mustermann"
+          }
+        },
+        {
+          "name": "lieferschein-lang",
+          "note": "Lieferschein, 40 Positionen, ohne Summen, Zusatzfelder und Beschreibung, mit Kontakt, Empfangsbestätigung, ohne Lieferantenfuß und Falzmarken.",
+          "data": "engine-compare/data/order-lieferschein-lang.json",
+          "locale": "de-DE",
+          "params": {
+            "Show_supplier_footer": "0",
+            "Show_fold_marks": "0"
+          }
+        }
+      ],
+      "accepted": true,
+      "known_differences": [
+        {
+          "reason": "Rabattsatz: Jasper hängt den Double roh an („5.0 %“, Punkt auch bei de-DE), Typst formatiert nach Locale („5 %“, „5,5 %“).",
+          "only_jasper": [
+            "5.0"
+          ],
+          "only_typst": [
+            "5"
+          ]
+        }
+      ]
+    },
+    {
+      "typst": "PRICE-LIST-CALSERVER",
+      "jasper": "PRICE-LIST-JSON-SAMPLE",
+      "jasper_main": "main_reports/price-list-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "Zweisprachige Händlerpreisliste aus den Beispieldaten.",
+          "data": "PRICE-LIST-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "lang-einsprachig",
+          "note": "70 Preisklassen über mehrere Seiten mit Ausnahmen, abgel./geerbt, einsprachig, Listenpreise ohne Gruppe, absolute Ableitung, ohne Zusatzleistungen, Blockspalte 4 ohne Leitlinie, eigener Titel, Hinweis auf gekürzte Kalibrierarten.",
+          "data": "engine-compare/data/price-list-lang.json",
+          "locale": "de-DE",
+          "params": {
+            "List_title": "Preisliste 2027",
+            "Leader_style": "none",
+            "Company_footer": "Musterlabor GmbH · Laborweg 5 · 12345 Musterstadt"
+          }
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "typst": "MAINTENANCE-CALSERVER",
+      "jasper": "MAINTENANCE-JSON-SAMPLE",
+      "jasper_main": "main_reports/maintenance-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "Jahreswartung mit sechs Prüfpunkten in drei Abschnitten, Ergebnis bedingt.",
+          "data": "MAINTENANCE-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "lang",
+          "note": "48 Prüfpunkte in sechs Abschnitten über mehrere Seiten, alle Status, umbrechende Beschreibungen und Bemerkungen.",
+          "data": "engine-compare/data/maintenance-lang.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "ohne-lauf",
+          "note": "Wartung ohne erfassten Lauf und ohne Bemerkungen.",
+          "data": "engine-compare/data/maintenance-ohne-lauf.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "offen",
+          "note": "Laufender Lauf, drei offene Punkte, Plan mit Hinweis.",
+          "data": "engine-compare/data/maintenance-offen.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "ohne-punkte",
+          "note": "Lauf ohne Prüfpunkte.",
+          "data": "engine-compare/data/maintenance-ohne-punkte.json",
+          "locale": "de-DE",
+          "params": {}
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "typst": "STICKER-CAL-INV-ZEBRA-CALSERVER",
+      "jasper": "STICKER-CAL-INV-ZEBRA-JSON-SAMPLE",
+      "jasper_main": "main_reports/cal-inv-zebra-json-sample.jrxml",
+      "limits": {},
+      "known_differences": [
+        {
+          "reason": "Jasper druckt ein JSON-null ohne isBlankWhenNull als „null“, Typst lässt es leer.",
+          "only_jasper": [
+            "null"
+          ]
+        },
+        {
+          "reason": "Die Klarschrift unter Strichcodes zeichnet Jasper als Grafik (nicht als Text), Typst als Text.",
+          "only_typst": [
+            "INV-9003",
+            "INV9004"
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "Ein Etikett mit DataMatrix.",
+          "data": "STICKER-CAL-INV-ZEBRA-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "stapel",
+          "note": "Stapel aus sechs Etiketten: DataMatrix, QR, Code 128, Code 39, ohne Code, Gerät mit Lücken und langen Texten.",
+          "data": "engine-compare/data/sticker-zebra-stapel.json",
+          "locale": "de-DE",
+          "params": {},
+          "select": "stickers"
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "typst": "STICKER-DAKKS-12MM-CALSERVER",
+      "jasper": "STICKER-DAKKS-12MM-JSON-SAMPLE",
+      "jasper_main": "main_reports/dakks-aufkleber-12mm-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "DAkkS-Aufkleber 12 mm aus den Beispieldaten.",
+          "data": "STICKER-DAKKS-12MM-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "stapel",
+          "note": "Stapel mit Varianten: ohne Akkreditierungszeichen (Scheinnummer), lange Texte (Schrift schrumpft), fehlende Daten.",
+          "data": "engine-compare/data/sticker-dakks-12mm-stapel.json",
+          "locale": "de-DE",
+          "params": {},
+          "select": "stickers"
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "typst": "STICKER-DAKKS-18MM-CALSERVER",
+      "jasper": "STICKER-DAKKS-18MM-JSON-SAMPLE",
+      "jasper_main": "main_reports/dakks-aufkleber-18mm-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "DAkkS-Aufkleber 18 mm aus den Beispieldaten.",
+          "data": "STICKER-DAKKS-18MM-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "stapel",
+          "note": "Stapel mit Varianten: ohne Akkreditierungszeichen (Scheinnummer), lange Texte (Schrift schrumpft), fehlende Daten.",
+          "data": "engine-compare/data/sticker-dakks-18mm-stapel.json",
+          "locale": "de-DE",
+          "params": {},
+          "select": "stickers"
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "typst": "STICKER-DAKKS-40X30MM-QR-CALSERVER",
+      "jasper": "STICKER-DAKKS-40X30MM-QR-JSON-SAMPLE",
+      "jasper_main": "main_reports/dakks-aufkleber-40x30mm-qr-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "DAkkS-Aufkleber 40×30 mm mit QR aus den Beispieldaten.",
+          "data": "STICKER-DAKKS-40X30MM-QR-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "stapel",
+          "note": "Stapel mit Varianten: ohne Akkreditierungszeichen (Scheinnummer), lange Texte (Schrift schrumpft), fehlende Daten, ohne Geräte-Link.",
+          "data": "engine-compare/data/sticker-dakks-40x30mm-qr-stapel.json",
+          "locale": "de-DE",
+          "params": {},
+          "select": "stickers"
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "typst": "STICKER-INV-40X30MM-QR-CALSERVER",
+      "jasper": "STICKER-INV-40X30MM-QR-JSON-SAMPLE",
+      "jasper_main": "main_reports/inv-aufkleber-40x30mm-qr-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "Inventaraufkleber 40×30 mm mit QR aus den Beispieldaten.",
+          "data": "STICKER-INV-40X30MM-QR-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "stapel",
+          "note": "Stapel mit Varianten: ohne Akkreditierungszeichen (Scheinnummer), lange Texte (Schrift schrumpft), fehlende Daten, ohne Geräte-Link.",
+          "data": "engine-compare/data/sticker-inv-40x30mm-qr-stapel.json",
+          "locale": "de-DE",
+          "params": {},
+          "select": "stickers"
+        }
+      ],
+      "accepted": true
     }
   ]
 }
