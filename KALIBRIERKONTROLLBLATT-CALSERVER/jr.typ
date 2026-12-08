@@ -14,6 +14,17 @@
 // unter /_runner/params.json ab; ohne Runner gelten die Beispieldaten.
 #let d = json(sys.inputs.at("data", default: "sample-data.json"))
 
+// Datensätze eines Laufs: mit select (Etikettenstapel: "stickers") die
+// Einträge dieser Liste, sonst der Datensatz selbst als einziger.
+#let records = {
+  let sel = sys.inputs.at("select", default: "")
+  if sel != "" {
+    let v = d
+    for key in sel.split(".") { v = if type(v) == dictionary { v.at(key, default: ()) } else { () } }
+    if type(v) == array { v } else { () }
+  } else if type(d) == array { d } else { (d,) }
+}
+
 // Werte in dieser Reihenfolge, das Spätere gewinnt: "default" aus dem
 // Katalog parameters.json, params.json (Berichtsvariablen, Werte am
 // Dokument), einzelne --input Name=Wert (Live-Editor).
@@ -188,6 +199,42 @@
   (..e, body: body)
 }
 
+// textAdjust="ScaleFont" wie JRFillTextElement: passt der Text nicht ganz in
+// das Feld, sucht Jasper den Faktor per Halbierung, Schriftgrößen auf
+// 0,5 pt gerastet (scale.font.step.limit), und nimmt den letzten passenden.
+// Ein Wort (bis zum nächsten Umbruchpunkt, auch nach einem Bindestrich), das
+// breiter als das Feld ist, passt nicht (Java bräche es mitten im Wort um).
+#let _scale-size(e) = {
+  let size = e.size / 1pt
+  let fits(sz) = {
+    let c = _content((..e, size: sz * 1pt))
+    if measure(box(width: e.w, c)).height > e.h + 0.001pt { return false }
+    if type(e.body) != str { return true }
+    _jbreaks(e.body).split(regex("[\\s\u{200B}]+")).filter(x => x != "").all(wd =>
+      measure(jr(sz * 1pt, wd, ..e.style)).width <= e.w + 0.001pt)
+  }
+  if fits(size) { return e.size }
+  let step = 0.5
+  let scaled(f) = calc.max(calc.trunc(100 * calc.round(f * size / step) * step) / 100, step)
+  let (factor, delta, cur, ok) = (1.0, 1.0, size, false)
+  let (good, bad, old-sign, old-diff) = (1.0, 1.0, -1, 0.0)
+  let keep = true
+  while keep {
+    delta = delta / 2
+    let sign = if ok { 1 } else { -1 }
+    if ok { good = factor; factor += delta } else { bad = factor; factor -= delta }
+    let next = scaled(factor)
+    let diff = calc.abs(next - cur)
+    cur = next
+    keep = diff != 0 and (diff != step or sign * diff != -old-sign * old-diff)
+    if keep { ok = fits(cur) }
+    old-sign = sign
+    old-diff = diff
+  }
+  if good == 1.0 { good = bad }
+  scaled(good) * 1pt
+}
+
 // Inhalt eines Elements an seiner Stelle; h ist die gewachsene Höhe.
 #let _draw(e, h) = {
   if e.kind == "line" {
@@ -198,10 +245,7 @@
     rect(width: e.w, height: h, ..e.style)
   } else if e.scale-font {
     // textAdjust="ScaleFont": Schrift verkleinern, bis der Text passt.
-    let c = _content(e)
-    let m = measure(box(width: e.w, c))
-    let f = calc.min(1.0, e.h / calc.max(m.height, 0.01pt))
-    box(width: e.w, height: h, align(e.ha + e.va, jr(e.size * f, e.body, ..e.style)))
+    box(width: e.w, height: h, align(e.ha + e.va, _content((..e, size: _scale-size(e)))))
   } else {
     box(width: e.w, height: h, align(e.ha + e.va, _content(_fit(e))))
   }

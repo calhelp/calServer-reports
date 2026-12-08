@@ -493,6 +493,141 @@
         }
       ],
       "accepted": true
+    },
+    {
+      "typst": "STICKER-CAL-INV-ZEBRA-CALSERVER",
+      "jasper": "STICKER-CAL-INV-ZEBRA-JSON-SAMPLE",
+      "jasper_main": "main_reports/cal-inv-zebra-json-sample.jrxml",
+      "limits": {},
+      "known_differences": [
+        {
+          "reason": "Jasper druckt ein JSON-null ohne isBlankWhenNull als „null“, Typst lässt es leer.",
+          "only_jasper": [
+            "null"
+          ]
+        },
+        {
+          "reason": "Die Klarschrift unter Strichcodes zeichnet Jasper als Grafik (nicht als Text), Typst als Text.",
+          "only_typst": [
+            "INV-9003",
+            "INV9004"
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "Ein Etikett mit DataMatrix.",
+          "data": "STICKER-CAL-INV-ZEBRA-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "stapel",
+          "note": "Stapel aus sechs Etiketten: DataMatrix, QR, Code 128, Code 39, ohne Code, Gerät mit Lücken und langen Texten.",
+          "data": "engine-compare/data/sticker-zebra-stapel.json",
+          "locale": "de-DE",
+          "params": {},
+          "select": "stickers"
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "typst": "STICKER-DAKKS-12MM-CALSERVER",
+      "jasper": "STICKER-DAKKS-12MM-JSON-SAMPLE",
+      "jasper_main": "main_reports/dakks-aufkleber-12mm-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "DAkkS-Aufkleber 12 mm aus den Beispieldaten.",
+          "data": "STICKER-DAKKS-12MM-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "stapel",
+          "note": "Stapel mit Varianten: ohne Akkreditierungszeichen (Scheinnummer), lange Texte (Schrift schrumpft), fehlende Daten.",
+          "data": "engine-compare/data/sticker-dakks-12mm-stapel.json",
+          "locale": "de-DE",
+          "params": {},
+          "select": "stickers"
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "typst": "STICKER-DAKKS-18MM-CALSERVER",
+      "jasper": "STICKER-DAKKS-18MM-JSON-SAMPLE",
+      "jasper_main": "main_reports/dakks-aufkleber-18mm-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "DAkkS-Aufkleber 18 mm aus den Beispieldaten.",
+          "data": "STICKER-DAKKS-18MM-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "stapel",
+          "note": "Stapel mit Varianten: ohne Akkreditierungszeichen (Scheinnummer), lange Texte (Schrift schrumpft), fehlende Daten.",
+          "data": "engine-compare/data/sticker-dakks-18mm-stapel.json",
+          "locale": "de-DE",
+          "params": {},
+          "select": "stickers"
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "typst": "STICKER-DAKKS-40X30MM-QR-CALSERVER",
+      "jasper": "STICKER-DAKKS-40X30MM-QR-JSON-SAMPLE",
+      "jasper_main": "main_reports/dakks-aufkleber-40x30mm-qr-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "DAkkS-Aufkleber 40×30 mm mit QR aus den Beispieldaten.",
+          "data": "STICKER-DAKKS-40X30MM-QR-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "stapel",
+          "note": "Stapel mit Varianten: ohne Akkreditierungszeichen (Scheinnummer), lange Texte (Schrift schrumpft), fehlende Daten, ohne Geräte-Link.",
+          "data": "engine-compare/data/sticker-dakks-40x30mm-qr-stapel.json",
+          "locale": "de-DE",
+          "params": {},
+          "select": "stickers"
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "typst": "STICKER-INV-40X30MM-QR-CALSERVER",
+      "jasper": "STICKER-INV-40X30MM-QR-JSON-SAMPLE",
+      "jasper_main": "main_reports/inv-aufkleber-40x30mm-qr-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "Inventaraufkleber 40×30 mm mit QR aus den Beispieldaten.",
+          "data": "STICKER-INV-40X30MM-QR-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "stapel",
+          "note": "Stapel mit Varianten: ohne Akkreditierungszeichen (Scheinnummer), lange Texte (Schrift schrumpft), fehlende Daten, ohne Geräte-Link.",
+          "data": "engine-compare/data/sticker-inv-40x30mm-qr-stapel.json",
+          "locale": "de-DE",
+          "params": {},
+          "select": "stickers"
+        }
+      ],
+      "accepted": true
     }
   ]
 }
