@@ -40,9 +40,8 @@
 #band(18pt, (el(0pt, 0pt, 535pt, 14pt, [Untergeordnete Geräte], size: 11pt, weight: "bold"),))
 
 // Unterbericht Gerätebaum (columnHeader 16, detail 14, noData 14). Fällt die
-// Zeile des Elterngeräts weg, rückt Jasper den Unterbericht 14 pt hoch, misst
-// seinen Platz bis Seitenende aber von der alten Lage aus: 14 pt bleiben je
-// Seite frei.
+// Zeile des Elterngeräts weg, bleiben auf der ersten Seite unten 14 pt frei
+// (siehe rows-with-header).
 #let children = get("children", fallback: ())
 #let head(x, w, t) = el(x, 0pt, w, 15pt, t, size: 8pt, weight: "bold")
 #let cell(x, w, c, key, stretch: true) = el(x, 0pt, w, 13pt, get(key, from: c), size: 8pt, stretch: stretch)

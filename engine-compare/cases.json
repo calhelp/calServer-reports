@@ -301,6 +301,74 @@
         }
       ],
       "accepted": true
+    },
+    {
+      "typst": "LOCATION-CALSERVER",
+      "jasper": "LOCATION-JSON-SAMPLE",
+      "jasper_main": "main_reports/location-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "Beispieldaten des Pakets mit Absender aus Parametern.",
+          "data": "LOCATION-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {
+            "Company_name": "Musterlabor GmbH",
+            "Company_street": "Laborweg 5",
+            "Company_zip": "12345",
+            "Company_city": "Musterstadt",
+            "Company_country": "DE"
+          }
+        },
+        {
+          "name": "lang",
+          "note": "55 Geräte über mehrere Seiten, ohne Hinweis (Zeile fällt weg), ohne Sendungsnummer, Lieferkontakt und Uhrzeit, Land abweichend, ohne Falzmarken, mit Fußzeile und eigener Absenderzeile.",
+          "data": "engine-compare/data/location-lang.json",
+          "locale": "de-DE",
+          "params": {
+            "Company_sender_line": "Musterlabor GmbH · Postfach 12 · 12345 Musterstadt",
+            "Company_country": "DE",
+            "Show_fold_marks": "0",
+            "Company_footer": "Musterlabor GmbH · USt-IdNr. DE123456789"
+          }
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "typst": "FREE-DELIVERY-CALSERVER",
+      "jasper": "FREE-DELIVERY-JSON-SAMPLE",
+      "jasper_main": "main_reports/free-delivery-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "Beispieldaten des Pakets mit Absender aus Parametern.",
+          "data": "FREE-DELIVERY-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {
+            "Company_name": "Musterlabor GmbH",
+            "Company_street": "Laborweg 5",
+            "Company_zip": "12345",
+            "Company_city": "Musterstadt",
+            "Company_country": "DE"
+          }
+        },
+        {
+          "name": "lang",
+          "note": "60 Geräte, ohne Betreff (Zeile fällt weg), langer Hinweis, ohne Sendungsnummer und Rückfrage-Mail, Land abweichend, eigener Titel, Fußzeile.",
+          "data": "engine-compare/data/free-delivery-lang.json",
+          "locale": "de-DE",
+          "params": {
+            "Document_title": "Rücksendeschein",
+            "Company_country": "DE",
+            "Company_footer": "Musterlabor GmbH · USt-IdNr. DE123456789",
+            "Company_name": "Musterlabor GmbH"
+          }
+        }
+      ],
+      "accepted": true
     }
   ]
 }

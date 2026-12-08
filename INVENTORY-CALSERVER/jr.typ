@@ -257,11 +257,15 @@
 }
 // Unterbericht mit columnHeader: Kopfband wiederholt sich auf jeder Seite,
 // Zeilenbänder darunter (wie Jasper ein Unterbericht über den Seitenwechsel).
-// reserve: Platz, den Jasper unter dem Unterbericht je Seite frei hält (etwa
-// die Höhe weggefallener Zeilen darüber, isRemoveLineWhenBlank). Als leerer
-// Fuß der Tabelle wiederholt.
-#let rows-with-header(header, rows, reserve: 0pt) = table(columns: 1, inset: 0pt, stroke: none,
-  row-gutter: 0pt, table.header(header), ..rows,
-  ..if reserve > 0pt { (table.footer(block(height: reserve, above: 0pt, below: 0pt)),) } else { () })
+// reserve: Platz, den Jasper unter dem Unterbericht auf seiner ersten Seite
+// frei hält. Fallen darüber Zeilen weg (isRemoveLineWhenBlank), rückt der
+// Unterbericht hoch, Jasper misst seine verfügbare Höhe aber von der alten
+// Lage aus; auf Folgeseiten steht er oben und hat die ganze Seite.
+#let rows-with-header(header, rows, reserve: 0pt) = context {
+  let first = here().page()
+  table(columns: 1, inset: 0pt, stroke: none, row-gutter: 0pt, table.header(header), ..rows,
+    ..if reserve > 0pt { (table.footer(context if here().page() == first {
+      block(height: reserve, above: 0pt, below: 0pt) }),) } else { () })
+}
 #let page-no() = context str(here().page())
 #let page-total() = context str(counter(page).final().first())
