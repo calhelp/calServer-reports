@@ -140,6 +140,18 @@ jobs:
           create_zip "PRICE-LIST-JSON-SAMPLE" "price-list-json-sample"
           create_zip "FREE-DELIVERY-JSON-SAMPLE" "free-delivery-json-sample"
 
+      # Typst-Pakete (zweite Engine des report-runners) sind flach: main.typ,
+      # parameters.json, Beispieldaten an der ZIP-Wurzel, kein main_reports/.
+      # Darum ein eigener Schritt und (noch) nicht im Sammelpaket: der
+      # Sammel-Import in calServer kennt nur JRXML-Pakete.
+      - name: Package Typst templates
+        run: |
+          set -euo pipefail
+          for bundle in DAKKS-TYPST; do
+            name="$(echo "${bundle}" | tr '[:upper:]' '[:lower:]')"
+            (cd "${bundle}" && zip -r "../output/${name}.zip" . -x '*.pdf')
+          done
+
       # Sammelpaket aller Berichtspakete, wie auf der Downloads-Seite
       # (scripts/build_report_collection.py): ein Upload in calServer V2 unter
       # Administration › Berichte › „Alle Berichtsdateien aktualisieren“.

@@ -2,7 +2,11 @@
 """CI-Validator für parameters.json-Manifeste (analog check_jasper_version.sh).
 
 Prüft jedes im Repository gefundene Parameter-Manifest (Bundle-Wurzel oder
-main_reports/) gegen das JSON-Schema und das zugehörige Haupt-JRXML:
+main_reports/) gegen das JSON-Schema und das zugehörige Haupt-JRXML. Ein
+Typst-Paket (`main.typ` an der Wurzel, kein JRXML; zweite Engine des
+report-runners) wird gegen seine Vorlage geprüft: ein Parameter gilt als
+deklariert, wenn sein Name als Zeichenkette ("Name") in einer .typ-Datei
+steht, denn die Vorlage liest ihn über param("Name").
 
 Fehler (Exit 1):
   - Manifest nicht parsebar oder verletzt schema/report-parameters.schema.json
@@ -64,6 +68,20 @@ def main_jrxml_of(bundle: Path) -> Path | None:
     return candidates[0] if candidates else None
 
 
+def typst_main_of(bundle: Path) -> Path | None:
+    main = bundle / "main.typ"
+    return main if main.is_file() else None
+
+
+def typst_facts(bundle: Path) -> set[str]:
+    import re
+
+    names: set[str] = set()
+    for source in sorted(bundle.rglob("*.typ")):
+        names.update(re.findall(r'"([A-Za-z_][A-Za-z0-9_]*)"', source.read_text(encoding="utf-8")))
+    return names
+
+
 def jrxml_facts(jrxml: Path) -> tuple[set[str], bool]:
     root = ET.parse(jrxml).getroot()
     declared = {
@@ -117,11 +135,17 @@ def check_manifest(manifest_path: Path) -> None:
 
     bundle = bundle_dir_of(manifest_path)
     jrxml = main_jrxml_of(bundle)
-    if jrxml is None:
-        errors.append(f"{manifest_path}: kein Haupt-JRXML unter {bundle}/main_reports/ gefunden")
+    typst_main = typst_main_of(bundle) if jrxml is None else None
+    if jrxml is None and typst_main is None:
+        errors.append(f"{manifest_path}: kein Haupt-JRXML unter {bundle}/main_reports/ und kein main.typ gefunden")
         return
 
-    declared, has_query = jrxml_facts(jrxml)
+    if typst_main is not None:
+        declared, has_query = typst_facts(bundle), False
+        template_name = typst_main.name
+    else:
+        declared, has_query = jrxml_facts(jrxml)
+        template_name = jrxml.name
 
     if has_query:
         errors.append(
@@ -149,13 +173,13 @@ def check_manifest(manifest_path: Path) -> None:
         # sein — die Prüfung „im JRXML deklariert" gilt für sie nicht.
         if role != "data" and name not in declared:
             errors.append(
-                f"{manifest_path}: Parameter „{name}“ ist im Haupt-JRXML ({jrxml.name}) nicht deklariert"
+                f"{manifest_path}: Parameter „{name}“ ist in der Vorlage ({template_name}) nicht deklariert"
             )
 
         if role == "data" and name in declared:
             errors.append(
                 f"{manifest_path}: Parameter „{name}“ ist als role=data deklariert, steht aber im "
-                f"Haupt-JRXML ({jrxml.name}) — dann ist es ein Layout-Parameter (role=variable)"
+                f"Vorlage ({template_name}) — dann ist es ein Layout-Parameter (role=variable)"
             )
 
         # Der ucfirst-Hinweis gilt nur für Layout-Parameter: Eine
