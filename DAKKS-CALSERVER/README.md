@@ -8,6 +8,9 @@ Stempelplätze für die Freigabe ab Runner 2.6.0; ADR `2026-12-08-report-runner-
 |-------|-------|
 | `main.typ` | die Vorlage (Deckblatt, Abschnitte, Seitenkopf) |
 | `results.typ` | die Ergebnistabelle mit allen Messwertvarianten, Nachbau von `subreports/Results.jrxml` |
+| `kalibriermarke.typ` | die DAkkS-Kalibriermarke (quer/hoch, mit Symbol, nächster Kalibrierung, QR-Code) |
+| `kalibriermarke/` | Platzhalter für das DAkkS-Symbol, farbig und schwarz-weiß (siehe unten) |
+| `vendor/tiaoma/` | QR-Code-Erzeugung: Typst-Paket tiaoma 0.4.0 (MIT und BSD-3-Clause, zint als WebAssembly), unverändert aus typst/packages |
 | `parameters.json` | Parameter-Katalog, nur die Parameter, die die Vorlage wirklich liest |
 | `sample-data.json` | Beispieldatensatz (Vertrag `calibration-certificate`), für den Bau ohne calServer |
 
@@ -38,6 +41,24 @@ Zeilenumbruch, fett, kursiv, unterstrichen und Listenpunkte um.
 Wie im JRXML gehen bei Kalibrierverfahren und Verfahrensanweisung die Felder der Prüfprozedur
 vor, die Variablen sind nur Rückfall (über Kreuz benannt: `Calibration_document` speist das
 Kalibrierverfahren, `Calibration_procedure_1` die Verfahrensanweisung).
+
+### DAkkS-Kalibriermarke
+
+`CalibrationMarkStyle` wählt zwischen dem bisherigen Kasten (`classic`, Vorgabe) und der
+DAkkS-Kalibriermarke mit Haken-Symbol nach der DAkkS-Vorlage, quer (`horizontal`) oder hoch
+(`vertical`). Die Marke trägt Scheinnummer, Akkreditierungszeichen (`MarkNumber2`) und
+Kalibrierdatum, mit `CalibrationMarkNextCalibration` = Y auch die nächste Kalibrierung.
+`CalibrationMarkSymbol` setzt das Symbol farbig, schwarz-weiß oder lässt es weg.
+`CalibrationMarkQr` stellt einen QR-Code daneben bzw. darunter: die Gerätenummer
+(`asset_number`) oder den Geräte-QR-Link (`device_link`, `qr.url` aus dem Datensatz, die
+öffentliche Geräteseite wie auf dem Geräteaufkleber). Auf den Folgeseiten steht die Marke quer,
+ohne QR-Code, auf die Höhe des Kastens verkleinert. Die Marke gilt nur bei
+`ShowCalibrationMark` = Y; „nur Werte“ bleibt beim Kasten für Briefpapier.
+
+**Symbol-Dateien:** Die DAkkS stellt das Symbol nur akkreditierten Laboren zur Verfügung, es
+liegt deshalb nicht in diesem Repository. Das Paket bringt unter `kalibriermarke/` Platzhalter
+mit. Das Labor ersetzt `symbol-farbig.png` und `symbol-schwarz.png` im ZIP durch seine Dateien
+(PNG, Seitenverhältnis etwa 1,06 : 1, freigestellt) und lädt das Paket hoch.
 
 ### Ergebnistabelle
 

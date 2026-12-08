@@ -103,6 +103,155 @@
       "default": "Y"
     },
     {
+      "name": "CalibrationMarkStyle",
+      "label": {
+        "de": "Form des Kalibrierzeichens",
+        "en": "Calibration mark style"
+      },
+      "description": {
+        "de": "„Kasten“ ist der bisherige Kasten mit drei Werten. „DAkkS-Kalibriermarke quer/hoch“ druckt die Marke mit Haken-Symbol nach der DAkkS-Vorlage: Symbol, Scheinnummer, Akkreditierungszeichen, Kalibrierdatum, wahlweise nächste Kalibrierung und QR-Code. Auf den Folgeseiten steht die Marke immer quer und ohne QR-Code. Gilt nur bei „Kalibrierzeichen anzeigen“ = anzeigen.",
+        "en": "\"Box\" is the previous box with three values. \"DAkkS calibration mark landscape/portrait\" prints the mark with the tick symbol after the DAkkS template: symbol, certificate number, accreditation mark, calibration date, optionally next calibration and QR code. On following pages the mark is always landscape and without QR code. Applies only when \"Show calibration mark\" = show."
+      },
+      "role": "variable",
+      "group": "Kalibrierzeichen",
+      "order": 91,
+      "input": "select",
+      "options": [
+        {
+          "value": "classic",
+          "label": {
+            "de": "Kasten",
+            "en": "box"
+          }
+        },
+        {
+          "value": "horizontal",
+          "label": {
+            "de": "DAkkS-Kalibriermarke quer",
+            "en": "DAkkS calibration mark landscape"
+          }
+        },
+        {
+          "value": "vertical",
+          "label": {
+            "de": "DAkkS-Kalibriermarke hoch",
+            "en": "DAkkS calibration mark portrait"
+          }
+        }
+      ],
+      "default": "classic"
+    },
+    {
+      "name": "CalibrationMarkSymbol",
+      "label": {
+        "de": "Symbol der Kalibriermarke",
+        "en": "Calibration mark symbol"
+      },
+      "description": {
+        "de": "Farbiges oder schwarz-weißes DAkkS-Symbol, oder die Marke ohne Symbol. Die Bilddateien liefert die DAkkS dem akkreditierten Labor; sie gehören als kalibriermarke/symbol-farbig.png und kalibriermarke/symbol-schwarz.png ins Paket (ausgeliefert werden Platzhalter).",
+        "en": "Colour or black-and-white DAkkS symbol, or the mark without symbol. DAkkS supplies the image files to the accredited laboratory; they belong in the package as kalibriermarke/symbol-farbig.png and kalibriermarke/symbol-schwarz.png (the package ships placeholders)."
+      },
+      "role": "variable",
+      "group": "Kalibrierzeichen",
+      "order": 92,
+      "input": "select",
+      "options": [
+        {
+          "value": "color",
+          "label": {
+            "de": "farbig",
+            "en": "colour"
+          }
+        },
+        {
+          "value": "black",
+          "label": {
+            "de": "schwarz-weiß",
+            "en": "black and white"
+          }
+        },
+        {
+          "value": "none",
+          "label": {
+            "de": "ohne Symbol",
+            "en": "without symbol"
+          }
+        }
+      ],
+      "default": "color"
+    },
+    {
+      "name": "CalibrationMarkNextCalibration",
+      "label": {
+        "de": "Nächste Kalibrierung in der Marke",
+        "en": "Next calibration in the mark"
+      },
+      "description": {
+        "de": "„Y“ ergänzt die Kalibriermarke um das Feld „Nächste Kalibrierung“ (Jahr und Monat aus dem nächsten Kalibrierdatum). Ohne Datum bleibt das Feld weg.",
+        "en": "\"Y\" adds the field \"Next calibration\" to the calibration mark (year and month of the next calibration date). Without a date the field is left out."
+      },
+      "role": "variable",
+      "group": "Kalibrierzeichen",
+      "order": 93,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "anzeigen",
+            "en": "show"
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "ausblenden",
+            "en": "hide"
+          }
+        }
+      ],
+      "default": "N"
+    },
+    {
+      "name": "CalibrationMarkQr",
+      "label": {
+        "de": "QR-Code in der Marke",
+        "en": "QR code in the mark"
+      },
+      "description": {
+        "de": "Inhalt des QR-Codes neben der Kalibriermarke auf dem Deckblatt: die Gerätenummer oder der Geräte-QR-Link (öffentliche Geräteseite, wie auf dem Geräteaufkleber; nur wenn QR-Links in calServer eingeschaltet sind).",
+        "en": "Content of the QR code next to the calibration mark on the cover page: the asset number or the device QR link (public device page, as on the device label; only when QR links are switched on in calServer)."
+      },
+      "role": "variable",
+      "group": "Kalibrierzeichen",
+      "order": 94,
+      "input": "select",
+      "options": [
+        {
+          "value": "none",
+          "label": {
+            "de": "kein QR-Code",
+            "en": "no QR code"
+          }
+        },
+        {
+          "value": "asset_number",
+          "label": {
+            "de": "Gerätenummer",
+            "en": "asset number"
+          }
+        },
+        {
+          "value": "device_link",
+          "label": {
+            "de": "Geräte-QR-Link",
+            "en": "device QR link"
+          }
+        }
+      ],
+      "default": "none"
+    },
+    {
       "name": "CompactHeaderWithoutMark",
       "label": {
         "de": "Seitenkopf ohne Kalibrierzeichen verkürzen",
