@@ -1,0 +1,1010 @@
+{
+  "$schema": "https://calhelp.github.io/calServer-reports/schema/report-parameters.schema.json",
+  "version": 1,
+  "parameters": [
+    {
+      "name": "MarkNumber2",
+      "label": {
+        "de": "Kalibrierzeichen Zeile 2",
+        "en": "Calibration mark line 2"
+      },
+      "description": {
+        "de": "DAkkS-Registriernummer im Kalibrierzeichen-Kasten; \\n erzeugt den Zeilenumbruch.",
+        "en": "DAkkS registration number in the calibration-mark box; \\n produces the line break."
+      },
+      "role": "variable",
+      "group": "Kalibrierzeichen",
+      "order": 80,
+      "default": "D-K-\nYYYYY-ZZ-N",
+      "example": "D-K-15208-01-00",
+      "input": "textarea"
+    },
+    {
+      "name": "ShowCalibrationMark",
+      "label": {
+        "de": "Kalibrierzeichen anzeigen",
+        "en": "Show calibration mark"
+      },
+      "description": {
+        "de": "Steuert den Kalibrierzeichen-Kasten auf allen Seiten. „nur Werte“ ist für Briefpapier gedacht, das das komplette Kalibrierzeichen mit leerem Kasten trägt: der Bericht druckt dann nur laufende Nummer, D-K-Nummer und Kalibriermonat an dieselbe Stelle. „ausblenden“ hat Vorrang vor „Kalibrierzeichen auf Folgeseiten“.",
+        "en": "Controls the calibration-mark box on every page. \"values only\" is meant for letterhead that carries the complete calibration mark with an empty box: the report then prints only the serial number, the D-K number and the calibration month in the same place. \"hide\" takes precedence over \"Mark on following pages\"."
+      },
+      "role": "variable",
+      "group": "Kalibrierzeichen",
+      "order": 85,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "anzeigen",
+            "en": "show"
+          },
+          "description": {
+            "de": "Der Bericht druckt Kasten, Beschriftung „Kalibrierzeichen“ und die drei Werte. Für Briefpapier ohne Kalibrierzeichen.",
+            "en": "The report prints the box, the caption \"Calibration mark\" and the three values. For letterhead without a calibration mark."
+          }
+        },
+        {
+          "value": "V",
+          "label": {
+            "de": "nur Werte",
+            "en": "values only"
+          },
+          "description": {
+            "de": "Der Bericht druckt nur laufende Nummer, D-K-Nummer und Kalibriermonat, ohne Rahmen und Beschriftung. Für Briefpapier, das DAkkS-Symbol, Kasten und Beschriftung bereits trägt.",
+            "en": "The report prints only the serial number, the D-K number and the calibration month, without frame and caption. For letterhead that already carries the DAkkS symbol, the box and the caption."
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "ausblenden",
+            "en": "hide"
+          },
+          "description": {
+            "de": "Der Bericht druckt an dieser Stelle nichts, auch nicht auf dem Deckblatt. Für Scheine ohne Kalibrierzeichen, etwa Werkskalibrierscheine.",
+            "en": "The report prints nothing in this place, not even on the cover page. For certificates without a calibration mark, such as factory calibration certificates."
+          }
+        }
+      ],
+      "default": "Y"
+    },
+    {
+      "name": "CompactHeaderWithoutMark",
+      "label": {
+        "de": "Seitenkopf ohne Kalibrierzeichen verkürzen",
+        "en": "Shorten page header without calibration mark"
+      },
+      "description": {
+        "de": "Auf Seiten ohne Kalibrierzeichen („Kalibrierzeichen anzeigen“ = ausblenden, oder „Kalibrierzeichen auf Folgeseiten“ = nein ab Seite 2) entfällt der Platz des Kastens: Die Trennlinie sitzt knapp unter der Seitenzahl, der Seiteninhalt beginnt rund 40 pt (14 mm) höher. Vorher prüfen, dass das Briefpapier dort nichts trägt.",
+        "en": "On pages without a calibration mark (\"Show calibration mark\" = hide, or \"Mark on following pages\" = no from page 2) the space of the box is dropped: the separator line sits just below the page number and the page content starts about 40 pt (14 mm) higher. Check first that the letterhead carries nothing there."
+      },
+      "role": "variable",
+      "group": "Kalibrierzeichen",
+      "order": 86,
+      "input": "select",
+      "options": [
+        {
+          "value": "N",
+          "label": {
+            "de": "Höhe behalten",
+            "en": "keep height"
+          },
+          "description": {
+            "de": "Der Seitenkopf bleibt gleich hoch, mit oder ohne Kalibrierzeichen.",
+            "en": "The page header keeps its height, with or without calibration mark."
+          }
+        },
+        {
+          "value": "Y",
+          "label": {
+            "de": "verkürzen",
+            "en": "shorten"
+          },
+          "description": {
+            "de": "Ohne Kalibrierzeichen beginnt der Seiteninhalt direkt unter der Seitenzahl.",
+            "en": "Without calibration mark the page content starts right below the page number."
+          }
+        }
+      ],
+      "default": "N"
+    },
+    {
+      "name": "ShowMarkOnFollowingPages",
+      "label": {
+        "de": "Kalibrierzeichen auf Folgeseiten",
+        "en": "Mark on following pages"
+      },
+      "description": {
+        "de": "„Y“ wiederholt den Kalibrierzeichen-Kasten im Seitenkopf aller Folgeseiten.",
+        "en": "\"Y\" repeats the calibration-mark box in the page header of every following page."
+      },
+      "role": "variable",
+      "group": "Kalibrierzeichen",
+      "order": 90,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "anzeigen",
+            "en": "show"
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "ausblenden",
+            "en": "hide"
+          }
+        }
+      ],
+      "default": "Y"
+    },
+    {
+      "name": "ReportVersion",
+      "label": {
+        "de": "Vorlagen-Version",
+        "en": "Template version"
+      },
+      "description": {
+        "de": "Kleiner Versionsvermerk oben links auf der Titelseite.",
+        "en": "Small version note in the top-left corner of the title page."
+      },
+      "role": "variable",
+      "group": "Kalibrierzeichen",
+      "order": 100,
+      "default": "V0.8.2"
+    },
+    {
+      "name": "sign_names",
+      "label": {
+        "de": "Unterschriftsnamen drucken",
+        "en": "Print signer names"
+      },
+      "description": {
+        "de": "Steuert die Namenszeilen im Unterschriftsblock der Titelseite (kleingeschriebener V1-Parametername).",
+        "en": "Controls the name lines in the title-page signature block (lowercase V1 parameter name)."
+      },
+      "role": "variable",
+      "group": "Kalibrierzeichen",
+      "order": 110,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "anzeigen",
+            "en": "show"
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "ausblenden",
+            "en": "hide"
+          }
+        }
+      ],
+      "default": "Y"
+    },
+    {
+      "name": "approver_field",
+      "label": {
+        "de": "Rückfallfeld Freigabe",
+        "en": "Approval fallback field"
+      },
+      "description": {
+        "de": "Woraus der Name unter „Freigabe des Kalibrierscheins durch“ kommt, solange niemand über den Freigabevorgang oder den Freigabeknopf freigegeben hat: api_name oder V1-Spaltenname eines Kalibrierfelds (Vorgabe C2327). „-“ heißt kein Feld, die Zeile bleibt dann bis zur Freigabe leer; das ist richtig, wenn das Feld etwas anderes trägt als einen Namen. Nach einer Freigabe steht dort immer die Person, die freigegeben hat, mit dem Datum der Freigabe (Datensatz-Block release, ab Contract-Version 1.16).",
+        "en": "Where the name under \"Approval of the certificate of calibration by\" comes from as long as nobody has released the certificate through the release workflow or the release button: api_name or V1 column name of a calibration field (default C2327). \"-\" means no field; the line then stays empty until the release, which is right if that field holds something other than a name. After a release the line always names the person who released it, with the release date (dataset block release, from contract version 1.16)."
+      },
+      "role": "data",
+      "group": "Kalibrierzeichen",
+      "order": 115,
+      "example": "-"
+    },
+    {
+      "name": "PageNumberPosition",
+      "label": {
+        "de": "Position der Seitenzahl",
+        "en": "Page number position"
+      },
+      "description": {
+        "de": "HeaderLeft/HeaderCenter/HeaderRight bzw. FooterLeft/FooterCenter/FooterRight; None blendet die Seitenzahl aus. Links fluchtet sie mit dem Fließtext.",
+        "en": "HeaderLeft/HeaderCenter/HeaderRight or FooterLeft/FooterCenter/FooterRight; None hides the page number. Left positions align with the body text."
+      },
+      "role": "variable",
+      "group": "Seitenzählung",
+      "order": 120,
+      "default": "HeaderLeft",
+      "input": "select",
+      "options": [
+        {
+          "value": "HeaderLeft",
+          "label": {
+            "de": "Kopf links",
+            "en": "header left"
+          }
+        },
+        {
+          "value": "HeaderCenter",
+          "label": {
+            "de": "Kopf Mitte",
+            "en": "header centre"
+          }
+        },
+        {
+          "value": "HeaderRight",
+          "label": {
+            "de": "Kopf rechts",
+            "en": "header right"
+          }
+        },
+        {
+          "value": "FooterLeft",
+          "label": {
+            "de": "Fuß links",
+            "en": "footer left"
+          }
+        },
+        {
+          "value": "FooterCenter",
+          "label": {
+            "de": "Fuß Mitte",
+            "en": "footer centre"
+          }
+        },
+        {
+          "value": "FooterRight",
+          "label": {
+            "de": "Fuß rechts",
+            "en": "footer right"
+          }
+        },
+        {
+          "value": "None",
+          "label": {
+            "de": "keine Seitenzahl",
+            "en": "no page number"
+          }
+        }
+      ]
+    },
+    {
+      "name": "PageNumberBilingual",
+      "label": {
+        "de": "Seitenzahl zweisprachig",
+        "en": "Bilingual page numbers"
+      },
+      "description": {
+        "de": "„Y“ ergänzt unter der deutschen Seitenzeile die englische (Page x of y).",
+        "en": "\"Y\" adds the English line (Page x of y) below the German one."
+      },
+      "role": "variable",
+      "group": "Seitenzählung",
+      "order": 130,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "anzeigen",
+            "en": "show"
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "ausblenden",
+            "en": "hide"
+          }
+        }
+      ],
+      "default": "Y"
+    },
+    {
+      "name": "PageNumberShowTotal",
+      "label": {
+        "de": "Gesamtseitenzahl anzeigen",
+        "en": "Show total page count"
+      },
+      "description": {
+        "de": "„Y“ druckt „Seite x von y“, „N“ nur „Seite x“ wie im früheren Layout.",
+        "en": "\"Y\" prints \"Page x of y\", \"N\" only \"Page x\" as in the former layout."
+      },
+      "role": "variable",
+      "group": "Seitenzählung",
+      "order": 125,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "Seite x von y",
+            "en": "Page x of y"
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "Seite x",
+            "en": "Page x"
+          }
+        }
+      ],
+      "default": "Y"
+    },
+    {
+      "name": "PageNumberOffsetY",
+      "label": {
+        "de": "Seitenzahl vertikal verschieben (pt)",
+        "en": "Move page number vertically (pt)"
+      },
+      "description": {
+        "de": "Ergänzt „Position der Seitenzahl“ (links, mittig, rechts) um die Höhe: Punkt nach unten, 1 pt = 0,35 mm. 0 = bisherige Lage, 30 etwa auf die Höhe eines Logos im Briefpapier. Im Seitenkopf (bis 300) rücken Trennlinie und Seiteninhalt mit, in der Fußzeile (bis 22) bleibt die Seitenzahl in der Fußzeile.",
+        "en": "Adds the height to \"Page number position\" (left, centre, right): points downwards, 1 pt = 0.35 mm. 0 = previous position, 30 roughly to the height of a logo on the letterhead. In the page header (up to 300) the separator line and the page content move along; in the footer (up to 22) the page number stays inside the footer."
+      },
+      "role": "variable",
+      "group": "Seitenzählung",
+      "order": 126,
+      "input": "number",
+      "default": "0"
+    },
+    {
+      "name": "Results_end_note",
+      "label": {
+        "de": "Schlusszeile der Ergebnistabelle",
+        "en": "Results end note"
+      },
+      "description": {
+        "de": "Text der Abschlusszeile unter der Ergebnistabelle.",
+        "en": "Text of the closing line below the results table."
+      },
+      "role": "variable",
+      "group": "Ergebnistabelle",
+      "order": 170,
+      "default": "---Ende des Ergebnisberichts--"
+    },
+    {
+      "name": "ShowGroup1CalibrationItem",
+      "label": {
+        "de": "Abschnitt „Kalibriergegenstand“",
+        "en": "Section \"calibration item\""
+      },
+      "description": {
+        "de": "„N“ blendet den Abschnitt „Kalibriergegenstand“ aus. Tipp: Gedruckt wird das Feld „Kalibriergegenstand“ der Prozedur; `Asset_description` ist nur der Fallback. Damit der Bericht die Prozedur überhaupt findet, muss die Berichtsvariable `procedure_field` auf das Kalibrierfeld zeigen, das den Prozedurnamen führt (V1: C2320).",
+        "en": "\"N\" hides the \"calibration item\" section. Tip: what prints is the procedure's \"calibration item\" field; `Asset_description` is only the fallback. For the report to find the procedure at all, the `procedure_field` report variable must point at the calibration field holding the procedure name (V1: C2320)."
+      },
+      "role": "variable",
+      "group": "Abschnitte",
+      "order": 180,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "anzeigen",
+            "en": "show"
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "ausblenden",
+            "en": "hide"
+          }
+        }
+      ],
+      "default": "Y"
+    },
+    {
+      "name": "ShowGroup1IncomingDate",
+      "label": {
+        "de": "Abschnitt „Datum der Anlieferung“",
+        "en": "Section \"incoming date\""
+      },
+      "description": {
+        "de": "„N“ blendet den Abschnitt „Datum der Anlieferung“ aus.",
+        "en": "\"N\" hides the \"incoming date\" section."
+      },
+      "role": "variable",
+      "group": "Abschnitte",
+      "order": 190,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "anzeigen",
+            "en": "show"
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "ausblenden",
+            "en": "hide"
+          }
+        }
+      ],
+      "default": "Y"
+    },
+    {
+      "name": "ShowGroup1Condition",
+      "label": {
+        "de": "Abschnitt „Zustand bei Eingang/Ausgang“",
+        "en": "Section \"incoming/outgoing condition\""
+      },
+      "description": {
+        "de": "„N“ blendet den Abschnitt „Zustand bei Eingang/Ausgang“ aus.",
+        "en": "\"N\" hides the \"incoming/outgoing condition\" section."
+      },
+      "role": "variable",
+      "group": "Abschnitte",
+      "order": 200,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "anzeigen",
+            "en": "show"
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "ausblenden",
+            "en": "hide"
+          }
+        }
+      ],
+      "default": "Y"
+    },
+    {
+      "name": "ShowGroup1Procedure",
+      "label": {
+        "de": "Abschnitt „Kalibrierverfahren“",
+        "en": "Section \"calibration procedure\""
+      },
+      "description": {
+        "de": "Abschnitt „Kalibrierverfahren“. Tipp: Gedruckt wird die **Kalibriermethode** der Prozedur. Der Fallback heisst hier `Calibration_document` — im V1-Original sind die beiden Fallback-Parameter dieses und des nächsten Abschnitts über Kreuz benannt. Damit der Bericht die Prozedur überhaupt findet, muss die Berichtsvariable `procedure_field` auf das Kalibrierfeld zeigen, das den Prozedurnamen führt (V1: C2320).",
+        "en": "\"Calibration procedure\" section. Tip: what prints is the procedure's **calibration method**. Its fallback is `Calibration_document` — in the V1 original the fallback parameters of this and the next section are crossed. For the report to find the procedure at all, the `procedure_field` report variable must point at the calibration field holding the procedure name (V1: C2320)."
+      },
+      "role": "variable",
+      "group": "Abschnitte",
+      "order": 220,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "anzeigen",
+            "en": "show"
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "ausblenden",
+            "en": "hide"
+          }
+        }
+      ],
+      "default": "Y"
+    },
+    {
+      "name": "ShowGroup1ProcedureDocument",
+      "label": {
+        "de": "Abschnitt „Verfahrensanweisung“",
+        "en": "Section \"procedural document\""
+      },
+      "description": {
+        "de": "Abschnitt „Verfahrensanweisung / QMS-Dokument“. Tipp: Gedruckt wird die **Beschreibung** der Prozedur. Der Fallback heisst hier `Calibration_procedure_1` — siehe die Kreuzbenennung beim vorigen Abschnitt. Damit der Bericht die Prozedur überhaupt findet, muss die Berichtsvariable `procedure_field` auf das Kalibrierfeld zeigen, das den Prozedurnamen führt (V1: C2320).",
+        "en": "\"Procedural document / QMS document\" section. Tip: what prints is the procedure's **description**. Its fallback is `Calibration_procedure_1` — see the crossed naming noted on the previous section. For the report to find the procedure at all, the `procedure_field` report variable must point at the calibration field holding the procedure name (V1: C2320)."
+      },
+      "role": "variable",
+      "group": "Abschnitte",
+      "order": 230,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "anzeigen",
+            "en": "show"
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "ausblenden",
+            "en": "hide"
+          }
+        }
+      ],
+      "default": "Y"
+    },
+    {
+      "name": "ShowGroup1MeasurementConditions",
+      "label": {
+        "de": "Abschnitt „Messbedingungen“",
+        "en": "Section \"measurement conditions\""
+      },
+      "description": {
+        "de": "„N“ blendet den Abschnitt „Messbedingungen“ aus. Tipp: Der Text kommt aus dem Feld „Messbedingungen“ der Prozedur; ohne ihn druckt der Schein „im permanenten Labor“. Damit der Bericht die Prozedur überhaupt findet, muss die Berichtsvariable `procedure_field` auf das Kalibrierfeld zeigen, das den Prozedurnamen führt (V1: C2320).",
+        "en": "\"N\" hides the \"measurement conditions\" section. Tip: the text comes from the procedure's \"measurement conditions\" field; without it the certificate prints \"in the permanent laboratory\". For the report to find the procedure at all, the `procedure_field` report variable must point at the calibration field holding the procedure name (V1: C2320)."
+      },
+      "role": "variable",
+      "group": "Abschnitte",
+      "order": 240,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "anzeigen",
+            "en": "show"
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "ausblenden",
+            "en": "hide"
+          }
+        }
+      ],
+      "default": "Y"
+    },
+    {
+      "name": "ShowGroup1CalibrationPlace",
+      "label": {
+        "de": "Abschnitt „Ort der Kalibrierung“",
+        "en": "Section \"place of calibration\""
+      },
+      "description": {
+        "de": "„N“ blendet den Abschnitt „Ort der Kalibrierung“ aus.",
+        "en": "\"N\" hides the \"place of calibration\" section."
+      },
+      "role": "variable",
+      "group": "Abschnitte",
+      "order": 250,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "anzeigen",
+            "en": "show"
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "ausblenden",
+            "en": "hide"
+          }
+        }
+      ],
+      "default": "Y"
+    },
+    {
+      "name": "ShowGroup1EnvironmentalConditions",
+      "label": {
+        "de": "Abschnitt „Umgebungsbedingungen“",
+        "en": "Section \"environmental conditions\""
+      },
+      "description": {
+        "de": "„N“ blendet den Abschnitt „Umgebungsbedingungen“ aus. Tipp: Temperatur und Feuchte kommen aus der Ressource, die `environmental_conditions` benennt. Ist dort nichts hinterlegt, fällt der Schein je Zeile auf die an der Kalibrierung erfassten Werte zurück (`C2311` °C, `C2312` %).",
+        "en": "\"N\" hides the \"environmental conditions\" section. Tip: temperature and humidity come from the resource named by `environmental_conditions`. With nothing stored there, each line falls back to the values recorded on the calibration itself (`C2311` °C, `C2312` %)."
+      },
+      "role": "variable",
+      "group": "Abschnitte",
+      "order": 260,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "anzeigen",
+            "en": "show"
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "ausblenden",
+            "en": "hide"
+          }
+        }
+      ],
+      "default": "Y"
+    },
+    {
+      "name": "ShowGroup1StandardsTraceability",
+      "label": {
+        "de": "Abschnitt „Verwendete Normale / Rückführung“",
+        "en": "Section \"standards / traceability\""
+      },
+      "description": {
+        "de": "„N“ blendet den Abschnitt „Verwendete Normale / Rückführung“ aus.",
+        "en": "\"N\" hides the \"standards / traceability\" section."
+      },
+      "role": "variable",
+      "group": "Abschnitte",
+      "order": 270,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "anzeigen",
+            "en": "show"
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "ausblenden",
+            "en": "hide"
+          }
+        }
+      ],
+      "default": "Y"
+    },
+    {
+      "name": "ShowGroup1ResultsIntro",
+      "label": {
+        "de": "Abschnitt „Messergebnisse (Einleitung)“",
+        "en": "Section \"results intro\""
+      },
+      "description": {
+        "de": "„N“ blendet den Abschnitt „Messergebnisse (Einleitung)“ aus.",
+        "en": "\"N\" hides the \"results intro\" section."
+      },
+      "role": "variable",
+      "group": "Abschnitte",
+      "order": 280,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "anzeigen",
+            "en": "show"
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "ausblenden",
+            "en": "hide"
+          }
+        }
+      ],
+      "default": "Y"
+    },
+    {
+      "name": "ShowGroup1MeasurementUncertainty",
+      "label": {
+        "de": "Abschnitt „Messunsicherheiten“",
+        "en": "Section \"measurement uncertainty\""
+      },
+      "description": {
+        "de": "„N“ blendet den Abschnitt „Messunsicherheiten“ aus.",
+        "en": "\"N\" hides the \"measurement uncertainty\" section."
+      },
+      "role": "variable",
+      "group": "Abschnitte",
+      "order": 290,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "anzeigen",
+            "en": "show"
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "ausblenden",
+            "en": "hide"
+          }
+        }
+      ],
+      "default": "Y"
+    },
+    {
+      "name": "ShowGroup1Conformity",
+      "label": {
+        "de": "Abschnitt „Konformität“",
+        "en": "Section \"conformity\""
+      },
+      "description": {
+        "de": "„N“ blendet den Abschnitt „Konformität“ aus.",
+        "en": "\"N\" hides the \"conformity\" section."
+      },
+      "role": "variable",
+      "group": "Abschnitte",
+      "order": 300,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "anzeigen",
+            "en": "show"
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "ausblenden",
+            "en": "hide"
+          }
+        }
+      ],
+      "default": "Y"
+    },
+    {
+      "name": "ShowGroup1AdditionalInformation",
+      "label": {
+        "de": "Abschnitt „Weitere Hinweise“",
+        "en": "Section \"additional information\""
+      },
+      "description": {
+        "de": "„N“ blendet den Abschnitt „Weitere Hinweise“ aus.",
+        "en": "\"N\" hides the \"additional information\" section."
+      },
+      "role": "variable",
+      "group": "Abschnitte",
+      "order": 310,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "anzeigen",
+            "en": "show"
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "ausblenden",
+            "en": "hide"
+          }
+        }
+      ],
+      "default": "Y"
+    },
+    {
+      "name": "ShowGroup1ResultsDetails",
+      "label": {
+        "de": "Abschnitt „Ergebnistabelle“",
+        "en": "Section \"results table\""
+      },
+      "description": {
+        "de": "„N“ blendet den Abschnitt „Ergebnistabelle“ aus.",
+        "en": "\"N\" hides the \"results table\" section."
+      },
+      "role": "variable",
+      "group": "Abschnitte",
+      "order": 320,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "anzeigen",
+            "en": "show"
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "ausblenden",
+            "en": "hide"
+          }
+        }
+      ],
+      "default": "Y"
+    },
+    {
+      "name": "IncomingDate_override",
+      "label": {
+        "de": "Anlieferdatum überschreiben",
+        "en": "Override incoming date"
+      },
+      "description": {
+        "de": "Fester Text statt des Anlieferdatums aus den Gerätedaten.",
+        "en": "Fixed text instead of the incoming date from the device data."
+      },
+      "role": "variable",
+      "group": "Abschnitte",
+      "order": 330
+    },
+    {
+      "name": "Condition_override",
+      "label": {
+        "de": "Zustandstext überschreiben",
+        "en": "Override condition text"
+      },
+      "description": {
+        "de": "Fester Text statt des Zustands aus dem Kalibrierdatensatz.",
+        "en": "Fixed text instead of the condition from the calibration record."
+      },
+      "role": "variable",
+      "group": "Abschnitte",
+      "order": 340
+    },
+    {
+      "name": "CalibrationPlace_override",
+      "label": {
+        "de": "Kalibrierort überschreiben",
+        "en": "Override calibration place"
+      },
+      "description": {
+        "de": "Fester Text statt des Orts aus dem Kalibrierdatensatz.",
+        "en": "Fixed text instead of the place from the calibration record."
+      },
+      "role": "variable",
+      "group": "Abschnitte",
+      "order": 350
+    },
+    {
+      "name": "procedure_field",
+      "label": {
+        "de": "Prozedurfeld der Kalibrierung",
+        "en": "Calibration field holding the procedure"
+      },
+      "description": {
+        "de": "Der Schalter, der die Prüfprozedur zur Quelle der Scheintexte macht. Einzutragen ist der api_name des KALIBRIERFELDS, in dem der Name der Prozedur steht (V1-Original: C2320) — nicht der Name einer Prozedur. calServer sucht damit die Zeile in „Prozeduren\" und füllt aus ihr Kalibriergegenstand, Kalibrierverfahren, Verfahrensanweisung und Messbedingungen. Bleibt der Parameter leer, bleibt der procedure-Block des Datensatzes leer, und der Schein druckt für diese vier Abschnitte die Fallback-Textbausteine (Asset_description, Calibration_document, Calibration_procedure_1, „im permanenten Labor\") — je Bericht derselbe Text, egal welches Gerät. Trägt das Feld einen Namen, den es unter „Prozeduren\" nicht gibt, greifen dieselben Fallbacks. Die vier Prozedurfelder werden mit Auszeichnung gepflegt (fett, kursiv, Indizes, Listen); mehr überträgt der Bericht nicht.",
+        "en": "The switch that makes the calibration procedure the source of the certificate texts. Enter the api_name of the CALIBRATION FIELD that holds the procedure's name (V1 original: C2320) — not the name of a procedure. calServer uses it to find the row in \"Procedures\" and fills calibration item, calibration method, procedural document and measurement conditions from it. Left empty, the dataset's procedure block stays empty and the certificate prints the fallback text blocks for those four sections (Asset_description, Calibration_document, Calibration_procedure_1, \"in the permanent laboratory\") — the same text for every instrument. A name the \"Procedures\" list does not know falls back the same way. The four procedure fields are edited with markup (bold, italic, sub/superscript, lists); the report carries nothing beyond that."
+      },
+      "role": "data",
+      "group": "Abschnitte",
+      "order": 355,
+      "example": "C2320"
+    },
+    {
+      "name": "Cert_description",
+      "label": {
+        "de": "Normtext Titelseite",
+        "en": "Title-page normative text"
+      },
+      "description": {
+        "de": "Rechtstext rechts auf der Titelseite (Rückführung, DAkkS-Abkommen, Messunsicherheit). Leer lassen für den zweisprachigen V1-Standardtext.",
+        "en": "Overrides the built-in bilingual V1 default text; leave empty to keep it."
+      },
+      "role": "variable",
+      "group": "Textbausteine",
+      "order": 390,
+      "input": "textarea"
+    },
+    {
+      "name": "Asset_description",
+      "label": {
+        "de": "Beschreibung Kalibriergegenstand",
+        "en": "Calibration-item description"
+      },
+      "description": {
+        "de": "Fallback für den Abschnitt „Kalibriergegenstand“, wenn der Datensatz keinen liefert. Der bessere Ort ist das Feld „Kalibriergegenstand“ der Prüfprozedur — dafür muss die Berichtsvariable `procedure_field` auf das Kalibrierfeld zeigen, das die Prozedur benennt. Ohne sie gilt dieser Text für jedes Gerät gleich.",
+        "en": "Fallback for the \"calibration item\" section when the dataset carries none. The better place is the procedure's \"calibration item\" field — which requires the `procedure_field` report variable to point at the calibration field naming the procedure. Without it this text applies to every instrument alike."
+      },
+      "role": "variable",
+      "group": "Textbausteine",
+      "order": 410,
+      "input": "textarea"
+    },
+    {
+      "name": "Results_description",
+      "label": {
+        "de": "Einleitung Messergebnisse",
+        "en": "Results intro text"
+      },
+      "description": {
+        "de": "Text des Abschnitts „Messergebnisse“; {0} wird durch die Startseite der Tabelle ersetzt. Leer lassen für den zweisprachigen V1-Standardtext.",
+        "en": "Overrides the built-in bilingual V1 default text; leave empty to keep it."
+      },
+      "role": "variable",
+      "group": "Textbausteine",
+      "order": 420,
+      "input": "textarea"
+    },
+    {
+      "name": "Measurements_description",
+      "label": {
+        "de": "Messunsicherheits-Text 1",
+        "en": "Uncertainty text 1"
+      },
+      "description": {
+        "de": "Erster Textblock im Abschnitt „Messunsicherheiten“. Leer lassen für den zweisprachigen V1-Standardtext.",
+        "en": "Overrides the built-in bilingual V1 default text; leave empty to keep it."
+      },
+      "role": "variable",
+      "group": "Textbausteine",
+      "order": 430,
+      "input": "textarea"
+    },
+    {
+      "name": "Uncertainty_description",
+      "label": {
+        "de": "Messunsicherheits-Langtext",
+        "en": "Uncertainty long text"
+      },
+      "description": {
+        "de": "Ausführlicher EA-4/02-/GUM-Block (HTML-Auszeichnung erlaubt). Leer lassen für den zweisprachigen V1-Standardtext.",
+        "en": "Overrides the built-in bilingual V1 default text; leave empty to keep it."
+      },
+      "role": "variable",
+      "group": "Textbausteine",
+      "order": 450,
+      "input": "textarea"
+    },
+    {
+      "name": "Conformity_description_1",
+      "label": {
+        "de": "Konformität Einleitung",
+        "en": "Conformity intro"
+      },
+      "description": {
+        "de": "Einleitungssatz des Konformitätsabschnitts. calServer setzt ihn nach der Entscheidungsregel der Kalibrierung (Regel, Abschnitt in ILAC-G8:09/2019, Schutzband). Eine Variable mit Text geht vor; leer lassen für den Text der Regel, ohne bewertete Punkte für den V1-Standardtext.",
+        "en": "Intro of the conformity section. calServer sets it from the calibration's decision rule (rule, section in ILAC-G8:09/2019, guard band). A variable with text takes precedence; leave empty for the rule's text, or the V1 default text when no point was judged."
+      },
+      "role": "variable",
+      "group": "Textbausteine",
+      "order": 460,
+      "input": "textarea"
+    },
+    {
+      "name": "Additional_information",
+      "label": {
+        "de": "Weitere Hinweise",
+        "en": "Additional information"
+      },
+      "description": {
+        "de": "Text des Abschnitts „Weitere Hinweise“ (EA-/ILAC-Abkommen). Leer lassen für den zweisprachigen V1-Standardtext.",
+        "en": "Overrides the built-in bilingual V1 default text; leave empty to keep it."
+      },
+      "role": "variable",
+      "group": "Textbausteine",
+      "order": 490,
+      "input": "textarea"
+    },
+    {
+      "name": "Calibration_procedure_1",
+      "label": {
+        "de": "Fallback Kalibrierverfahren",
+        "en": "Calibration-procedure fallback"
+      },
+      "description": {
+        "de": "Fallback für den Abschnitt „Verfahrensanweisung“, wenn der Datensatz keine Beschreibung liefert. Leer lassen für den zweisprachigen V1-Standardtext. Der bessere Ort ist das Feld „Beschreibung“ der Prüfprozedur — dafür muss die Berichtsvariable `procedure_field` gesetzt sein; sie gilt je Prüfmittel, dieser Parameter je Bericht.",
+        "en": "Fallback for the \"procedural document\" section when the dataset carries no description. Leave empty to keep the bilingual V1 default. The better place is the procedure's \"description\" field — which requires the `procedure_field` report variable; it applies per instrument, this parameter per report."
+      },
+      "role": "variable",
+      "group": "Textbausteine",
+      "order": 500,
+      "input": "textarea"
+    },
+    {
+      "name": "Calibration_document",
+      "label": {
+        "de": "Fallback Verfahrensanweisung",
+        "en": "Procedural-document fallback"
+      },
+      "description": {
+        "de": "Fallback für den Abschnitt „Kalibrierverfahren“, wenn der Datensatz keines liefert. Der bessere Ort ist das Feld „Kalibriermethode“ der Prüfprozedur — dafür muss die Berichtsvariable `procedure_field` gesetzt sein. Hinweis zur Benennung: Abschnittsüberschrift und Fallback-Text sind im akkreditierten V1-Original über Kreuz benannt; gedruckt wird hier die Kalibriermethode.",
+        "en": "Fallback for the \"calibration procedure\" section when the dataset carries none. The better place is the procedure's \"calibration method\" field — which requires the `procedure_field` report variable. Naming note: section heading and fallback text are crossed in the accredited V1 original; what prints here is the calibration method."
+      },
+      "role": "variable",
+      "group": "Textbausteine",
+      "order": 510,
+      "input": "textarea"
+    }
+  ]
+}

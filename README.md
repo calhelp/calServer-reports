@@ -315,6 +315,7 @@ calServer V2 verwendet ein neues Datenbankschema mit **lesbaren Feldnamen** (`se
   | Versandschein | [`FREE-DELIVERY-JSON-SAMPLE`](FREE-DELIVERY-JSON-SAMPLE/) | Im Arbeitsplatz „Schnellerfassung > Versandschein": das Lieferpapier für Geräte **ohne** Auftrag (V2-Nachfolger von [`DELIVERY-STANDALONE`](DELIVERY-STANDALONE/)) |
 
   Details: [Systemberichte](https://github.com/calhelp/calServer-yii/blob/develop/docs-v2/admin/berichte/systemberichte.md).
+- **Typst-Vorlagen** (zweite Engine des report-runners ab 2.5.0): [`DAKKS-TYPST`](DAKKS-TYPST/) setzt den DAkkS-Kalibrierschein in [Typst](https://typst.app) statt JRXML, mit demselben JSON-Datensatz und Parameter-Katalog. Ein Typst-Paket ist flach (`main.typ`, `parameters.json`, Beispieldaten an der Wurzel), erzeugt nur getaggtes PDF (PDF/UA-1) und steht als eigenes ZIP im Release, noch nicht im Sammelpaket.
 - Bestehende Vorlagen bitte **nicht** auf das V2-Schema-SQL umschreiben — die Strategie und der Migrationspfad sind hier dokumentiert: [Evaluierung: JasperReports-Strategie für calServer V2](https://github.com/calhelp/calServer-yii/blob/develop/docs/evaluierung-jasper-reports-v2.md).
 - Als Übersetzungshilfe zwischen alten Codes und neuen Feldnamen dient weiterhin der [FIELD-NAMES-Report](FIELD-NAMES/) sowie die Mapping-Referenz in der Strategie-Dokumentation.
 
