@@ -1,12 +1,13 @@
 # DAKKS-TYPST: DAkkS-Kalibrierschein als Typst-Vorlage
 
-Der DAkkS-Kalibrierschein aus `DAKKS-JSON-SAMPLE` (V0.8.2, Standardvariante), neu gesetzt in
+Der DAkkS-Kalibrierschein aus `DAKKS-JSON-SAMPLE` (V0.8.2), neu gesetzt in
 [Typst](https://typst.app) für die zweite Engine des report-runners (ab Runner 2.5.0,
-ADR `2026-12-08-report-runner-zweite-engine-typst` in calServer-yii).
+Stempelplätze für die Freigabe ab Runner 2.6.0; ADR `2026-12-08-report-runner-zweite-engine-typst` in calServer-yii).
 
 | Datei | Zweck |
 |-------|-------|
-| `main.typ` | die Vorlage, rund 380 Zeilen (das JRXML hat 6.800 in vier Dateien) |
+| `main.typ` | die Vorlage (Deckblatt, Abschnitte, Seitenkopf) |
+| `results.typ` | die Ergebnistabelle mit allen Messwertvarianten, Nachbau von `subreports/Results.jrxml` |
 | `parameters.json` | Parameter-Katalog, nur die Parameter, die die Vorlage wirklich liest |
 | `sample-data.json` | Beispieldatensatz (Vertrag `calibration-certificate`), für den Bau ohne calServer |
 
@@ -28,18 +29,54 @@ Werte kommen in dieser Reihenfolge, das Spätere gewinnt: Vorgabe aus `parameter
 Angebunden: Kalibrierzeichen (`ShowCalibrationMark` Y/V/N, `MarkNumber2`, Folgeseiten,
 kompakter Kopf), Seitenzählung (Position samt „keine“, zweisprachig, mit Gesamtzahl, Versatz),
 alle `ShowGroup1*`-Abschnitte, die drei `*_override`, die Textbausteine (`Cert_description`,
-`Asset_description`, `Results_description`, `Uncertainty_description`,
-`Conformity_description_1`, `Additional_information`, `Calibration_procedure_1`,
-`Calibration_document`, `Measurements_description`), `Results_end_note`, `sign_names`,
+`Asset_description`, `Results_description` mit `{0}` für die Startseite der Ergebnisse,
+`Uncertainty_description`, `Conformity_description_1`, `Additional_information`,
+`Calibration_procedure_1`, `Calibration_document`), `Results_end_note`, `sign_names`,
 `ReportVersion`. Textbausteine dürfen HTML tragen wie bei Jasper; die Vorlage setzt Absatz,
 Zeilenumbruch, fett, kursiv, unterstrichen und Listenpunkte um.
 
-Noch nicht: Messwertvarianten (`MeasurementDetails`), englische Fassung, Briefpapier,
-Stempelplätze für Freigabe-Unterschriften, Konformitätslegende aus
-`Conformity_description_2`/`_3`.
+Wie im JRXML gehen bei Kalibrierverfahren und Verfahrensanweisung die Felder der Prüfprozedur
+vor, die Variablen sind nur Rückfall (über Kreuz benannt: `Calibration_document` speist das
+Kalibrierverfahren, `Calibration_procedure_1` die Verfahrensanweisung).
+
+### Ergebnistabelle
+
+`MeasurementDetails` wählt die Spaltenvariante wie im JRXML: 1 (Rohwerte), 2 und 22 (mit
+Einheiten, Sollwert aus `fixq`/`varq` bzw. `sys_actual`/`uut_ind`), 21 (kurz), 3 und 4
+(Messunsicherheit aus `exp_uncert_iso_e` bzw. `_p`), 5, 51 und 52 (MET/CAL-Layout mit Test,
+Bereich, Toleranz und Abweichung). Unbekannte Werte fallen auf 1 zurück, `ModernResultsHeader`
+= N schaltet auf den Kopf mit Rahmen, `ExpUncType` steht über der Tabelle. Zahlen rechnet
+`results.typ` wie BigDecimal im JRXML (Ziffern und Skala, keine Gleitkommazahl), damit
+Rundung auf drei bzw. zwei signifikante Stellen und SI-Vorsätze dieselbe Ziffer treffen. Einzige
+bekannte Abweichung: `% rel. Abw.` und `% Tol` runden bei exakter Hälfte auf die gerade Ziffer
+des erfassten Dezimalwerts; Jasper rundet den Binärwert (bei 0.15 kann Jasper 0.1 drucken,
+Typst 0.2).
+
+### Konformitätslegende
+
+Zeichen aus `Conformity_description_2` (eines je Zeile), Texte aus `Conformity_description_3`
+(ein Absatz je Zeichen); calServer setzt beide nach der Entscheidungsregel der Kalibrierung.
+Leer gelten die V1-Vorgaben (?, !?, !, *). Zeichen und Text stehen paarweise in einer Zeile.
+
+### Sprache
+
+`Sprache` (von calServer aus der Locale gesetzt): „Deutsch“ druckt die zweisprachigen
+Vorgabetexte, „Englisch“ nur die englischen und die Seitenzahl zuerst englisch. Ohne Wert
+entscheidet die Locale des Auftrags. Die Beschriftungen bleiben wie im JRXML zweisprachig.
+
+### Freigabe
+
+Datum, Name und Unterschrift der Freigabe sind Stempelplätze (`stamp.release_date`,
+`stamp.release_name`, `stamp.release_signature`, Hilfsfunktion `stamp-slot`). Ab Runner
+2.6.0 meldet der Runner ihre Lage, calServer stempelt bei der Freigabe genau dorthin.
+
+### Briefpapier
+
+Kommt wie bei Jasper als Hintergrund aus calServer (Berichtseinstellung Briefpapier), die
+Vorlage hält das obere Drittel des Deckblatts frei. `ShowCalibrationMark` = V druckt nur die
+Werte des Kalibrierzeichens für vorgedrucktes Papier.
 
 ## Lokal bauen
-
 ```sh
 typst compile --font-path <ordner mit DejaVu Sans> --ignore-system-fonts --pdf-standard ua-1 main.typ
 ```
