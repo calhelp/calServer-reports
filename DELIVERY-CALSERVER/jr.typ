@@ -214,7 +214,7 @@
 #let band(h, items, split: false) = context {
   let items = items.filter(e => e != none)
   let placed = ()
-  for e in items.sorted(key: e => e.y) {
+  for (i, e) in items.enumerate().sorted(key: ((i, e)) => e.y) {
     let off = 0pt
     if e.float {
       for p in placed {
@@ -225,16 +225,58 @@
       }
     }
     let need = _need(e)
-    placed.push((e: e, off: off, grow: need - e.h))
+    placed.push((i: i, e: e, off: off, grow: need - e.h, rel: e.y + off, below: 0pt))
   }
-  let bottom = placed.fold(h, (acc, p) => calc.max(acc, p.e.y + p.off + p.e.h + p.grow
-    + calc.max(0pt, h - p.e.y - p.e.h)))
+  // Wegfallende Zeilen (isRemoveLineWhenBlank, removeBlankLines): eine Lücke
+  // (gap) verschwindet, wenn kein gedrucktes Element sie überlappt; alles
+  // darunter rückt um ihre Höhe hoch. Reihenfolge wie im JRXML.
+  let printed(p) = p.e.kind != "gap"
+  let tall(p) = if p.e.kind in ("line", "vline") { calc.max(p.e.h, 1pt) } else { p.e.h + p.grow }
+  let sh = h
+  for gi in range(items.len()) {
+    let k = placed.position(p => p.i == gi)
+    let r = placed.at(k)
+    if r.e.kind != "gap" or r.e.h <= 0pt or r.rel + r.e.h > sh or r.rel < 0pt { continue }
+    let (by, bh) = (r.rel, r.e.h)
+    let blocked = placed.any(p => printed(p) and bh + tall(p) > calc.max(by + bh, p.rel + tall(p)) - calc.min(by, p.rel))
+    if blocked { continue }
+    placed = placed.map(p => {
+      let p = p
+      if p.rel + tall(p) <= by { p.below += bh }
+      if p.rel >= by + bh { p.rel -= bh }
+      p
+    })
+    sh -= bh
+  }
+  let shown = placed.filter(printed)
+  let bottom = if shown.len() == 0 { sh } else {
+    shown.fold(0pt, (acc, p) => calc.max(acc, p.rel + p.e.h + p.grow
+      + calc.max(0pt, h - p.e.y - p.e.h - p.below)))
+  }
   block(width: 100%, height: bottom, breakable: split, above: 0pt, below: 0pt, {
-    for p in placed {
-      place(top + left, dx: p.e.x, dy: p.e.y + p.off, _draw(p.e, p.e.h + p.grow))
+    for p in shown {
+      place(top + left, dx: p.e.x, dy: p.rel, _draw(p.e, p.e.h + p.grow))
     }
   })
 }
+// Platzhalter eines nicht gedruckten Elements mit isRemoveLineWhenBlank.
+#let gap(x, y, w, h, float: false) = el(x, y, w, h, none, kind: "gap", float: float)
+
+// Jasper prüft vor jedem Band, ob seine Entwurfshöhe noch auf die Seite passt
+// (getBreakHeight), auch wenn das Band danach durch wegfallende Zeilen
+// schrumpft. fit(h) vor einem Band bildet das nach: ein unsichtbarer Block der
+// Entwurfshöhe rückt bei Platzmangel auf die nächste Seite, danach geht es um
+// seine Höhe zurück (ohne Introspektion, konvergiert sofort).
+#let fit(h) = {
+  block(height: h, width: 100%, breakable: false, above: 0pt, below: 0pt)
+  v(-h)
+}
+
+// Fallen in einem Band über einem Unterbericht Zeilen weg, misst Jasper den
+// Platz des Unterberichts auf seiner ersten Seite trotzdem von der alten Lage
+// aus: so viel bleibt dort unten frei. reserve-here(h) vor den Zeilen hält
+// den Platz auf der laufenden Seite frei (Float am Seitenende).
+#let reserve-here(h) = if h > 0pt { place(bottom, float: true, clearance: 0pt, block(height: h)) }
 
 // ---------- Seite ----------
 // Seite wie im JRXML: Ränder, pageHeader und pageFooter als feste Bänder an

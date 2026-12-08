@@ -422,6 +422,33 @@
           ]
         }
       ]
+    },
+    {
+      "typst": "PRICE-LIST-CALSERVER",
+      "jasper": "PRICE-LIST-JSON-SAMPLE",
+      "jasper_main": "main_reports/price-list-json-sample.jrxml",
+      "limits": {},
+      "cases": [
+        {
+          "name": "beispiel",
+          "note": "Zweisprachige Händlerpreisliste aus den Beispieldaten.",
+          "data": "PRICE-LIST-CALSERVER/sample-data.json",
+          "locale": "de-DE",
+          "params": {}
+        },
+        {
+          "name": "lang-einsprachig",
+          "note": "70 Preisklassen über mehrere Seiten mit Ausnahmen, abgel./geerbt, einsprachig, Listenpreise ohne Gruppe, absolute Ableitung, ohne Zusatzleistungen, Blockspalte 4 ohne Leitlinie, eigener Titel, Hinweis auf gekürzte Kalibrierarten.",
+          "data": "engine-compare/data/price-list-lang.json",
+          "locale": "de-DE",
+          "params": {
+            "List_title": "Preisliste 2027",
+            "Leader_style": "none",
+            "Company_footer": "Musterlabor GmbH · Laborweg 5 · 12345 Musterstadt"
+          }
+        }
+      ],
+      "accepted": true
     }
   ]
 }
