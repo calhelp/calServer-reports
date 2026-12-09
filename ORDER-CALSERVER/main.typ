@@ -73,6 +73,40 @@
 #let label(x, y, w, t, ..a) = el(x, y, w, 12pt, t, size: 8pt, weight: "bold", ..a)
 #let value(x, y, w, t, ..a) = el(x, y, w, 12pt, t, size: 9pt, ..a)
 
+// Zusatzfelder des Auftrags (document.custom_fields_list): welche oben im
+// Kopf und welche unten neben den Summen stehen, in welcher Reihenfolge,
+// sagen die Parameter Info_fields_top und Info_fields_bottom. Ein Eintrag
+// ist ein Feldname (Beschriftung) oder Feldcode (key), je Zeile oder durch
+// Komma/Semikolon getrennt; "*" steht für alle Felder, die keine Liste
+// ausdrücklich nennt, "-" für keine. Vorgabe: nichts oben, alles unten.
+#let custom-all = get("document.custom_fields_list", fallback: ())
+#let norm(t) = lower(str(t).trim().trim(":", at: end).trim())
+#let tokens(name, fallback) = {
+  let raw = param(name, fallback: fallback)
+  raw.split(regex("[\n,;]")).map(norm).filter(t => t != "")
+}
+#let top-tokens = tokens("Info_fields_top", "")
+#let bottom-tokens = tokens("Info_fields_bottom", "*")
+#let matches(f, t) = norm(get("key", from: f)) == t or norm(get("label", from: f)) == t
+#let named = custom-all.filter(f => (top-tokens + bottom-tokens).any(t => t not in ("*", "-") and matches(f, t)))
+#let pick(toks, rest) = {
+  if "-" in toks { return () }
+  let out = ()
+  for t in toks {
+    let hits = if t == "*" { rest } else { custom-all.filter(f => matches(f, t)) }
+    for f in hits { if f not in out { out.push(f) } }
+  }
+  out
+}
+#let info-top = pick(top-tokens, custom-all.filter(f => f not in named))
+#let info-bottom = (pick(bottom-tokens, custom-all.filter(f => f not in named and f not in info-top))
+  .filter(f => f not in info-top))
+// Datum (ISO) wie document.date gedruckt.
+#let info-value(f) = {
+  let v = get("value", from: f)
+  if type(v) == str and v.match(regex("^\\d{4}-\\d{2}-\\d{2}$")) != none { iso-date(v) } else { str(v) }
+}
+
 // Kopfdaten rechts: Zeilen ohne Inhalt fallen weg (isRemoveLineWhenBlank),
 // die übrigen rücken nach oben.
 #let cust-contact = n("customer.contact.name")
@@ -84,7 +118,10 @@
     ([Kontakt], cust-contact) },
   if not (n("document.delivery_condition") in (none, "")) { ([Lieferung], s("document.delivery_condition")) },
   if costs != none and num(costs) != 0 and not is-dn { ([Lieferkosten], money(costs)) },
+  ..info-top.map(f => (get("label", from: f), info-value(f))),
 ).filter(r => r != none)
+// Reichen die Kopfzeilen bis an die Überschrift (203), rückt alles darunter.
+#let dy = calc.max(0pt, 92pt + head-rows.len() * 13pt - 1pt + 6pt - 203pt)
 
 // Liefer-/Rechnungsadresse nur, wenn sie vom Kunden abweicht.
 #let cust-number = n("customer.customer_number")
@@ -100,34 +137,34 @@
 #let up2 = if show-del or show-inv { 0pt } else { 52pt }
 
 // title-Band (326)
-#band(326pt - up1 - up2, (
+#band(326pt - up1 - up2 + dy, (
   el(37pt, 86pt, 241pt, 10pt, sender, size: 6pt),
   el(37pt, 102pt, 241pt, 78pt, address, size: 10pt),
   label(297pt, 66pt, 95pt, [Belegnummer]), value(392pt, 66pt, 141pt, s("document.number"), ha: right),
   label(297pt, 79pt, 95pt, [Datum]), value(392pt, 79pt, 141pt, s("document.date"), ha: right),
   ..head-rows.enumerate().map(((i, r)) => (
-    label(297pt, 92pt + i * 13pt, 95pt, r.at(0)),
-    value(392pt, 92pt + i * 13pt, 141pt, r.at(1), ha: right),
+    label(297pt, 92pt + i * 13pt, 95pt, r.at(0), scale-font: true),
+    value(392pt, 92pt + i * 13pt, 141pt, r.at(1), ha: right, scale-font: true),
   )).flatten(),
-  el(37pt, 203pt, 496pt, 18pt, (if doc-label == none { "Beleg" } else { doc-label }) + " " + s("document.number"),
+  el(37pt, 203pt + dy, 496pt, 18pt, (if doc-label == none { "Beleg" } else { doc-label }) + " " + s("document.number"),
     size: 13pt, weight: "bold"),
-  if up1 == 0pt { el(37pt, 224pt, 496pt, 13pt, s("document.comment"), stretch: true) },
-  ..if show-del { addr-box(37pt, 244pt - up1, [Lieferadresse], "delivery") } else { () },
-  ..if show-inv { addr-box(222pt, 244pt - up1, [Rechnungsadresse], "invoice") } else { () },
-  hline(37pt, 304pt - up1 - up2, 496pt, float: true),
+  if up1 == 0pt { el(37pt, 224pt + dy, 496pt, 13pt, s("document.comment"), stretch: true) },
+  ..if show-del { addr-box(37pt, 244pt - up1 + dy, [Lieferadresse], "delivery") } else { () },
+  ..if show-inv { addr-box(222pt, 244pt - up1 + dy, [Rechnungsadresse], "invoice") } else { () },
+  hline(37pt, 304pt - up1 - up2 + dy, 496pt, float: true),
   ..if not is-dn { (
-    label(37pt, 308pt - up1 - up2, 26pt, [Pos], float: true),
-    label(63pt, 308pt - up1 - up2, 180pt, [Beschreibung], float: true),
-    label(243pt, 308pt - up1 - up2, 58pt, [Menge], ha: right, float: true),
-    label(303pt, 308pt - up1 - up2, 64pt, [Einzelpreis], ha: right, float: true),
-    label(367pt, 308pt - up1 - up2, 42pt, [Rabatt], ha: right, float: true),
-    label(409pt, 308pt - up1 - up2, 76pt, [Betrag], ha: right, float: true),
-    label(485pt, 308pt - up1 - up2, 48pt, [MwSt], ha: right, float: true),
+    label(37pt, 308pt - up1 - up2 + dy, 26pt, [Pos], float: true),
+    label(63pt, 308pt - up1 - up2 + dy, 180pt, [Beschreibung], float: true),
+    label(243pt, 308pt - up1 - up2 + dy, 58pt, [Menge], ha: right, float: true),
+    label(303pt, 308pt - up1 - up2 + dy, 64pt, [Einzelpreis], ha: right, float: true),
+    label(367pt, 308pt - up1 - up2 + dy, 42pt, [Rabatt], ha: right, float: true),
+    label(409pt, 308pt - up1 - up2 + dy, 76pt, [Betrag], ha: right, float: true),
+    label(485pt, 308pt - up1 - up2 + dy, 48pt, [MwSt], ha: right, float: true),
   ) } else { (
-    label(37pt, 308pt - up1 - up2, 26pt, [Pos], float: true),
-    label(63pt, 308pt - up1 - up2, 304pt, [Beschreibung], float: true),
-    label(367pt, 308pt - up1 - up2, 70pt, [Menge], ha: right, float: true),
-    label(447pt, 308pt - up1 - up2, 86pt, [Einheit], float: true),
+    label(37pt, 308pt - up1 - up2 + dy, 26pt, [Pos], float: true),
+    label(63pt, 308pt - up1 - up2 + dy, 304pt, [Beschreibung], float: true),
+    label(367pt, 308pt - up1 - up2 + dy, 70pt, [Menge], ha: right, float: true),
+    label(447pt, 308pt - up1 - up2 + dy, 86pt, [Einheit], float: true),
   ) },
 ))
 
@@ -172,7 +209,7 @@
 // Teil 2: Summen (rechts), Zusatzfelder (links), Beschreibung; y relativ zum
 // Ende des Positions-Unterberichts (14).
 #let tax-groups = get("statistics.tax_groups", fallback: ())
-#let custom = get("document.custom_fields_list", fallback: ())
+#let custom = info-bottom
 #let disc = n("statistics.discount_amount")
 #let show-disc = disc != none and num(disc) != 0 and not is-dn
 // Leere bzw. ausgeblendete Unterberichte mit isRemoveLineWhenBlank lassen ihre
@@ -187,9 +224,12 @@
 ))))
 #let custom-box = stack(..custom.map(f => band(12pt, (
   el(0pt, 0pt, 110pt, 11pt, get("label", from: f) + ":", weight: "bold"),
-  el(112pt, 0pt, 143pt, 11pt, get("value", from: f), stretch: true),
+  el(112pt, 0pt, 143pt, 11pt, info-value(f), stretch: true),
 ))))
-#let cut = cut-tax + cut-custom
+// Ohne Gesamtrabatt rücken Steuern und Gesamtbetrag an die Zwischensumme
+// (im JRXML blieb die Rabattzeile als Lücke stehen).
+#let cut-disc = if show-disc or is-dn { 0pt } else { 16pt }
+#let cut = cut-tax + cut-custom + cut-disc
 #band(121pt - cut, (
   ..if not is-dn { (
     hline(302pt, 10pt, 231pt, float: true),
@@ -201,11 +241,11 @@
       size: 8pt, weight: "bold", stretch: true, float: true),
     el(452pt, 30pt, 81pt, 13pt, money(-float(disc)), ha: right, float: true),
   ) } else { () },
-  if cut-tax == 0pt { el(302pt, 46pt, 231pt, 12pt, tax-box, kind: "box", stretch: true, float: true) },
+  if cut-tax == 0pt { el(302pt, 46pt - cut-disc, 231pt, 12pt, tax-box, kind: "box", stretch: true, float: true) },
   ..if not is-dn { (
-    hline(302pt, 70pt - cut-tax, 231pt, float: true),
-    el(302pt, 74pt - cut-tax, 150pt, 14pt, [Gesamtbetrag], size: 10pt, weight: "bold", float: true),
-    el(442pt, 74pt - cut-tax, 91pt, 14pt, money(n("statistics.gross_total")), size: 10pt, weight: "bold",
+    hline(302pt, 70pt - cut-tax - cut-disc, 231pt, float: true),
+    el(302pt, 74pt - cut-tax - cut-disc, 150pt, 14pt, [Gesamtbetrag], size: 10pt, weight: "bold", float: true),
+    el(442pt, 74pt - cut-tax - cut-disc, 91pt, 14pt, money(n("statistics.gross_total")), size: 10pt, weight: "bold",
       ha: right, float: true),
   ) } else { () },
   if custom.len() > 0 { el(37pt, 16pt, 255pt, 12pt, custom-box, kind: "box", stretch: true, float: true) },

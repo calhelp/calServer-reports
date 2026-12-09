@@ -241,6 +241,7 @@ class CaseResult:
     jasper_pages: list[str] = field(default_factory=list)
     typst_pages: list[str] = field(default_factory=list)
     accepted: bool = False
+    detached: str = ""
     missing: list[str] = field(default_factory=list)
     extra: list[str] = field(default_factory=list)
     known: list[str] = field(default_factory=list)
@@ -256,7 +257,8 @@ class CaseResult:
 
 def run_case(pair: dict, case: dict, args, out_root: Path) -> CaseResult:
     res = CaseResult(pair=pair["typst"], case=case["name"], note=case.get("note", ""),
-                     accepted=bool(pair.get("accepted", False)))
+                     accepted=bool(pair.get("accepted", False)) and not pair.get("detached"),
+                     detached=str(pair.get("detached") or ""))
     res.limits = {**DEFAULT_LIMITS, **pair.get("limits", {}), **case.get("limits", {})}
     out = out_root / pair["typst"] / case["name"]
     out.mkdir(parents=True, exist_ok=True)
@@ -331,7 +333,9 @@ def markdown(results: list[CaseResult]) -> str:
     lines = ["# Engine-Vergleich Jasper ↔ Typst", ""]
     lines.append(f"{len(results) - len(red)} von {len(results)} Fällen grün." if results else "Keine Fälle.")
     lines += ["", "Ein Paket mit `accepted: true` in engine-compare/cases.json ist abgenommen: Rot dort "
-              "bricht den Lauf. Rot in einem noch nicht abgenommenen Paket ist die Arbeitsliste bis zur Abnahme.",
+              "bricht den Lauf. Rot in einem noch nicht abgenommenen Paket ist die Arbeitsliste bis zur Abnahme. "
+              "Ein Paket mit `detached` geht eigene Wege (bewusste Verbesserungen gegenüber Jasper): "
+              "der Vergleich läuft weiter, bricht aber nichts.",
               "", "| Paket | Fall | Seiten J/T | nur Jasper | nur Typst | min. Bild | Zeit J/T | |",
               "|---|---|---|---|---|---|---|---|"]
     for r in results:
@@ -341,7 +345,7 @@ def markdown(results: list[CaseResult]) -> str:
         sims = [p["similarity"] for p in r.per_page]
         mark = "✅" if r.ok else ("❌" if r.accepted else "🟡")
         lines.append(
-            f"| {r.pair}{'' if r.accepted else ' (Entwurf)'} | {r.case} | {len(r.jasper_pages)}/{len(r.typst_pages)} | {len(r.missing)} | "
+            f"| {r.pair}{'' if r.accepted else (' (eigenständig)' if r.detached else ' (Entwurf)')} | {r.case} | {len(r.jasper_pages)}/{len(r.typst_pages)} | {len(r.missing)} | "
             f"{len(r.extra)} | {min(sims):.2f} | {r.seconds.get('jasper', 0)} s / {r.seconds.get('typst', 0)} s | "
             f"{mark} |")
     for r in results:
