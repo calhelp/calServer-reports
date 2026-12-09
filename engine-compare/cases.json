@@ -148,7 +148,8 @@
           ],
           "reason": "Bei Jasper stößt die Einheit an die Nachbarspalte, pdftotext liest beides als ein Wort; Typst setzt den Wert verkleinert mit Abstand."
         }
-      ]
+      ],
+      "detached": "2026-12-09: Luftdruck in den Umgebungsbedingungen (wenn eingetragen) mit gleichen Zeilenabständen, Normale-Tabelle mit breiterer Beschreibung und mitwachsenden Zeilen, Seitenzahl rechts/mittig am Satzspiegel, negative Seitenzahl-Verschiebung."
     },
     {
       "typst": "REPAIR-CALSERVER",
