@@ -8,7 +8,7 @@ Der DAkkS-Kalibrierschein, Standardbericht für calServer V2; löst `DAKKS-JSON-
 | `main.typ` | die Vorlage (Deckblatt, Abschnitte, Seitenkopf) |
 | `results.typ` | die Ergebnistabelle mit allen Messwertvarianten, Nachbau von `subreports/Results.jrxml` |
 | `kalibriermarke.typ` | die DAkkS-Kalibriermarke (quer/hoch, mit Symbol, nächster Kalibrierung, QR-Code) |
-| `kalibriermarke/` | Platzhalter für das DAkkS-Symbol, farbig und schwarz-weiß (siehe unten) |
+| `kalibriermarke/` | DAkkS-Symbol, farbig und schwarz-weiß (siehe unten) |
 | `vendor/tiaoma/` | QR-Code-Erzeugung: tiaoma 0.4.0 (MIT und BSD-3-Clause, zint als WebAssembly), unverändert übernommen |
 | `parameters.json` | Parameter-Katalog, nur die Parameter, die die Vorlage wirklich liest |
 | `sample-data.json` | Beispieldatensatz (Vertrag `calibration-certificate`), für den Bau ohne calServer |
@@ -71,10 +71,11 @@ Kalibrierdatum, mit `CalibrationMarkNextCalibration` = Y auch die nächste Kalib
 ohne QR-Code, auf die Höhe des Kastens verkleinert. Die Marke gilt nur bei
 `ShowCalibrationMark` = Y; „nur Werte“ bleibt beim Kasten für Briefpapier.
 
-**Symbol-Dateien:** Die DAkkS stellt das Symbol nur akkreditierten Laboren zur Verfügung, es
-liegt deshalb nicht in diesem Repository. Das Paket bringt unter `kalibriermarke/` Platzhalter
-mit. Das Labor ersetzt `symbol-farbig.png` und `symbol-schwarz.png` im ZIP durch seine Dateien
-(PNG, Seitenverhältnis etwa 1,06 : 1, freigestellt) und lädt das Paket hoch.
+**Symbol-Dateien:** Das Paket bringt das DAkkS-Symbol unter `kalibriermarke/` mit, farbig
+(`symbol-farbig.png`) und schwarz-weiß (`symbol-schwarz.png`, Bögen und Haken voll schwarz wie
+in der DAkkS-Vorlage). Verwenden darf die Marke nur ein akkreditiertes Labor im Rahmen seiner
+Akkreditierung. Wer eine eigene Fassung hat, ersetzt die Dateien im ZIP (PNG, Seitenverhältnis
+etwa 1,06 : 1, freigestellt) und lädt das Paket hoch.
 
 ### Ergebnistabelle
 

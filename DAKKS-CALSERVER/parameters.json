@@ -190,8 +190,8 @@
         "en": "Calibration mark symbol"
       },
       "description": {
-        "de": "Farbiges oder schwarz-weißes DAkkS-Symbol, oder die Marke ohne Symbol. Die Bilddateien liefert die DAkkS dem akkreditierten Labor; sie gehören als kalibriermarke/symbol-farbig.png und kalibriermarke/symbol-schwarz.png ins Paket (ausgeliefert werden Platzhalter).",
-        "en": "Colour or black-and-white DAkkS symbol, or the mark without symbol. DAkkS supplies the image files to the accredited laboratory; they belong in the package as kalibriermarke/symbol-farbig.png and kalibriermarke/symbol-schwarz.png (the package ships placeholders)."
+        "de": "Farbiges oder schwarz-weißes DAkkS-Symbol, oder die Marke ohne Symbol. Beide Fassungen liegen dem Paket bei (kalibriermarke/symbol-farbig.png und kalibriermarke/symbol-schwarz.png); eine eigene Fassung ersetzt die Datei im ZIP. Verwenden darf die Marke nur ein akkreditiertes Labor.",
+        "en": "Colour or black-and-white DAkkS symbol, or the mark without symbol. Both versions ship with the package (kalibriermarke/symbol-farbig.png and kalibriermarke/symbol-schwarz.png); a lab-specific version replaces the file in the ZIP. Only an accredited laboratory may use the mark."
       },
       "role": "variable",
       "group": "Kalibrierzeichen",
