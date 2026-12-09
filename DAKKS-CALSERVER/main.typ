@@ -260,7 +260,13 @@
   let total = counter(page).final().first()
   let de-pn = if on("PageNumberShowTotal") [Seite #n von #total] else [Seite #n]
   let en-pn = if on("PageNumberShowTotal") [Page #n of #total] else [Page #n]
-  let (x, w) = if pn-align == center { (130pt, 300pt) } else if pn-align == right { (290pt, 198pt) } else { (16pt, 200pt) }
+  // Rechts und mittig richtet sich die Seitenzahl am Satzspiegel (Trennlinie)
+  // aus. Nur im Kopf mit Kalibrierzeichen auf den Folgeseiten bleibt sie wie
+  // im JRXML links vom Zeichen (bis x 488).
+  let beside-mark = pn-in-header and mark-on-following
+  let (x, w) = if pn-align == left { (16pt, 200pt) } else if beside-mark {
+    if pn-align == center { (130pt, 300pt) } else { (290pt, 198pt) }
+  } else { (16pt, 535pt) }
   // Zwei Textfelder wie im JRXML: 10 pt bei Band-y 8, zweisprachig 8 pt kursiv 17 pt tiefer.
   place(top + left, dx: 17pt + x, dy: 12pt + y + pn-offset,
     param-mark(("PageNumberPosition", "PageNumberShowTotal", "PageNumberBilingual", "PageNumberOffsetY"),
