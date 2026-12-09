@@ -1,4 +1,4 @@
-// Auftragsbeleg als Typst-Vorlage (ORDER-CALSERVER): Angebot,
+// Auftragsbeleg als Vorlage (ORDER-CALSERVER): Angebot,
 // Auftragsbestätigung, Lieferschein und Rechnung aus einer Vorlage, auch als
 // Sammelrechnung. Nachbau von ORDER-JSON-SAMPLE, Vertrag "order-document"
 // v1.8: Absender und Anschrift im Fenster (DIN 5008), Kopfdaten rechts,

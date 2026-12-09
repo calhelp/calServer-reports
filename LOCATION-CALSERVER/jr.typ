@@ -1,9 +1,10 @@
-// jr.typ: gemeinsame Bausteine der Typst-Pakete <NAME>-CALSERVER.
+// jr.typ: gemeinsame Bausteine der Pakete <NAME>-CALSERVER.
 //
-// Quelle: engine-compare/typst-lib/jr.typ. Jedes Paket trägt eine Kopie
-// (Pakete sind flach und eigenständig, der Runner lädt nichts nach);
-// scripts/sync_typst_lib.py verteilt sie, compare_engines.py prüft, dass alle
-// Kopien gleich sind. Hier ändern, dann verteilen.
+// Quelle: die gemeinsame Bibliothek unter engine-compare/ in calServer-reports.
+// Jedes Paket trägt eine Kopie (Pakete sind flach und eigenständig, der Runner
+// lädt nichts nach); ein Skript unter scripts/ verteilt sie, der
+// Engine-Vergleich prüft, dass alle Kopien gleich sind. Dort ändern, dann
+// verteilen.
 //
 // Inhalt: Datensatz und Parameter lesen wie der report-runner sie übergibt,
 // Text mit dem Zeilenmaß von JasperReports, und Bänder wie im JRXML (feste
@@ -141,11 +142,11 @@
 
 // ---------- Text wie ein Jasper-Textfeld ----------
 // Jasper (AWT) misst DejaVu mit den hhea-Werten (Oberlänge 0,928 em,
-// Unterlänge 0,236 em, Zeilenabstand 1,164 em); Typst nähme die kleineren
+// Unterlänge 0,236 em, Zeilenabstand 1,164 em); ohne Vorgabe gälten die kleineren
 // OS/2-Werte. Textfelder haben keinen Innenabstand.
 #let jr-edges = (top-edge: 0.928em, bottom-edge: -0.236em)
 #let jr(size, body, ..args) = {
-  // Jasper bricht gierig um (Zeile für Zeile), Typst sonst absatzweise.
+  // Jasper bricht gierig um (Zeile für Zeile), nicht absatzweise.
   set par(leading: 0pt, spacing: 0pt, justify: false, linebreaks: "simple")
   text(size: size, ..jr-edges, ..args, body)
 }
@@ -167,7 +168,7 @@
 // Jasper richtet ohne Leerzeichen am Zeilenende aus ("Seite 1 von " endet
 // rechtsbündig mit "von").
 // Java bricht auch nach einem Bindestrich zwischen Buchstaben und Ziffern um
-// ("INV-|9000"), Typst nicht: ein Umbruchpunkt (U+200B) dahinter gleicht das an.
+// ("INV-|9000"): ein Umbruchpunkt (U+200B) dahinter gleicht das an.
 #let _jbreaks(t) = t.replace(regex("(\\w)-(\\w)"), m => m.captures.at(0) + "-\u{200B}" + m.captures.at(1))
 #let _content(e) = if e.kind == "text" {
   jr(e.size, if type(e.body) == str { _jbreaks(e.body.trim(at: end)) } else { e.body }, ..e.style)

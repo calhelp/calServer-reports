@@ -1,4 +1,4 @@
-// Geräte-Datenblatt als Typst-Vorlage (INVENTORY-CALSERVER).
+// Geräte-Datenblatt als Vorlage (INVENTORY-CALSERVER).
 // Nachbau von INVENTORY-JSON-SAMPLE, Vertrag "inventory-datasheet" v1.0:
 // Stammdaten des Geräts, ein Zusatzfeld (custom_fields.customer_tag), Kunde
 // und die Kalibrierhistorie (Unterbericht calibrations.jrxml).

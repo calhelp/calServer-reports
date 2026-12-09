@@ -522,7 +522,7 @@ jobs:
             found=$((found + 1))
           done
           if [ "${found}" -eq 0 ]; then
-            echo "❌ Keine Typst-Pakete (*-CALSERVER/main.typ) gefunden" >&2
+            echo "❌ Keine V2-Standardberichte (*-CALSERVER/main.typ) gefunden" >&2
             exit 1
           fi
 

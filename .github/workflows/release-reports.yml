@@ -120,7 +120,7 @@ jobs:
       # parameters.json, Beispieldaten an der ZIP-Wurzel, kein main_reports/).
       # Gleiche Regel wie in package-reports.yml: ein Paket ist ein Ordner mit
       # main.typ (WIKI-ISO-17025-CALSERVER ist ein Wiki-Paket).
-      - name: Package Typst templates
+      - name: Package V2 standard reports
         run: |
           set -euo pipefail
           for main_typ in *-CALSERVER/main.typ; do

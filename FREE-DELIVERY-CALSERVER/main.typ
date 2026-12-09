@@ -1,4 +1,4 @@
-// Versandschein ohne Auftrag als Typst-Vorlage (FREE-DELIVERY-CALSERVER).
+// Versandschein ohne Auftrag als Vorlage (FREE-DELIVERY-CALSERVER).
 // Nachbau von FREE-DELIVERY-JSON-SAMPLE, Vertrag "free-delivery-note" v1.0:
 // Absenderzeile und Anschrift im Fenster (DIN 5008), Kopfdaten rechts,
 // Empfänger, Hinweis zur Sendung, Geräteliste (Unterbericht devices.jrxml)

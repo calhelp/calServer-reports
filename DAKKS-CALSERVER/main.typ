@@ -1,6 +1,6 @@
-// DAkkS-Kalibrierschein als Typst-Vorlage (calServer-reports DAKKS-CALSERVER).
+// DAkkS-Kalibrierschein als Vorlage (calServer-reports DAKKS-CALSERVER).
 // Nachbau von DAKKS-JSON-SAMPLE (V0.8.2), Standardvariante, für die zweite
-// Engine des report-runners (ADR 2026-12-08-report-runner-zweite-engine-typst).
+// Engine des report-runners.
 // Daten: JSON-Vertrag "calibration-certificate" (ab 1.2). Der Runner legt den
 // Datensatz unter /_runner/data.json und die Berichtsparameter unter
 // /_runner/params.json ab; ohne Runner nimmt die Vorlage die Beispieldaten.
@@ -131,7 +131,7 @@
 
 // Zweisprachiges Etikett: deutsch fett, englisch kursiv klein darunter.
 // Stempelplatz: eine Box fester Größe, deren Lage der Runner nach dem Satz
-// abfragt (metadata mit Label <stamp-slot>, Vertrag im TypstEngine). Die
+// abfragt (metadata mit Label <stamp-slot>, Vertrag im report-runner). Die
 // Metadaten sitzen in der linken oberen Ecke, Maße in Punkt.
 #let stamp-slot(key, width, height, size: 9pt, align: "left", valign: "middle", body) = box(
   width: width, height: height, {
@@ -204,7 +204,7 @@
 #let compact = not mark-on-following and on("CompactHeaderWithoutMark")
 
 // Text wie ein Jasper-Textfeld: Jasper (AWT) misst mit den hhea-Werten von
-// DejaVu (Oberlänge 0,928 em, Unterlänge 0,236 em), Typst nähme die kleineren
+// DejaVu (Oberlänge 0,928 em, Unterlänge 0,236 em), ohne Vorgabe gälten die kleineren
 // OS/2-Werte. Grundlinie also 0,928 em unter der Feldoberkante, Zeilenabstand
 // 1,164 em („single“ im JRXML).
 #let jr-edges = (top-edge: 0.928em, bottom-edge: -0.236em)

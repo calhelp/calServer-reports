@@ -73,7 +73,7 @@ def main() -> int:
     names = [p.name for p in bundles]
     readme = "\n".join(
         [
-            "calServer V2 – alle Standardberichte (Typst-Vorlagen)",
+            "calServer V2 – alle Standardberichte (*-CALSERVER)",
             "",
             f"Stand: {built_at.isoformat()}"
             + (f" (calServer-reports {args.commit[:7]})" if args.commit else ""),
