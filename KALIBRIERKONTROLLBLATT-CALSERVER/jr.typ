@@ -157,11 +157,32 @@
 // stretch: textAdjust="StretchHeight" (wächst mit dem Text nach unten),
 // float: positionType="Float" (rückt um das Wachstum darüberliegender
 // Elemente nach unten).
+// param: Name (oder Liste) der Parameter, die das Element prägt; die
+// Vorschau im Parameter-Editor legt dort einen anklickbaren Rahmen hin.
 #let el(x, y, w, h, body, kind: "text", size: 9pt, ha: left, va: top,
-  stretch: false, float: false, scale-font: false, ..style) = (
+  stretch: false, float: false, scale-font: false, param: none, ..style) = (
   x: x, y: y, w: w, h: h, body: body, kind: kind, size: size, ha: ha, va: va,
-  stretch: stretch, float: float, scale-font: scale-font, style: style.named(),
+  stretch: stretch, float: float, scale-font: scale-font, param: param, style: style.named(),
 )
+
+// Parameterbereiche (Vorschau im Parameter-Editor): ein unsichtbares
+// metadata mit Label <param-area> oben links im Block, mit den Namen der
+// Parameter und der Größe des Blocks. Der report-runner fragt die Lage nach
+// dem Umbruch ab (nur wenn die Vorschau danach fragt), calServer legt dort
+// einen Rahmen hin; ein Klick wählt den Parameter im Editor. Im PDF ändert
+// sich nichts.
+#let _param-names(p) = if p == none { () } else if type(p) == array { p } else { (p,) }
+#let param-mark(names, w, h) = {
+  let n = _param-names(names)
+  if n.len() > 0 and w > 0pt and h > 0pt {
+    place(top + left, [#metadata((params: n, width: w.pt(), height: h.pt())) <param-area>])
+  }
+}
+// Für einen Inhalt beliebiger Größe (Box): misst ihn und markiert ihn.
+#let param-area(names, body) = context {
+  let m = measure(body)
+  box({ param-mark(names, m.width, m.height); body })
+}
 #let hline(x, y, w, float: false, stroke: 1pt) = el(x, y, w, 0pt, none, kind: "line", float: float, stroke: stroke)
 #let vline(x, y, h, float: false, stroke: 1pt) = el(x, y, 0pt, h, none, kind: "vline", float: float, stroke: stroke)
 
@@ -256,7 +277,7 @@
 // (stretch), rücken Float-Elemente darunter um dieses Wachstum nach unten,
 // und das Band wird um den Überstand höher. split: false entspricht
 // splitType="Prevent" (das Band bleibt auf einer Seite).
-#let band(h, items, split: false) = context {
+#let band(h, items, split: false, param: none) = context {
   let items = items.filter(e => e != none)
   let placed = ()
   for (i, e) in items.enumerate().sorted(key: ((i, e)) => e.y) {
@@ -299,8 +320,12 @@
       + calc.max(0pt, h - p.e.y - p.e.h - p.below)))
   }
   block(width: 100%, height: bottom, breakable: split, above: 0pt, below: 0pt, {
+    if param != none { layout(size => param-mark(param, size.width, bottom)) }
     for p in shown {
-      place(top + left, dx: p.e.x, dy: p.rel, _draw(p.e, p.e.h + p.grow))
+      place(top + left, dx: p.e.x, dy: p.rel, {
+        if p.e.at("param", default: none) != none { param-mark(p.e.param, p.e.w, p.e.h + p.grow) }
+        _draw(p.e, p.e.h + p.grow)
+      })
     }
   })
 }
@@ -310,13 +335,17 @@
 // Entwurfshöhe, die gemessene Höhe rundet Jasper auf ganze Punkt auf.
 #let flow-text(e) = context {
   let need = _need(e)
+  let mark = if e.at("param", default: none) != none { place(top + left, dx: e.x, param-mark(e.param, e.w, need)) }
   if need <= e.h {
-    block(width: 100%, height: e.h, breakable: false, above: 0pt, below: 0pt,
-      place(top + left, dx: e.x, box(width: e.w, _content(e))))
+    block(width: 100%, height: e.h, breakable: false, above: 0pt, below: 0pt, {
+      mark
+      place(top + left, dx: e.x, box(width: e.w, _content(e)))
+    })
   } else {
     let real = measure(box(width: e.w, _content(e))).height
     set text(costs: (orphan: 0%, widow: 0%))
     block(width: 100%, breakable: true, above: 0pt, below: 0pt, inset: (left: e.x), {
+      if mark != none { place(top + left, param-mark(e.param, e.w, need)) }
       block(width: e.w, breakable: true, above: 0pt, below: 0pt, _content(e))
       v(need - real)
     })

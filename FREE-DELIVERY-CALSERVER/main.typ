@@ -25,7 +25,7 @@
   el(37pt, 4pt, 361pt, 12pt, title + " · calServer V2", size: 7pt),
   el(406pt, 4pt, 99pt, 12pt, "Seite " + str(n) + " von ", size: 7pt, ha: right),
   el(505pt, 4pt, 28pt, 12pt, h(0.318em) + page-total(), size: 7pt),
-  el(37pt, 18pt, 496pt, 12pt, param("Company_footer"), size: 7pt),
+  el(37pt, 18pt, 496pt, 12pt, param("Company_footer"), size: 7pt, param: "Company_footer"),
 ))
 
 #show: jr-page.with(left: 20pt, right: 42pt, top: 76pt, bottom: 136pt,
@@ -61,7 +61,8 @@
 
 // title-Band
 #band(300pt - up, (
-  el(37pt, 86pt, 241pt, 10pt, sender, size: 6pt),
+  el(37pt, 86pt, 241pt, 10pt, sender, size: 6pt,
+    param: ("Company_sender_line", "Company_name", "Company_street", "Company_zip", "Company_city")),
   el(37pt, 102pt, 241pt, 78pt, address, size: 10pt),
   label(297pt, 66pt, 95pt, [Lieferschein-Nr.]), head-value(66pt, s("document.number")),
   label(297pt, 79pt, 95pt, [Datum]), head-value(79pt, s("document.date")),
@@ -71,7 +72,7 @@
   label(297pt, 131pt, 95pt, [E-Mail]), head-value(131pt, s("sender.email")),
   if has-tracking { label(297pt, 144pt, 95pt, [Sendungsnummer]) },
   head-value(144pt, s("shipping.tracking_number")),
-  el(37pt, 203pt, 496pt, 18pt, title, size: 13pt, weight: "bold"),
+  el(37pt, 203pt, 496pt, 18pt, title, size: 13pt, weight: "bold", param: "Document_title"),
   if up == 0pt { el(37pt, 222pt, 496pt, 13pt, s("document.subject")) },
   section(37pt, 246pt - up, 244pt, [Empfänger]),
   el(37pt, 262pt - up, 244pt, 13pt, s("customer.name")
