@@ -4,10 +4,9 @@
 // hoch: untereinander. Die Maße folgen der DAkkS-Vorlage (in Pixeln der
 // Vorlage gemessen, `s` = Punkt je Pixel).
 //
-// Das Symbol selbst liegt nicht im öffentlichen Repository: die DAkkS stellt
-// die Bilddateien nur akkreditierten Laboren zur Verfügung. Das Paket bringt
-// Platzhalter mit, das Labor ersetzt kalibriermarke/symbol-farbig.png und
-// symbol-schwarz.png durch seine Dateien (siehe README).
+// Das Symbol liegt unter kalibriermarke/ farbig und schwarz-weiß bei. Ein
+// Labor mit eigener Fassung ersetzt symbol-farbig.png bzw. symbol-schwarz.png
+// im ZIP (siehe README).
 
 #import "vendor/tiaoma/lib.typ": qrcode
 
