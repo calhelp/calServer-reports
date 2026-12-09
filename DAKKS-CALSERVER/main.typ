@@ -201,8 +201,14 @@
   let value = if v == "asset_number" { get("device.asset_number") } else if v == "device_link" { get("qr.url") } else { "" }
   if type(value) == str and value.trim() != "" { value.trim() }
 }
+// Erste Zeile des Kalibrierzeichens wie im JRXML: MarkNumber1 (erstes Wort),
+// sonst die Nummer des Scheins.
+#let mark-line1 = {
+  let own = str(param("MarkNumber1")).trim()
+  if own != "" { own.split(regex("\s+")).first() } else { get("calibration.certificate_display") }
+}
 #let new-mark(form, qr: none, s: 0.6pt) = dakks-mark(
-  html(get("calibration.certificate_display")),
+  html(mark-line1),
   html(param("MarkNumber2", fallback: "D-K-<br>YYYYY-ZZ-N").replace("\n", "<br>").replace("\\n", "<br>")),
   get("calibration.calibration_month"),
   next: mark-next, qr: qr, form: form, symbol: mark-symbol,
@@ -262,19 +268,19 @@
     // Kastens (74 pt) skaliert, rechtsbündig.
     context {
       let h = measure(new-mark("horizontal", s: 1pt)).height
-      place(top + left, dx: 33pt, dy: 19pt, param-mark("ShowMarkOnFollowingPages", 534pt, 74pt))
+      place(top + left, dx: 33pt, dy: 19pt, param-mark(("ShowMarkOnFollowingPages", "MarkNumber1", "MarkNumber2"), 534pt, 74pt))
       place(top + left, dx: 33pt, dy: 19pt, box(width: 534pt, height: 74pt,
         align(right + horizon, new-mark("horizontal", s: 1pt * (74pt / h)))))
     }
   } else if mark-on-following {
     let stroke = if mark-mode == "V" { none } else { 0.75pt }
-    place(top + left, dx: 510pt, dy: 19pt, param-mark("ShowMarkOnFollowingPages", 57pt, 74pt))
+    place(top + left, dx: 510pt, dy: 19pt, param-mark(("ShowMarkOnFollowingPages", "MarkNumber1", "MarkNumber2"), 57pt, 74pt))
     if stroke != none {
       place(top + left, dx: 510pt, dy: 19pt, rect(width: 57pt, height: 74pt, stroke: stroke))
       place(top + left, dx: 510pt, dy: 39pt, line(length: 57pt, stroke: stroke))
       place(top + left, dx: 510pt, dy: 72pt, line(length: 57pt, stroke: stroke))
     }
-    place(top + left, dx: 513pt, dy: 21pt, jr-fit(51pt, 17pt, 10pt, html(get("calibration.certificate_display"))))
+    place(top + left, dx: 513pt, dy: 21pt, jr-fit(51pt, 17pt, 10pt, html(mark-line1)))
     place(top + left, dx: 513pt, dy: 44pt, jr-fit(51pt, 25pt, 10pt,
       html(param("MarkNumber2", fallback: "D-K-<br>YYYYY-ZZ-N").replace("\n", "<br>").replace("\\n", "<br>"))))
     place(top + left, dx: 513pt, dy: 75pt, box(width: 51pt, height: 15pt,
@@ -336,7 +342,7 @@
   // DAkkS-Kalibriermarke rechts über der Linie, unten bündig mit dem alten Kasten.
   at(16pt, 120pt, box(width: 535pt, height: 213pt, align(right + bottom,
     param-area(("ShowCalibrationMark", "CalibrationMarkStyle", "CalibrationMarkSymbol", "CalibrationMarkQr",
-        "CalibrationMarkNextCalibration", "MarkNumber2"),
+        "CalibrationMarkNextCalibration", "MarkNumber1", "MarkNumber2"),
       new-mark(mark-style, qr: mark-qr, s: if mark-style == "vertical" { 0.5pt } else { 0.6pt })))))
 } else if mark-mode == "Y" {
   hline(495pt, 259pt, 57pt); hline(495pt, 332pt, 57pt)
@@ -346,8 +352,8 @@
   field(395pt, 310pt, 90pt, 12pt, 8pt, [Calibration mark], va: top, style: "italic")
 }
 #if mark-mode != "N" and mark-style == "classic" {
-  param-at(495pt, 259pt, 57pt, 74pt, "ShowCalibrationMark", "CalibrationMarkStyle", "MarkNumber2")
-  at(498pt, 261pt, jr-fit(51pt, 17pt, 10pt, html(get("calibration.certificate_display"))))
+  param-at(495pt, 259pt, 57pt, 74pt, "ShowCalibrationMark", "CalibrationMarkStyle", "MarkNumber1", "MarkNumber2")
+  at(498pt, 261pt, jr-fit(51pt, 17pt, 10pt, html(mark-line1)))
   at(498pt, 284pt, jr-fit(51pt, 25pt, 10pt,
     html(param("MarkNumber2", fallback: "D-K-<br>YYYYY-ZZ-N").replace("\n", "<br>").replace("\\n", "<br>"))))
   field(498pt, 315pt, 51pt, 15pt, 9pt, get("calibration.calibration_month"), ha: center)
@@ -449,6 +455,66 @@
     })
   }
 }
+// Textbausteine mit Bildern (TextBlocks.jrxml): calServer setzt je Abschnitt
+// Text_blocks_<abschnitt> als JSON-Liste aus {kind: "text", html} und
+// {kind: "image", image: <base64>, width: 25|50|75|100, caption}, nur wenn
+// ein Bild darin ist. Bilder verhältnistreu auf ihren Anteil an 535 pt,
+// kleinere bleiben kleiner; Bildunterschrift 8 pt, 8 pt Abstand zwischen den
+// Einträgen.
+#let _b64-map = {
+  let m = (:)
+  for (i, c) in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".clusters().enumerate() { m.insert(c, i) }
+  m
+}
+#let b64-decode(s) = {
+  let codes = s.replace(regex("[^A-Za-z0-9+/]"), "").clusters().map(c => _b64-map.at(c))
+  let n = codes.len()
+  let full = n - calc.rem(n, 4)
+  let out = ()
+  for i in range(0, full, step: 4) {
+    let (a, b, c, d) = codes.slice(i, i + 4)
+    out.push(a * 4 + calc.quo(b, 16))
+    out.push(calc.rem(b, 16) * 16 + calc.quo(c, 4))
+    out.push(calc.rem(c, 4) * 64 + d)
+  }
+  let rest = n - full
+  if rest >= 2 {
+    let (a, b) = codes.slice(full, full + 2)
+    out.push(a * 4 + calc.quo(b, 16))
+    if rest == 3 { out.push(calc.rem(b, 16) * 16 + calc.quo(codes.at(full + 2), 4)) }
+  }
+  bytes(out)
+}
+#let text-blocks(rows) = {
+  let shown = rows.filter(r => type(r) == dictionary and (
+    (r.at("kind", default: "") == "text" and str(r.at("html", default: "")).trim() != "")
+    or (r.at("kind", default: "") == "image" and str(r.at("image", default: "")).trim() != "")))
+  for (i, r) in shown.enumerate() {
+    if i > 0 { v(8pt, weak: false) }
+    if r.kind == "text" {
+      block(width: 100%, above: 0pt, below: 0pt, html(r.html))
+    } else {
+      let caption = str(r.at("caption", default: "")).trim()
+      let alt = if caption != "" { caption.replace(regex("<[^>]*>"), " ").replace(regex("\\s+"), " ").trim() } else { tr("Abbildung", "Figure") }
+      let limit = 535pt * calc.min(100, calc.max(1, int(r.at("width", default: 100)))) / 100
+      let data = b64-decode(str(r.image))
+      block(width: 100%, above: 0pt, below: 0pt, context {
+        let natural = measure(image(data, alt: alt)).width
+        image(data, width: calc.min(natural, limit), alt: alt)
+      })
+      if caption != "" {
+        v(2pt, weak: false)
+        block(width: 100%, above: 0pt, below: 0pt, text(size: 8pt, html(caption)))
+      }
+    }
+  }
+}
+#let blocks-or(name, fallback) = {
+  let raw = str(param(name)).trim()
+  if raw == "" { return fallback }
+  let rows = json(bytes(raw))
+  if type(rows) == array and rows.len() > 0 { text-blocks(rows) } else { fallback }
+}
 #let text-or(name, fallback) = if param(name) != "" { html(param(name).replace("/n", "\n").replace("\\n", "\n")) } else { fallback }
 // Seite, auf der die Ergebnistabelle beginnt ({0} im Text wie im JRXML).
 #let results-page = context {
@@ -473,8 +539,8 @@
     [Der Ergebnisbericht beschreibt den Zustand des Gerätes bei Eingang und bei Ausgang.]),
   body-y: 30pt, body-h: 20pt)
 #band("ShowGroup1Procedure", params: ("Calibration_document",), 73pt, 4pt, "Kalibrierverfahren", 161pt, 3pt, "Calibration procedure",
-  body: data-or("procedure.calibration_method", "Calibration_document",
-    tr("Verfahrensanweisung nicht angegeben", "Procedure document not provided")), body-y: 27pt, body-h: 42pt)
+  body: blocks-or("Text_blocks_method", data-or("procedure.calibration_method", "Calibration_document",
+    tr("Verfahrensanweisung nicht angegeben", "Procedure document not provided"))), body-y: 27pt, body-h: 42pt)
 #band("ShowGroup1ProcedureDocument", params: ("Calibration_procedure_1",), 62pt, 4pt, "Verfahrensanweisung", 176pt, 3pt, "Procedural document",
   body: data-or("procedure.description", "Calibration_procedure_1",
     tr("Kalibrierverfahren nicht angegeben", "Calibration procedure not specified")), body-y: 28pt, body-h: 30pt)
@@ -485,11 +551,26 @@
   }, body-y: 28pt, body-h: 30pt)
 #band("ShowGroup1CalibrationPlace", params: ("CalibrationPlace_override",), 54pt, 7pt, "Ort der Kalibrierung", 169pt, 6pt, "Place of calibration",
   body: text-or("CalibrationPlace_override", get("calibration.place")), body-y: 29pt, body-h: 20pt)
-#band("ShowGroup1EnvironmentalConditions", 75pt, 5pt, "Umgebungsbedingungen", 191pt, 4pt, "Environmental conditions",
+// Wie im JRXML: Wert aus dem Messplatz (working_hours), sonst aus dem
+// Parameter environmental_conditions („Temperatur|Feuchte“), sonst die an der
+// Kalibrierung erfassten Werte mit Einheit.
+#let env-value(i, measured, unit) = {
+  let pick(raw) = { let parts = str(raw).split("|"); parts.at(i, default: "").trim() }
+  let a = pick(get("environment.working_hours"))
+  if a != "" { return a }
+  // Wie das JRXML: der Parameter selbst als „Temp|Feuchte“ (V1-Form). Ein
+  // Ressourcenname ohne Trenner (aufgelöst landet er in working_hours) wird
+  // nie als Temperatur gedruckt.
+  let own = str(param("environmental_conditions"))
+  let b = if own.contains("|") { pick(own) } else { "" }
+  if b != "" { return b }
+  let m = str(get(measured)).trim()
+  if m != "" { m + " " + unit } else { "" }
+}
+#band("ShowGroup1EnvironmentalConditions", params: ("environmental_conditions",), 75pt, 5pt, "Umgebungsbedingungen", 191pt, 4pt, "Environmental conditions",
   extra: {
-    let env = get("environment.working_hours").split("|")
-    for (i, (label, value)) in ((tr("Umgebungstemperatur:", "Temperature"), env.at(0, default: "")),
-        (tr("Relative Luftfeuchte:", "Humidity"), env.at(1, default: ""))).enumerate() {
+    for (i, (label, value)) in ((tr("Umgebungstemperatur:", "Temperature"), env-value(0, "calibration.temperature", "°C")),
+        (tr("Relative Luftfeuchte:", "Humidity"), env-value(1, "calibration.humidity", "%"))).enumerate() {
       let y = (27pt, 48pt).at(i)
       place(top + left, dy: y, box(width: 148pt, jr(10pt, label)))
       place(top + left, dx: 148pt, dy: y, box(width: 100pt, jr(10pt, value)))
@@ -543,11 +624,11 @@
 } }
 #band("ShowGroup1MeasurementUncertainty", params: ("Uncertainty_description",), 64pt, 4pt, "Messunsicherheiten", 178pt, 3pt, "Uncertainty of measurements",
   // Vorgabe wörtlich aus dem JRXML, samt seiner festen Umbrüche (<br/>).
-  body: text-or("Uncertainty_description", html(if de {
+  body: blocks-or("Text_blocks_uncertainty", text-or("Uncertainty_description", html(if de {
     "Angegeben ist die erweiterte Messunsicherheit, die sich aus der Standardmessunsicherheit durch Multiplikation<br/>mit dem Erweiterungsfaktor k = 2 ergibt. Sie wurde gemäß EA-4/02 M: 2022 Ermittlung der Messunsicherheit bei<br/>Kalibrierungen und JCGM 104:2009 Leitfaden zur Angabe der Messunsicherheit (GUM) ermittelt. Der Wert der<br/>Messgröße liegt mit einer Wahrscheinlichkeit von > 95 % im zugeordneten Werteintervall.<br/><br/><i>The uncertainties shown are the expanded uncertainties, which are calculated from the standard uncertainties, multiplied by a<br/>coverage factor k = 2. They were calculated in accordance with EA-4/02 M: 2022 Evaluation of the uncertainty of measurement<br/>in calibration and JCGM104:2009 Guide to the expression of uncertainty in measurement (GUM). The measured value is within<br/>the corresponding interval with a probability of > 95%.</i><br/><br/>Die Messunsicherheiten wurden mit der Software „GUM-Workbench“ abgeschätzt, die Ergebnisse werden<br/>dokumentiert.<br/><br/><i>The calculations of uncertainty were performed using the software „GUM-Workbench“, the results are documented.</i>"
   } else {
     "<i>The uncertainties shown are the expanded uncertainties, which are calculated from the standard uncertainties, multiplied by a<br/>coverage factor k = 2. They were calculated in accordance with EA-4/02 M: 2022 Evaluation of the uncertainty of measurement<br/>in calibration and JCGM104:2009 Guide to the expression of uncertainty in measurement (GUM). The measured value is within<br/>the corresponding interval with a probability of > 95%.</i><br/><br/><i>The calculations of uncertainty were performed using the software „GUM-Workbench“, the results are documented.</i>"
-  })), body-y: 30pt, body-h: 30pt)
+  }))), body-y: 30pt, body-h: 30pt)
 // Legende nach der Entscheidungsregel: calServer setzt Zeichen
 // (Conformity_description_2, eines je Zeile) und Texte (_3, ein Absatz je
 // Zeichen); leer gelten die V1-Vorgaben. Zeichen und Absatz stehen paarweise
@@ -594,13 +675,13 @@
 // Kein Seitenwechsel davor: im JRXML fließt der Abschnitt hinter die
 // Konformität und bricht nur um, wenn die Seite voll ist.
 #band("ShowGroup1AdditionalInformation", params: ("Additional_information",), 55pt, 3pt, "Weitere Hinweise", 137pt, 2pt, "Additional information",
-  body: text-or("Additional_information", if not de [The Deutsche Akkreditierungsstelle GmbH is a
+  body: blocks-or("Text_blocks_notes", text-or("Additional_information", if not de [The Deutsche Akkreditierungsstelle GmbH is a
     signatory to the EA and ILAC agreements on mutual recognition of calibration certificates.
     Other signatories are listed on the EA (www.european-accreditation.org) and ILAC
     (www.ilac.org) websites.] else [Die Deutsche Akkreditierungsstelle GmbH ist Unterzeichner
     der EA- und ILAC-Abkommen zur gegenseitigen Anerkennung von Kalibrierscheinen. Weitere
     Unterzeichner sind auf den Seiten von EA (www.european-accreditation.org) und ILAC
-    (www.ilac.org) gelistet.]), body-y: 25pt, body-h: 25pt)
+    (www.ilac.org) gelistet.])), body-y: 25pt, body-h: 25pt)
 
 // ---------- Messergebnisse (Results.jrxml) ----------
 // Spaltenvariante über MeasurementDetails, Regeln und Kopfzeilen wie im
