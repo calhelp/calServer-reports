@@ -260,7 +260,13 @@
   let total = counter(page).final().first()
   let de-pn = if on("PageNumberShowTotal") [Seite #n von #total] else [Seite #n]
   let en-pn = if on("PageNumberShowTotal") [Page #n of #total] else [Page #n]
-  let (x, w) = if pn-align == center { (130pt, 300pt) } else if pn-align == right { (290pt, 198pt) } else { (16pt, 200pt) }
+  // Rechts und mittig richtet sich die Seitenzahl am Satzspiegel (Trennlinie)
+  // aus. Nur im Kopf mit Kalibrierzeichen auf den Folgeseiten bleibt sie wie
+  // im JRXML links vom Zeichen (bis x 488).
+  let beside-mark = pn-in-header and mark-on-following
+  let (x, w) = if pn-align == left { (16pt, 200pt) } else if beside-mark {
+    if pn-align == center { (130pt, 300pt) } else { (290pt, 198pt) }
+  } else { (16pt, 535pt) }
   // Zwei Textfelder wie im JRXML: 10 pt bei Band-y 8, zweisprachig 8 pt kursiv 17 pt tiefer.
   place(top + left, dx: 17pt + x, dy: 12pt + y + pn-offset,
     param-mark(("PageNumberPosition", "PageNumberShowTotal", "PageNumberBilingual", "PageNumberOffsetY"),
@@ -587,19 +593,36 @@
   let m = str(get(measured)).trim()
   if m != "" { m + " " + unit } else { "" }
 }
-#band("ShowGroup1EnvironmentalConditions", params: ("environmental_conditions",), 75pt, 5pt, "Umgebungsbedingungen", 191pt, 4pt, "Environmental conditions",
+// Umgebungsbedingungen: Temperatur und Feuchte wie im JRXML, dazu der
+// Luftdruck der Kalibrierung, wenn eingetragen (sonst fällt die Zeile weg).
+// Zeilen im gleichen Abstand von 16 pt, das Band wächst mit.
+#let env-rows = {
+  let rows = (
+    (tr("Umgebungstemperatur:", "Temperature:"), env-value(0, "calibration.temperature", "°C")),
+    (tr("Relative Luftfeuchte:", "Humidity:"), env-value(1, "calibration.humidity", "%")),
+  )
+  let p = str(get("calibration.pressure")).trim()
+  if p != "" and p != "none" {
+    rows.push((tr("Luftdruck:", "Air pressure:"), if p.match(regex("[A-Za-z]")) != none { p } else { p + " hPa" }))
+  }
+  rows
+}
+#band("ShowGroup1EnvironmentalConditions", params: ("environmental_conditions",), 27pt + env-rows.len() * 16pt + 16pt, 5pt, "Umgebungsbedingungen", 191pt, 4pt, "Environmental conditions",
   extra: {
-    for (i, (label, value)) in ((tr("Umgebungstemperatur:", "Temperature"), env-value(0, "calibration.temperature", "°C")),
-        (tr("Relative Luftfeuchte:", "Humidity"), env-value(1, "calibration.humidity", "%"))).enumerate() {
-      let y = (27pt, 48pt).at(i)
+    for (i, (label, value)) in env-rows.enumerate() {
+      let y = 27pt + i * 16pt
       place(top + left, dy: y, box(width: 148pt, jr(10pt, label)))
-      place(top + left, dx: 148pt, dy: y, box(width: 100pt, jr(10pt, value)))
+      place(top + left, dx: 148pt, dy: y, box(width: 387pt, jr(10pt, value)))
     }
   })
-// Normale nach Standard.jrxml: Kopf 17 + 15 pt, Zeilen 16 pt, Spalten fest.
+// Normale nach Standard.jrxml: Kopf 17 + 15 pt, Zeilen mindestens 16 pt.
+// Breiten zugunsten der Beschreibung (wortreichste Spalte) verschoben; lange
+// Werte brechen in ihrer Zeile um und lassen sie wachsen, statt in den Kopf
+// zu ragen.
 #let standards-table = {
-  let widths = (70pt, 85pt, 65pt, 80pt, 70pt, 165pt)
+  let widths = (62pt, 150pt, 70pt, 62pt, 78pt, 113pt)
   let cell(h, size, body, ..args) = box(height: h, width: 100%, align(center + horizon, jr(size, body, ..args)))
+  let row-cell(body) = box(width: 100%, inset: (x: 2pt, y: 3.35pt), align(center + horizon, jr(8pt, body)))
   table(
     columns: widths, inset: 0pt, align: center + horizon,
     stroke: (x, y) => if y == 0 { (top: 0.75pt) } else if y == 1 { (bottom: 0.75pt) } else { none },
@@ -612,7 +635,7 @@
     ..get("standards", fallback: ()).map(s => (get("asset_number", from: s), get("description", from: s),
       get("manufacturer", from: s), get("model", from: s),
       month-name(get("next_calibration_date", from: s)),
-      get("certificate_number", from: s)).map(t => cell(16pt, 8pt, t))).flatten(),
+      get("certificate_number", from: s)).map(row-cell)).flatten(),
   )
 }
 #band("ShowGroup1StandardsTraceability", 50pt, 8pt, "Verwendete Normale / Rückführung", 284pt, 8pt,

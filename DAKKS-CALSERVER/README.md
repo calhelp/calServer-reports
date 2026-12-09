@@ -47,7 +47,9 @@ Bildunterschrift; ohne Bild bleibt der Abschnitt wie bisher.
 `MarkNumber1` ersetzt die erste Zeile des Kalibrierzeichens (erstes Wort), leer steht dort die
 Scheinnummer. Die Umgebungsbedingungen kommen aus der Ressource, die `environmental_conditions`
 benennt (`environment.working_hours`, „Temp|Feuchte“); trägt der Parameter selbst einen Text
-mit `|`, gilt er als Rückfall wie im JRXML, sonst die an der Kalibrierung erfassten Werte.
+mit `|`, gilt er als Rückfall wie im JRXML, sonst die an der Kalibrierung erfassten Werte. Ist an der Kalibrierung ein
+Luftdruck eingetragen (`calibration.pressure`), steht er als dritte Zeile darunter (ohne Einheit im
+Wert: hPa), sonst fällt die Zeile weg.
 
 Bewusst nicht übernommen aus DAKKS-JSON-SAMPLE: `Calibration_procedure_2`, `Cert_field`,
 `Measurements_description(_1)`, `ReportVariantCode`, `ShowGroup1Spacer` (im JRXML ohne
