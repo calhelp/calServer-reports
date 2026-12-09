@@ -1,4 +1,4 @@
-// Lieferschein als Typst-Vorlage (DELIVERY-CALSERVER).
+// Lieferschein als Vorlage (DELIVERY-CALSERVER).
 // Nachbau von DELIVERY-JSON-SAMPLE, Vertrag "order-document" v1.0: Absender-
 // zeile und Anschrift im Fenster (DIN 5008), Kopfdaten rechts, Positionen
 // (Unterbericht positions-delivery.jrxml), Empfangsbestätigung im Fuß.

@@ -1,4 +1,4 @@
-// Preisliste als Typst-Vorlage (PRICE-LIST-CALSERVER).
+// Preisliste als Vorlage (PRICE-LIST-CALSERVER).
 // Nachbau von PRICE-LIST-JSON-SAMPLE, Vertrag "price-list": Kopf mit
 // Preisgruppe, Stichtag, Währung und Sprache, Kalibrierpreise je Preisklasse
 // (mit Ausnahmen je Gerätetyp), Zusatzleistungen (mit Staffeln),

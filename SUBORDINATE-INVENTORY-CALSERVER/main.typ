@@ -1,4 +1,4 @@
-// Gerät mit untergeordneten Geräten als Typst-Vorlage
+// Gerät mit untergeordneten Geräten als Vorlage
 // (SUBORDINATE-INVENTORY-CALSERVER). Nachbau von
 // SUBORDINATE-INVENTORY-JSON-SAMPLE, Vertrag "inventory-datasheet" v1.2:
 // Stammdaten, übergeordnetes Gerät (falls vorhanden) und der Gerätebaum

@@ -1,8 +1,7 @@
-# DAKKS-CALSERVER: DAkkS-Kalibrierschein als Typst-Vorlage
+# DAKKS-CALSERVER: DAkkS-Kalibrierschein
 
-Der DAkkS-Kalibrierschein aus `DAKKS-JSON-SAMPLE` (V0.8.2), neu gesetzt in
-[Typst](https://typst.app) für die zweite Engine des report-runners (ab Runner 2.5.0,
-Stempelplätze für die Freigabe ab Runner 2.6.0; ADR `2026-12-08-report-runner-zweite-engine-typst` in calServer-yii).
+Der DAkkS-Kalibrierschein, Standardbericht für calServer V2; löst `DAKKS-JSON-SAMPLE` (V0.8.2) ab
+(ab Runner 2.5.0, Stempelplätze für die Freigabe ab Runner 2.6.0).
 
 | Datei | Zweck |
 |-------|-------|
@@ -10,20 +9,20 @@ Stempelplätze für die Freigabe ab Runner 2.6.0; ADR `2026-12-08-report-runner-
 | `results.typ` | die Ergebnistabelle mit allen Messwertvarianten, Nachbau von `subreports/Results.jrxml` |
 | `kalibriermarke.typ` | die DAkkS-Kalibriermarke (quer/hoch, mit Symbol, nächster Kalibrierung, QR-Code) |
 | `kalibriermarke/` | Platzhalter für das DAkkS-Symbol, farbig und schwarz-weiß (siehe unten) |
-| `vendor/tiaoma/` | QR-Code-Erzeugung: Typst-Paket tiaoma 0.4.0 (MIT und BSD-3-Clause, zint als WebAssembly), unverändert aus typst/packages |
+| `vendor/tiaoma/` | QR-Code-Erzeugung: tiaoma 0.4.0 (MIT und BSD-3-Clause, zint als WebAssembly), unverändert übernommen |
 | `parameters.json` | Parameter-Katalog, nur die Parameter, die die Vorlage wirklich liest |
 | `sample-data.json` | Beispieldatensatz (Vertrag `calibration-certificate`), für den Bau ohne calServer |
-| `exports.json` | Zeilen und Spalten für CSV, CSVMeta und XLSX (schreibt calServer selbst, Typst setzt nur PDF) |
+| `exports.json` | Zeilen und Spalten für CSV, CSVMeta und XLSX (schreibt calServer selbst) |
 
 ## In calServer einsetzen
 
 1. Administration › Berichte: einen Kalibrierbericht anlegen (Grid `calibration`, Format PDF).
 2. Das ZIP dieses Ordners hochladen. Der Dialog **Report-Paket** zeigt unter **Vorlagen-Engine**
-   „Typst“.
+   „calServer-Vorlage“.
 3. Auf einer Kalibrierung den Bericht öffnen. Mit dem Recht `report_management_admin` gibt es
    neben der Vorschau **Parameter anpassen**: die Werte aus dem Katalog, Vorschau live.
 
-Der Bericht erzeugt nur PDF (PDF/UA-1, getaggt) und liest immer den JSON-Datensatz, kein SQL.
+Der Bericht erzeugt PDF (PDF/UA-1, getaggt) sowie CSV, CSVMeta und XLSX (`exports.json`) und liest immer den JSON-Datensatz, kein SQL.
 
 ## Parameter
 
@@ -72,7 +71,7 @@ Bereich, Toleranz und Abweichung). Unbekannte Werte fallen auf 1 zurück, `Moder
 Rundung auf drei bzw. zwei signifikante Stellen und SI-Vorsätze dieselbe Ziffer treffen. Einzige
 bekannte Abweichung: `% rel. Abw.` und `% Tol` runden bei exakter Hälfte auf die gerade Ziffer
 des erfassten Dezimalwerts; Jasper rundet den Binärwert (bei 0.15 kann Jasper 0.1 drucken,
-Typst 0.2).
+diese Vorlage 0.2).
 
 ### Konformitätslegende
 
@@ -98,10 +97,3 @@ Kommt wie bei Jasper als Hintergrund aus calServer (Berichtseinstellung Briefpap
 Vorlage hält das obere Drittel des Deckblatts frei. `ShowCalibrationMark` = V druckt nur die
 Werte des Kalibrierzeichens für vorgedrucktes Papier.
 
-## Lokal bauen
-```sh
-typst compile --font-path <ordner mit DejaVu Sans> --ignore-system-fonts --pdf-standard ua-1 main.typ
-```
-
-Ohne `--input data=…` nimmt die Vorlage `sample-data.json`. Einen Parameter setzt man mit
-`--input ShowCalibrationMark=N`.

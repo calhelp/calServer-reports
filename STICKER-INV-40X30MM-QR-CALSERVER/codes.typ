@@ -1,7 +1,7 @@
 // codes.typ: Barcodes und QR-Codes der Etiketten-Pakete <NAME>-CALSERVER.
 //
-// Quelle: engine-compare/typst-lib/codes.typ, verteilt wie jr.typ von
-// scripts/sync_typst_lib.py (mit vendor/tiaoma/, dem Zint-Plugin).
+// Quelle: die gemeinsame Bibliothek unter engine-compare/, verteilt wie jr.typ
+// (mit vendor/tiaoma/, dem Zint-Plugin).
 #import "jr.typ": jr
 #import "vendor/tiaoma/lib.typ": qrcode, data-matrix, code128, code39
 

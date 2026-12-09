@@ -1,4 +1,4 @@
-// Leihschein / Versandschein als Typst-Vorlage (LOCATION-CALSERVER).
+// Leihschein / Versandschein als Vorlage (LOCATION-CALSERVER).
 // Nachbau von LOCATION-JSON-SAMPLE, Vertrag "location-report" v1.2:
 // Absenderzeile und Anschrift im Fenster (DIN 5008), Kopfdaten rechts,
 // Entleiher, Hinweis zur Sendung, Geräteliste (Unterbericht devices.jrxml)

@@ -1,4 +1,4 @@
-// Reparaturbericht als Typst-Vorlage (calServer-reports REPAIR-CALSERVER).
+// Reparaturbericht als Vorlage (calServer-reports REPAIR-CALSERVER).
 // Nachbau von REPAIR-JSON-SAMPLE, Vertrag "repair-report" v1.0, für die
 // zweite Engine des report-runners. Bänder und Feldlagen wie im JRXML.
 

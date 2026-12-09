@@ -1,4 +1,4 @@
-// Wartungsprotokoll als Typst-Vorlage (MAINTENANCE-CALSERVER).
+// Wartungsprotokoll als Vorlage (MAINTENANCE-CALSERVER).
 // Nachbau von MAINTENANCE-JSON-SAMPLE, Vertrag "repair-report" v1.1 mit Block
 // "maintenance": Prüfmittel, Wartungsplan, Ergebnis des Wartungslaufs (farbig,
 // nie nur Farbe), Prüfpunkte je Abschnitt (Unterbericht points.jrxml),

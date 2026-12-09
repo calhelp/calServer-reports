@@ -1,4 +1,4 @@
-// Kalibrierkontrollblatt als Typst-Vorlage (KALIBRIERKONTROLLBLATT-CALSERVER).
+// Kalibrierkontrollblatt als Vorlage (KALIBRIERKONTROLLBLATT-CALSERVER).
 // Nachbau von KALIBRIERKONTROLLBLATT-JSON-SAMPLE, Vertrag
 // "inventory-datasheet" v1.1: Stammdaten des Prüfmittels, Kunde und die
 // Kalibrierhistorie (Unterbericht calibration-history.jrxml).

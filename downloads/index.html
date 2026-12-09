@@ -13,7 +13,7 @@
           <p class="page__eyebrow">Immer der aktuelle Build</p>
           <h1>Vorlagen für calServer</h1>
           <p class="page__subhead">
-            Fertige Vorlagenpakete für <a href="https://calserver.com">calServer</a>: Berichte, Sticker und Etiketten, Prüfpläne, Kategoriebäume, Statusmodelle und Wiki-Vorlagen. Jedes Paket wird im passenden Bereich von calServer importiert und dort weiter angepasst; die Info-Seiten nennen die verfügbaren Parameter. Standard ist calServer V2 mit Typst-Vorlagen (Pakete *-CALSERVER). Die V1-Vorlagen mit eingebettetem SQL stehen gesammelt in der Kategorie „calServer V1 (Legacy)“.
+            Fertige Vorlagenpakete für <a href="https://calserver.com">calServer</a>: Berichte, Sticker und Etiketten, Prüfpläne, Kategoriebäume, Statusmodelle und Wiki-Vorlagen. Jedes Paket wird im passenden Bereich von calServer importiert und dort weiter angepasst; die Info-Seiten nennen die verfügbaren Parameter. Standard sind die V2-Standardberichte (Pakete *-CALSERVER). Die V1-Vorlagen mit eingebettetem SQL stehen gesammelt in der Kategorie „calServer V1 (Legacy)“.
           </p>
         </div>
         <div class="page__meta" id="page-meta"></div>
@@ -126,7 +126,7 @@
         if (name.startsWith("status-")) return "Status";
         if (name.startsWith("ticket-config-")) return "Ticketmanagement";
 
-        // Alles Übrige ist ein Report-Bundle. V2 (Typst-Vorlage, Suffix
+        // Alles Übrige ist ein Report-Bundle. V2 (Standardbericht, Suffix
         // -calserver) ist der Standard und wird thematisch einsortiert,
         // V1 (eingebettetes SQL über JDBC) landet gesammelt im Legacy-Block.
         if (!name.endsWith("-calserver")) return LEGACY_CATEGORY;
