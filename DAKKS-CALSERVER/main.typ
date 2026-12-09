@@ -380,10 +380,20 @@
 #label(16pt, 589pt, 184pt, 15pt, [Anzahl Seiten des Kalibrierscheins], 604pt, 12pt, [Number of Pages of the certificate], va: top)
 
 #let or-dash(v, dash) = if present(v) { v } else { dash }
-#field(202pt, 356pt, 116pt, 16pt, 9pt, [#get("procedure.calibration_item") \ #get("device.model")])
-#field(202pt, 384pt, 116pt, 16pt, 9pt, or-dash(get("device.manufacturer"), "--"))
-#field(202pt, 413pt, 116pt, 16pt, 9pt, or-dash(get("device.model"), "--"))
-#field(202pt, 442pt, 116pt, 16pt, 9pt, get("device.serial_number"))
+// Gegenstand ist wie im JRXML die Gerätebezeichnung (I4204 = device.description),
+// nicht der Kalibriergegenstand der Prüfprozedur (der steht auf Seite 2). Lange
+// Werte werden kleiner statt über die nächste Zeile zu laufen: jede Zeile hat
+// 28 pt bis zur nächsten, die Seriennummer 16 pt bis zur Inventarnummer.
+#let grid-value(y, room, body) = context {
+  // Passt der Wert in sein 16-pt-Feld, steht er wie bisher; sonst darf er
+  // bis zur nächsten Zeile wachsen und wird nötigenfalls kleiner.
+  if measure(box(width: 116pt, jr(9pt, body))).height <= 16pt { field(202pt, y, 116pt, 16pt, 9pt, body) }
+  else { scaled(202pt, y, 116pt, room, 9pt, body) }
+}
+#grid-value(356pt, 28pt, or-dash(get("device.description"), "--"))
+#grid-value(384pt, 28pt, or-dash(get("device.manufacturer"), "--"))
+#grid-value(413pt, 28pt, or-dash(get("device.model"), "--"))
+#grid-value(442pt, if present(get("device.asset_number")) { 16pt } else { 44pt }, get("device.serial_number"))
 #if present(get("device.asset_number")) {
   field(202pt, 459pt, 116pt, 16pt, 9pt, "(Inv. Nr.: " + get("device.asset_number") + ")", va: top)
 }
