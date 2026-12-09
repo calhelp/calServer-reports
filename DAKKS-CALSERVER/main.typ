@@ -244,9 +244,19 @@
 // Kopf der Folgeseiten nach dem pageHeader-Band des JRXML (Band ab y 12,
 // x 17, Höhe 88). Seitenzahl links/mittig/rechts auf x 16/130/290; ohne
 // Kalibrierzeichen 42 pt tiefer, im verkürzten Kopf ganz oben mit Linie bei 44.
-#let pn-offset = calc.max(0, calc.min(300, float(param("PageNumberOffsetY", fallback: "0")))) * 1pt
+// PageNumberOffsetY: positiv rückt die Seitenzahl nach unten, im Kopf samt
+// Trennlinie und Seiteninhalt (bis 300). Negativ hebt nur die Seitenzahl an,
+// höchstens bis 4 pt unter die Blattkante im Kopf bzw. 20 pt in der Fußzeile.
+#let pn-raw = {
+  let v = str(param("PageNumberOffsetY", fallback: "0")).trim().replace(",", ".")
+  if v.match(regex("^-?\d+(\.\d+)?$")) != none { float(v) } else { 0.0 }
+}
+#let pn-offset = calc.max(0, calc.min(300, pn-raw)) * 1pt
+#let pn-lift = calc.min(0, pn-raw) * 1pt
 #let header-height = if compact { 46pt } else { 88pt }
 #let page-number-at(n, y) = if pn-pos == "None" { none } else {
+  // Anheben (negativ) nur bis knapp unter die Blattkante bzw. 20 pt im Fuß.
+  let y = y + calc.max(pn-lift, if pn-in-header { 4pt - 12pt - y } else { -20pt })
   let total = counter(page).final().first()
   let de-pn = if on("PageNumberShowTotal") [Seite #n von #total] else [Seite #n]
   let en-pn = if on("PageNumberShowTotal") [Page #n of #total] else [Page #n]

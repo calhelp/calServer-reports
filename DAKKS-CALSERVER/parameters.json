@@ -565,8 +565,8 @@
         "en": "Move page number vertically (pt)"
       },
       "description": {
-        "de": "Ergänzt „Position der Seitenzahl“ (links, mittig, rechts) um die Höhe: Punkt nach unten, 1 pt = 0,35 mm. 0 = bisherige Lage, 30 etwa auf die Höhe eines Logos im Briefpapier. Im Seitenkopf (bis 300) rücken Trennlinie und Seiteninhalt mit, in der Fußzeile (bis 22) bleibt die Seitenzahl in der Fußzeile.",
-        "en": "Adds the height to \"Page number position\" (left, centre, right): points downwards, 1 pt = 0.35 mm. 0 = previous position, 30 roughly to the height of a logo on the letterhead. In the page header (up to 300) the separator line and the page content move along; in the footer (up to 22) the page number stays inside the footer."
+        "de": "Ergänzt „Position der Seitenzahl“ (links, mittig, rechts) um die Höhe, 1 pt = 0,35 mm. 0 = bisherige Lage. Positiv rückt nach unten: 30 etwa auf die Höhe eines Logos im Briefpapier; im Seitenkopf (bis 300) rücken Trennlinie und Seiteninhalt mit, in der Fußzeile (bis 22) bleibt die Seitenzahl in der Fußzeile. Negativ hebt nur die Seitenzahl an, im Kopf höchstens bis knapp unter die Blattkante, in der Fußzeile um bis zu 20.",
+        "en": "Adds the height to \"Page number position\" (left, centre, right), 1 pt = 0.35 mm. 0 = previous position. Positive moves down: 30 roughly to the height of a logo on the letterhead; in the page header (up to 300) the separator line and the page content move along, in the footer (up to 22) the page number stays inside the footer. Negative lifts only the page number, in the header at most to just below the sheet edge, in the footer by up to 20."
       },
       "role": "variable",
       "group": "Seitenzählung",
