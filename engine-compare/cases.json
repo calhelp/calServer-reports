@@ -421,7 +421,8 @@
             "5"
           ]
         }
-      ]
+      ],
+      "detached": "2026-12-09: Zusatzfelder per Parameter oben/unten und in Reihenfolge, ISO-Datum als TT.MM.JJJJ, ohne Gesamtrabatt keine Leerzeile vor den Steuern."
     },
     {
       "typst": "PRICE-LIST-CALSERVER",
@@ -448,7 +449,8 @@
           }
         }
       ],
-      "accepted": true
+      "accepted": true,
+      "detached": "2026-12-09: Briefpapier-Freiraum als Parameter, lange Bezeichnungen umbrechen, Sprache nicht mehr auf der Linie, „auf Anfrage“ bei Preisklassen ohne Betrag."
     },
     {
       "typst": "MAINTENANCE-CALSERVER",

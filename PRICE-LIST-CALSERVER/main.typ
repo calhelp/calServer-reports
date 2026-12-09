@@ -3,8 +3,9 @@
 // Preisgruppe, Stichtag, Währung und Sprache, Kalibrierpreise je Preisklasse
 // (mit Ausnahmen je Gerätetyp), Zusatzleistungen (mit Staffeln),
 // Standardartikel und Konditionen; ein- oder zweisprachig über die
-// Beschriftungen im Datensatz (list.captions). Oben 168 pt frei für
-// Briefpapier.
+// Beschriftungen im Datensatz (list.captions). Oben bleibt Platz für das
+// Briefpapier, einstellbar über Letterhead_space (Vorgabe 59 mm = 168 pt wie
+// im JRXML, 0 ohne Briefpapier).
 
 #import "jr.typ": *
 
@@ -40,40 +41,54 @@
 #let label(x, y, w, h, body, ..a) = el(x, y, w, h, body, size: 8pt, weight: "bold", ..a)
 #let lang-mode = n("language.mode")
 
-// title-Band (224)
-#band(224pt, (
-  el(0pt, 168pt, 320pt, 18pt, title, size: 14pt, weight: "bold"),
-  if default-title and cap2("title") != none { el(0pt, 186pt, 320pt, 12pt, cap2("title"), size: 10pt, style: "italic") },
-  label(330pt, 168pt, 130pt, 12pt, styled("group", "Preisgruppe")),
-  el(460pt, 168pt, 101pt, 12pt, if n("group.name") == none {
+// Freiraum für das Briefpapier in mm. Im JRXML stand er fest im Band
+// (168 pt); hier rückt der ganze Kopf mit, 0 lässt den Titel oben beginnen.
+#let space-mm = {
+  let v = param("Letterhead_space", fallback: "59").replace(",", ".").trim()
+  if v.match(regex("^\\d+(\\.\\d+)?$")) == none { 59.0 } else { calc.min(float(v), 150.0) }
+}
+#let top = space-mm * 1mm
+
+// title-Band: Kopfzeilen im Raster 14 pt, die Linie mit Luft unter der
+// letzten (Sprache); im JRXML stand die Sprache auf der Linie.
+#band(top + 62pt, (
+  el(0pt, top, 320pt, 18pt, title, size: 14pt, weight: "bold"),
+  if default-title and cap2("title") != none { el(0pt, top + 18pt, 320pt, 12pt, cap2("title"), size: 10pt, style: "italic") },
+  label(330pt, top, 130pt, 12pt, styled("group", "Preisgruppe")),
+  el(460pt, top, 101pt, 12pt, if n("group.name") == none {
     cap("list_prices", "Listenpreise") + (if cap2("list_prices") == none { "" } else { " / " + cap2("list_prices") })
   } else { s("group.name") }, ha: right, scale-font: true),
-  label(330pt, 182pt, 130pt, 12pt, styled("date", "Stichtag")),
-  el(460pt, 182pt, 101pt, 12pt, s("date"), ha: right),
-  label(330pt, 196pt, 130pt, 12pt, styled("currency", "Währung")),
-  el(460pt, 196pt, 101pt, 12pt, currency, ha: right),
+  label(330pt, top + 14pt, 130pt, 12pt, styled("date", "Stichtag")),
+  el(460pt, top + 14pt, 101pt, 12pt, s("date"), ha: right),
+  label(330pt, top + 28pt, 130pt, 12pt, styled("currency", "Währung")),
+  el(460pt, top + 28pt, 101pt, 12pt, currency, ha: right),
   if n("derivation.mode") != none {
     let v = n("derivation.value")
     let tail = signed(v) + (if s("derivation.mode") == "absolute" { " " + currency } else { " %" }) + "."
-    el(0pt, 199pt, 320pt, 18pt, cap("derivation", "Diese Gruppe leitet vom Listenpreis ab:") + " " + tail
+    el(0pt, top + 31pt, 320pt, 18pt, cap("derivation", "Diese Gruppe leitet vom Listenpreis ab:") + " " + tail
       + (if cap2("derivation") == none { "" } else { "\n" + cap2("derivation") + " " + tail }),
       size: 7pt, style: "italic")
   },
-  if lang-mode != none and lang-mode != "primary" { label(330pt, 210pt, 130pt, 10pt, styled("language", "Sprache")) },
+  if lang-mode != none and lang-mode != "primary" { label(330pt, top + 42pt, 130pt, 12pt, styled("language", "Sprache")) },
   if lang-mode != none and lang-mode != "primary" {
-    el(460pt, 210pt, 101pt, 10pt, if lang-mode == "both" { s("language.primary_label") + " / " + s("language.secondary_label") }
+    el(460pt, top + 42pt, 101pt, 12pt, if lang-mode == "both" { s("language.primary_label") + " / " + s("language.secondary_label") }
       else { s("language.secondary_label") }, size: 8pt, ha: right)
   },
-  hline(0pt, 218pt, 561pt),
+  hline(0pt, top + 57pt, 561pt),
 ))
 
 // Betragsspalten 1–4 (256/324/392/460) und Leitlinie bis zur Blockspalte.
 #let slot-x = (256pt, 324pt, 392pt, 460pt)
 #let slots(row, size: 9pt, h: 12pt) = range(4).map(i =>
   el(slot-x.at(i), 0pt, 64pt, h, amount(n("slot_" + str(i + 1), from: row)), size: size, ha: right))
-#let leader(row) = if leaders and block-slot in (2, 3, 4) and n("slot_" + str(block-slot), from: row) != none {
-  el(252pt, 8pt, 68pt * (block-slot - 1), 0pt, none, kind: "line",
-    stroke: (paint: rgb("#B8B8B8"), thickness: 0.5pt, dash: "dotted"))
+// Die Leitlinie endet vor dem ersten Betrag der Zeile (im JRXML lief sie bis
+// zur Blockspalte und damit durch Beträge davor).
+#let leader(row) = {
+  let first = range(1, 5).find(i => n("slot_" + str(i), from: row) != none)
+  if leaders and first != none and first >= 2 {
+    el(252pt, 8pt, 68pt * (first - 1), 0pt, none, kind: "line",
+      stroke: (paint: rgb("#B8B8B8"), thickness: 0.5pt, dash: "dotted"))
+  }
 }
 #let slot-labels(y, h, count, float: false) = range(4).map(i => {
   let l = s("slot_" + str(i + 1) + "_label")
@@ -84,6 +99,18 @@
 #let section(y, w, key, fallback, float: false) = el(0pt, y, w, 14pt, styled(key, fallback, size: 9pt),
   size: 11pt, weight: "bold", float: float)
 
+// "auf Anfrage" in der gedruckten Sprache; list.captions.on_request gewinnt,
+// sobald der Datensatz es liefert.
+#let lang-code(key) = lower(str(get("language." + key, from: L, fallback: "de")))
+#let req-word(code) = if code.starts-with("en") { "on request" } else { "auf Anfrage" }
+#let on-request = {
+  let primary = if lang-mode == "secondary" { lang-code("secondary") } else { lang-code("primary") }
+  let main = cap("on_request", req-word(primary))
+  let sec = if cap2("on_request") != none { cap2("on_request") }
+    else if lang-mode == "both" { req-word(lang-code("secondary")) }
+  main + (if sec == none or sec == main { "" } else { " / " + sec })
+}
+
 // Kalibrierpreise: Preisklasse (Ebene 0 fett), Ausnahmen je Gerätetyp darunter.
 #let derived-cap = cap("derived", "abgel.") + (if cap2("derived") == none { "" } else { "\n" + cap2("derived") })
 #let inherited-cap = cap("inherited", "geerbt") + (if cap2("inherited") == none { "" } else { "\n" + cap2("inherited") })
@@ -93,23 +120,32 @@
   let exc = get("exceptions", from: r, fallback: ())
   let derived = get("derived", from: r, fallback: false) == true
   let inherited = n("inherited_from.name", from: r) != none
+  // Preisklasse ohne Betrag und ohne Ausnahmen: "auf Anfrage" statt einer
+  // leeren Zeile, die wie ein Fehler aussieht.
+  let no-price = not top and exc.len() == 0 and range(4).all(i => n("slot_" + str(i + 1), from: r) == none)
   let exc-box = stack(..exc.map(x => band(12pt, (
     el(86pt, 0pt, 8pt, 11pt, "↳", size: 8pt),
-    el(96pt, 0pt, 150pt, 11pt, get("type_label", from: x), size: 8pt),
+    el(96pt, 0pt, 150pt, 11pt, get("type_label", from: x), size: 8pt, stretch: true),
     ..slots(x, size: 8pt, h: 11pt),
   ))))
-  band(25pt, (
+  // Zeilenhöhe aus dem, was gedruckt wird (14 pt, + 10 Zweitsprache, + 1
+  // Ausnahmen). Leere Zeilen als Lücke (gap) fielen nicht mehr weg, sobald
+  // die Bezeichnung umbricht.
+  let sec-h = if blank(sec) { 0pt } else { 10pt }
+  band(14pt + sec-h + (if exc.len() == 0 { 0pt } else { 1pt }), (
     el(0pt, 0pt, 58pt, 12pt, get("number", from: r), ..if top { (weight: "bold",) } else { (size: 8pt,) }),
-    if top { el(62pt, 0pt, 184pt, 12pt, get("name", from: r), weight: "bold") }
-    else { el(74pt, 0pt, 172pt, 12pt, get("name", from: r)) },
+    // Lange Bezeichnungen brechen um und schieben die Zeile auf (im JRXML
+    // fehlte alles nach der ersten Zeile).
+    if top { el(62pt, 0pt, 184pt, 12pt, get("name", from: r), weight: "bold", stretch: true) }
+    else { el(74pt, 0pt, 172pt, 12pt, get("name", from: r), stretch: true) },
     leader(r),
     ..slots(r),
     el(528pt, 0pt, 33pt, 12pt, (if derived { derived-cap } else { "" })
       + (if inherited { (if derived { "\n" } else { "" }) + inherited-cap } else { "" }), size: 6pt, ha: right, stretch: true),
-    if blank(sec) { gap(74pt, 12pt, 172pt, 10pt, float: true) }
-    else { el(74pt, 12pt, 172pt, 10pt, sec, size: 8pt, style: "italic", float: true) },
-    if exc.len() == 0 { gap(0pt, 22pt, 561pt, 1pt, float: true) }
-    else { el(0pt, 22pt, 561pt, 1pt, exc-box, kind: "box", stretch: true, float: true) },
+    if no-price { el(256pt, 0pt, 68pt * (calc.clamp(block-slot, 1, 4) - 1) + 64pt, 12pt, on-request, size: 8pt,
+      style: "italic", ha: right) },
+    if not blank(sec) { el(74pt, 12pt, 172pt, 10pt, sec, size: 8pt, style: "italic", stretch: true, float: true) },
+    if exc.len() > 0 { el(0pt, 12pt + sec-h, 561pt, 1pt, exc-box, kind: "box", stretch: true, float: true) },
   ))
 }
 // Zusatzleistungen mit Staffeln ("ab 5: −10 %").
@@ -123,25 +159,23 @@
         else if n("discount", from: x) != none { "−" + fmt-num(n("discount", from: x)) + " %" } else { "" }),
       size: 7pt, style: "italic"),
   ))))
-  band(25pt, (
-    el(0pt, 0pt, 250pt, 12pt, get("name", from: r)),
+  let sec-h = if blank(sec) { 0pt } else { 10pt }
+  band(14pt + sec-h + (if sc.len() == 0 { 0pt } else { 1pt }), (
+    el(0pt, 0pt, 250pt, 12pt, get("name", from: r), stretch: true),
     leader(r),
     ..slots(r),
-    if blank(sec) { gap(12pt, 12pt, 392pt, 10pt, float: true) }
-    else { el(12pt, 12pt, 392pt, 10pt, sec, size: 8pt, style: "italic", float: true) },
-    if sc.len() == 0 { gap(0pt, 22pt, 561pt, 1pt, float: true) }
-    else { el(0pt, 22pt, 561pt, 1pt, sc-box, kind: "box", stretch: true, float: true) },
+    if not blank(sec) { el(12pt, 12pt, 392pt, 10pt, sec, size: 8pt, style: "italic", stretch: true, float: true) },
+    if sc.len() > 0 { el(0pt, 12pt + sec-h, 561pt, 1pt, sc-box, kind: "box", stretch: true, float: true) },
   ))
 }
 #let article-row(r) = {
   let sec = n("name_secondary", from: r)
-  band(23pt, (
-    el(0pt, 0pt, 250pt, 12pt, get("name", from: r)),
+  band(if blank(sec) { 13pt } else { 23pt }, (
+    el(0pt, 0pt, 250pt, 12pt, get("name", from: r), stretch: true),
     el(256pt, 0pt, 64pt, 12pt, amount(n("amount", from: r)), ha: right),
     if n("amount", from: r) != none { el(324pt, 0pt, 67pt, 12pt, currency
       + (if n("unit", from: r) != none { " / " + get("unit", from: r) } else { "" })) },
-    if blank(sec) { gap(12pt, 12pt, 392pt, 10pt, float: true) }
-    else { el(12pt, 12pt, 392pt, 10pt, sec, size: 8pt, style: "italic", float: true) },
+    if not blank(sec) { el(12pt, 12pt, 392pt, 10pt, sec, size: 8pt, style: "italic", stretch: true, float: true) },
   ))
 }
 

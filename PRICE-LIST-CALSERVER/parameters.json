@@ -20,6 +20,24 @@
       "example": "Preisliste Kalibrierdienstleistungen 2026"
     },
     {
+      "name": "Letterhead_space",
+      "label": {
+        "de": "Platz für Briefpapier (mm)",
+        "en": "Letterhead space (mm)"
+      },
+      "description": {
+        "de": "Freiraum oben auf der ersten Seite, in dem das Briefpapier des Berichts (Kopf mit Logo und Anschrift) steht. Vorgabe 59 mm. 0, wenn der Bericht ohne Briefpapier gedruckt wird, dann beginnt die Überschrift direkt oben.",
+        "en": "Free space at the top of the first page for the report's letterhead (logo and address). Default 59 mm. 0 when the report is printed without letterhead; the title then starts at the top."
+      },
+      "role": "variable",
+      "scope": "type",
+      "input": "number",
+      "required": false,
+      "default": "59",
+      "group": "Layout",
+      "example": "0"
+    },
+    {
       "name": "Company_footer",
       "label": {
         "de": "Fußzeile",

@@ -51,6 +51,11 @@ fixq 0, %rF, nicht-numerische Werte).
   und jede Abweichung über den Grenzen bricht den Lauf (Schutz vor
   Rückschritten). Erst ein abgenommenes Paket darf in calServer die
   Jasper-Vorlage als Vorgabe ablösen (Etappe 5).
+- `detached`: das Paket geht bewusst eigene Wege (Verbesserungen, die Jasper
+  nicht hatte); der Text nennt Datum und Grund. Der Vergleich läuft weiter und
+  zeigt die Abweichungen, bricht aber nichts. Seit die `*-JSON-SAMPLE`-Vorlagen
+  nicht mehr weitergeführt werden (2026-12-08), ist Parität kein Ziel mehr,
+  sondern nur noch Schutz vor ungewollten Rückschritten.
 - `limits`: Grenzen je Paket oder je Fall.
 - `known_differences`: bewusst hingenommene Wortabweichungen mit Begründung,
   zum Beispiel wo Jasper in einer schmalen Spalte mitten im Wort umbricht.
