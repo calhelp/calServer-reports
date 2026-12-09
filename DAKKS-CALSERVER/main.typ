@@ -133,6 +133,22 @@
 // Stempelplatz: eine Box fester Größe, deren Lage der Runner nach dem Satz
 // abfragt (metadata mit Label <stamp-slot>, Vertrag im report-runner). Die
 // Metadaten sitzen in der linken oberen Ecke, Maße in Punkt.
+// Parameterbereiche (Vorschau im Parameter-Editor): unsichtbares metadata
+// mit Label <param-area> oben links im Block, mit den Parameternamen und der
+// Größe. Der report-runner meldet die Lage nach dem Umbruch, calServer legt
+// dort einen anklickbaren Rahmen hin. Im PDF ändert sich nichts.
+#let param-mark(names, w, h) = {
+  let n = if type(names) == array { names } else { (names,) }
+  if n.len() > 0 and w > 0pt and h > 0pt {
+    place(top + left, [#metadata((params: n, width: w.pt(), height: h.pt())) <param-area>])
+  }
+}
+// Für einen Inhalt beliebiger Größe: misst ihn und markiert ihn.
+#let param-area(names, body) = context {
+  let m = measure(body)
+  box({ param-mark(names, m.width, m.height); body })
+}
+
 #let stamp-slot(key, width, height, size: 9pt, align: "left", valign: "middle", body) = box(
   width: width, height: height, {
     let info = (key: key, width: width.pt(), height: height.pt(), fontSize: size.pt(),
@@ -231,6 +247,9 @@
   let (x, w) = if pn-align == center { (130pt, 300pt) } else if pn-align == right { (290pt, 198pt) } else { (16pt, 200pt) }
   // Zwei Textfelder wie im JRXML: 10 pt bei Band-y 8, zweisprachig 8 pt kursiv 17 pt tiefer.
   place(top + left, dx: 17pt + x, dy: 12pt + y + pn-offset,
+    param-mark(("PageNumberPosition", "PageNumberShowTotal", "PageNumberBilingual", "PageNumberOffsetY"),
+      w, if on("PageNumberBilingual") { 29pt } else { 12pt }))
+  place(top + left, dx: 17pt + x, dy: 12pt + y + pn-offset,
     box(width: w, align(pn-align, jr(10pt, if de { de-pn } else { en-pn }))))
   if on("PageNumberBilingual") {
     place(top + left, dx: 17pt + x, dy: 12pt + y + 17pt + pn-offset,
@@ -243,11 +262,13 @@
     // Kastens (74 pt) skaliert, rechtsbündig.
     context {
       let h = measure(new-mark("horizontal", s: 1pt)).height
+      place(top + left, dx: 33pt, dy: 19pt, param-mark("ShowMarkOnFollowingPages", 534pt, 74pt))
       place(top + left, dx: 33pt, dy: 19pt, box(width: 534pt, height: 74pt,
         align(right + horizon, new-mark("horizontal", s: 1pt * (74pt / h)))))
     }
   } else if mark-on-following {
     let stroke = if mark-mode == "V" { none } else { 0.75pt }
+    place(top + left, dx: 510pt, dy: 19pt, param-mark("ShowMarkOnFollowingPages", 57pt, 74pt))
     if stroke != none {
       place(top + left, dx: 510pt, dy: 19pt, rect(width: 57pt, height: 74pt, stroke: stroke))
       place(top + left, dx: 510pt, dy: 39pt, line(length: 57pt, stroke: stroke))
@@ -285,6 +306,8 @@
 // seiner Stelle mit seiner Größe. at() rechnet JRXML-Koordinaten in den
 // Satzspiegel des Deckblatts um (Rand links 33, oben 12).
 #let at(x, y, body) = place(top + left, dx: x - 16pt, dy: y, body)
+// Parameterbereich an JRXML-Koordinaten.
+#let param-at(x, y, w, h, ..names) = at(x, y, param-mark(names.pos(), w, h))
 // Textfeld: feste Box; StretchHeight lässt sie nach unten wachsen.
 #let field(x, y, w, h, size, body, va: horizon, ha: left, ..args) = at(x, y, context {
   let c = jr(size, body, ..args)
@@ -306,12 +329,15 @@
 }
 
 #field(0pt, 0pt, 100pt, 10pt, 8pt, version, va: top, fill: rgb("#808080"))
+#param-at(0pt, 0pt, 100pt, 10pt, "ReportVersion")
 
 // Kalibrierzeichen: Kasten 57 × 74 mit Scheinnummer, Akkreditierungszeichen, Monat.
 #if mark-style != "classic" {
   // DAkkS-Kalibriermarke rechts über der Linie, unten bündig mit dem alten Kasten.
   at(16pt, 120pt, box(width: 535pt, height: 213pt, align(right + bottom,
-    new-mark(mark-style, qr: mark-qr, s: if mark-style == "vertical" { 0.5pt } else { 0.6pt }))))
+    param-area(("ShowCalibrationMark", "CalibrationMarkStyle", "CalibrationMarkSymbol", "CalibrationMarkQr",
+        "CalibrationMarkNextCalibration", "MarkNumber2"),
+      new-mark(mark-style, qr: mark-qr, s: if mark-style == "vertical" { 0.5pt } else { 0.6pt })))))
 } else if mark-mode == "Y" {
   hline(495pt, 259pt, 57pt); hline(495pt, 332pt, 57pt)
   vline(495pt, 259pt, 74pt); vline(551pt, 259pt, 74pt)
@@ -320,6 +346,7 @@
   field(395pt, 310pt, 90pt, 12pt, 8pt, [Calibration mark], va: top, style: "italic")
 }
 #if mark-mode != "N" and mark-style == "classic" {
+  param-at(495pt, 259pt, 57pt, 74pt, "ShowCalibrationMark", "CalibrationMarkStyle", "MarkNumber2")
   at(498pt, 261pt, jr-fit(51pt, 17pt, 10pt, html(get("calibration.certificate_display"))))
   at(498pt, 284pt, jr-fit(51pt, 25pt, 10pt,
     html(param("MarkNumber2", fallback: "D-K-<br>YYYYY-ZZ-N").replace("\n", "<br>").replace("\\n", "<br>"))))
@@ -350,6 +377,8 @@
 // Als Zeichenkette: in Markup wäre "- " der Anfang einer Aufzählung.
 #field(202pt, 589pt, 116pt, 20pt, 9pt, context ("- " + str(counter(page).final().first()) + " -"))
 
+#param-at(329pt, 356pt, 222pt, 253pt, "Cert_description")
+#param-at(16pt, 618pt, 535pt, 38pt, "Cert_description_1")
 #scaled(329pt, 356pt, 222pt, 253pt, 9pt, justify: true,
   if param("Cert_description") != "" { html(param("Cert_description").replace("\\n", "<br>")) } else [Dieser Kalibrierschein dokumentiert die Rückführung auf
     nationale Normale zur Darstellung der Einheiten in Übereinstimmung mit dem Internationalen
@@ -381,6 +410,8 @@
 // darin.
 #at(192pt, 703pt, stamp-slot("stamp.release_signature", 120pt, 21pt, []))
 #at(16pt, 720pt, stamp-slot("stamp.release_date", 134pt, 20pt, size: 10pt, jr(10pt, iso-date(get("release.issue_date")))))
+// Auch ausgeschaltet anklickbar: dort erscheinen die Namen, wenn man sie einschaltet.
+#param-at(192pt, 720pt, 359pt, 20pt, "sign_names")
 #if on("sign_names") {
   at(192pt, 720pt, stamp-slot("stamp.release_name", 179pt, 20pt, size: 8pt, jr(8pt, get("release.approved_by_name"))))
   field(416pt, 720pt, 135pt, 20pt, 10pt, get("calibration.technician"))
@@ -405,11 +436,13 @@
   place(top + left, dy: head-y, box(height: 20pt, align(bottom, jr(12pt, weight: "bold", upper(de)))))
   place(top + left, dx: sub-x, dy: sub-y, box(height: 20pt, align(bottom, jr(8pt, style: "italic", upper(en)))))
 }
-#let band(flag, h, head-y, de, sub-x, sub-y, en, body: none, body-y: 0pt, body-h: 0pt, extra: none) = if on(flag) {
+#let band(flag, h, head-y, de, sub-x, sub-y, en, body: none, body-y: 0pt, body-h: 0pt, extra: none,
+  params: ()) = if on(flag) {
   context {
     let b = if body != none { block(width: 535pt, body-text(body)) }
     let grow = if b != none { calc.max(0pt, measure(b).height - body-h) } else { 0pt }
     block(width: 100%, height: h + grow, breakable: false, above: 0pt, below: 0pt, {
+      param-mark((flag,) + params, 535pt, h + grow)
       band-head(head-y, de, sub-x, sub-y, en)
       if b != none { place(top + left, dy: body-y, b) }
       if extra != none { extra }
@@ -430,19 +463,19 @@
   if v != "" { html(v) } else { text-or(name, fallback) }
 }
 
-#band("ShowGroup1CalibrationItem", 58pt, 0pt, "Kalibriergegenstand", 168pt, -1pt, "Unit under test",
+#band("ShowGroup1CalibrationItem", params: ("Asset_description",), 58pt, 0pt, "Kalibriergegenstand", 168pt, -1pt, "Unit under test",
   body: text-or("Asset_description", get("procedure.calibration_item")), body-y: 24pt, body-h: 30pt)
 // im Beispiel trägt accuracy_class das Eingangsdatum
-#band("ShowGroup1IncomingDate", 48pt, 6pt, "Datum der Anlieferung", 185pt, 5pt, "Incoming date",
+#band("ShowGroup1IncomingDate", params: ("IncomingDate_override",), 48pt, 6pt, "Datum der Anlieferung", 185pt, 5pt, "Incoming date",
   body: text-or("IncomingDate_override", iso-date(get("device.accuracy_class"))), body-y: 28pt, body-h: 20pt)
-#band("ShowGroup1Condition", 56pt, 8pt, "Zustand bei Eingang/Ausgang", 231pt, 7pt, "Incoming/outgoing condition",
+#band("ShowGroup1Condition", params: ("Condition_override",), 56pt, 8pt, "Zustand bei Eingang/Ausgang", 231pt, 7pt, "Incoming/outgoing condition",
   body: text-or("Condition_override",
     [Der Ergebnisbericht beschreibt den Zustand des Gerätes bei Eingang und bei Ausgang.]),
   body-y: 30pt, body-h: 20pt)
-#band("ShowGroup1Procedure", 73pt, 4pt, "Kalibrierverfahren", 161pt, 3pt, "Calibration procedure",
+#band("ShowGroup1Procedure", params: ("Calibration_document",), 73pt, 4pt, "Kalibrierverfahren", 161pt, 3pt, "Calibration procedure",
   body: data-or("procedure.calibration_method", "Calibration_document",
     tr("Verfahrensanweisung nicht angegeben", "Procedure document not provided")), body-y: 27pt, body-h: 42pt)
-#band("ShowGroup1ProcedureDocument", 62pt, 4pt, "Verfahrensanweisung", 176pt, 3pt, "Procedural document",
+#band("ShowGroup1ProcedureDocument", params: ("Calibration_procedure_1",), 62pt, 4pt, "Verfahrensanweisung", 176pt, 3pt, "Procedural document",
   body: data-or("procedure.description", "Calibration_procedure_1",
     tr("Kalibrierverfahren nicht angegeben", "Calibration procedure not specified")), body-y: 28pt, body-h: 30pt)
 #band("ShowGroup1MeasurementConditions", 62pt, 4pt, "Messbedingungen", 143pt, 3pt, "Measurement condition",
@@ -450,7 +483,7 @@
     let m = get("procedure.measurement_conditions")
     if m != "" { html(m) } else { tr("im permanenten Labor", "in the permanent laboratory") }
   }, body-y: 28pt, body-h: 30pt)
-#band("ShowGroup1CalibrationPlace", 54pt, 7pt, "Ort der Kalibrierung", 169pt, 6pt, "Place of calibration",
+#band("ShowGroup1CalibrationPlace", params: ("CalibrationPlace_override",), 54pt, 7pt, "Ort der Kalibrierung", 169pt, 6pt, "Place of calibration",
   body: text-or("CalibrationPlace_override", get("calibration.place")), body-y: 29pt, body-h: 20pt)
 #band("ShowGroup1EnvironmentalConditions", 75pt, 5pt, "Umgebungsbedingungen", 191pt, 4pt, "Environmental conditions",
   extra: {
@@ -502,12 +535,13 @@
   let tail-b = block(width: 535pt, body-text(fill(tail)))
   let grow = calc.max(0pt, measure(head-b).height - 14pt) + calc.max(0pt, measure(tail-b).height - 14pt)
   block(width: 100%, height: 67pt + grow, breakable: false, above: 0pt, below: 0pt, {
+    param-mark(("ShowGroup1ResultsIntro", "Results_description"), 535pt, 67pt + grow)
     band-head(8pt, "Messergebnisse", 131pt, 6pt, "Measurements results")
     place(top + left, dy: 32pt, head-b)
     place(top + left, dy: 46pt + calc.max(0pt, measure(head-b).height - 14pt), tail-b)
   })
 } }
-#band("ShowGroup1MeasurementUncertainty", 64pt, 4pt, "Messunsicherheiten", 178pt, 3pt, "Uncertainty of measurements",
+#band("ShowGroup1MeasurementUncertainty", params: ("Uncertainty_description",), 64pt, 4pt, "Messunsicherheiten", 178pt, 3pt, "Uncertainty of measurements",
   // Vorgabe wörtlich aus dem JRXML, samt seiner festen Umbrüche (<br/>).
   body: text-or("Uncertainty_description", html(if de {
     "Angegeben ist die erweiterte Messunsicherheit, die sich aus der Standardmessunsicherheit durch Multiplikation<br/>mit dem Erweiterungsfaktor k = 2 ergibt. Sie wurde gemäß EA-4/02 M: 2022 Ermittlung der Messunsicherheit bei<br/>Kalibrierungen und JCGM 104:2009 Leitfaden zur Angabe der Messunsicherheit (GUM) ermittelt. Der Wert der<br/>Messgröße liegt mit einer Wahrscheinlichkeit von > 95 % im zugeordneten Werteintervall.<br/><br/><i>The uncertainties shown are the expanded uncertainties, which are calculated from the standard uncertainties, multiplied by a<br/>coverage factor k = 2. They were calculated in accordance with EA-4/02 M: 2022 Evaluation of the uncertainty of measurement<br/>in calibration and JCGM104:2009 Guide to the expression of uncertainty in measurement (GUM). The measured value is within<br/>the corresponding interval with a probability of > 95%.</i><br/><br/>Die Messunsicherheiten wurden mit der Software „GUM-Workbench“ abgeschätzt, die Ergebnisse werden<br/>dokumentiert.<br/><br/><i>The calculations of uncertainty were performed using the software „GUM-Workbench“, the results are documented.</i>"
@@ -550,6 +584,8 @@
   // größeren Rahmens über diese 10 pt, nicht über die Feldhöhe.
   let grow = calc.max(0pt, measure(intro).height - 10pt, measure(legend).height - 10pt)
   block(width: 100%, height: 186pt + grow, breakable: false, above: 0pt, below: 0pt, {
+    param-mark(("ShowGroup1Conformity", "Conformity_description_1", "Conformity_description_2",
+      "Conformity_description_3"), 535pt, 186pt + grow)
     band-head(4pt, "Konformität", 106pt, 3pt, "Conformity")
     place(top + left, dy: 30pt, intro)
     place(top + left, dy: 100pt, legend)
@@ -557,7 +593,7 @@
 } }
 // Kein Seitenwechsel davor: im JRXML fließt der Abschnitt hinter die
 // Konformität und bricht nur um, wenn die Seite voll ist.
-#band("ShowGroup1AdditionalInformation", 55pt, 3pt, "Weitere Hinweise", 137pt, 2pt, "Additional information",
+#band("ShowGroup1AdditionalInformation", params: ("Additional_information",), 55pt, 3pt, "Weitere Hinweise", 137pt, 2pt, "Additional information",
   body: text-or("Additional_information", if not de [The Deutsche Akkreditierungsstelle GmbH is a
     signatory to the EA and ILAC agreements on mutual recognition of calibration certificates.
     Other signatories are listed on the EA (www.european-accreditation.org) and ILAC
@@ -580,6 +616,8 @@
   let grow = if exp != "" { calc.max(0pt, measure(e).height - 20pt) } else { 0pt }
   block(width: 100%, height: 57pt + grow, breakable: false, above: 0pt, below: 0pt, {
     place(top + left, [#metadata("results") <results-start>])
+    param-mark(("ShowGroup1ResultsDetails", "ExpUncType", "MeasurementDetails", "ModernResultsHeader"),
+      535pt, 57pt + grow)
     band-head(17pt, "Messergebnisse", 133pt, 15pt, "Measurements results")
     if exp != "" { place(top + left, dy: 39pt, e) }
   })
@@ -587,7 +625,9 @@
 #block(above: 0pt, below: 0pt, results-table(get("results", fallback: ()), variant: param("MeasurementDetails", fallback: "1"),
   modern: upper(param("ModernResultsHeader", fallback: "Y")) != "N"))
 // summary-Band: 28 pt, Schlussvermerk bei y 8 in 14 pt.
-#block(height: 28pt, above: 0pt, below: 0pt, breakable: false,
+#block(height: 28pt, above: 0pt, below: 0pt, breakable: false, {
+  place(top + left, dy: 8pt, param-mark("Results_end_note", 535pt, 14pt))
   place(top + left, dy: 8pt, box(width: 535pt, height: 14pt,
-    align(center + top, jr(8pt, param("Results_end_note", fallback: "---Ende des Ergebnisberichts---"))))))
+    align(center + top, jr(8pt, param("Results_end_note", fallback: "---Ende des Ergebnisberichts---")))))
+})
 ]

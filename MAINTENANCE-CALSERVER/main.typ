@@ -16,7 +16,7 @@
   el(0pt, 4pt, 400pt, 12pt, [Wartungsprotokoll · calServer V2], size: 7pt),
   el(420pt, 4pt, 110pt, 12pt, "Seite " + str(p) + " von ", size: 7pt, ha: right),
   el(530pt, 4pt, 31pt, 12pt, h(0.318em) + page-total(), size: 7pt),
-  el(0pt, 18pt, 561pt, 12pt, param("Company_footer"), size: 7pt),
+  el(0pt, 18pt, 561pt, 12pt, param("Company_footer"), size: 7pt, param: "Company_footer"),
 ))
 
 #show: jr-page.with(left: 17pt, right: 17pt, top: 12pt, bottom: 12pt,

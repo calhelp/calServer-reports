@@ -45,9 +45,9 @@
     + opt(" · ", n("document.number")), size: 7pt),
   el(380pt, 4pt, 110pt, 12pt, "Seite " + str(p) + " von ", size: 7pt, ha: right),
   el(490pt, 4pt, 43pt, 12pt, h(0.318em) + page-total(), size: 7pt),
-  if show-supplier { el(37pt, 18pt, 496pt, 10pt, supplier-line, size: 6pt) },
-  if show-supplier { el(37pt, 28pt, 496pt, 10pt, bank-line, size: 6pt) },
-  el(37pt, 39pt, 496pt, 11pt, param("Company_footer"), size: 7pt),
+  if show-supplier { el(37pt, 18pt, 496pt, 10pt, supplier-line, size: 6pt, param: "Show_supplier_footer") },
+  if show-supplier { el(37pt, 28pt, 496pt, 10pt, bank-line, size: 6pt, param: "Show_supplier_footer") },
+  el(37pt, 39pt, 496pt, 11pt, param("Company_footer"), size: 7pt, param: "Company_footer"),
 ))
 
 #show: jr-page.with(left: 20pt, right: 42pt, top: 76pt, bottom: 136pt,

@@ -20,7 +20,7 @@
   el(37pt, 16pt, 496pt, 12pt, [Ware vollständig und unbeschädigt erhalten:], size: 7pt),
   hline(37pt, 30pt, 217pt),
   el(37pt, 32pt, 217pt, 10pt, [Datum, Unterschrift], size: 7pt),
-  el(37pt, 46pt, 496pt, 12pt, param("Company_footer"), size: 7pt),
+  el(37pt, 46pt, 496pt, 12pt, param("Company_footer"), size: 7pt, param: "Company_footer"),
 ))
 
 #show: jr-page.with(left: 20pt, right: 42pt, top: 76pt, bottom: 136pt,

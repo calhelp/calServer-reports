@@ -27,7 +27,7 @@
 #let leaders = param("Leader_style", fallback: "dots") != "none"
 
 #let footer-band(p) = band(24pt, (
-  el(0pt, 2pt, 460pt, 18pt, param("Company_footer"), size: 7pt),
+  el(0pt, 2pt, 460pt, 18pt, param("Company_footer"), size: 7pt, param: "Company_footer"),
   el(470pt, 2pt, 91pt, 10pt, cap("page", "Seite") + (if cap2("page") == none { "" } else { " / " + cap2("page") })
     + " " + str(p), size: 7pt, ha: right),
 ))
@@ -52,7 +52,7 @@
 // title-Band: Kopfzeilen im Raster 14 pt, die Linie mit Luft unter der
 // letzten (Sprache); im JRXML stand die Sprache auf der Linie.
 #band(top + 62pt, (
-  el(0pt, top, 320pt, 18pt, title, size: 14pt, weight: "bold"),
+  el(0pt, top, 320pt, 18pt, title, size: 14pt, weight: "bold", param: ("List_title", "Letterhead_space")),
   if default-title and cap2("title") != none { el(0pt, top + 18pt, 320pt, 12pt, cap2("title"), size: 10pt, style: "italic") },
   label(330pt, top, 130pt, 12pt, styled("group", "Preisgruppe")),
   el(460pt, top, 101pt, 12pt, if n("group.name") == none {

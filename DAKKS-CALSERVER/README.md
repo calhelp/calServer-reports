@@ -91,6 +91,14 @@ Datum, Name und Unterschrift der Freigabe sind Stempelplätze (`stamp.release_da
 `stamp.release_name`, `stamp.release_signature`, Hilfsfunktion `stamp-slot`). Ab Runner
 2.6.0 meldet der Runner ihre Lage, calServer stempelt bei der Freigabe genau dorthin.
 
+### Parameter per Klick in der Vorschau
+
+Die Vorlage kennzeichnet die Blöcke, die ein Parameter prägt (Kalibrierzeichen, Texte des
+Deckblatts, jeder Abschnitt mit seinem Schalter und Text, Seitenzahl, Ergebniskopf), mit
+`param-mark`/`param-at`/`param-area` (metadata mit Label `<param-area>`). Ab Runner 2.7.0
+meldet der Runner deren Lage, wenn die Vorschau im Parameter-Editor danach fragt; ein Klick
+auf einen gerahmten Bereich wählt dort den Parameter aus. Im PDF ändert sich nichts.
+
 ### Briefpapier
 
 Kommt wie bei Jasper als Hintergrund aus calServer (Berichtseinstellung Briefpapier), die
