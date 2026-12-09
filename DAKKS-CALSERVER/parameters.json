@@ -35,6 +35,48 @@
       "default": "Deutsch"
     },
     {
+      "name": "Text_blocks_method",
+      "label": {
+        "de": "Textbausteine mit Bild: Kalibrierverfahren",
+        "en": "Text blocks with images: calibration procedure"
+      },
+      "description": {
+        "de": "Wird von calServer automatisch gesetzt, wenn ein Textbaustein des Abschnitts „Kalibrierverfahren“ ein Bild enthält: eine JSON-Liste aus Text- und Bildeinträgen, die der Vorlage in dieser Reihenfolge druckt. Ohne Bild bleibt der Parameter leer, und der Abschnitt druckt wie bisher.",
+        "en": "Set automatically by calServer when a text block of the calibration procedure section contains an image: a JSON list of text and image entries that the template prints in this order. Without an image the parameter stays empty and the section prints as before."
+      },
+      "role": "system",
+      "group": "System",
+      "order": 70
+    },
+    {
+      "name": "Text_blocks_uncertainty",
+      "label": {
+        "de": "Textbausteine mit Bild: Messunsicherheiten",
+        "en": "Text blocks with images: measurement uncertainties"
+      },
+      "description": {
+        "de": "Wird von calServer automatisch gesetzt, wenn ein Textbaustein des Abschnitts „Messunsicherheiten“ ein Bild enthält: eine JSON-Liste aus Text- und Bildeinträgen, die der Vorlage in dieser Reihenfolge druckt. Ohne Bild bleibt der Parameter leer, und der Abschnitt druckt wie bisher.",
+        "en": "Set automatically by calServer when a text block of the measurement uncertainties section contains an image: a JSON list of text and image entries that the template prints in this order. Without an image the parameter stays empty and the section prints as before."
+      },
+      "role": "system",
+      "group": "System",
+      "order": 80
+    },
+    {
+      "name": "Text_blocks_notes",
+      "label": {
+        "de": "Textbausteine mit Bild: Weitere Hinweise",
+        "en": "Text blocks with images: additional information"
+      },
+      "description": {
+        "de": "Wird von calServer automatisch gesetzt, wenn ein Textbaustein des Abschnitts „Weitere Hinweise“ ein Bild enthält: eine JSON-Liste aus Text- und Bildeinträgen, die der Vorlage in dieser Reihenfolge druckt. Ohne Bild bleibt der Parameter leer, und der Abschnitt druckt wie bisher.",
+        "en": "Set automatically by calServer when a text block of the additional information section contains an image: a JSON list of text and image entries that the template prints in this order. Without an image the parameter stays empty and the section prints as before."
+      },
+      "role": "system",
+      "group": "System",
+      "order": 90
+    },
+    {
       "name": "MarkNumber2",
       "label": {
         "de": "Kalibrierzeichen Zeile 2",
@@ -1821,6 +1863,21 @@
       "example": "C2320"
     },
     {
+      "name": "environmental_conditions",
+      "label": {
+        "de": "Umgebungsbedingungen-Ressource",
+        "en": "Environmental-conditions resource"
+      },
+      "description": {
+        "de": "Name der calServer-Ressource, deren Klimabereich („Temp|Feuchte“) gedruckt wird (kleingeschriebener V1-Parametername; speist auch environment.working_hours im Datensatz). Tipp: Gelesen wird das Feld „Umgebungsbedingungen“ der Ressource, ein Text mit `|` als Trenner — links die Temperatur, rechts die Feuchte, jeweils mit Einheit, z. B. `21,0 ... 23,0 °C|40 ... 60 %`. Jede Hälfte fällt für sich auf den an der Kalibrierung erfassten Wert zurück, wenn sie leer bleibt. So steht der Klimabereich des Labors einmal an der Ressource und nicht in jedem Bericht erneut.",
+        "en": "Name of the calServer resource whose climate range (\"temp|humidity\") is printed (lowercase V1 parameter name; also feeds environment.working_hours in the dataset). Tip: what is read is the resource's \"environmental conditions\" field, a text using `|` as the separator — temperature on the left, humidity on the right, each with its unit, e.g. `21.0 ... 23.0 °C|40 ... 60 %`. Each half falls back on its own to the value recorded on the calibration when left empty. That way the lab's climate range lives on the resource once instead of in every report."
+      },
+      "role": "variable",
+      "group": "Abschnitte",
+      "order": 360,
+      "example": "Labor Klima"
+    },
+    {
       "name": "Cert_description",
       "label": {
         "de": "Normtext Titelseite",
@@ -1833,6 +1890,21 @@
       "role": "variable",
       "group": "Textbausteine",
       "order": 390,
+      "input": "textarea"
+    },
+    {
+      "name": "Cert_description_1",
+      "label": {
+        "de": "Weiterverbreitungs-Hinweis",
+        "en": "Redistribution notice"
+      },
+      "description": {
+        "de": "Hinweis unter dem Stammdatengrid („…nur vollständig und unverändert weiterverbreitet…“). Leer lassen für den zweisprachigen V1-Standardtext.",
+        "en": "Overrides the built-in bilingual V1 default text; leave empty to keep it."
+      },
+      "role": "variable",
+      "group": "Textbausteine",
+      "order": 400,
       "input": "textarea"
     },
     {
@@ -1969,6 +2041,21 @@
       "group": "Textbausteine",
       "order": 510,
       "input": "textarea"
+    },
+    {
+      "name": "MarkNumber1",
+      "label": {
+        "de": "Kalibrierzeichen Zeile 1",
+        "en": "Calibration mark line 1"
+      },
+      "description": {
+        "de": "Laufende Nummer im Kalibrierzeichen (Titelseite und Folgeseiten). Leer: Die Nummer kommt aus der Kalibrierscheinnummer, gedruckt wird ihr erster durch Leerzeichen getrennter Teil.",
+        "en": "Serial number in the calibration mark (title and following pages). Empty: the number comes from the certificate number, its first whitespace-separated part is printed."
+      },
+      "role": "variable",
+      "group": "Kalibrierzeichen",
+      "order": 70,
+      "default": ""
     }
   ]
 }

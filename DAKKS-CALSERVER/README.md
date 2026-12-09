@@ -29,14 +29,30 @@ Der Bericht erzeugt PDF (PDF/UA-1, getaggt) sowie CSV, CSVMeta und XLSX (`export
 Werte kommen in dieser Reihenfolge, das Spätere gewinnt: Vorgabe aus `parameters.json`,
 `/_runner/params.json` (Berichtsvariablen, Werte am Dokument), einzelne `--input Name=Wert`.
 
-Angebunden: Kalibrierzeichen (`ShowCalibrationMark` Y/V/N, `MarkNumber2`, Folgeseiten,
+Angebunden: Kalibrierzeichen (`ShowCalibrationMark` Y/V/N, `MarkNumber1`, `MarkNumber2`, Folgeseiten,
 kompakter Kopf), Seitenzählung (Position samt „keine“, zweisprachig, mit Gesamtzahl, Versatz),
 alle `ShowGroup1*`-Abschnitte, die drei `*_override`, die Textbausteine (`Cert_description`,
-`Asset_description`, `Results_description` mit `{0}` für die Startseite der Ergebnisse,
+`Cert_description_1`, `Asset_description`, `Results_description` mit `{0}` für die Startseite der Ergebnisse,
 `Uncertainty_description`, `Conformity_description_1`, `Additional_information`,
 `Calibration_procedure_1`, `Calibration_document`), `Results_end_note`, `sign_names`,
-`ReportVersion`. Textbausteine dürfen HTML tragen wie bei Jasper; die Vorlage setzt Absatz,
-Zeilenumbruch, fett, kursiv, unterstrichen und Listenpunkte um.
+`ReportVersion`, `environmental_conditions`. Textbausteine dürfen HTML tragen wie bei Jasper; die
+Vorlage setzt Absatz, Zeilenumbruch, fett, kursiv, unterstrichen und Listenpunkte um.
+
+Textbausteine mit Bildern: Enthält ein Baustein von Kalibrierverfahren, Messunsicherheiten oder
+Weiteren Hinweisen ein Bild, setzt calServer `Text_blocks_method`, `Text_blocks_uncertainty`
+bzw. `Text_blocks_notes` (JSON-Liste aus Text- und Bildeinträgen). Die Vorlage druckt sie in
+der Reihenfolge, Bilder verhältnistreu auf ihren Breitenanteil (25 bis 100 %) mit
+Bildunterschrift; ohne Bild bleibt der Abschnitt wie bisher.
+
+`MarkNumber1` ersetzt die erste Zeile des Kalibrierzeichens (erstes Wort), leer steht dort die
+Scheinnummer. Die Umgebungsbedingungen kommen aus der Ressource, die `environmental_conditions`
+benennt (`environment.working_hours`, „Temp|Feuchte“); trägt der Parameter selbst einen Text
+mit `|`, gilt er als Rückfall wie im JRXML, sonst die an der Kalibrierung erfassten Werte.
+
+Bewusst nicht übernommen aus DAKKS-JSON-SAMPLE: `Calibration_procedure_2`, `Cert_field`,
+`Measurements_description(_1)`, `ReportVariantCode`, `ShowGroup1Spacer` (im JRXML ohne
+Wirkung), `P_CTAG`, `P_Image_Path`, `PrefixTable`, `Reportpath` (Systemreste) und
+`QR_Code_Value` (weißer QR auf dem Deckblatt; den QR-Code setzt `CalibrationMarkQr`).
 
 Wie im JRXML gehen bei Kalibrierverfahren und Verfahrensanweisung die Felder der Prüfprozedur
 vor, die Variablen sind nur Rückfall (über Kreuz benannt: `Calibration_document` speist das
@@ -94,7 +110,8 @@ Datum, Name und Unterschrift der Freigabe sind Stempelplätze (`stamp.release_da
 ### Parameter per Klick in der Vorschau
 
 Die Vorlage kennzeichnet die Blöcke, die ein Parameter prägt (Kalibrierzeichen, Texte des
-Deckblatts, jeder Abschnitt mit seinem Schalter und Text, Seitenzahl, Ergebniskopf), mit
+Deckblatts, jeder Abschnitt mit seinem Schalter und Text, Umgebungsbedingungen, Seitenzahl,
+Ergebniskopf), mit
 `param-mark`/`param-at`/`param-area` (metadata mit Label `<param-area>`). Ab Runner 2.7.0
 meldet der Runner deren Lage, wenn die Vorschau im Parameter-Editor danach fragt; ein Klick
 auf einen gerahmten Bereich wählt dort den Parameter aus. Im PDF ändert sich nichts.
