@@ -35,7 +35,7 @@ alle `ShowGroup1*`-Abschnitte, die drei `*_override`, die Textbausteine (`Cert_d
 `Cert_description_1`, `Asset_description`, `Results_description` mit `{0}` für die Startseite der Ergebnisse,
 `Uncertainty_description`, `Conformity_description_1`, `Additional_information`,
 `Calibration_procedure_1`, `Calibration_document`), `Results_end_note`, `sign_names`,
-`ReportVersion`, `environmental_conditions`. Textbausteine dürfen HTML tragen wie bei Jasper; die
+`ReportVersion` (leer oder „-“ druckt keinen Vermerk, Vorgabe), `environmental_conditions`. Textbausteine dürfen HTML tragen wie bei Jasper; die
 Vorlage setzt Absatz, Zeilenumbruch, fett, kursiv, unterstrichen und Listenpunkte um.
 
 Textbausteine mit Bildern: Enthält ein Baustein von Kalibrierverfahren, Messunsicherheiten oder

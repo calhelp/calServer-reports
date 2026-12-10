@@ -147,9 +147,16 @@
             ">500"
           ],
           "reason": "Bei Jasper stößt die Einheit an die Nachbarspalte, pdftotext liest beides als ein Wort; Typst setzt den Wert verkleinert mit Abstand."
+        },
+        {
+          "only_jasper": [
+            "V0.8.2"
+          ],
+          "only_typst": [],
+          "reason": "Versionsvermerk oben links: Jasper druckt die Vorgabe V0.8.2, die Vorlage blendet ihn ohne Wert aus (René, 2026-12-10)."
         }
       ],
-      "detached": "2026-12-09: Luftdruck in den Umgebungsbedingungen (wenn eingetragen) mit gleichen Zeilenabständen, Normale-Tabelle mit breiterer Beschreibung und mitwachsenden Zeilen, Seitenzahl rechts/mittig am Satzspiegel, negative Seitenzahl-Verschiebung."
+      "detached": "2026-12-09: Luftdruck in den Umgebungsbedingungen (wenn eingetragen) mit gleichen Zeilenabständen, Normale-Tabelle mit breiterer Beschreibung und mitwachsenden Zeilen, Seitenzahl rechts/mittig am Satzspiegel, negative Seitenzahl-Verschiebung. 2026-12-10: Versionsvermerk ohne Wert ausgeblendet."
     },
     {
       "typst": "REPAIR-CALSERVER",
