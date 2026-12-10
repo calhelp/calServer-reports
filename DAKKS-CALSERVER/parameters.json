@@ -372,13 +372,13 @@
         "en": "Template version"
       },
       "description": {
-        "de": "Kleiner Versionsvermerk oben links auf der Titelseite.",
-        "en": "Small version note in the top-left corner of the title page."
+        "de": "Kleiner Versionsvermerk oben links auf der Titelseite, etwa eine interne Vorlagennummer. Leer oder „-“ druckt keinen Vermerk (Vorgabe).",
+        "en": "Small version note in the top-left corner of the title page, such as an internal template number. Empty or \"-\" prints no note (default)."
       },
       "role": "variable",
       "group": "Kalibrierzeichen",
       "order": 100,
-      "default": "V0.8.2"
+      "default": ""
     },
     {
       "name": "sign_names",

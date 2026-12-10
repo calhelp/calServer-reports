@@ -38,7 +38,12 @@
   if v == none or v == "" { fallback } else { str(v) }
 }
 #let on(name) = upper(param(name, fallback: "Y")) == "Y"
-#let version = param("ReportVersion", fallback: "V0.8.2")
+// Versionsvermerk oben links: leer oder „-“ blendet ihn ganz aus (Vorgabe),
+// auch den Parameterbereich der Vorschau.
+#let version = {
+  let v = param("ReportVersion").trim()
+  if v == "" or v == "-" { none } else { v }
+}
 // Sprache wie im JRXML: calServer setzt "Deutsch" oder "Englisch" aus der
 // Locale des Datensatzes. Deutsch druckt die zweisprachigen Vorgabetexte,
 // Englisch nur die englischen; die Beschriftungen bleiben zweisprachig.
@@ -350,8 +355,10 @@
   field(x, en-y, w, en-h, 7.5pt, en-text, va: top, style: "italic")
 }
 
-#field(0pt, 0pt, 100pt, 10pt, 8pt, version, va: top, fill: rgb("#808080"))
-#param-at(0pt, 0pt, 100pt, 10pt, "ReportVersion")
+#if version != none {
+  field(0pt, 0pt, 100pt, 10pt, 8pt, version, va: top, fill: rgb("#808080"))
+  param-at(0pt, 0pt, 100pt, 10pt, "ReportVersion")
+}
 
 // Kalibrierzeichen: Kasten 57 × 74 mit Scheinnummer, Akkreditierungszeichen, Monat.
 #if mark-style != "classic" {
