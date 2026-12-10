@@ -37,6 +37,11 @@
     "cal_result": "passed",
     "calibration_time": "09:30:00",
     "place": "im permanenten Labor",
+    "place_display": "im permanenten Labor",
+    "workstation": {
+      "name": "Messplatz Elektrik 1",
+      "mobile": false
+    },
     "condition": "found-left",
     "custom_fields": {
       "C2311": "21,5",

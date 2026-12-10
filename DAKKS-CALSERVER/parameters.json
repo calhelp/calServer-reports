@@ -1848,6 +1848,38 @@
       "order": 350
     },
     {
+      "name": "ShowWorkstation",
+      "label": {
+        "de": "Messplatz beim Ort der Kalibrierung",
+        "en": "Workstation with the place of calibration"
+      },
+      "description": {
+        "de": "„Y“ hängt den Messplatz der Kalibrierung an den Ort an („…, Messplatz Elektrik 1“), außer bei einem Messplatz im Außeneinsatz. calServer verlangt dann in der Abschlussprüfung einen Messplatz an jeder Kalibrierung. Datensatz ab Vertrag 1.18.",
+        "en": "\"Y\" appends the calibration's workstation to the place (\"…, Workstation Electrical 1\"), except for a workstation in field service. calServer then requires a workstation on every calibration in the release completion check. Dataset from contract version 1.18."
+      },
+      "role": "variable",
+      "group": "Abschnitte",
+      "order": 355,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "anzeigen",
+            "en": "show"
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "ausblenden",
+            "en": "hide"
+          }
+        }
+      ],
+      "default": "N"
+    },
+    {
       "name": "procedure_field",
       "label": {
         "de": "Prozedurfeld der Kalibrierung",

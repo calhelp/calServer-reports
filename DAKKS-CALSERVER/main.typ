@@ -582,8 +582,23 @@
     let m = get("procedure.measurement_conditions")
     if m != "" { html(m) } else { tr("im permanenten Labor", "in the permanent laboratory") }
   }, body-y: 28pt, body-h: 30pt)
-#band("ShowGroup1CalibrationPlace", params: ("CalibrationPlace_override",), 54pt, 7pt, "Ort der Kalibrierung", 169pt, 6pt, "Place of calibration",
-  body: text-or("CalibrationPlace_override", get("calibration.place")), body-y: 29pt, body-h: 20pt)
+// Ort der Kalibrierung: der Ort, den calServer aus Labor und Messplatz
+// rechnet (`calibration.place_display`, ab Vertrag 1.18), sonst die
+// Kalibrierstelle. `ShowWorkstation` = Y hängt den Messplatz an, außer im
+// Außeneinsatz: dort steht schon „Vor Ort: Kunde“.
+#let place-text = {
+  let base = get("calibration.place_display", fallback: get("calibration.place"))
+  let ws = get("calibration.workstation", fallback: none)
+  let name = if type(ws) == dictionary { str(ws.at("name", default: "")) } else { "" }
+  let mobile = type(ws) == dictionary and ws.at("mobile", default: false) == true
+  if upper(param("ShowWorkstation", fallback: "N")) == "Y" and name != "" and not mobile {
+    // „Messplatz Elektrik 1“ trägt das Wort schon im Namen.
+    let prefix = tr("Messplatz", "Workstation")
+    base + ", " + if lower(name).starts-with(lower(prefix)) { name } else { prefix + " " + name }
+  } else { base }
+}
+#band("ShowGroup1CalibrationPlace", params: ("CalibrationPlace_override", "ShowWorkstation"), 54pt, 7pt, "Ort der Kalibrierung", 169pt, 6pt, "Place of calibration",
+  body: text-or("CalibrationPlace_override", place-text), body-y: 29pt, body-h: 20pt)
 // Wie im JRXML: Wert aus dem Messplatz (working_hours), sonst aus dem
 // Parameter environmental_conditions („Temperatur|Feuchte“), sonst die an der
 // Kalibrierung erfassten Werte mit Einheit.
