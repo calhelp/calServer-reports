@@ -35,7 +35,7 @@ alle `ShowGroup1*`-Abschnitte, die drei `*_override`, die Textbausteine (`Cert_d
 `Cert_description_1`, `Asset_description`, `Results_description` mit `{0}` für die Startseite der Ergebnisse,
 `Uncertainty_description`, `Conformity_description_1`, `Additional_information`,
 `Calibration_procedure_1`, `Calibration_document`), `Results_end_note`, `sign_names`,
-`ReportVersion` (leer oder „-“ druckt keinen Vermerk, Vorgabe), `environmental_conditions`. Textbausteine dürfen HTML tragen wie bei Jasper; die
+`ReportVersion` (leer oder „-“ druckt keinen Vermerk, Vorgabe), `environmental_conditions`, `ShowWorkstation`. Textbausteine dürfen HTML tragen wie bei Jasper; die
 Vorlage setzt Absatz, Zeilenumbruch, fett, kursiv, unterstrichen und Listenpunkte um.
 
 Textbausteine mit Bildern: Enthält ein Baustein von Kalibrierverfahren, Messunsicherheiten oder
@@ -50,6 +50,13 @@ benennt (`environment.working_hours`, „Temp|Feuchte“); trägt der Parameter 
 mit `|`, gilt er als Rückfall wie im JRXML, sonst die an der Kalibrierung erfassten Werte. Ist an der Kalibrierung ein
 Luftdruck eingetragen (`calibration.pressure`), steht er als dritte Zeile darunter (ohne Einheit im
 Wert: hPa), sonst fällt die Zeile weg.
+
+Ort der Kalibrierung: ab Vertrag 1.18 druckt die Vorlage `calibration.place_display`, den Ort,
+den calServer aus Labor und Messplatz rechnet (Kalibrierort des Bearbeitenden Labors, bei einem
+Messplatz im Außeneinsatz „Vor Ort: Kunde, PLZ Ort“), sonst wie bisher `calibration.place`.
+`ShowWorkstation` = Y hängt den Messplatz an („…, Messplatz Druck 2“; trägt der Name das Wort
+schon, nur der Name), außer im Außeneinsatz; calServer verlangt dann in der Abschlussprüfung
+einen Messplatz an jeder Kalibrierung. `CalibrationPlace_override` gewinnt weiter über alles.
 
 Bewusst nicht übernommen aus DAKKS-JSON-SAMPLE: `Calibration_procedure_2`, `Cert_field`,
 `Measurements_description(_1)`, `ReportVariantCode`, `ShowGroup1Spacer` (im JRXML ohne
