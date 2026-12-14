@@ -562,8 +562,10 @@
   if v != "" { html(v) } else { text-or(name, fallback) }
 }
 
+// Wie im JRXML: der Kalibriergegenstand der Prozedur (oder ihr Textbaustein,
+// den calServer dort einsetzt) vor Asset_description.
 #band("ShowGroup1CalibrationItem", params: ("Asset_description",), 58pt, 0pt, "Kalibriergegenstand", 168pt, -1pt, "Unit under test",
-  body: text-or("Asset_description", get("procedure.calibration_item")), body-y: 24pt, body-h: 30pt)
+  body: blocks-or("Text_blocks_item", data-or("procedure.calibration_item", "Asset_description", "")), body-y: 24pt, body-h: 30pt)
 // im Beispiel trägt accuracy_class das Eingangsdatum
 #band("ShowGroup1IncomingDate", params: ("IncomingDate_override",), 48pt, 6pt, "Datum der Anlieferung", 185pt, 5pt, "Incoming date",
   body: text-or("IncomingDate_override", iso-date(get("device.accuracy_class"))), body-y: 28pt, body-h: 20pt)
@@ -575,13 +577,13 @@
   body: blocks-or("Text_blocks_method", data-or("procedure.calibration_method", "Calibration_document",
     tr("Verfahrensanweisung nicht angegeben", "Procedure document not provided"))), body-y: 27pt, body-h: 42pt)
 #band("ShowGroup1ProcedureDocument", params: ("Calibration_procedure_1",), 62pt, 4pt, "Verfahrensanweisung", 176pt, 3pt, "Procedural document",
-  body: data-or("procedure.description", "Calibration_procedure_1",
-    tr("Kalibrierverfahren nicht angegeben", "Calibration procedure not specified")), body-y: 28pt, body-h: 30pt)
+  body: blocks-or("Text_blocks_document", data-or("procedure.description", "Calibration_procedure_1",
+    tr("Kalibrierverfahren nicht angegeben", "Calibration procedure not specified"))), body-y: 28pt, body-h: 30pt)
 #band("ShowGroup1MeasurementConditions", 62pt, 4pt, "Messbedingungen", 143pt, 3pt, "Measurement condition",
-  body: {
+  body: blocks-or("Text_blocks_conditions", {
     let m = get("procedure.measurement_conditions")
     if m != "" { html(m) } else { tr("im permanenten Labor", "in the permanent laboratory") }
-  }, body-y: 28pt, body-h: 30pt)
+  }), body-y: 28pt, body-h: 30pt)
 // Ort der Kalibrierung: der Ort, den calServer aus Labor und Messplatz
 // rechnet (`calibration.place_display`, ab Vertrag 1.18), sonst die
 // Kalibrierstelle. `ShowWorkstation` = Y hängt den Messplatz an, außer im
