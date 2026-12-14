@@ -714,8 +714,13 @@
   } else {
     "Measured value within tolerance limit. A statement of conformity is not possible, taking the measurement uncertainty into account.\n\nMeasured value out of tolerance. A statement of non-conformity is not possible, taking the measurement uncertainty into account.\n\nMeasured value out of tolerance.\n\nMeasurement results that are not covered by the DAkkS accreditation."
   }
+  // Zwei und mehr Umbrüche trennen die Absätze. Ein Umbruch am Anfang oder
+  // Ende eines Absatzes (V1-Werte, die Texte über Leerzeilen an die Zeichen
+  // angeglichen haben) fällt weg, sonst steht der Text eine Zeile unter
+  // seinem Zeichen.
   raw.replace("/n", "\n").replace("\\n", "\n").replace("\r", "")
-    .replace(regex("(?i)<br\s*/?>\s*<br\s*/?>"), "\n\n").split(regex("\n\s*\n")).map(t => t.trim()).filter(t => t != "")
+    .replace(regex("(?i)(\s*<br\s*/?>\s*){2,}"), "\n\n").split(regex("\n\s*\n"))
+    .map(t => t.replace(regex("(?i)^(\s*<br\s*/?>)+|(<br\s*/?>\s*)+$"), "").trim()).filter(t => t != "")
 }
 // Konformität: Einleitung bei y 30, Legende bei y 100 (Zeichen 48 pt breit,
 // Texte ab x 55, 480 pt breit), Band 186 pt; die Legende lässt es wachsen.
