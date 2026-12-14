@@ -38,11 +38,16 @@ alle `ShowGroup1*`-Abschnitte, die drei `*_override`, die Textbausteine (`Cert_d
 `ReportVersion` (leer oder „-“ druckt keinen Vermerk, Vorgabe), `environmental_conditions`, `ShowWorkstation`. Textbausteine dürfen HTML tragen wie bei Jasper; die
 Vorlage setzt Absatz, Zeilenumbruch, fett, kursiv, unterstrichen und Listenpunkte um.
 
-Textbausteine mit Bildern: Enthält ein Baustein von Kalibrierverfahren, Messunsicherheiten oder
-Weiteren Hinweisen ein Bild, setzt calServer `Text_blocks_method`, `Text_blocks_uncertainty`
-bzw. `Text_blocks_notes` (JSON-Liste aus Text- und Bildeinträgen). Die Vorlage druckt sie in
+Textbausteine mit Bildern: Enthält ein Baustein von Kalibriergegenstand, Kalibrierverfahren,
+Verfahrensanweisung, Messbedingungen, Messunsicherheiten oder Weiteren Hinweisen ein Bild, setzt
+calServer `Text_blocks_item`, `Text_blocks_method`, `Text_blocks_document`,
+`Text_blocks_conditions`, `Text_blocks_uncertainty` bzw. `Text_blocks_notes` (JSON-Liste aus
+Text- und Bildeinträgen). Die Vorlage druckt sie in
 der Reihenfolge, Bilder verhältnistreu auf ihren Breitenanteil (25 bis 100 %) mit
-Bildunterschrift; ohne Bild bleibt der Abschnitt wie bisher.
+Bildunterschrift; ohne Bild bleibt der Abschnitt wie bisher. Reine Textbausteine der vier
+Prozedur-Abschnitte setzt calServer direkt in den `procedure`-Block des Datensatzes (Vertrag
+ab 1.19 für Gegenstand, Verfahrensanweisung und Messbedingungen). Den Prozedur-Block findet
+calServer auch ohne die Variable `procedure_field`.
 
 `MarkNumber1` ersetzt die erste Zeile des Kalibrierzeichens (erstes Wort), leer steht dort die
 Scheinnummer. Die Umgebungsbedingungen kommen aus der Ressource, die `environmental_conditions`

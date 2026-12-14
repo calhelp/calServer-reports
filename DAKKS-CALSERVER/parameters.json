@@ -35,6 +35,20 @@
       "default": "Deutsch"
     },
     {
+      "name": "Text_blocks_item",
+      "label": {
+        "de": "Textbausteine mit Bild: Kalibriergegenstand",
+        "en": "Text blocks with images: calibration item"
+      },
+      "description": {
+        "de": "Wird von calServer automatisch gesetzt, wenn ein Textbaustein des Abschnitts „Kalibriergegenstand“ ein Bild enthält: eine JSON-Liste aus Text- und Bildeinträgen, die der Vorlage in dieser Reihenfolge druckt. Ohne Bild bleibt der Parameter leer, und der Abschnitt druckt wie bisher.",
+        "en": "Set automatically by calServer when a text block of the calibration item section contains an image: a JSON list of text and image entries that the template prints in this order. Without an image the parameter stays empty and the section prints as before."
+      },
+      "role": "system",
+      "group": "System",
+      "order": 65
+    },
+    {
       "name": "Text_blocks_method",
       "label": {
         "de": "Textbausteine mit Bild: Kalibrierverfahren",
@@ -47,6 +61,34 @@
       "role": "system",
       "group": "System",
       "order": 70
+    },
+    {
+      "name": "Text_blocks_document",
+      "label": {
+        "de": "Textbausteine mit Bild: Verfahrensanweisung",
+        "en": "Text blocks with images: procedural document"
+      },
+      "description": {
+        "de": "Wird von calServer automatisch gesetzt, wenn ein Textbaustein des Abschnitts „Verfahrensanweisung“ ein Bild enthält: eine JSON-Liste aus Text- und Bildeinträgen, die der Vorlage in dieser Reihenfolge druckt. Ohne Bild bleibt der Parameter leer, und der Abschnitt druckt wie bisher.",
+        "en": "Set automatically by calServer when a text block of the procedural document section contains an image: a JSON list of text and image entries that the template prints in this order. Without an image the parameter stays empty and the section prints as before."
+      },
+      "role": "system",
+      "group": "System",
+      "order": 72
+    },
+    {
+      "name": "Text_blocks_conditions",
+      "label": {
+        "de": "Textbausteine mit Bild: Messbedingungen",
+        "en": "Text blocks with images: measurement conditions"
+      },
+      "description": {
+        "de": "Wird von calServer automatisch gesetzt, wenn ein Textbaustein des Abschnitts „Messbedingungen“ ein Bild enthält: eine JSON-Liste aus Text- und Bildeinträgen, die der Vorlage in dieser Reihenfolge druckt. Ohne Bild bleibt der Parameter leer, und der Abschnitt druckt wie bisher.",
+        "en": "Set automatically by calServer when a text block of the measurement conditions section contains an image: a JSON list of text and image entries that the template prints in this order. Without an image the parameter stays empty and the section prints as before."
+      },
+      "role": "system",
+      "group": "System",
+      "order": 74
     },
     {
       "name": "Text_blocks_uncertainty",
@@ -1364,8 +1406,8 @@
         "en": "Section \"calibration item\""
       },
       "description": {
-        "de": "„N“ blendet den Abschnitt „Kalibriergegenstand“ aus. Tipp: Gedruckt wird das Feld „Kalibriergegenstand“ der Prozedur; `Asset_description` ist nur der Fallback. Damit der Bericht die Prozedur überhaupt findet, muss die Berichtsvariable `procedure_field` auf das Kalibrierfeld zeigen, das den Prozedurnamen führt (V1: C2320).",
-        "en": "\"N\" hides the \"calibration item\" section. Tip: what prints is the procedure's \"calibration item\" field; `Asset_description` is only the fallback. For the report to find the procedure at all, the `procedure_field` report variable must point at the calibration field holding the procedure name (V1: C2320)."
+        "de": "„N“ blendet den Abschnitt „Kalibriergegenstand“ aus. Tipp: Gedruckt wird das Feld „Kalibriergegenstand“ der Prozedur; `Asset_description` ist nur der Fallback. Die Prozedur findet calServer über die an der Kalibrierung gewählte Prüfprozedur, den Prüfplanlauf oder den übernommenen Prozedurnamen (V1: C2320); `procedure_field` braucht es nur für ein abweichendes Feld.",
+        "en": "\"N\" hides the \"calibration item\" section. Tip: what prints is the procedure's \"calibration item\" field; `Asset_description` is only the fallback. calServer finds the procedure through the procedure chosen on the calibration, the test-plan run or the imported procedure name (V1: C2320); `procedure_field` is only needed for a different field."
       },
       "role": "variable",
       "group": "Abschnitte",
@@ -1460,8 +1502,8 @@
         "en": "Section \"calibration procedure\""
       },
       "description": {
-        "de": "Abschnitt „Kalibrierverfahren“. Tipp: Gedruckt wird die **Kalibriermethode** der Prozedur. Der Fallback heisst hier `Calibration_document` — im V1-Original sind die beiden Fallback-Parameter dieses und des nächsten Abschnitts über Kreuz benannt. Damit der Bericht die Prozedur überhaupt findet, muss die Berichtsvariable `procedure_field` auf das Kalibrierfeld zeigen, das den Prozedurnamen führt (V1: C2320).",
-        "en": "\"Calibration procedure\" section. Tip: what prints is the procedure's **calibration method**. Its fallback is `Calibration_document` — in the V1 original the fallback parameters of this and the next section are crossed. For the report to find the procedure at all, the `procedure_field` report variable must point at the calibration field holding the procedure name (V1: C2320)."
+        "de": "Abschnitt „Kalibrierverfahren“. Tipp: Gedruckt wird die **Kalibriermethode** der Prozedur. Der Fallback heisst hier `Calibration_document` — im V1-Original sind die beiden Fallback-Parameter dieses und des nächsten Abschnitts über Kreuz benannt. Die Prozedur findet calServer über die an der Kalibrierung gewählte Prüfprozedur, den Prüfplanlauf oder den übernommenen Prozedurnamen (V1: C2320); `procedure_field` braucht es nur für ein abweichendes Feld.",
+        "en": "\"Calibration procedure\" section. Tip: what prints is the procedure's **calibration method**. Its fallback is `Calibration_document` — in the V1 original the fallback parameters of this and the next section are crossed. calServer finds the procedure through the procedure chosen on the calibration, the test-plan run or the imported procedure name (V1: C2320); `procedure_field` is only needed for a different field."
       },
       "role": "variable",
       "group": "Abschnitte",
@@ -1492,8 +1534,8 @@
         "en": "Section \"procedural document\""
       },
       "description": {
-        "de": "Abschnitt „Verfahrensanweisung / QMS-Dokument“. Tipp: Gedruckt wird die **Beschreibung** der Prozedur. Der Fallback heisst hier `Calibration_procedure_1` — siehe die Kreuzbenennung beim vorigen Abschnitt. Damit der Bericht die Prozedur überhaupt findet, muss die Berichtsvariable `procedure_field` auf das Kalibrierfeld zeigen, das den Prozedurnamen führt (V1: C2320).",
-        "en": "\"Procedural document / QMS document\" section. Tip: what prints is the procedure's **description**. Its fallback is `Calibration_procedure_1` — see the crossed naming noted on the previous section. For the report to find the procedure at all, the `procedure_field` report variable must point at the calibration field holding the procedure name (V1: C2320)."
+        "de": "Abschnitt „Verfahrensanweisung / QMS-Dokument“. Tipp: Gedruckt wird die **Beschreibung** der Prozedur. Der Fallback heisst hier `Calibration_procedure_1` — siehe die Kreuzbenennung beim vorigen Abschnitt. Die Prozedur findet calServer über die an der Kalibrierung gewählte Prüfprozedur, den Prüfplanlauf oder den übernommenen Prozedurnamen (V1: C2320); `procedure_field` braucht es nur für ein abweichendes Feld.",
+        "en": "\"Procedural document / QMS document\" section. Tip: what prints is the procedure's **description**. Its fallback is `Calibration_procedure_1` — see the crossed naming noted on the previous section. calServer finds the procedure through the procedure chosen on the calibration, the test-plan run or the imported procedure name (V1: C2320); `procedure_field` is only needed for a different field."
       },
       "role": "variable",
       "group": "Abschnitte",
@@ -1524,8 +1566,8 @@
         "en": "Section \"measurement conditions\""
       },
       "description": {
-        "de": "„N“ blendet den Abschnitt „Messbedingungen“ aus. Tipp: Der Text kommt aus dem Feld „Messbedingungen“ der Prozedur; ohne ihn druckt der Schein „im permanenten Labor“. Damit der Bericht die Prozedur überhaupt findet, muss die Berichtsvariable `procedure_field` auf das Kalibrierfeld zeigen, das den Prozedurnamen führt (V1: C2320).",
-        "en": "\"N\" hides the \"measurement conditions\" section. Tip: the text comes from the procedure's \"measurement conditions\" field; without it the certificate prints \"in the permanent laboratory\". For the report to find the procedure at all, the `procedure_field` report variable must point at the calibration field holding the procedure name (V1: C2320)."
+        "de": "„N“ blendet den Abschnitt „Messbedingungen“ aus. Tipp: Der Text kommt aus dem Feld „Messbedingungen“ der Prozedur; ohne ihn druckt der Schein „im permanenten Labor“. Die Prozedur findet calServer über die an der Kalibrierung gewählte Prüfprozedur, den Prüfplanlauf oder den übernommenen Prozedurnamen (V1: C2320); `procedure_field` braucht es nur für ein abweichendes Feld.",
+        "en": "\"N\" hides the \"measurement conditions\" section. Tip: the text comes from the procedure's \"measurement conditions\" field; without it the certificate prints \"in the permanent laboratory\". calServer finds the procedure through the procedure chosen on the calibration, the test-plan run or the imported procedure name (V1: C2320); `procedure_field` is only needed for a different field."
       },
       "role": "variable",
       "group": "Abschnitte",
@@ -1886,8 +1928,8 @@
         "en": "Calibration field holding the procedure"
       },
       "description": {
-        "de": "Der Schalter, der die Prüfprozedur zur Quelle der Scheintexte macht. Einzutragen ist der api_name des KALIBRIERFELDS, in dem der Name der Prozedur steht (V1-Original: C2320) — nicht der Name einer Prozedur. calServer sucht damit die Zeile in „Prozeduren\" und füllt aus ihr Kalibriergegenstand, Kalibrierverfahren, Verfahrensanweisung und Messbedingungen. Bleibt der Parameter leer, bleibt der procedure-Block des Datensatzes leer, und der Schein druckt für diese vier Abschnitte die Fallback-Textbausteine (Asset_description, Calibration_document, Calibration_procedure_1, „im permanenten Labor\") — je Bericht derselbe Text, egal welches Gerät. Trägt das Feld einen Namen, den es unter „Prozeduren\" nicht gibt, greifen dieselben Fallbacks. Die vier Prozedurfelder werden mit Auszeichnung gepflegt (fett, kursiv, Indizes, Listen); mehr überträgt der Bericht nicht.",
-        "en": "The switch that makes the calibration procedure the source of the certificate texts. Enter the api_name of the CALIBRATION FIELD that holds the procedure's name (V1 original: C2320) — not the name of a procedure. calServer uses it to find the row in \"Procedures\" and fills calibration item, calibration method, procedural document and measurement conditions from it. Left empty, the dataset's procedure block stays empty and the certificate prints the fallback text blocks for those four sections (Asset_description, Calibration_document, Calibration_procedure_1, \"in the permanent laboratory\") — the same text for every instrument. A name the \"Procedures\" list does not know falls back the same way. The four procedure fields are edited with markup (bold, italic, sub/superscript, lists); the report carries nothing beyond that."
+        "de": "Optional: das KALIBRIERFELD, in dem der Name der Prozedur steht (V1-Code wie C2320, api_name oder Spaltenname) — nicht der Name einer Prozedur. Gesetzt, gilt dieses Feld zuerst. Leer sucht calServer die Prozedur selbst: an der Kalibrierung gewählte Prüfprozedur, dann die Prozedur des Prüfplans, mit dem sie erfasst wurde, zuletzt der übernommene Prozedurname im installationsweit konfigurierten Feld (METCAL_PROCEDURE_FIELD, ab Werk C2320; gesucht nach Prozedurname und MET/CAL-Name). Nötig ist der Parameter also nur, wenn Ihre Installation den Namen in einem anderen Feld führt. Aus der Prozedur kommen Kalibriergegenstand, Kalibrierverfahren, Verfahrensanweisung und Messbedingungen; findet calServer keine, druckt der Schein für diese vier Abschnitte die Fallback-Textbausteine (Asset_description, Calibration_document, Calibration_procedure_1, „im permanenten Labor\") — je Bericht derselbe Text, egal welches Gerät. Die vier Prozedurfelder werden mit Auszeichnung gepflegt (fett, kursiv, Indizes, Listen); mehr überträgt der Bericht nicht.",
+        "en": "Optional: the CALIBRATION FIELD that holds the procedure's name (V1 code such as C2320, api_name or column name) — not the name of a procedure. When set, this field is tried first. Left empty, calServer finds the procedure itself: the procedure chosen on the calibration, then the procedure of the test plan it was captured with, finally the imported procedure name in the installation-wide field (METCAL_PROCEDURE_FIELD, default C2320; matched by procedure name and MET/CAL name). The parameter is therefore only needed when your installation keeps the name in a different field. Calibration item, calibration method, procedural document and measurement conditions come from the procedure; when calServer finds none, the certificate prints the fallback text blocks for those four sections (Asset_description, Calibration_document, Calibration_procedure_1, \"in the permanent laboratory\") — the same text for every instrument. The four procedure fields are edited with markup (bold, italic, sub/superscript, lists); the report carries nothing beyond that."
       },
       "role": "data",
       "group": "Abschnitte",
@@ -1946,8 +1988,8 @@
         "en": "Calibration-item description"
       },
       "description": {
-        "de": "Fallback für den Abschnitt „Kalibriergegenstand“, wenn der Datensatz keinen liefert. Der bessere Ort ist das Feld „Kalibriergegenstand“ der Prüfprozedur — dafür muss die Berichtsvariable `procedure_field` auf das Kalibrierfeld zeigen, das die Prozedur benennt. Ohne sie gilt dieser Text für jedes Gerät gleich.",
-        "en": "Fallback for the \"calibration item\" section when the dataset carries none. The better place is the procedure's \"calibration item\" field — which requires the `procedure_field` report variable to point at the calibration field naming the procedure. Without it this text applies to every instrument alike."
+        "de": "Fallback für den Abschnitt „Kalibriergegenstand“, wenn der Datensatz keinen liefert. Der bessere Ort ist das Feld „Kalibriergegenstand“ der Prüfprozedur — dieser Text gilt nur, wo calServer zur Kalibrierung keine Prozedur findet, und dann für jedes Gerät gleich.",
+        "en": "Fallback for the \"calibration item\" section when the dataset carries none. The better place is the procedure's \"calibration item\" field — this text only applies where calServer finds no procedure for the calibration, and then to every instrument alike."
       },
       "role": "variable",
       "group": "Textbausteine",
@@ -2051,8 +2093,8 @@
         "en": "Calibration-procedure fallback"
       },
       "description": {
-        "de": "Fallback für den Abschnitt „Verfahrensanweisung“, wenn der Datensatz keine Beschreibung liefert. Leer lassen für den zweisprachigen V1-Standardtext. Der bessere Ort ist das Feld „Beschreibung“ der Prüfprozedur — dafür muss die Berichtsvariable `procedure_field` gesetzt sein; sie gilt je Prüfmittel, dieser Parameter je Bericht.",
-        "en": "Fallback for the \"procedural document\" section when the dataset carries no description. Leave empty to keep the bilingual V1 default. The better place is the procedure's \"description\" field — which requires the `procedure_field` report variable; it applies per instrument, this parameter per report."
+        "de": "Fallback für den Abschnitt „Verfahrensanweisung“, wenn der Datensatz keine Beschreibung liefert. Leer lassen für den zweisprachigen V1-Standardtext. Der bessere Ort ist das Feld „Beschreibung“ der Prüfprozedur — das gilt je Prüfmittel, dieser Parameter je Bericht.",
+        "en": "Fallback for the \"procedural document\" section when the dataset carries no description. Leave empty to keep the bilingual V1 default. The better place is the procedure's \"description\" field — that applies per instrument, this parameter per report."
       },
       "role": "variable",
       "group": "Textbausteine",
@@ -2066,8 +2108,8 @@
         "en": "Procedural-document fallback"
       },
       "description": {
-        "de": "Fallback für den Abschnitt „Kalibrierverfahren“, wenn der Datensatz keines liefert. Der bessere Ort ist das Feld „Kalibriermethode“ der Prüfprozedur — dafür muss die Berichtsvariable `procedure_field` gesetzt sein. Hinweis zur Benennung: Abschnittsüberschrift und Fallback-Text sind im akkreditierten V1-Original über Kreuz benannt; gedruckt wird hier die Kalibriermethode.",
-        "en": "Fallback for the \"calibration procedure\" section when the dataset carries none. The better place is the procedure's \"calibration method\" field — which requires the `procedure_field` report variable. Naming note: section heading and fallback text are crossed in the accredited V1 original; what prints here is the calibration method."
+        "de": "Fallback für den Abschnitt „Kalibrierverfahren“, wenn der Datensatz keines liefert. Der bessere Ort ist das Feld „Kalibriermethode“ der Prüfprozedur — dieser Text gilt nur, wo calServer keine Prozedur findet. Hinweis zur Benennung: Abschnittsüberschrift und Fallback-Text sind im akkreditierten V1-Original über Kreuz benannt; gedruckt wird hier die Kalibriermethode.",
+        "en": "Fallback for the \"calibration procedure\" section when the dataset carries none. The better place is the procedure's \"calibration method\" field — this text only applies where calServer finds no procedure. Naming note: section heading and fallback text are crossed in the accredited V1 original; what prints here is the calibration method."
       },
       "role": "variable",
       "group": "Textbausteine",
