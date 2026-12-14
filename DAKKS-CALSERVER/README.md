@@ -36,7 +36,8 @@ alle `ShowGroup1*`-Abschnitte, die drei `*_override`, die Textbausteine (`Cert_d
 `Uncertainty_description`, `Conformity_description_1`, `Additional_information`,
 `Calibration_procedure_1`, `Calibration_document`), `Results_end_note`, `sign_names`,
 `ReportVersion` (leer oder „-“ druckt keinen Vermerk, Vorgabe), `environmental_conditions`, `ShowWorkstation`. Textbausteine dürfen HTML tragen wie bei Jasper; die
-Vorlage setzt Absatz, Zeilenumbruch, fett, kursiv, unterstrichen und Listenpunkte um.
+Vorlage setzt Absatz, Zeilenumbruch, fett, kursiv, unterstrichen, durchgestrichen, hoch- und
+tiefgestellt sowie Listen um (Punkt bzw. Nummer, je Eintrag eine Zeile).
 
 Textbausteine mit Bildern: Enthält ein Baustein von Kalibriergegenstand, Kalibrierverfahren,
 Verfahrensanweisung, Messbedingungen, Messunsicherheiten oder Weiteren Hinweisen ein Bild, setzt
@@ -44,7 +45,12 @@ calServer `Text_blocks_item`, `Text_blocks_method`, `Text_blocks_document`,
 `Text_blocks_conditions`, `Text_blocks_uncertainty` bzw. `Text_blocks_notes` (JSON-Liste aus
 Text- und Bildeinträgen). Die Vorlage druckt sie in
 der Reihenfolge, Bilder verhältnistreu auf ihren Breitenanteil (25 bis 100 %) mit
-Bildunterschrift; ohne Bild bleibt der Abschnitt wie bisher. Reine Textbausteine der vier
+Bildunterschrift; ohne Bild bleibt der Abschnitt wie bisher. Ab Vertrag 1.20 trägt jedes Bild
+seine Lage (`position`): `left` (Vorgabe), `center`, `right`, `left_with_text` bzw.
+`right_with_text` (der folgende Texteintrag steht in einer Spalte neben dem Bild, 12 pt Abstand)
+und `beside_previous` (in derselben Zeile wie das Bild davor, zu breite Zeilen schrumpfen
+gemeinsam). Die Vorschau im Textbaustein-Dialog von calServer rechnet dieselben Zeilen nach;
+wer `html()` oder `text-blocks()` ändert, ändert sie mit. Reine Textbausteine der vier
 Prozedur-Abschnitte setzt calServer direkt in den `procedure`-Block des Datensatzes (Vertrag
 ab 1.19 für Gegenstand, Verfahrensanweisung und Messbedingungen). Den Prozedur-Block findet
 calServer auch ohne die Variable `procedure_field`.
