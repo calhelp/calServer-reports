@@ -67,8 +67,10 @@
 
 // Textbausteine und HTML-Variablen kommen als HTML (für Jasper,
 // markup="html"). Die Vorlage setzt die übliche Auszeichnung um: Absatz,
-// Zeilenumbruch, fett, kursiv, unterstrichen, Listenpunkt; andere Tags
-// fallen weg, Bilder auch.
+// Zeilenumbruch, fett, kursiv, unterstrichen, durchgestrichen, hoch- und
+// tiefgestellt, Listen (Punkt bzw. Nummer, je Eintrag eine Zeile); andere
+// Tags fallen weg, Bilder auch. Die Vorschau im Textbaustein-Dialog von
+// calServer (utils/report-text-block-preview.ts) rechnet das nach.
 #let entities(s) = {
   s.replace("&nbsp;", " ").replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"").replace("&#39;", "'").replace("&amp;", "&")
 }
@@ -77,33 +79,61 @@
   let s = str(s)
   if not s.contains("<") and not s.contains("&") { return s }
   let out = ()
-  let (bold, ital, under) = (false, false, false)
+  let (bold, ital, under, strk, low, high) = (false, false, false, false, false, false)
+  let lists = ()
   let pos = 0
   let fresh = true
-  let piece(t) = {
-    let c = text(weight: if bold { "bold" } else { "regular" },
-      style: if ital { "italic" } else { "normal" }, entities(t))
-    if under { underline(c) } else { c }
+  // Die Schalter gehen als Argument mit: Eine Typst-Funktion sieht die
+  // Variablen, wie sie beim Anlegen waren, nicht ihren späteren Wert. (Bis
+  // 2026-12-14 druckte html() deshalb weder fett noch kursiv.)
+  let piece(t, f) = {
+    let c = text(weight: if f.bold { "bold" } else { "regular" },
+      style: if f.ital { "italic" } else { "normal" }, entities(t))
+    if f.under { c = underline(c) }
+    if f.strk { c = strike(c) }
+    if f.low { c = sub(c) } else if f.high { c = super(c) }
+    c
   }
   for m in s.matches(regex("<[^>]*>")) {
     let chunk = s.slice(pos, m.start).replace("\n", " ")
     if fresh { chunk = chunk.trim(at: start) }
-    if chunk != "" { out.push(piece(chunk)); fresh = false }
+    if chunk != "" {
+      out.push(piece(chunk, (bold: bold, ital: ital, under: under, strk: strk, low: low, high: high)))
+      fresh = false
+    }
     pos = m.end
     let tag = lower(m.text).replace(" ", "").replace("/>", ">")
     if tag.starts-with("<br") { out.push(linebreak()); fresh = true }
-    else if tag in ("</p>", "</div>", "</li>", "</h1>", "</h2>", "</h3>") { out.push(parbreak()); fresh = true }
-    else if tag == "<li>" { out.push([• ]) }
+    else if tag in ("</p>", "</div>", "</h1>", "</h2>", "</h3>") { out.push(parbreak()); fresh = true }
+    else if tag in ("</ul>", "</ol>") {
+      if lists.len() > 0 { let _ = lists.pop() }
+      out.push(parbreak()); fresh = true
+    }
+    else if tag == "</li>" { out.push(linebreak()); fresh = true }
+    else if tag in ("<ul>", "<ol>") { lists.push((tag == "<ol>", 0)) }
+    else if tag.starts-with("<li") {
+      if lists.len() > 0 {
+        let (ordered, n) = lists.last()
+        lists.last() = (ordered, n + 1)
+        out.push(if ordered { [#(n + 1). ] } else { [• ] })
+      } else { out.push([• ]) }
+    }
     else if tag in ("<b>", "<strong>") { bold = true }
     else if tag in ("</b>", "</strong>") { bold = false }
     else if tag in ("<i>", "<em>") { ital = true }
     else if tag in ("</i>", "</em>") { ital = false }
     else if tag == "<u>" { under = true }
     else if tag == "</u>" { under = false }
+    else if tag in ("<s>", "<strike>", "<del>") { strk = true }
+    else if tag in ("</s>", "</strike>", "</del>") { strk = false }
+    else if tag == "<sub>" { low = true }
+    else if tag == "</sub>" { low = false }
+    else if tag == "<sup>" { high = true }
+    else if tag == "</sup>" { high = false }
   }
   let rest = s.slice(pos).replace("\n", " ")
   if fresh { rest = rest.trim(at: start) }
-  if rest.trim() != "" { out.push(piece(rest)) }
+  if rest.trim() != "" { out.push(piece(rest, (bold: bold, ital: ital, under: under, strk: strk, low: low, high: high))) }
   out.join()
 }
 // "2026-06-30" (auch mit Uhrzeit dahinter) wird "30.06.2026"; alles andere
@@ -490,10 +520,21 @@
 }
 // Textbausteine mit Bildern (TextBlocks.jrxml): calServer setzt je Abschnitt
 // Text_blocks_<abschnitt> als JSON-Liste aus {kind: "text", html} und
-// {kind: "image", image: <base64>, width: 25|50|75|100, caption}, nur wenn
-// ein Bild darin ist. Bilder verhältnistreu auf ihren Anteil an 535 pt,
-// kleinere bleiben kleiner; Bildunterschrift 8 pt, 8 pt Abstand zwischen den
-// Einträgen.
+// {kind: "image", image: <base64>, width: 25|50|75|100, position, caption},
+// nur wenn ein Bild darin ist. Bilder verhältnistreu auf ihren Anteil an
+// 535 pt, kleinere bleiben kleiner; Bildunterschrift 8 pt, 8 pt Abstand
+// zwischen den Einträgen.
+//
+// Lage (`position`, ab Vertrag 1.20; fehlt sie, links):
+//  - left, center, right: das Bild allein in seiner Zeile;
+//  - left_with_text, right_with_text: der direkt folgende Texteintrag steht
+//    in einer Spalte neben dem Bild (12 pt Abstand), ohne folgenden Text
+//    steht das Bild allein links bzw. rechts;
+//  - beside_previous: in derselben Zeile wie das Bild davor, die Zeile folgt
+//    der Lage ihres ersten Bilds. Passen die Bilder samt Abständen nicht in
+//    die Textbreite, werden sie gemeinsam verkleinert.
+// Die Vorschau im Textbaustein-Dialog von calServer
+// (utils/report-text-block-preview.ts) rechnet dieselben Zeilen.
 #let _b64-map = {
   let m = (:)
   for (i, c) in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".clusters().enumerate() { m.insert(c, i) }
@@ -518,26 +559,81 @@
   }
   bytes(out)
 }
+#let tb-gutter = 12pt
+#let tb-with-text = ("left_with_text", "right_with_text")
+// Ein Bild mit Bildunterschrift in der Breite `w`.
+#let tb-figure(r, w) = {
+  let caption = str(r.at("caption", default: "")).trim()
+  let alt = if caption != "" { caption.replace(regex("<[^>]*>"), " ").replace(regex("\\s+"), " ").trim() } else { tr("Abbildung", "Figure") }
+  block(width: w, above: 0pt, below: 0pt, align(left, {
+    image(r.data, width: 100%, alt: alt)
+    if caption != "" {
+      v(2pt, weak: false)
+      block(width: 100%, above: 0pt, below: 0pt, text(size: 8pt, html(caption)))
+    }
+  }))
+}
 #let text-blocks(rows) = {
   let shown = rows.filter(r => type(r) == dictionary and (
     (r.at("kind", default: "") == "text" and str(r.at("html", default: "")).trim() != "")
     or (r.at("kind", default: "") == "image" and str(r.at("image", default: "")).trim() != "")))
+  // Zeilen bauen: (kind: "text", html) | (kind: "images", align, images)
+  // | (kind: "beside", side, image, html). Bilder tragen ihre Bytes.
+  let lines = ()
+  let taken = false
   for (i, r) in shown.enumerate() {
-    if i > 0 { v(8pt, weak: false) }
+    if taken { taken = false; continue }
     if r.kind == "text" {
-      block(width: 100%, above: 0pt, below: 0pt, html(r.html))
+      lines.push((kind: "text", html: r.html))
+      continue
+    }
+    let position = str(r.at("position", default: "left"))
+    let img = r + (data: b64-decode(str(r.image)))
+    let next = shown.at(i + 1, default: none)
+    if position == "beside_previous" and lines.len() > 0 and lines.last().kind == "images" {
+      let line = lines.last()
+      line.images.push(img)
+      lines.last() = line
+    } else if position in tb-with-text and next != none and next.kind == "text" {
+      lines.push((kind: "beside", side: if position == "right_with_text" { "right" } else { "left" }, image: img, html: next.html))
+      taken = true
     } else {
-      let caption = str(r.at("caption", default: "")).trim()
-      let alt = if caption != "" { caption.replace(regex("<[^>]*>"), " ").replace(regex("\\s+"), " ").trim() } else { tr("Abbildung", "Figure") }
-      let limit = 535pt * calc.min(100, calc.max(1, int(r.at("width", default: 100)))) / 100
-      let data = b64-decode(str(r.image))
-      block(width: 100%, above: 0pt, below: 0pt, context {
-        let natural = measure(image(data, alt: alt)).width
-        image(data, width: calc.min(natural, limit), alt: alt)
-      })
-      if caption != "" {
-        v(2pt, weak: false)
-        block(width: 100%, above: 0pt, below: 0pt, text(size: 8pt, html(caption)))
+      let align = if position == "center" { "center" } else if position in ("right", "right_with_text") { "right" } else { "left" }
+      lines.push((kind: "images", align: align, images: (img,)))
+    }
+  }
+  // Breite eines Bilds: sein Anteil an 535 pt, ein kleineres bleibt kleiner
+  // (ein Pixel je Punkt).
+  let natural(img) = {
+    let limit = 535pt * calc.min(100, calc.max(1, int(img.at("width", default: 100)))) / 100
+    calc.min(measure(image(img.data)).width, limit)
+  }
+  for (n, line) in lines.enumerate() {
+    if n > 0 { v(8pt, weak: false) }
+    if line.kind == "text" {
+      block(width: 100%, above: 0pt, below: 0pt, html(line.html))
+    } else if line.kind == "beside" {
+      context {
+        let w = natural(line.image)
+        let fig = tb-figure(line.image, w)
+        let body = block(width: 100%, above: 0pt, below: 0pt, html(line.html))
+        grid(
+          columns: if line.side == "right" { (1fr, w) } else { (w, 1fr) },
+          column-gutter: tb-gutter,
+          ..if line.side == "right" { (body, fig) } else { (fig, body) },
+        )
+      }
+    } else {
+      context {
+        let widths = line.images.map(natural)
+        let gaps = tb-gutter * (widths.len() - 1)
+        let total = widths.fold(0pt, (a, b) => a + b)
+        let room = 535pt - gaps
+        let factor = if total > room { room / total } else { 1 }
+        let figs = line.images.zip(widths).map(((img, w)) => tb-figure(img, w * factor))
+        let row = stack(dir: ltr, spacing: tb-gutter, ..figs)
+        block(width: 100%, above: 0pt, below: 0pt,
+          align(if line.align == "center" { center } else if line.align == "right" { right } else { left }, row))
       }
     }
   }
