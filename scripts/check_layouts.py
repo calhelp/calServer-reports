@@ -19,7 +19,8 @@ zusätzlich verspricht:
   - Parameter: parameters.json ist ihre einzige Quelle (layout.json trägt
     keine). Jeder Parameter, den das Layout druckt oder abfragt, ist dort
     erklärt; nutzt das Layout einen Baustein, stehen dessen Parameter
-    unverändert wie in engine-compare/typst-lib/blocks.json darin.
+    unverändert wie in engine-compare/typst-lib/blocks.json darin (bis auf
+    order, die Reihenfolge im Paket).
 
   python3 scripts/check_layouts.py            # alle Pakete
   python3 scripts/check_layouts.py PAKET ...  # nur diese
@@ -224,6 +225,12 @@ class Check:
             self.blocks.add(block)
             options = e.get("options", {})
             if block == "address":
+                if options.get("sender") == "@parameters":
+                    # Absender aus den Parametern Company_* (Modul address_sender).
+                    self.blocks.add("address_sender")
+                    options = {k: v for k, v in options.items() if k != "sender"}
+                if options.get("contact_field"):
+                    self.field(options["contact_field"], where + ".options.contact_field")
                 for key in ("source", "sender"):
                     if options.get(key):
                         found, value = resolve(self.sample, options[key]) if self.sample is not None else (True, {})
@@ -247,6 +254,11 @@ class Check:
         for i, c in enumerate(section.get("columns", [])):
             self.id(c.get("id"), f"{where}.columns[{i}]")
             width += float(c.get("w", 0))
+            kind = c.get("kind", "field")
+            if kind not in ("field", "number", "check"):
+                self.err(f"{where}.columns[{i}]", f"Spaltenart „{kind}“ unbekannt (field, number, check)")
+            if kind != "field":
+                continue
             if isinstance(sample_rows, list) and sample_rows:
                 if not any(resolve(r, str(c.get("field")))[0] for r in sample_rows if isinstance(r, dict)):
                     self.err(f"{where}.columns[{i}]", f"Feld „{c.get('field')}“ fehlt in den Zeilen von „{rows}“")
@@ -326,8 +338,14 @@ class Check:
                 mine = self.declared.get(entry["name"])
                 if mine is None:
                     self.err("parameters", f"Baustein {block}: Parameter „{entry['name']}“ fehlt in parameters.json")
-                elif mine != entry:
+                elif strip_order(mine) != strip_order(entry):
                     self.err("parameters", f"Baustein {block}: „{entry['name']}“ weicht von typst-lib/blocks.json ab")
+
+
+def strip_order(entry: dict) -> dict:
+    """Ein Modul-Parameter ohne order: die Reihenfolge im Parameter-Editor
+    bestimmt das Paket, alles andere kommt unverändert aus blocks.json."""
+    return {k: v for k, v in entry.items() if k != "order"}
 
 
 def layout_params(pkg: Path) -> set[str]:

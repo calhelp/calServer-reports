@@ -934,5 +934,115 @@
       "default": "1",
       "example": "1"
     }
+  ],
+  "address_sender": [
+    {
+      "name": "Company_sender_line",
+      "label": {
+        "de": "Rücksendeangabe",
+        "en": "Return address line"
+      },
+      "description": {
+        "de": "Die kleine einzeilige Absenderangabe über der Empfängeranschrift im Briefumschlagfenster. Leer lassen, um sie aus Firmenname, Straße, PLZ und Ort zusammensetzen zu lassen.",
+        "en": "The small one-line sender note printed above the recipient address in the envelope window. Leave empty to have it composed from company name, street, postcode and city."
+      },
+      "role": "variable",
+      "scope": "global",
+      "input": "text",
+      "required": false,
+      "group": "Absender",
+      "order": 1,
+      "example": "Musterfirma GmbH · Musterstraße 1 · 12345 Musterstadt"
+    },
+    {
+      "name": "Company_name",
+      "label": {
+        "de": "Absender: Firmenname",
+        "en": "Sender: company name"
+      },
+      "description": {
+        "de": "Firmenname des Absenders. Wird für die Rücksendeangabe verwendet, wenn keine eigene Rücksendeangabe gepflegt ist.",
+        "en": "Sender company name. Used for the return address line when no explicit one is configured."
+      },
+      "role": "variable",
+      "scope": "global",
+      "input": "text",
+      "required": false,
+      "group": "Absender",
+      "order": 2,
+      "example": "Musterfirma GmbH"
+    },
+    {
+      "name": "Company_street",
+      "label": {
+        "de": "Absender: Straße",
+        "en": "Sender: street"
+      },
+      "description": {
+        "de": "Straße und Hausnummer des Absenders, für die Rücksendeangabe.",
+        "en": "Sender street and number, used for the return address line."
+      },
+      "role": "variable",
+      "scope": "global",
+      "input": "text",
+      "required": false,
+      "group": "Absender",
+      "order": 3,
+      "example": "Musterstraße 1"
+    },
+    {
+      "name": "Company_zip",
+      "label": {
+        "de": "Absender: PLZ",
+        "en": "Sender: postcode"
+      },
+      "description": {
+        "de": "Postleitzahl des Absenders, für die Rücksendeangabe.",
+        "en": "Sender postcode, used for the return address line."
+      },
+      "role": "variable",
+      "scope": "global",
+      "input": "text",
+      "required": false,
+      "group": "Absender",
+      "order": 4,
+      "example": "12345"
+    },
+    {
+      "name": "Company_city",
+      "label": {
+        "de": "Absender: Ort",
+        "en": "Sender: city"
+      },
+      "description": {
+        "de": "Ort des Absenders, für die Rücksendeangabe.",
+        "en": "Sender city, used for the return address line."
+      },
+      "role": "variable",
+      "scope": "global",
+      "input": "text",
+      "required": false,
+      "group": "Absender",
+      "order": 5,
+      "example": "Musterstadt"
+    },
+    {
+      "name": "Company_country",
+      "label": {
+        "de": "Absender: Land",
+        "en": "Sender: country"
+      },
+      "description": {
+        "de": "Land des Absenders. Steuert zugleich die Landzeile der Empfängeranschrift: Sie wird nur gedruckt, wenn das Land der Lieferadresse davon abweicht — eine Inlandsanschrift bekommt also keine überflüssige Landzeile ins Fenster.",
+        "en": "Sender country. It also controls the recipient's country line: that line is printed only when the delivery country differs, so a domestic address gets no redundant country line in the window."
+      },
+      "role": "variable",
+      "scope": "global",
+      "input": "text",
+      "required": false,
+      "group": "Absender",
+      "order": 6,
+      "example": "DE"
+    }
   ]
 }

@@ -27,8 +27,8 @@
         "en": "Sender: company name"
       },
       "description": {
-        "de": "Firmenname des Absenders. Wird für die Rücksendeangabe verwendet, wenn keine eigene Rücksendeangabe gepflegt ist. Dieselbe Variable nutzt auch der Auftragsbeleg.",
-        "en": "Sender company name. Used for the return address line when no explicit one is configured. The order document uses the same variable."
+        "de": "Firmenname des Absenders. Wird für die Rücksendeangabe verwendet, wenn keine eigene Rücksendeangabe gepflegt ist.",
+        "en": "Sender company name. Used for the return address line when no explicit one is configured."
       },
       "role": "variable",
       "scope": "global",

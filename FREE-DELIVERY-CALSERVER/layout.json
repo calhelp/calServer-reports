@@ -1,0 +1,683 @@
+{
+  "format": "calserver.report-layout",
+  "version": 1,
+  "page": {
+    "paper": "a4",
+    "orientation": "portrait",
+    "margin": {
+      "left": 70.87,
+      "right": 56.69,
+      "top": 85.04,
+      "bottom": 85.04
+    },
+    "fold_marks": true
+  },
+  "title": {
+    "text": "Versandschein ",
+    "field": "document.number"
+  },
+  "footer": {
+    "height": 30,
+    "elements": [
+      {
+        "id": "fuss_linie",
+        "type": "line",
+        "x": 0,
+        "y": 0,
+        "w": 467.44,
+        "stroke": 0.5
+      },
+      {
+        "id": "fuss_name",
+        "type": "text",
+        "x": 0,
+        "y": 4,
+        "w": 347.44,
+        "h": 11,
+        "size": 7,
+        "content": [
+          {
+            "param": "Document_title"
+          },
+          {
+            "text": " "
+          },
+          {
+            "field": "document.number"
+          }
+        ]
+      },
+      {
+        "id": "fuss_seite",
+        "type": "text",
+        "x": 347.44,
+        "y": 4,
+        "w": 120,
+        "h": 11,
+        "size": 7,
+        "content": [
+          {
+            "text": "Seite "
+          },
+          {
+            "page": "number"
+          },
+          {
+            "text": " von "
+          },
+          {
+            "page": "total"
+          }
+        ],
+        "align": "right"
+      },
+      {
+        "id": "fuss_firma",
+        "type": "text",
+        "x": 0,
+        "y": 17,
+        "w": 467.44,
+        "h": 11,
+        "size": 7,
+        "content": [
+          {
+            "param": "Company_footer"
+          }
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "kopf",
+      "type": "band",
+      "height": 302.06,
+      "elements": [
+        {
+          "id": "anschrift",
+          "type": "block",
+          "block": "address",
+          "x": 0,
+          "y": 42.52,
+          "w": 226.77,
+          "h": 127.56,
+          "options": {
+            "source": "delivery",
+            "sender": "@parameters",
+            "contact": true,
+            "country": "auto"
+          }
+        },
+        {
+          "id": "info_nummer_l",
+          "type": "text",
+          "x": 283.46,
+          "y": 56.69,
+          "w": 85,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "text": "Lieferschein-Nr."
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "info_nummer",
+          "type": "text",
+          "x": 368.46,
+          "y": 56.69,
+          "w": 98.98,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "document.number"
+            }
+          ]
+        },
+        {
+          "id": "info_datum_l",
+          "type": "text",
+          "x": 283.46,
+          "y": 69.69,
+          "w": 85,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "text": "Datum"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "info_datum",
+          "type": "text",
+          "x": 368.46,
+          "y": 69.69,
+          "w": 98.98,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "document.date",
+              "format": "date"
+            }
+          ]
+        },
+        {
+          "id": "info_kunde_l",
+          "type": "text",
+          "x": 283.46,
+          "y": 82.69,
+          "w": 85,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "text": "Kunden-Nr."
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "info_kunde",
+          "type": "text",
+          "x": 368.46,
+          "y": 82.69,
+          "w": 98.98,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "document.customer_number"
+            }
+          ]
+        },
+        {
+          "id": "info_kontakt_l",
+          "type": "text",
+          "x": 283.46,
+          "y": 95.69,
+          "w": 85,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "text": "Ansprechpartner"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "info_kontakt",
+          "type": "text",
+          "x": 368.46,
+          "y": 95.69,
+          "w": 98.98,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "sender.contact_name"
+            }
+          ]
+        },
+        {
+          "id": "info_telefon_l",
+          "type": "text",
+          "x": 283.46,
+          "y": 108.69,
+          "w": 85,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "text": "Telefon"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "info_telefon",
+          "type": "text",
+          "x": 368.46,
+          "y": 108.69,
+          "w": 98.98,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "sender.phone"
+            }
+          ]
+        },
+        {
+          "id": "info_mail_l",
+          "type": "text",
+          "x": 283.46,
+          "y": 121.69,
+          "w": 85,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "text": "E-Mail"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "info_mail",
+          "type": "text",
+          "x": 368.46,
+          "y": 121.69,
+          "w": 98.98,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "sender.email"
+            }
+          ]
+        },
+        {
+          "id": "info_sendung_l",
+          "type": "text",
+          "x": 283.46,
+          "y": 134.69,
+          "w": 85,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "text": "Sendungsnummer"
+            }
+          ],
+          "weight": "bold",
+          "show": {
+            "field": "shipping.tracking_number",
+            "is": "present"
+          }
+        },
+        {
+          "id": "info_sendung",
+          "type": "text",
+          "x": 368.46,
+          "y": 134.69,
+          "w": 98.98,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "shipping.tracking_number"
+            }
+          ],
+          "show": {
+            "field": "shipping.tracking_number",
+            "is": "present"
+          }
+        },
+        {
+          "id": "betreff",
+          "type": "text",
+          "x": 0,
+          "y": 194.06,
+          "w": 467.44,
+          "h": 18,
+          "size": 13,
+          "content": [
+            {
+              "param": "Document_title"
+            }
+          ],
+          "weight": "bold",
+          "role": "h1"
+        },
+        {
+          "id": "betreff_zusatz",
+          "type": "text",
+          "x": 0,
+          "y": 214.06,
+          "w": 467.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "document.subject"
+            }
+          ]
+        },
+        {
+          "id": "empfaenger_titel",
+          "type": "text",
+          "x": 0,
+          "y": 238.06,
+          "w": 220,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "text": "Empfänger"
+            }
+          ],
+          "weight": "bold",
+          "role": "h2"
+        },
+        {
+          "id": "empfaenger_name",
+          "type": "text",
+          "x": 0,
+          "y": 254.06,
+          "w": 220,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "customer.name"
+            }
+          ]
+        },
+        {
+          "id": "empfaenger_strasse",
+          "type": "text",
+          "x": 0,
+          "y": 267.06,
+          "w": 220,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "field": "customer.street"
+            }
+          ]
+        },
+        {
+          "id": "empfaenger_ort",
+          "type": "text",
+          "x": 0,
+          "y": 280.06,
+          "w": 220,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "field": "customer.zip"
+            },
+            {
+              "text": " "
+            },
+            {
+              "field": "customer.city"
+            }
+          ]
+        },
+        {
+          "id": "rueckfragen_titel",
+          "type": "text",
+          "x": 240,
+          "y": 238.06,
+          "w": 227.44,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "text": "Rückfragen zur Sendung"
+            }
+          ],
+          "weight": "bold",
+          "role": "h2",
+          "show": {
+            "field": "delivery.email",
+            "is": "present"
+          }
+        },
+        {
+          "id": "rueckfragen_mail",
+          "type": "text",
+          "x": 240,
+          "y": 254.06,
+          "w": 227.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "delivery.email"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hinweis",
+      "type": "band",
+      "height": 34,
+      "show": {
+        "field": "shipping.note",
+        "is": "present"
+      },
+      "elements": [
+        {
+          "id": "hinweis_titel",
+          "type": "text",
+          "x": 0,
+          "y": 4,
+          "w": 467.44,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "text": "Hinweis zur Sendung"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "hinweis_text",
+          "type": "text",
+          "x": 0,
+          "y": 17,
+          "w": 467.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "shipping.note"
+            }
+          ],
+          "stretch": true
+        }
+      ]
+    },
+    {
+      "id": "inhalt",
+      "type": "band",
+      "height": 22,
+      "elements": [
+        {
+          "id": "inhalt_titel",
+          "type": "text",
+          "x": 0,
+          "y": 4,
+          "w": 233.72,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "text": "Sendungsinhalt"
+            }
+          ],
+          "weight": "bold",
+          "role": "h2"
+        },
+        {
+          "id": "inhalt_anzahl",
+          "type": "text",
+          "x": 233.72,
+          "y": 5,
+          "w": 233.72,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "field": "shipping.item_count"
+            },
+            {
+              "text": " Positionen"
+            }
+          ],
+          "align": "right",
+          "show": {
+            "field": "shipping.item_count",
+            "is": "not_equals",
+            "value": "1"
+          }
+        },
+        {
+          "id": "inhalt_eins",
+          "type": "text",
+          "x": 233.72,
+          "y": 5,
+          "w": 233.72,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "field": "shipping.item_count"
+            },
+            {
+              "text": " Position"
+            }
+          ],
+          "align": "right",
+          "show": {
+            "field": "shipping.item_count",
+            "is": "equals",
+            "value": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geraete",
+      "type": "table",
+      "rows": "devices",
+      "x": 0,
+      "size": 8,
+      "header_size": 8,
+      "row_padding": 2,
+      "rule": true,
+      "columns": [
+        {
+          "id": "haken",
+          "label": "",
+          "field": "",
+          "kind": "check",
+          "w": 14
+        },
+        {
+          "id": "pos",
+          "label": "Pos",
+          "field": "",
+          "kind": "number",
+          "w": 22
+        },
+        {
+          "id": "inventar",
+          "label": "Inventar-Nr.",
+          "field": "asset_number",
+          "w": 72
+        },
+        {
+          "id": "serie",
+          "label": "Serien-Nr.",
+          "field": "serial_number",
+          "w": 72
+        },
+        {
+          "id": "hersteller",
+          "label": "Hersteller",
+          "field": "manufacturer",
+          "w": 62
+        },
+        {
+          "id": "modell",
+          "label": "Modell",
+          "field": "model",
+          "w": 52
+        },
+        {
+          "id": "beschreibung",
+          "label": "Beschreibung",
+          "field": "description",
+          "w": 115.44
+        },
+        {
+          "id": "naechste",
+          "label": "Nächste Kal.",
+          "field": "next_calibration_date",
+          "w": 58,
+          "format": "date",
+          "align": "right"
+        }
+      ],
+      "show": {
+        "field": "devices",
+        "is": "present"
+      }
+    },
+    {
+      "id": "empfang",
+      "type": "band",
+      "height": 56,
+      "elements": [
+        {
+          "id": "empfang_linie",
+          "type": "line",
+          "x": 0,
+          "y": 10,
+          "w": 467.44,
+          "stroke": 0.5
+        },
+        {
+          "id": "empfang_kaestchen",
+          "type": "rect",
+          "x": 0,
+          "y": 21,
+          "w": 8,
+          "h": 8,
+          "stroke": 0.5
+        },
+        {
+          "id": "empfang_text",
+          "type": "text",
+          "x": 13,
+          "y": 20,
+          "w": 240,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "text": "Sendung vollständig und unbeschädigt erhalten"
+            }
+          ]
+        },
+        {
+          "id": "empfang_unterschrift",
+          "type": "block",
+          "block": "stamp",
+          "x": 267.44,
+          "y": 16,
+          "w": 200,
+          "h": 40,
+          "options": {
+            "caption": "Datum, Unterschrift",
+            "frame": false
+          }
+        }
+      ]
+    }
+  ]
+}

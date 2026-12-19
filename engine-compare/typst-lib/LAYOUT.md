@@ -74,6 +74,19 @@ Das Anschriftfeld setzt die Rücksendeangabe an den Fuß der Zusatz- und
 Vermerkzone (17,7 mm) und die Anschrift darunter, fehlende Zeilen rücken
 auf, das Land nur, wenn es von dem des Absenders abweicht.
 
+Die Rücksendeangabe kommt aus einem Datensatz (`sender`, etwa der
+Mandant) oder, wo der Bericht keinen trägt, aus den Parametern:
+`sender: "@parameters"` nimmt `Company_sender_line` oder setzt sie aus
+`Company_name`, `Company_street`, `Company_zip` und `Company_city` zusammen;
+`Company_country` ist das Heimatland. Die Parameter stehen im Modul
+`address_sender` von `blocks.json`. Die Ansprechperson nimmt das Feld aus
+`contact_field`, sonst die Ansprechperson der Anschrift.
+
+Geräteliste eines Briefs: erste Spalte laufende Nummer (`kind: "number"`),
+letzte Spalte Kästchen zum Abhaken (`kind: "check"`), Hersteller und Modell
+in eigenen Spalten. Die Empfangs- oder Rückgabebestätigung steht einmal nach
+der Liste, mit Baustein `stamp`.
+
 ### Fußzeile (alle Datenblätter und Briefe)
 
 Fußband 30 pt: Linie 0,5 pt, links Berichtsname mit Nummer (7 pt), rechts

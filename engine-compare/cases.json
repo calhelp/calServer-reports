@@ -347,7 +347,8 @@
           }
         }
       ],
-      "accepted": true
+      "accepted": true,
+      "detached": "2026-12-19: Vorlage als Layout (layout.json) für den KI-Berichtseditor, gesetzt von design.typ. Maßblatt engine-compare/typst-lib/LAYOUT.md: Ränder 25/20/30/30 mm, Datum als TT.MM.JJJJ, eine Angabe je Zeile statt zusammengesetzter Zeilen, Fußzeile mit Berichtsname und „Seite x von y“, Brief nach DIN 5008 Form B mit Anschriftfeld (Baustein address, Rücksendeangabe aus den Company-Parametern), Informationsblock sowie Falz- und Lochmarken, Hersteller und Modell in eigenen Spalten, laufende Nummer und Abhak-Kästchen als Tabellenspalten, Ansprechperson aus delivery_contact.name, Rückgabebestätigung mit Abhak-Kästchen und Baustein Stempel."
     },
     {
       "typst": "FREE-DELIVERY-CALSERVER",
@@ -381,7 +382,8 @@
           }
         }
       ],
-      "accepted": true
+      "accepted": true,
+      "detached": "2026-12-19: Vorlage als Layout (layout.json) für den KI-Berichtseditor, gesetzt von design.typ. Maßblatt engine-compare/typst-lib/LAYOUT.md: Ränder 25/20/30/30 mm, Datum als TT.MM.JJJJ, eine Angabe je Zeile statt zusammengesetzter Zeilen, Fußzeile mit Berichtsname und „Seite x von y“, Brief nach DIN 5008 Form B mit Anschriftfeld (Baustein address, Rücksendeangabe aus den Company-Parametern), Informationsblock sowie Falz- und Lochmarken, Hersteller und Modell in eigenen Spalten, laufende Nummer und Abhak-Kästchen als Tabellenspalten, Empfangsbestätigung mit Baustein Stempel."
     },
     {
       "typst": "ORDER-CALSERVER",

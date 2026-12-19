@@ -92,22 +92,26 @@
 // Anschrift nach DIN 5008: fehlende Zeilen rücken auf, darüber die
 // Rücksendeangabe des Absenders. Im Anschriftfeld (ab 42 mm Höhe) steht sie
 // am Fuß der Zusatz- und Vermerkzone (17,7 mm), die Anschrift darunter.
+// Der Absender kommt aus einem Objekt des Datensatzes oder, mit sender
+// "@parameters", aus den Parametern Company_* (Leih- und Versandschein).
 #let _address(o, from, w, h) = {
   let src = o.at("source", default: "customer")
-  let contact = if o.at("contact", default: true) {
-    or-else(_part(src, "contact.name", from), _part(src, "contact_person", from))
-  } else { "" }
+  let contact = if not o.at("contact", default: true) { "" }
+    else if o.at("contact_field", default: "") != "" { _scalar(get(o.contact_field, from: from, fallback: none)).trim() }
+    else { or-else(_part(src, "contact.name", from), or-else(_part(src, "contact_person", from), _part(src, "contact_name", from))) }
   let lines = (_part(src, "name", from), contact, _part(src, "street", from),
     (_part(src, "zip", from) + " " + _part(src, "city", from)).trim())
   let sender = o.at("sender", default: "")
+  let by-param = sender == "@parameters"
+  let mine(key) = if by-param { str(param("Company_" + key)).trim() } else { _part(sender, key, from) }
   let country = _part(src, "country", from)
   let rule = o.at("country", default: "auto")
-  let home = if sender != "" { _part(sender, "country", from) } else { "" }
+  let home = if sender != "" { mine("country") } else { "" }
   let show-country = country != "" and (rule == "always" or (rule == "auto" and home != "" and lower(country) != lower(home)))
   let lines = (..lines, if show-country { country } else { "" }).filter(l => l != "")
   let back = if sender == "" { "" } else {
-    or-else(_part(sender, "sender_line", from), (_part(sender, "name", from), _part(sender, "street", from),
-      (_part(sender, "zip", from) + " " + _part(sender, "city", from)).trim()).filter(l => l != "").join(" · "))
+    or-else(mine("sender_line"), (mine("name"), mine("street"),
+      (mine("zip") + " " + mine("city")).trim()).filter(l => l != "").join(" · "))
   }
   let din = h >= 119pt
   let zone = if din { 17.7mm } else { 0pt }
@@ -194,7 +198,9 @@
     else if e.block == "calmark" { _calmark(o, from, w, h) }
     else if e.block == "stamp" { _stamp(o, w, h) }
     else { [] }
-  let names = _block-params.at(e.block, default: ())
+  let names = if e.block == "address" and o.at("sender", default: "") == "@parameters" {
+    ("Company_sender_line", "Company_name", "Company_street", "Company_zip", "Company_city", "Company_country")
+  } else { _block-params.at(e.block, default: ()) }
   el(x, y, w, h, body, kind: "box", float: e.at("float", default: false),
     param: if design-preview { (e.id,) } else if names.len() > 0 { names })
 }
@@ -273,14 +279,21 @@
   let size = s.at("size", default: 9) * 1pt
   let head = s.at("header_size", default: 8) * 1pt
   let cell(c, body, sz, weight) = align(_ha(c), jr(sz, body, weight: weight))
+  // Inhalt einer Zelle: Feld der Zeile, laufende Nummer oder ein leeres
+  // Kästchen zum Abhaken.
+  let value(c, r, i) = {
+    let kind = c.at("kind", default: "field")
+    if kind == "number" { cell(c, str(i + 1), size, "regular") }
+    else if kind == "check" { align(_ha(c), box(width: 0.8 * size, height: 0.8 * size, stroke: 0.5pt, baseline: 0pt)) }
+    else { cell(c, _fmt(get(c.field, from: r, fallback: none), c.at("format", default: none)), size, "regular") }
+  }
   let body = table(
     columns: s.columns.map(c => c.w * 1pt),
     inset: (x: 2pt, y: s.at("row_padding", default: 2) * 1pt),
     stroke: none,
     table.header(..s.columns.map(c => cell(c, c.at("label", default: ""), head, "bold"))),
     ..if s.at("rule", default: true) { (table.hline(stroke: 0.5pt),) } else { () },
-    ..rows.map(r => s.columns.map(c => cell(c,
-      _fmt(get(c.field, from: r, fallback: none), c.at("format", default: none)), size, "regular"))).flatten(),
+    ..rows.enumerate().map(((i, r)) => s.columns.map(c => value(c, r, i))).flatten(),
   )
   block(width: 100%, above: 0pt, below: 0pt, breakable: true, inset: (left: s.at("x", default: 0) * 1pt), {
     if design-preview {
