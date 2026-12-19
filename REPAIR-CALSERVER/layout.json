@@ -1,0 +1,583 @@
+{
+  "format": "calserver.report-layout",
+  "version": 1,
+  "page": {
+    "paper": "a4",
+    "orientation": "portrait",
+    "margin": {
+      "left": 70.87,
+      "right": 56.69,
+      "top": 85.04,
+      "bottom": 85.04
+    }
+  },
+  "title": {
+    "text": "Reparaturbericht ",
+    "field": "device.asset_number"
+  },
+  "footer": {
+    "height": 30,
+    "elements": [
+      {
+        "id": "fuss_linie",
+        "type": "line",
+        "x": 0,
+        "y": 0,
+        "w": 467.44,
+        "stroke": 0.5
+      },
+      {
+        "id": "fuss_name",
+        "type": "text",
+        "x": 0,
+        "y": 4,
+        "w": 347.44,
+        "h": 11,
+        "size": 7,
+        "content": [
+          {
+            "text": "Reparaturbericht "
+          },
+          {
+            "field": "device.asset_number"
+          }
+        ]
+      },
+      {
+        "id": "fuss_seite",
+        "type": "text",
+        "x": 347.44,
+        "y": 4,
+        "w": 120,
+        "h": 11,
+        "size": 7,
+        "content": [
+          {
+            "text": "Seite "
+          },
+          {
+            "page": "number"
+          },
+          {
+            "text": " von "
+          },
+          {
+            "page": "total"
+          }
+        ],
+        "align": "right"
+      },
+      {
+        "id": "fuss_firma",
+        "type": "text",
+        "x": 0,
+        "y": 17,
+        "w": 467.44,
+        "h": 11,
+        "size": 7,
+        "content": [
+          {
+            "param": "Company_footer"
+          }
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "kopf",
+      "type": "band",
+      "height": 52,
+      "elements": [
+        {
+          "id": "ueberschrift",
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "w": 467.44,
+          "h": 20,
+          "size": 15,
+          "content": [
+            {
+              "text": "Reparaturbericht"
+            }
+          ],
+          "weight": "bold",
+          "role": "h1"
+        },
+        {
+          "id": "unterzeile",
+          "type": "text",
+          "x": 0,
+          "y": 22,
+          "w": 467.44,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "field": "device.asset_number"
+            },
+            {
+              "text": "  ·  "
+            },
+            {
+              "field": "device.description"
+            }
+          ]
+        },
+        {
+          "id": "kopf_linie",
+          "type": "line",
+          "x": 0,
+          "y": 42,
+          "w": 467.44,
+          "stroke": 0.75
+        }
+      ]
+    },
+    {
+      "id": "pruefmittel",
+      "type": "band",
+      "height": 88,
+      "elements": [
+        {
+          "id": "pruefmittel_titel",
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "w": 467.44,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "text": "Prüfmittel"
+            }
+          ],
+          "weight": "bold",
+          "role": "h2"
+        },
+        {
+          "id": "pruefmittel_inventar_l",
+          "type": "text",
+          "x": 0,
+          "y": 18,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Inventar-Nr."
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "pruefmittel_inventar",
+          "type": "text",
+          "x": 130,
+          "y": 18,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "device.asset_number"
+            }
+          ]
+        },
+        {
+          "id": "pruefmittel_serie_l",
+          "type": "text",
+          "x": 0,
+          "y": 34,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Serien-Nr."
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "pruefmittel_serie",
+          "type": "text",
+          "x": 130,
+          "y": 34,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "device.serial_number"
+            }
+          ]
+        },
+        {
+          "id": "pruefmittel_hersteller_l",
+          "type": "text",
+          "x": 0,
+          "y": 50,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Hersteller / Modell"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "pruefmittel_hersteller",
+          "type": "text",
+          "x": 130,
+          "y": 50,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "device.manufacturer"
+            },
+            {
+              "text": " "
+            },
+            {
+              "field": "device.model"
+            }
+          ]
+        },
+        {
+          "id": "pruefmittel_naechste_l",
+          "type": "text",
+          "x": 0,
+          "y": 66,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Nächste Kalibrierung"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "pruefmittel_naechste",
+          "type": "text",
+          "x": 130,
+          "y": 66,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "device.next_calibration_date",
+              "format": "date"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kunde",
+      "type": "band",
+      "height": 72,
+      "elements": [
+        {
+          "id": "kunde_titel",
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "w": 467.44,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "text": "Kunde"
+            }
+          ],
+          "weight": "bold",
+          "role": "h2"
+        },
+        {
+          "id": "kunde_name_l",
+          "type": "text",
+          "x": 0,
+          "y": 18,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Kunde"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "kunde_name",
+          "type": "text",
+          "x": 130,
+          "y": 18,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "customer.name"
+            }
+          ]
+        },
+        {
+          "id": "kunde_nummer_l",
+          "type": "text",
+          "x": 0,
+          "y": 34,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Kunden-Nr."
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "kunde_nummer",
+          "type": "text",
+          "x": 130,
+          "y": 34,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "customer.customer_number"
+            }
+          ]
+        },
+        {
+          "id": "kunde_ort_l",
+          "type": "text",
+          "x": 0,
+          "y": 50,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Ort"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "kunde_ort",
+          "type": "text",
+          "x": 130,
+          "y": 50,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "customer.city"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reparatur",
+      "type": "band",
+      "height": 56,
+      "elements": [
+        {
+          "id": "reparatur_titel",
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "w": 467.44,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "text": "Reparatur"
+            }
+          ],
+          "weight": "bold",
+          "role": "h2"
+        },
+        {
+          "id": "reparatur_datum_l",
+          "type": "text",
+          "x": 0,
+          "y": 18,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Reparaturdatum"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "reparatur_datum",
+          "type": "text",
+          "x": 130,
+          "y": 18,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "repair.repair_date",
+              "format": "date"
+            },
+            {
+              "text": " "
+            },
+            {
+              "field": "repair.repair_time"
+            }
+          ]
+        },
+        {
+          "id": "reparatur_status_l",
+          "type": "text",
+          "x": 0,
+          "y": 34,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Status"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "reparatur_status",
+          "type": "text",
+          "x": 130,
+          "y": 34,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "repair.status"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bericht",
+      "type": "band",
+      "height": 136,
+      "split": true,
+      "elements": [
+        {
+          "id": "fehler_titel",
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "w": 467.44,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "text": "Fehlerbeschreibung"
+            }
+          ],
+          "weight": "bold",
+          "role": "h2"
+        },
+        {
+          "id": "fehler",
+          "type": "text",
+          "x": 0,
+          "y": 18,
+          "w": 467.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "repair.description"
+            }
+          ],
+          "stretch": true
+        },
+        {
+          "id": "aktion_titel",
+          "type": "text",
+          "x": 0,
+          "y": 44,
+          "w": 467.44,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "text": "Reparaturaktion"
+            }
+          ],
+          "weight": "bold",
+          "role": "h2",
+          "float": true
+        },
+        {
+          "id": "aktion",
+          "type": "text",
+          "x": 0,
+          "y": 62,
+          "w": 467.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "repair.notes"
+            }
+          ],
+          "stretch": true,
+          "float": true
+        },
+        {
+          "id": "unterschrift_technik",
+          "type": "block",
+          "block": "stamp",
+          "x": 0,
+          "y": 96,
+          "w": 200,
+          "h": 40,
+          "float": true,
+          "options": {
+            "caption": "Datum, Unterschrift Techniker",
+            "frame": false
+          }
+        },
+        {
+          "id": "unterschrift_freigabe",
+          "type": "block",
+          "block": "stamp",
+          "x": 267.44,
+          "y": 96,
+          "w": 200,
+          "h": 40,
+          "float": true,
+          "options": {
+            "caption": "Datum, Unterschrift Freigabe",
+            "frame": false
+          }
+        }
+      ]
+    }
+  ]
+}

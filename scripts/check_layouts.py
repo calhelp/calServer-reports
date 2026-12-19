@@ -1,0 +1,359 @@
+#!/usr/bin/env python3
+"""Prüft die Vorlagen als Layout (layout.json in <NAME>-CALSERVER).
+
+Ein Paket mit layout.json beschreibt seinen Bericht im Format
+"calserver.report-layout" Version 1, dem Format des KI-Berichtseditors in
+calServer; design.typ setzt es. Die volle Formatprüfung macht calServer
+(ReportLayoutValidator) beim Öffnen. Hier steht, was die Bibliothek
+zusätzlich verspricht:
+
+  - Maßblatt (engine-compare/typst-lib/LAYOUT.md): jedes Paket gehört einer
+    Familie an (FAMILIES unten). Datenblätter und Briefe haben dieselben
+    Ränder; ein Brief hat Falzmarken und das Anschriftfeld nach DIN 5008
+    Form B an seiner Stelle.
+  - Geometrie: ids einmalig, jedes Element in seinem Band, Tabellen nicht
+    breiter als der Inhalt, höchstens 60 Elemente und 30 Abschnitte.
+  - Felder: jedes Feld, jede Liste und jede Quelle eines Bausteins steht in
+    sample-data.json des Pakets. Aus den Beispieldaten baut calServer den
+    Feldkatalog; ein Feld, das dort fehlt, kennt der Editor nicht.
+  - Parameter: parameters.json ist ihre einzige Quelle (layout.json trägt
+    keine). Jeder Parameter, den das Layout druckt oder abfragt, ist dort
+    erklärt; nutzt das Layout einen Baustein, stehen dessen Parameter
+    unverändert wie in engine-compare/typst-lib/blocks.json darin.
+
+  python3 scripts/check_layouts.py            # alle Pakete
+  python3 scripts/check_layouts.py PAKET ...  # nur diese
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LIB = ROOT / "engine-compare" / "typst-lib"
+
+FORMAT = "calserver.report-layout"
+MAX_ELEMENTS = 60
+MAX_SECTIONS = 30
+ID = re.compile(r"^[a-z][a-z0-9_]{0,23}$")
+RESERVED = {"page", "title", "header", "footer"}
+TOL = 0.05
+
+PT_PER_MM = 72 / 25.4
+PAPERS = {"a4": (595, 842), "a5": (420, 595), "letter": (612, 792)}
+
+
+def mm(v: float) -> float:
+    return v * PT_PER_MM
+
+
+# Maßblatt: Ränder der Familien Datenblatt und Brief (A4 hoch).
+MARGIN = {"left": mm(25), "right": mm(20), "top": mm(30), "bottom": mm(30)}
+# Brief DIN 5008 Form B: Anschriftfeld 45 mm vom oberen Blattrand, 80 x 45 mm,
+# an der Schreibkante (linker Rand 25 mm).
+ADDRESS = {"x": 0.0, "y": mm(45) - MARGIN["top"], "w": mm(80), "h": mm(45)}
+
+# Familie je Paket. Etikett und Kalibrierschein haben eigene Maße; für sie
+# gelten hier nur Geometrie, Felder und Parameter.
+FAMILIES = {
+    "INVENTORY-CALSERVER": "sheet",
+    "KALIBRIERKONTROLLBLATT-CALSERVER": "sheet",
+    "SUBORDINATE-INVENTORY-CALSERVER": "sheet",
+    "REPAIR-CALSERVER": "sheet",
+    "MAINTENANCE-CALSERVER": "sheet",
+    "PRICE-LIST-CALSERVER": "sheet",
+    "DELIVERY-CALSERVER": "letter",
+    "FREE-DELIVERY-CALSERVER": "letter",
+    "ORDER-CALSERVER": "letter",
+    "LOCATION-CALSERVER": "letter",
+    "DAKKS-CALSERVER": "certificate",
+}
+LABEL_PREFIX = "STICKER-"
+
+BLOCK_ELEMENTS = {"address", "barcode", "calmark", "stamp"}
+BLOCK_SECTIONS = {"results": ("results", 535.0)}
+
+errors: list[str] = []
+
+
+def err(pkg: str, where: str, text: str) -> None:
+    errors.append(f"{pkg}/layout.json {where}: {text}")
+
+
+def family_of(pkg: str) -> str | None:
+    if pkg.startswith(LABEL_PREFIX):
+        return "label"
+    return FAMILIES.get(pkg)
+
+
+def resolve(data: object, path: str) -> tuple[bool, object]:
+    v = data
+    for key in path.split("."):
+        if isinstance(v, dict) and key in v:
+            v = v[key]
+        else:
+            return False, None
+    return True, v
+
+
+class Check:
+    def __init__(self, pkg: Path):
+        self.pkg = pkg
+        self.name = pkg.name
+        self.layout = json.loads((pkg / "layout.json").read_text(encoding="utf-8"))
+        sample = pkg / "sample-data.json"
+        self.sample = json.loads(sample.read_text(encoding="utf-8")) if sample.exists() else None
+        manifest = pkg / "parameters.json"
+        self.declared: dict[str, dict] = {}
+        if manifest.exists():
+            for entry in json.loads(manifest.read_text(encoding="utf-8")).get("parameters", []):
+                if isinstance(entry, dict) and isinstance(entry.get("name"), str):
+                    self.declared[entry["name"]] = entry
+        self.ids: set[str] = set()
+        self.elements = 0
+        self.params: set[str] = set()
+        self.blocks: set[str] = set()
+
+    # ── Grundlagen ──
+
+    def err(self, where: str, text: str) -> None:
+        err(self.name, where, text)
+
+    def id(self, raw: object, where: str) -> None:
+        if not isinstance(raw, str) or not ID.match(raw) or raw in RESERVED:
+            self.err(where, f"id „{raw}“: a-z, 0-9 und _, höchstens 24 Zeichen, nicht page/title/header/footer")
+        elif raw in self.ids:
+            self.err(where, f"id „{raw}“ ist doppelt")
+        else:
+            self.ids.add(raw)
+
+    def field(self, path: object, where: str, scope: object = None) -> None:
+        if not isinstance(path, str) or path == "":
+            self.err(where, "Feld fehlt")
+            return
+        if self.sample is None:
+            return
+        found, _ = resolve(self.sample if scope is None else scope, path)
+        if not found:
+            self.err(where, f"Feld „{path}“ fehlt in sample-data.json")
+
+    def show(self, rule: object, where: str) -> None:
+        if rule is None:
+            return
+        if not isinstance(rule, dict):
+            self.err(where, "show muss ein Objekt sein")
+            return
+        mode = rule.get("is", "present")
+        if mode not in ("present", "empty", "equals", "not_equals"):
+            self.err(where, f"show.is „{mode}“ unbekannt")
+        if "param" in rule:
+            self.params.add(str(rule["param"]))
+        elif "field" in rule:
+            self.field(rule["field"], where + ".show")
+            if self.sample is not None:
+                _, value = resolve(self.sample, str(rule["field"]))
+                if isinstance(value, list) and mode not in ("present", "empty"):
+                    self.err(where, "eine Liste in show kennt nur present (hat Zeilen) und empty")
+        else:
+            self.err(where, "show braucht field oder param")
+
+    def pieces(self, content: object, where: str) -> None:
+        for i, piece in enumerate(content if isinstance(content, list) else []):
+            if not isinstance(piece, dict):
+                self.err(f"{where}.content[{i}]", "ein Stück ist ein Objekt")
+            elif "field" in piece:
+                self.field(piece["field"], f"{where}.content[{i}]")
+            elif "param" in piece:
+                self.params.add(str(piece["param"]))
+
+    # ── Seite ──
+
+    def page(self) -> tuple[float, float]:
+        page = self.layout.get("page", {})
+        paper = page.get("paper", "a4")
+        if paper == "custom":
+            width, height = float(page.get("width", 0)), float(page.get("height", 0))
+        elif paper in PAPERS:
+            width, height = PAPERS[paper]
+            if page.get("orientation") == "landscape":
+                width, height = height, width
+        else:
+            self.err("page.paper", f"„{paper}“ unbekannt")
+            width, height = PAPERS["a4"]
+        margin = page.get("margin", {})
+        family = family_of(self.name)
+        if family is None:
+            self.err("page", "Familie fehlt im Maßblatt (FAMILIES in scripts/check_layouts.py)")
+        if family in ("sheet", "letter"):
+            if paper != "a4" or page.get("orientation", "portrait") != "portrait":
+                self.err("page", "Datenblatt und Brief sind A4 hoch")
+            for side, want in MARGIN.items():
+                if abs(float(margin.get(side, -1)) - want) > TOL:
+                    self.err(f"page.margin.{side}", f"{margin.get(side)} statt {want:.2f} pt laut Maßblatt")
+        if family == "letter" and page.get("fold_marks") is not True:
+            self.err("page.fold_marks", "ein Brief hat Falzmarken")
+        content_w = width - float(margin.get("left", 40)) - float(margin.get("right", 40))
+        content_h = height - float(margin.get("top", 40)) - float(margin.get("bottom", 40))
+        return content_w, content_h
+
+    # ── Bänder ──
+
+    def element(self, e: dict, where: str, band_h: float, cw: float) -> None:
+        self.elements += 1
+        self.id(e.get("id"), where)
+        kind = e.get("type", "text")
+        if kind not in ("text", "line", "rect", "block"):
+            self.err(where, f"Elementtyp „{kind}“ unbekannt")
+            return
+        x, y, w = float(e.get("x", 0)), float(e.get("y", 0)), float(e.get("w", 0))
+        h = 0.0 if kind == "line" else float(e.get("h", 0))
+        if x + w > cw + TOL:
+            self.err(where, f"ragt rechts aus dem Inhalt ({x + w:.2f} > {cw:.2f} pt)")
+        if y + h > band_h + TOL:
+            self.err(where, f"ragt unten aus dem Band ({y + h:.2f} > {band_h:.2f} pt)")
+        self.show(e.get("show"), where)
+        if kind == "text":
+            self.pieces(e.get("content"), where)
+        if kind == "block":
+            block = e.get("block")
+            if block not in BLOCK_ELEMENTS:
+                self.err(where, f"Baustein „{block}“ unbekannt")
+                return
+            self.blocks.add(block)
+            options = e.get("options", {})
+            if block == "address":
+                for key in ("source", "sender"):
+                    if options.get(key):
+                        found, value = resolve(self.sample, options[key]) if self.sample is not None else (True, {})
+                        if not found or not isinstance(value, dict):
+                            self.err(where, f"options.{key} „{options[key]}“ ist kein Objekt in sample-data.json")
+            elif block == "barcode":
+                self.field(options.get("field"), where + ".options.field")
+
+    def band(self, band: dict, where: str, cw: float) -> None:
+        height = float(band.get("height", 0))
+        for i, e in enumerate(band.get("elements", [])):
+            if isinstance(e, dict):
+                self.element(e, f"{where}.elements[{i}]", height, cw)
+
+    def table(self, section: dict, where: str, cw: float) -> None:
+        self.elements += 1
+        rows = section.get("rows")
+        self.field(rows, where + ".rows")
+        sample_rows = resolve(self.sample, str(rows))[1] if self.sample is not None else None
+        width = float(section.get("x", 0))
+        for i, c in enumerate(section.get("columns", [])):
+            self.id(c.get("id"), f"{where}.columns[{i}]")
+            width += float(c.get("w", 0))
+            if isinstance(sample_rows, list) and sample_rows:
+                if not any(resolve(r, str(c.get("field")))[0] for r in sample_rows if isinstance(r, dict)):
+                    self.err(f"{where}.columns[{i}]", f"Feld „{c.get('field')}“ fehlt in den Zeilen von „{rows}“")
+        if width > cw + TOL:
+            self.err(where, f"Spalten sind {width:.2f} pt breit, der Inhalt {cw:.2f} pt")
+
+    def letter(self) -> None:
+        sections = self.layout.get("sections", [])
+        first = sections[0] if sections and isinstance(sections[0], dict) else {}
+        found = [e for e in first.get("elements", []) if isinstance(e, dict) and e.get("block") == "address"]
+        if len(found) != 1:
+            self.err("sections[0]", "ein Brief hat im ersten Band genau ein Anschriftfeld (Baustein address)")
+            return
+        for key, want in ADDRESS.items():
+            if abs(float(found[0].get(key, -1)) - want) > TOL:
+                self.err("sections[0] anschrift", f"{key} = {found[0].get(key)} statt {want:.2f} pt (DIN 5008 Form B)")
+
+    # ── Ganzes ──
+
+    def run(self) -> None:
+        if self.layout.get("format") != FORMAT or self.layout.get("version") != 1:
+            self.err("format", f"format „{FORMAT}“, version 1")
+            return
+        if self.sample is None:
+            self.err("", "sample-data.json fehlt neben layout.json")
+        if "parameters" in self.layout:
+            self.err("parameters", "die Parameter stehen nur in parameters.json")
+        cw, _ = self.page()
+        title = self.layout.get("title", {})
+        if not str(title.get("text", "")).strip():
+            self.err("title", "der Dokumenttitel fehlt (PDF/UA)")
+        if "field" in title:
+            self.field(title["field"], "title.field")
+        for edge in ("header", "footer"):
+            if isinstance(self.layout.get(edge), dict):
+                self.band(self.layout[edge], edge, cw)
+        sections = self.layout.get("sections", [])
+        if not sections:
+            self.err("sections", "mindestens ein Abschnitt")
+        if len(sections) > MAX_SECTIONS:
+            self.err("sections", f"höchstens {MAX_SECTIONS} Abschnitte")
+        for i, s in enumerate(sections):
+            where = f"sections[{i}]"
+            if not isinstance(s, dict):
+                self.err(where, "ein Abschnitt ist ein Objekt")
+                continue
+            self.id(s.get("id"), where)
+            self.show(s.get("show"), where)
+            kind = s.get("type", "band")
+            if kind == "band":
+                self.band(s, where, cw)
+            elif kind == "table":
+                self.table(s, where, cw)
+            elif kind == "block" and s.get("block") in BLOCK_SECTIONS:
+                needs, min_width = BLOCK_SECTIONS[s["block"]]
+                self.blocks.add(s["block"])
+                self.field(needs, where)
+                if cw + TOL < min_width:
+                    self.err(where, f"der Baustein braucht {min_width:.0f} pt Inhaltsbreite")
+            else:
+                self.err(where, f"Abschnitt „{kind}“ unbekannt")
+        if self.elements > MAX_ELEMENTS:
+            self.err("sections", f"{self.elements} Elemente und Tabellen, höchstens {MAX_ELEMENTS}")
+        if family_of(self.name) == "letter":
+            self.letter()
+        if self.layout.get("page", {}).get("fold_marks") is True:
+            self.blocks.add("fold_marks")
+        self.parameters()
+
+    def parameters(self) -> None:
+        for name in sorted(self.params):
+            if name not in self.declared:
+                self.err("parameters", f"Parameter „{name}“ ist in parameters.json nicht erklärt")
+        modules = json.loads((LIB / "blocks.json").read_text(encoding="utf-8"))
+        for block in sorted(self.blocks):
+            for entry in modules.get(block, []):
+                mine = self.declared.get(entry["name"])
+                if mine is None:
+                    self.err("parameters", f"Baustein {block}: Parameter „{entry['name']}“ fehlt in parameters.json")
+                elif mine != entry:
+                    self.err("parameters", f"Baustein {block}: „{entry['name']}“ weicht von typst-lib/blocks.json ab")
+
+
+def layout_params(pkg: Path) -> set[str]:
+    """Parameter, die ein Layout nutzt, samt Modulen seiner Bausteine (für
+    check_parameters_manifest.py)."""
+    check = Check(pkg)
+    check.run()
+    modules = json.loads((LIB / "blocks.json").read_text(encoding="utf-8"))
+    names = set(check.params)
+    for block in check.blocks:
+        names.update(entry["name"] for entry in modules.get(block, []))
+    return names
+
+
+def main(argv: list[str]) -> int:
+    pkgs = [ROOT / a for a in argv] if argv else sorted(p for p in ROOT.glob("*-CALSERVER") if (p / "layout.json").exists())
+    for pkg in pkgs:
+        try:
+            Check(pkg).run()
+        except (OSError, json.JSONDecodeError, ValueError, TypeError) as e:
+            errors.append(f"{pkg.name}/layout.json: nicht lesbar: {e}")
+    for line in errors:
+        print(f"FEHLER: {line}")
+    print(f"{len(pkgs)} Layout(s) geprüft, {len(errors)} Fehler")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

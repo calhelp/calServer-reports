@@ -1,0 +1,97 @@
+# Vorlagen als Layout: Maßblatt
+
+Seit 2026-12-19 werden die Standardberichte `<NAME>-CALSERVER` nach und nach
+zu **Vorlagen als Layout**: Der Bericht steht als `layout.json` im Format
+`calserver.report-layout` Version 1 im Paket, dem Format, das der
+KI-Berichtseditor von calServer schreibt. `design.typ` setzt es mit den
+Bausteinen aus `jr.typ`; `main.typ` ist nur noch `layout-main.typ`. Damit
+öffnet der Editor einen importierten Standardbericht wie einen eigenen,
+mit seinen Parametern, und eine Anpassung bleibt beim nächsten Paketstand
+erhalten (calServer speichert sie als Unterschied zur Vorlage).
+
+Entschieden von René am 2026-12-19: alle Vorlagen kommen in diese Form,
+„alle mit klarem Layout, gleiche DIN-konforme Maße“, und die Bibliothek ist
+die eine Quelle für Layouts und Bausteine (ADRs in calServer-yii unter
+`laravel/docs/adr/`, 2026-12-19).
+
+## Was wo liegt
+
+| Datei in `typst-lib/` | Zweck |
+|---|---|
+| `design.typ` | Interpreter des Layouts; calServer trägt eine byte-gleiche Kopie (`laravel/resources/report-editor/package/design.typ`) |
+| `layout-main.typ` | `main.typ` jeder Vorlage als Layout |
+| `jr.typ`, `codes.typ`, `results.typ`, `kalibriermarke.typ`, `kalibriermarke/`, `vendor/tiaoma/` | Bausteine; ein Paket bekommt nur, was sein Layout nutzt |
+| `blocks.json` | Parameter-Module der Bausteine; calServer trägt eine byte-gleiche Kopie (`laravel/resources/report-editor/blocks.json`) |
+
+`scripts/sync_typst_lib.py` verteilt die Dateien in die Pakete,
+`scripts/check_layouts.py` prüft die Layouts gegen dieses Maßblatt. Wer eine
+Datei hier ändert, zieht die Kopie in calServer im selben Zug nach.
+
+Die Parameter stehen nur in `parameters.json` des Pakets, nicht in
+`layout.json`; calServer liest sie beim Öffnen im Editor dazu. Nutzt ein
+Layout einen Baustein mit eigenen Parametern (Kalibrierzeichen,
+Ergebnistabelle, Falzmarken), stehen dessen Einträge unverändert wie in
+`blocks.json` in `parameters.json`.
+
+## Maße
+
+Alle Maße im Layout sind Punkt (1 mm = 2,835 pt). Der Interpreter rechnet
+A4 als 595 x 842 pt. Oben und unten bleiben je 30 mm frei: dort liegt der
+Briefkopf, den calServer unter jeden Bericht legt (Logo, Firmenangaben).
+
+### Datenblatt (Geräte-Datenblatt, Kontrollblatt, Untergeräte, Reparatur, Wartung, Preisliste)
+
+| Maß | mm | pt |
+|---|---|---|
+| Rand links | 25 | 70,87 |
+| Rand rechts | 20 | 56,69 |
+| Rand oben | 30 | 85,04 |
+| Rand unten | 30 | 85,04 |
+| Inhaltsbreite | 165 | 467,44 |
+
+- Kopfband 52 pt: Überschrift (`role` h1) 15 pt fett, darunter die
+  Unterzeile 10 pt (etwa Inventarnummer · Bezeichnung), Linie bei 42 pt.
+- Abschnitt: Zwischenüberschrift (`role` h2) 10 pt fett, darunter Zeilen
+  mit Bezeichnung (8 pt fett, 0 bis 130 pt) und Wert (9 pt, ab 130 pt bis
+  zum rechten Rand), 16 pt Zeilenabstand. Eine Angabe je Zeile: Was früher
+  zusammengesetzt war („Muster GmbH, Musterstadt“), steht in zwei Zeilen,
+  damit kein Trenner ohne Wert stehen bleibt.
+- Tabelle: 8 pt, Kopf 8 pt fett mit Linie, wiederholt sich auf jeder Seite.
+- Datum als TT.MM.JJJJ (Format `date`).
+
+### Brief (Lieferschein, Versandschein, Auftragsbeleg, Leihschein) nach DIN 5008 Form B
+
+Ränder wie das Datenblatt, dazu:
+
+| Maß | vom Blattrand | im Layout (erstes Band) |
+|---|---|---|
+| Anschriftfeld (Baustein `address`) | 25 mm links, 45 mm oben, 80 x 45 mm | x 0, y 42,52, w 226,77, h 127,56 |
+| Informationsblock | 125 mm links, 50 mm oben | x 283,46, y 56,69, Breite bis zum rechten Rand |
+| Betreff (`role` h1) | 98,46 mm oben | y 194,06 |
+| Falzmarken, Lochmarke | 105 / 210 mm, 148,5 mm | `page.fold_marks: true`, abschaltbar mit `Show_fold_marks` |
+
+Das Anschriftfeld setzt die Rücksendeangabe an den Fuß der Zusatz- und
+Vermerkzone (17,7 mm) und die Anschrift darunter, fehlende Zeilen rücken
+auf, das Land nur, wenn es von dem des Absenders abweicht.
+
+### Fußzeile (alle Datenblätter und Briefe)
+
+Fußband 30 pt: Linie 0,5 pt, links Berichtsname mit Nummer (7 pt), rechts
+„Seite x von y“ (7 pt), darunter der Parameter `Company_footer`.
+
+### Eigene Maße
+
+Kalibrierschein (DAkkS) und Etiketten (`STICKER-*`) haben eigene Maße; für
+sie prüft `check_layouts.py` nur Geometrie, Felder und Parameter.
+
+## Prüfen
+
+```bash
+python3 scripts/check_layouts.py          # Maßblatt, Geometrie, Felder, Parameter
+python3 scripts/sync_typst_lib.py --check # Kopien in den Paketen
+python3 scripts/check_parameters_manifest.py
+```
+
+Gerendert wird jede Vorlage im Engine-Vergleich (`compare-engines.yml`).
+Eine Vorlage als Layout trägt dort `detached`: Sie folgt dem Maßblatt, nicht
+mehr der Jasper-Vorlage.
