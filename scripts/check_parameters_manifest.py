@@ -6,7 +6,11 @@ main_reports/) gegen das JSON-Schema und das zugehörige Haupt-JRXML. Ein
 Typst-Paket (`main.typ` an der Wurzel, kein JRXML; zweite Engine des
 report-runners) wird gegen seine Vorlage geprüft: ein Parameter gilt als
 deklariert, wenn sein Name als Zeichenkette ("Name") in einer .typ-Datei
-steht, denn die Vorlage liest ihn über param("Name").
+steht, denn die Vorlage liest ihn über param("Name"). Ist das Paket eine
+Vorlage als Layout (layout.json), gilt ein Parameter als deklariert, wenn
+das Layout ihn druckt oder abfragt oder ein Baustein des Layouts ihn
+mitbringt (scripts/check_layouts.py); design.typ nennt die Namen aller
+Bausteine und zählt dafür nicht.
 
 Fehler (Exit 1):
   - Manifest nicht parsebar oder verletzt schema/report-parameters.schema.json
@@ -75,6 +79,12 @@ def typst_main_of(bundle: Path) -> Path | None:
 
 def typst_facts(bundle: Path) -> set[str]:
     import re
+
+    if (bundle / "layout.json").is_file():
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from check_layouts import layout_params
+
+        return layout_params(bundle)
 
     names: set[str] = set()
     for source in sorted(bundle.rglob("*.typ")):

@@ -511,7 +511,8 @@ jobs:
 
           # V2-Standardberichte: Typst-Pakete <NAME>-CALSERVER, flach (main.typ,
           # jr.typ, parameters.json, sample-data.json, README.md, bei Etiketten
-          # codes.typ und vendor/tiaoma/). Ein Paket ist ein Ordner mit main.typ
+          # codes.typ und vendor/tiaoma/; eine Vorlage als Layout dazu
+          # layout.json und design.typ). Ein Paket ist ein Ordner mit main.typ
           # (WIKI-ISO-17025-CALSERVER trägt denselben Suffix, ist aber ein
           # Wiki-Paket). Der ganze Ordner ist das Paket, nur PDFs bleiben draußen.
           found=0

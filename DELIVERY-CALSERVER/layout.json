@@ -1,0 +1,342 @@
+{
+  "format": "calserver.report-layout",
+  "version": 1,
+  "page": {
+    "paper": "a4",
+    "orientation": "portrait",
+    "margin": {
+      "left": 70.87,
+      "right": 56.69,
+      "top": 85.04,
+      "bottom": 85.04
+    },
+    "fold_marks": true
+  },
+  "title": {
+    "text": "Lieferschein ",
+    "field": "document.number"
+  },
+  "footer": {
+    "height": 30,
+    "elements": [
+      {
+        "id": "fuss_linie",
+        "type": "line",
+        "x": 0,
+        "y": 0,
+        "w": 467.44,
+        "stroke": 0.5
+      },
+      {
+        "id": "fuss_name",
+        "type": "text",
+        "x": 0,
+        "y": 4,
+        "w": 347.44,
+        "h": 11,
+        "size": 7,
+        "content": [
+          {
+            "text": "Lieferschein "
+          },
+          {
+            "field": "document.number"
+          }
+        ]
+      },
+      {
+        "id": "fuss_seite",
+        "type": "text",
+        "x": 347.44,
+        "y": 4,
+        "w": 120,
+        "h": 11,
+        "size": 7,
+        "content": [
+          {
+            "text": "Seite "
+          },
+          {
+            "page": "number"
+          },
+          {
+            "text": " von "
+          },
+          {
+            "page": "total"
+          }
+        ],
+        "align": "right"
+      },
+      {
+        "id": "fuss_firma",
+        "type": "text",
+        "x": 0,
+        "y": 17,
+        "w": 467.44,
+        "h": 11,
+        "size": 7,
+        "content": [
+          {
+            "param": "Company_footer"
+          }
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "kopf",
+      "type": "band",
+      "height": 240.06,
+      "elements": [
+        {
+          "id": "anschrift",
+          "type": "block",
+          "block": "address",
+          "x": 0,
+          "y": 42.52,
+          "w": 226.77,
+          "h": 127.56,
+          "options": {
+            "source": "delivery",
+            "sender": "supplier",
+            "contact": true,
+            "country": "auto"
+          }
+        },
+        {
+          "id": "info_nummer_l",
+          "type": "text",
+          "x": 283.46,
+          "y": 56.69,
+          "w": 85,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "text": "Liefernummer"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "info_nummer",
+          "type": "text",
+          "x": 368.46,
+          "y": 56.69,
+          "w": 98.98,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "document.number"
+            }
+          ]
+        },
+        {
+          "id": "info_datum_l",
+          "type": "text",
+          "x": 283.46,
+          "y": 69.69,
+          "w": 85,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "text": "Datum"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "info_datum",
+          "type": "text",
+          "x": 368.46,
+          "y": 69.69,
+          "w": 98.98,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "document.date",
+              "format": "date"
+            }
+          ]
+        },
+        {
+          "id": "info_kunde_l",
+          "type": "text",
+          "x": 283.46,
+          "y": 82.69,
+          "w": 85,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "text": "Kunden-Nr."
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "info_kunde",
+          "type": "text",
+          "x": 368.46,
+          "y": 82.69,
+          "w": 98.98,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "customer.customer_number"
+            }
+          ]
+        },
+        {
+          "id": "info_kontakt_l",
+          "type": "text",
+          "x": 283.46,
+          "y": 95.69,
+          "w": 85,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "text": "Kontakt"
+            }
+          ],
+          "weight": "bold",
+          "show": {
+            "field": "customer.contact.name",
+            "is": "present"
+          }
+        },
+        {
+          "id": "info_kontakt",
+          "type": "text",
+          "x": 368.46,
+          "y": 95.69,
+          "w": 98.98,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "customer.contact.name"
+            }
+          ],
+          "show": {
+            "field": "customer.contact.name",
+            "is": "present"
+          }
+        },
+        {
+          "id": "betreff",
+          "type": "text",
+          "x": 0,
+          "y": 194.06,
+          "w": 467.44,
+          "h": 18,
+          "size": 13,
+          "content": [
+            {
+              "text": "Lieferschein "
+            },
+            {
+              "field": "document.number"
+            }
+          ],
+          "weight": "bold",
+          "role": "h1"
+        },
+        {
+          "id": "kommentar",
+          "type": "text",
+          "x": 0,
+          "y": 218.06,
+          "w": 467.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "document.comment"
+            }
+          ],
+          "stretch": true
+        }
+      ]
+    },
+    {
+      "id": "positionen",
+      "type": "table",
+      "rows": "positions",
+      "x": 0,
+      "size": 9,
+      "header_size": 8,
+      "row_padding": 2,
+      "rule": true,
+      "columns": [
+        {
+          "id": "pos",
+          "label": "Pos",
+          "field": "pos_number",
+          "w": 36
+        },
+        {
+          "id": "bezeichnung",
+          "label": "Beschreibung",
+          "field": "name",
+          "w": 316.44
+        },
+        {
+          "id": "menge",
+          "label": "Menge",
+          "field": "quantity",
+          "w": 70,
+          "format": "number",
+          "align": "right"
+        },
+        {
+          "id": "einheit",
+          "label": "Einheit",
+          "field": "unit",
+          "w": 45
+        }
+      ]
+    },
+    {
+      "id": "empfang",
+      "type": "band",
+      "height": 76,
+      "elements": [
+        {
+          "id": "empfang_text",
+          "type": "text",
+          "x": 0,
+          "y": 20,
+          "w": 467.44,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "text": "Ware vollständig und unbeschädigt erhalten:"
+            }
+          ]
+        },
+        {
+          "id": "empfang_unterschrift",
+          "type": "block",
+          "block": "stamp",
+          "x": 0,
+          "y": 36,
+          "w": 217,
+          "h": 40,
+          "options": {
+            "caption": "Datum, Unterschrift",
+            "frame": false
+          }
+        }
+      ]
+    }
+  ]
+}

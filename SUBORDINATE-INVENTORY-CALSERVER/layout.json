@@ -1,0 +1,610 @@
+{
+  "format": "calserver.report-layout",
+  "version": 1,
+  "page": {
+    "paper": "a4",
+    "orientation": "portrait",
+    "margin": {
+      "left": 70.87,
+      "right": 56.69,
+      "top": 85.04,
+      "bottom": 85.04
+    }
+  },
+  "title": {
+    "text": "Gerät mit untergeordneten Geräten ",
+    "field": "device.asset_number"
+  },
+  "footer": {
+    "height": 30,
+    "elements": [
+      {
+        "id": "fuss_linie",
+        "type": "line",
+        "x": 0,
+        "y": 0,
+        "w": 467.44,
+        "stroke": 0.5
+      },
+      {
+        "id": "fuss_name",
+        "type": "text",
+        "x": 0,
+        "y": 4,
+        "w": 347.44,
+        "h": 11,
+        "size": 7,
+        "content": [
+          {
+            "text": "Gerät mit untergeordneten Geräten "
+          },
+          {
+            "field": "device.asset_number"
+          }
+        ]
+      },
+      {
+        "id": "fuss_seite",
+        "type": "text",
+        "x": 347.44,
+        "y": 4,
+        "w": 120,
+        "h": 11,
+        "size": 7,
+        "content": [
+          {
+            "text": "Seite "
+          },
+          {
+            "page": "number"
+          },
+          {
+            "text": " von "
+          },
+          {
+            "page": "total"
+          }
+        ],
+        "align": "right"
+      },
+      {
+        "id": "fuss_firma",
+        "type": "text",
+        "x": 0,
+        "y": 17,
+        "w": 467.44,
+        "h": 11,
+        "size": 7,
+        "content": [
+          {
+            "param": "Company_footer"
+          }
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "kopf",
+      "type": "band",
+      "height": 52,
+      "elements": [
+        {
+          "id": "ueberschrift",
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "w": 467.44,
+          "h": 20,
+          "size": 15,
+          "content": [
+            {
+              "text": "Gerät mit untergeordneten Geräten"
+            }
+          ],
+          "weight": "bold",
+          "role": "h1"
+        },
+        {
+          "id": "unterzeile",
+          "type": "text",
+          "x": 0,
+          "y": 22,
+          "w": 467.44,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "field": "device.asset_number"
+            },
+            {
+              "text": "  ·  "
+            },
+            {
+              "field": "device.description"
+            }
+          ]
+        },
+        {
+          "id": "kopf_linie",
+          "type": "line",
+          "x": 0,
+          "y": 42,
+          "w": 467.44,
+          "stroke": 0.75
+        }
+      ]
+    },
+    {
+      "id": "geraet",
+      "type": "band",
+      "height": 120,
+      "elements": [
+        {
+          "id": "geraet_titel",
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "w": 467.44,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "text": "Gerät"
+            }
+          ],
+          "weight": "bold",
+          "role": "h2"
+        },
+        {
+          "id": "geraet_inventar_l",
+          "type": "text",
+          "x": 0,
+          "y": 18,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Inventar-Nr."
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "geraet_inventar",
+          "type": "text",
+          "x": 130,
+          "y": 18,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "device.asset_number"
+            }
+          ]
+        },
+        {
+          "id": "geraet_serie_l",
+          "type": "text",
+          "x": 0,
+          "y": 34,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Serien-Nr."
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "geraet_serie",
+          "type": "text",
+          "x": 130,
+          "y": 34,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "device.serial_number"
+            }
+          ]
+        },
+        {
+          "id": "geraet_hersteller_l",
+          "type": "text",
+          "x": 0,
+          "y": 50,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Hersteller / Modell"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "geraet_hersteller",
+          "type": "text",
+          "x": 130,
+          "y": 50,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "device.manufacturer"
+            },
+            {
+              "text": " "
+            },
+            {
+              "field": "device.model"
+            }
+          ]
+        },
+        {
+          "id": "geraet_typ_l",
+          "type": "text",
+          "x": 0,
+          "y": 66,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Typ"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "geraet_typ",
+          "type": "text",
+          "x": 130,
+          "y": 66,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "device.type_code"
+            }
+          ]
+        },
+        {
+          "id": "geraet_standort_l",
+          "type": "text",
+          "x": 0,
+          "y": 82,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Standort"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "geraet_standort",
+          "type": "text",
+          "x": 130,
+          "y": 82,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "device.location"
+            }
+          ]
+        },
+        {
+          "id": "geraet_naechste_l",
+          "type": "text",
+          "x": 0,
+          "y": 98,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Nächste Kalibrierung"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "geraet_naechste",
+          "type": "text",
+          "x": 130,
+          "y": 98,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "device.next_calibration_date",
+              "format": "date"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kunde",
+      "type": "band",
+      "height": 56,
+      "elements": [
+        {
+          "id": "kunde_titel",
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "w": 467.44,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "text": "Eigentümer / Kunde"
+            }
+          ],
+          "weight": "bold",
+          "role": "h2"
+        },
+        {
+          "id": "kunde_name_l",
+          "type": "text",
+          "x": 0,
+          "y": 18,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Kunde"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "kunde_name",
+          "type": "text",
+          "x": 130,
+          "y": 18,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "customer.name"
+            }
+          ]
+        },
+        {
+          "id": "kunde_ort_l",
+          "type": "text",
+          "x": 0,
+          "y": 34,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Ort"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "kunde_ort",
+          "type": "text",
+          "x": 130,
+          "y": 34,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "customer.city"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eltern",
+      "type": "band",
+      "height": 56,
+      "elements": [
+        {
+          "id": "eltern_titel",
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "w": 467.44,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "text": "Übergeordnetes Gerät"
+            }
+          ],
+          "weight": "bold",
+          "role": "h2"
+        },
+        {
+          "id": "eltern_inventar_l",
+          "type": "text",
+          "x": 0,
+          "y": 18,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Inventar-Nr."
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "eltern_inventar",
+          "type": "text",
+          "x": 130,
+          "y": 18,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "parent.asset_number"
+            }
+          ]
+        },
+        {
+          "id": "eltern_beschreibung_l",
+          "type": "text",
+          "x": 0,
+          "y": 34,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Beschreibung"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "eltern_beschreibung",
+          "type": "text",
+          "x": 130,
+          "y": 34,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "parent.description"
+            }
+          ]
+        }
+      ],
+      "show": {
+        "field": "parent.asset_number",
+        "is": "present"
+      }
+    },
+    {
+      "id": "kinder",
+      "type": "band",
+      "height": 18,
+      "elements": [
+        {
+          "id": "kinder_titel",
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "w": 467.44,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "text": "Untergeordnete Geräte"
+            }
+          ],
+          "weight": "bold",
+          "role": "h2"
+        }
+      ]
+    },
+    {
+      "id": "untergeraete",
+      "type": "table",
+      "rows": "children",
+      "x": 0,
+      "size": 8,
+      "header_size": 8,
+      "row_padding": 2,
+      "rule": true,
+      "columns": [
+        {
+          "id": "ebene",
+          "label": "Ebene",
+          "field": "level",
+          "w": 32
+        },
+        {
+          "id": "inventar",
+          "label": "Inventar-Nr.",
+          "field": "asset_number",
+          "w": 72
+        },
+        {
+          "id": "serie",
+          "label": "Serien-Nr.",
+          "field": "serial_number",
+          "w": 68
+        },
+        {
+          "id": "beschreibung",
+          "label": "Beschreibung",
+          "field": "description",
+          "w": 137.44
+        },
+        {
+          "id": "standort",
+          "label": "Standort",
+          "field": "location",
+          "w": 100
+        },
+        {
+          "id": "naechste",
+          "label": "Nächste Kal.",
+          "field": "next_calibration_date",
+          "w": 58,
+          "format": "date"
+        }
+      ],
+      "show": {
+        "field": "children",
+        "is": "present"
+      }
+    },
+    {
+      "id": "keine_kinder",
+      "type": "band",
+      "height": 14,
+      "show": {
+        "field": "children",
+        "is": "empty"
+      },
+      "elements": [
+        {
+          "id": "keine_kinder_text",
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "w": 467.44,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Keine untergeordneten Geräte vorhanden."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

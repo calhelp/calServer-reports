@@ -2,65 +2,127 @@
 """Verteilt engine-compare/typst-lib/ in die Typst-Pakete (<NAME>-CALSERVER).
 
 Pakete sind flach und eigenständig (der report-runner lädt nichts nach), darum
-trägt jedes Paket, das die Bausteine nutzt, eine Kopie:
-- jr.typ, wenn seine main.typ `#import "jr.typ"` enthält;
-- codes.typ (Barcodes der Etiketten), wenn seine main.typ `#import "codes.typ"`
-  enthält;
-- vendor/tiaoma/ (Barcodes, QR), wenn eine seiner .typ-Dateien
-  `vendor/tiaoma/lib.typ` importiert.
+trägt jedes Paket eine Kopie der gemeinsamen Dateien, die es nutzt.
+
+Ein Paket mit layout.json ist eine Vorlage als Layout (wie die Berichte des
+KI-Berichtseditors in calServer): seine main.typ ist layout-main.typ, dazu
+design.typ und jr.typ, und je Baustein im Layout dessen Dateien
+(Barcode: codes.typ und vendor/tiaoma; Kalibrierzeichen: kalibriermarke.typ
+mit Symbolen und vendor/tiaoma; Ergebnistabelle: results.typ). Welche Datei
+zu welchem Baustein gehört, steht hier und in calServer
+(ReportLayoutBlocks::FILES) gleich.
+
+Ein Paket ohne layout.json bekommt, was seine .typ-Dateien importieren:
+jr.typ, codes.typ, results.typ, kalibriermarke.typ (samt Symbolen) und
+vendor/tiaoma/.
 
   python3 scripts/sync_typst_lib.py          # Kopien aktualisieren
   python3 scripts/sync_typst_lib.py --check  # nur prüfen, Exit 1 bei Abweichung
 """
+import json
 import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LIB = ROOT / "engine-compare" / "typst-lib"
-SOURCE = LIB / "jr.typ"
-CODES = LIB / "codes.typ"
-TIAOMA = ROOT / "engine-compare" / "typst-lib" / "vendor" / "tiaoma"
+
+TIAOMA = sorted(str(p.relative_to(LIB)) for p in (LIB / "vendor" / "tiaoma").rglob("*") if p.is_file())
+MARK = ["kalibriermarke.typ"] + sorted(str(p.relative_to(LIB)) for p in (LIB / "kalibriermarke").glob("*") if p.is_file())
+
+# Dateien je Baustein eines Layouts.
+BLOCK_FILES = {
+    "barcode": ["codes.typ", *TIAOMA],
+    "calmark": [*MARK, *TIAOMA],
+    "results": ["results.typ"],
+}
+# Dateien je Import einer handgeschriebenen Vorlage.
+IMPORT_FILES = {
+    '"jr.typ"': ["jr.typ"],
+    '"codes.typ"': ["codes.typ"],
+    '"results.typ"': ["results.typ"],
+    '"kalibriermarke.typ"': MARK,
+    "vendor/tiaoma/lib.typ": TIAOMA,
+}
+PROGRAM = {"main.typ": "layout-main.typ", "design.typ": "design.typ", "jr.typ": "jr.typ"}
+
+
+def blocks_used(layout: dict) -> set[str]:
+    """Bausteine eines Layouts, wie ReportLayoutBlocks::used() in calServer."""
+    used = set()
+    bands = [layout.get(edge) for edge in ("header", "footer") if isinstance(layout.get(edge), dict)]
+    for section in layout.get("sections", []):
+        if not isinstance(section, dict):
+            continue
+        if section.get("type") == "block":
+            used.add(str(section.get("block", "")))
+        elif section.get("type", "band") == "band":
+            bands.append(section)
+    for band in bands:
+        for element in band.get("elements", []):
+            if isinstance(element, dict) and element.get("type") == "block":
+                used.add(str(element.get("block", "")))
+    return used
+
+
+def wanted(pkg: pathlib.Path) -> dict[str, str]:
+    """Ziel im Paket -> Quelle in typst-lib."""
+    files: dict[str, str] = {}
+    layout_file = pkg / "layout.json"
+    if layout_file.exists():
+        files.update(PROGRAM)
+        for block in sorted(blocks_used(json.loads(layout_file.read_text(encoding="utf-8")))):
+            for name in BLOCK_FILES.get(block, []):
+                files[name] = name
+        return files
+    text = "\n".join(f.read_text(encoding="utf-8") for f in pkg.glob("*.typ")
+                     if f.name not in ("jr.typ", "codes.typ", "results.typ", "kalibriermarke.typ"))
+    for marker, names in IMPORT_FILES.items():
+        if marker in text:
+            for name in names:
+                files[name] = name
+    # Eine Bibliotheksdatei importiert selbst: codes.typ und das
+    # Kalibrierzeichen brauchen tiaoma.
+    if "codes.typ" in files or "kalibriermarke.typ" in files:
+        for name in TIAOMA:
+            files[name] = name
+    return files
 
 
 def main() -> int:
     check = "--check" in sys.argv[1:]
-    master = SOURCE.read_bytes()
-    stale = []
-    for main_typ in sorted(ROOT.glob("*-CALSERVER/main.typ")):
-        if '#import "jr.typ"' not in main_typ.read_text(encoding="utf-8"):
-            continue
-        copy = main_typ.parent / "jr.typ"
-        if copy.exists() and copy.read_bytes() == master:
-            continue
-        stale.append(copy.relative_to(ROOT))
-        if not check:
-            copy.write_bytes(master)
-    for main_typ in sorted(ROOT.glob("*-CALSERVER/main.typ")):
-        if '#import "codes.typ"' not in main_typ.read_text(encoding="utf-8"):
-            continue
-        copy = main_typ.parent / "codes.typ"
-        if copy.exists() and copy.read_bytes() == CODES.read_bytes():
-            continue
-        stale.append(copy.relative_to(ROOT))
-        if not check:
-            copy.write_bytes(CODES.read_bytes())
+    stale: list[str] = []
+    extra: list[str] = []
     for pkg in sorted(ROOT.glob("*-CALSERVER")):
-        if not any("vendor/tiaoma/lib.typ" in f.read_text(encoding="utf-8") for f in pkg.glob("*.typ")):
+        if not (pkg / "main.typ").exists() and not (pkg / "layout.json").exists():
             continue
-        for src in sorted(p for p in TIAOMA.rglob("*") if p.is_file()):
-            copy = pkg / "vendor" / "tiaoma" / src.relative_to(TIAOMA)
-            if copy.exists() and copy.read_bytes() == src.read_bytes():
+        files = wanted(pkg)
+        for target, source in files.items():
+            src = (LIB / source).read_bytes()
+            copy = pkg / target
+            if copy.exists() and copy.read_bytes() == src:
                 continue
-            stale.append(copy.relative_to(ROOT))
+            stale.append(str(copy.relative_to(ROOT)))
             if not check:
                 copy.parent.mkdir(parents=True, exist_ok=True)
-                copy.write_bytes(src.read_bytes())
-    if check and stale:
+                copy.write_bytes(src)
+        # Bibliotheksdateien, die das Paket nicht (mehr) braucht.
+        if (pkg / "layout.json").exists():
+            shared = {"codes.typ", "results.typ", *MARK, *TIAOMA}
+            for name in sorted(shared - set(files)):
+                if (pkg / name).exists():
+                    extra.append(str((pkg / name).relative_to(ROOT)))
+                    if not check:
+                        (pkg / name).unlink()
+    if check and (stale or extra):
         for path in stale:
             print(f"veraltet: {path} (python3 scripts/sync_typst_lib.py)")
+        for path in extra:
+            print(f"überzählig: {path} (python3 scripts/sync_typst_lib.py)")
         return 1
     for path in stale:
         print(f"aktualisiert: {path}")
+    for path in extra:
+        print(f"entfernt: {path}")
     return 0
 
 
