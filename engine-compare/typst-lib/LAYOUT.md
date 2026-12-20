@@ -63,8 +63,8 @@ Briefkopf, den calServer unter jeden Bericht legt (Logo, Firmenangaben).
   alles darunter im Band rückt hoch. Mehrere Bedingungen stehen als Liste in
   `show` und müssen alle gelten.
 - Zustände (Ergebnis, Urteil) dürfen farbig stehen (`highlight`), nie nur
-  farbig: Rot `#B00020` für nicht in Ordnung, Braun `#8A5A00` für bedingt,
-  Grün `#1E6B34` für in Ordnung, Grau kursiv für offen.
+  farbig: Rot `#b00020` für nicht in Ordnung, Braun `#8a5a00` für bedingt,
+  Grün `#1e6b34` für in Ordnung, Grau kursiv für offen.
 - Abschnitte einer Liste (Prüfpunkte, Aufträge eines Sammelbelegs) als
   Gruppenkopf der Tabelle (`group`), grau hinterlegt.
 - Ein Band, das über die Seite reißen könnte, teilt sich nicht: Titel und

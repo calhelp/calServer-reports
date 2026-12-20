@@ -212,8 +212,8 @@ class Check:
             if not isinstance(piece, dict):
                 self.err(at, "ein Stück ist ein Objekt")
                 continue
-            if any(k in piece for k in ("prefix", "suffix", "sep")) and "field" not in piece:
-                self.err(at, "prefix, suffix und sep nur an einem Feld")
+            if any(k in piece for k in ("prefix", "suffix", "sep", "style", "weight")) and "field" not in piece:
+                self.err(at, "prefix, suffix, sep, style und weight nur an einem Feld")
             for key in ("prefix", "suffix", "sep"):
                 if key in piece and not isinstance(piece[key], str):
                     self.err(at, f"{key} ist Text")

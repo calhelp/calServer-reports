@@ -180,13 +180,11 @@
             }
           ],
           "style": "italic",
-          "show": [
-            {
-              "field": "list.derivation.mode",
-              "is": "equals",
-              "value": "percent"
-            }
-          ]
+          "show": {
+            "field": "list.derivation.mode",
+            "is": "equals",
+            "value": "percent"
+          }
         },
         {
           "id": "ableitung_absolute",
@@ -212,13 +210,11 @@
             }
           ],
           "style": "italic",
-          "show": [
-            {
-              "field": "list.derivation.mode",
-              "is": "equals",
-              "value": "absolute"
-            }
-          ]
+          "show": {
+            "field": "list.derivation.mode",
+            "is": "equals",
+            "value": "absolute"
+          }
         },
         {
           "id": "ableitung_en_percent",
