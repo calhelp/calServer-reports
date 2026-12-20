@@ -36,6 +36,9 @@ ROOT = Path(__file__).resolve().parent.parent
 LIB = ROOT / "engine-compare" / "typst-lib"
 
 FORMAT = "calserver.report-layout"
+FORMATS = ("date", "time", "number", "integer", "money", "percent", "upper")
+MAX_RULES = 4
+MAX_HIGHLIGHTS = 6
 MAX_ELEMENTS = 60
 MAX_SECTIONS = 30
 ID = re.compile(r"^[a-z][a-z0-9_]{0,23}$")
@@ -140,25 +143,54 @@ class Check:
         if not found:
             self.err(where, f"Feld „{path}“ fehlt in sample-data.json")
 
-    def show(self, rule: object, where: str) -> None:
-        if rule is None:
-            return
+    def rule(self, rule: object, where: str, rows: list | None = None) -> None:
+        """Eine Regel über ein Feld oder einen Parameter. rows: die Zeilen
+        einer Tabelle, wenn das Feld in der Zeile liegt."""
         if not isinstance(rule, dict):
-            self.err(where, "show muss ein Objekt sein")
+            self.err(where, "eine Regel ist ein Objekt")
             return
         mode = rule.get("is", "present")
         if mode not in ("present", "empty", "equals", "not_equals"):
-            self.err(where, f"show.is „{mode}“ unbekannt")
+            self.err(where, f"is „{mode}“ unbekannt")
         if "param" in rule:
             self.params.add(str(rule["param"]))
+        elif "field" in rule and rows is not None:
+            if rows and not any(resolve(r, str(rule["field"]))[0] for r in rows if isinstance(r, dict)):
+                self.err(where, f"Feld „{rule['field']}“ fehlt in den Zeilen")
         elif "field" in rule:
-            self.field(rule["field"], where + ".show")
+            self.field(rule["field"], where)
             if self.sample is not None:
                 _, value = resolve(self.sample, str(rule["field"]))
                 if isinstance(value, list) and mode not in ("present", "empty"):
                     self.err(where, "eine Liste in show kennt nur present (hat Zeilen) und empty")
         else:
-            self.err(where, "show braucht field oder param")
+            self.err(where, "eine Regel braucht field oder param")
+
+    def show(self, rule: object, where: str) -> None:
+        """Eine Regel oder eine Liste von Regeln, die alle gelten müssen."""
+        if rule is None:
+            return
+        rules = rule if isinstance(rule, list) else [rule]
+        if not rules or len(rules) > MAX_RULES:
+            self.err(where, f"show ist eine Regel oder eine Liste von 1 bis {MAX_RULES} Regeln")
+        for i, r in enumerate(rules):
+            self.rule(r, f"{where}.show" + (f"[{i}]" if isinstance(rule, list) else ""))
+
+    def highlight(self, rules: object, where: str, rows: list | None = None) -> None:
+        if rules is None:
+            return
+        if not isinstance(rules, list) or not rules or len(rules) > MAX_HIGHLIGHTS:
+            self.err(where, f"highlight ist eine Liste von 1 bis {MAX_HIGHLIGHTS} Regeln")
+            return
+        for i, h in enumerate(rules):
+            at = f"{where}.highlight[{i}]"
+            self.rule(h, at, rows)
+            if isinstance(h, dict) and not any(k in h for k in ("color", "weight", "style")):
+                self.err(at, "eine Hervorhebung setzt color, weight oder style")
+
+    def format(self, fmt: object, where: str) -> None:
+        if fmt is not None and fmt not in FORMATS:
+            self.err(where, f"Format „{fmt}“ unbekannt ({', '.join(FORMATS)})")
 
     def pieces(self, content: object, where: str) -> None:
         for i, piece in enumerate(content if isinstance(content, list) else []):
@@ -166,6 +198,7 @@ class Check:
                 self.err(f"{where}.content[{i}]", "ein Stück ist ein Objekt")
             elif "field" in piece:
                 self.field(piece["field"], f"{where}.content[{i}]")
+                self.format(piece.get("format"), f"{where}.content[{i}]")
             elif "param" in piece:
                 self.params.add(str(piece["param"]))
 
@@ -217,6 +250,7 @@ class Check:
         self.show(e.get("show"), where)
         if kind == "text":
             self.pieces(e.get("content"), where)
+            self.highlight(e.get("highlight"), where)
         if kind == "block":
             block = e.get("block")
             if block not in BLOCK_ELEMENTS:
@@ -259,11 +293,28 @@ class Check:
                 self.err(f"{where}.columns[{i}]", f"Spaltenart „{kind}“ unbekannt (field, number, check)")
             if kind != "field":
                 continue
+            self.format(c.get("format"), f"{where}.columns[{i}]")
+            self.highlight(c.get("highlight"), f"{where}.columns[{i}]",
+                           sample_rows if isinstance(sample_rows, list) else [])
             if isinstance(sample_rows, list) and sample_rows:
                 if not any(resolve(r, str(c.get("field")))[0] for r in sample_rows if isinstance(r, dict)):
                     self.err(f"{where}.columns[{i}]", f"Feld „{c.get('field')}“ fehlt in den Zeilen von „{rows}“")
         if width > cw + TOL:
             self.err(where, f"Spalten sind {width:.2f} pt breit, der Inhalt {cw:.2f} pt")
+        group = section.get("group")
+        if group is not None:
+            # Gruppenkopf: Feld und Inhalt aus der Zeile.
+            rows_ = sample_rows if isinstance(sample_rows, list) else []
+            if not isinstance(group, dict) or not isinstance(group.get("field"), str):
+                self.err(where + ".group", "group braucht field (in der Zeile)")
+            else:
+                self.rule({"field": group["field"]}, where + ".group", rows_)
+                for i, piece in enumerate(group.get("content", [])):
+                    if isinstance(piece, dict) and "field" in piece:
+                        self.rule({"field": piece["field"]}, f"{where}.group.content[{i}]", rows_)
+                        self.format(piece.get("format"), f"{where}.group.content[{i}]")
+                    elif isinstance(piece, dict) and "param" in piece:
+                        self.params.add(str(piece["param"]))
 
     def letter(self) -> None:
         sections = self.layout.get("sections", [])

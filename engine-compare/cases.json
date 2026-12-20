@@ -509,7 +509,8 @@
           "params": {}
         }
       ],
-      "accepted": true
+      "accepted": true,
+      "detached": "2026-12-19: Vorlage als Layout (layout.json) für den KI-Berichtseditor, gesetzt von design.typ. Maßblatt engine-compare/typst-lib/LAYOUT.md: Ränder 25/20/30/30 mm, Datum als TT.MM.JJJJ, eine Angabe je Zeile statt zusammengesetzter Zeilen, Fußzeile mit Berichtsname und „Seite x von y“, Ergebnis farbig über highlight (nie nur Farbe), Zählung der Prüfpunkte mit allen Zuständen in zwei Zeilen, Prüfpunkte als Tabelle mit Abschnittsköpfen (group) und Urteil nach Wert hervorgehoben, Anlass, Arbeiten und Unterschriften (Baustein Stempel) als eigene Bänder."
     },
     {
       "typst": "STICKER-CAL-INV-ZEBRA-CALSERVER",

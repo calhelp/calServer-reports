@@ -58,6 +58,17 @@ Briefkopf, den calServer unter jeden Bericht legt (Logo, Firmenangaben).
   damit kein Trenner ohne Wert stehen bleibt.
 - Tabelle: 8 pt, Kopf 8 pt fett mit Linie, wiederholt sich auf jeder Seite.
 - Datum als TT.MM.JJJJ (Format `date`).
+- Wahlweise Zeile: Bezeichnung und Wert tragen dieselbe Regel (`show`).
+  Ist sie aus und liegt nichts anderes in der Zeile, fällt die Zeile weg und
+  alles darunter im Band rückt hoch. Mehrere Bedingungen stehen als Liste in
+  `show` und müssen alle gelten.
+- Zustände (Ergebnis, Urteil) dürfen farbig stehen (`highlight`), nie nur
+  farbig: Rot `#B00020` für nicht in Ordnung, Braun `#8A5A00` für bedingt,
+  Grün `#1E6B34` für in Ordnung, Grau kursiv für offen.
+- Abschnitte einer Liste (Prüfpunkte, Aufträge eines Sammelbelegs) als
+  Gruppenkopf der Tabelle (`group`), grau hinterlegt.
+- Ein Band, das über die Seite reißen könnte, teilt sich nicht: Titel und
+  wachsender Text bilden ein Band, die Unterschriften ein eigenes.
 
 ### Brief (Lieferschein, Versandschein, Auftragsbeleg, Leihschein) nach DIN 5008 Form B
 

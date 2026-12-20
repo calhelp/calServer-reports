@@ -1,0 +1,1170 @@
+{
+  "format": "calserver.report-layout",
+  "version": 1,
+  "page": {
+    "paper": "a4",
+    "orientation": "portrait",
+    "margin": {
+      "left": 70.87,
+      "right": 56.69,
+      "top": 85.04,
+      "bottom": 85.04
+    }
+  },
+  "title": {
+    "text": "Wartungsprotokoll ",
+    "field": "device.asset_number"
+  },
+  "footer": {
+    "height": 30,
+    "elements": [
+      {
+        "id": "fuss_linie",
+        "type": "line",
+        "x": 0,
+        "y": 0,
+        "w": 467.44,
+        "stroke": 0.5
+      },
+      {
+        "id": "fuss_name",
+        "type": "text",
+        "x": 0,
+        "y": 4,
+        "w": 347.44,
+        "h": 11,
+        "size": 7,
+        "content": [
+          {
+            "text": "Wartungsprotokoll "
+          },
+          {
+            "field": "device.asset_number"
+          }
+        ]
+      },
+      {
+        "id": "fuss_seite",
+        "type": "text",
+        "x": 347.44,
+        "y": 4,
+        "w": 120,
+        "h": 11,
+        "size": 7,
+        "content": [
+          {
+            "text": "Seite "
+          },
+          {
+            "page": "number"
+          },
+          {
+            "text": " von "
+          },
+          {
+            "page": "total"
+          }
+        ],
+        "align": "right"
+      },
+      {
+        "id": "fuss_firma",
+        "type": "text",
+        "x": 0,
+        "y": 17,
+        "w": 467.44,
+        "h": 11,
+        "size": 7,
+        "content": [
+          {
+            "param": "Company_footer"
+          }
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "kopf",
+      "type": "band",
+      "height": 52,
+      "elements": [
+        {
+          "id": "ueberschrift",
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "w": 467.44,
+          "h": 20,
+          "size": 15,
+          "content": [
+            {
+              "text": "Wartungsprotokoll"
+            }
+          ],
+          "weight": "bold",
+          "role": "h1"
+        },
+        {
+          "id": "unterzeile",
+          "type": "text",
+          "x": 0,
+          "y": 22,
+          "w": 467.44,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "field": "device.asset_number"
+            },
+            {
+              "text": "  ·  "
+            },
+            {
+              "field": "device.description"
+            }
+          ]
+        },
+        {
+          "id": "kopf_linie",
+          "type": "line",
+          "x": 0,
+          "y": 42,
+          "w": 467.44,
+          "stroke": 0.75
+        }
+      ]
+    },
+    {
+      "id": "pruefmittel",
+      "type": "band",
+      "height": 88,
+      "elements": [
+        {
+          "id": "pruefmittel_titel",
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "w": 467.44,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "text": "Prüfmittel"
+            }
+          ],
+          "weight": "bold",
+          "role": "h2"
+        },
+        {
+          "id": "pruefmittel_inventar_l",
+          "type": "text",
+          "x": 0,
+          "y": 18,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Inventar-Nr."
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "pruefmittel_inventar",
+          "type": "text",
+          "x": 130,
+          "y": 18,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "device.asset_number"
+            }
+          ]
+        },
+        {
+          "id": "pruefmittel_serie_l",
+          "type": "text",
+          "x": 0,
+          "y": 34,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Serien-Nr."
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "pruefmittel_serie",
+          "type": "text",
+          "x": 130,
+          "y": 34,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "device.serial_number"
+            }
+          ]
+        },
+        {
+          "id": "pruefmittel_hersteller_l",
+          "type": "text",
+          "x": 0,
+          "y": 50,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Hersteller / Modell"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "pruefmittel_hersteller",
+          "type": "text",
+          "x": 130,
+          "y": 50,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "device.manufacturer"
+            },
+            {
+              "text": " "
+            },
+            {
+              "field": "device.model"
+            }
+          ]
+        },
+        {
+          "id": "pruefmittel_naechste_l",
+          "type": "text",
+          "x": 0,
+          "y": 66,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Nächste Kalibrierung"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "pruefmittel_naechste",
+          "type": "text",
+          "x": 130,
+          "y": 66,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "device.next_calibration_date",
+              "format": "date"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kunde",
+      "type": "band",
+      "height": 72,
+      "elements": [
+        {
+          "id": "kunde_titel",
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "w": 467.44,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "text": "Kunde"
+            }
+          ],
+          "weight": "bold",
+          "role": "h2"
+        },
+        {
+          "id": "kunde_name_l",
+          "type": "text",
+          "x": 0,
+          "y": 18,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Kunde"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "kunde_name",
+          "type": "text",
+          "x": 130,
+          "y": 18,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "customer.name"
+            }
+          ]
+        },
+        {
+          "id": "kunde_nummer_l",
+          "type": "text",
+          "x": 0,
+          "y": 34,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Kunden-Nr."
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "kunde_nummer",
+          "type": "text",
+          "x": 130,
+          "y": 34,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "customer.customer_number"
+            }
+          ]
+        },
+        {
+          "id": "kunde_ort_l",
+          "type": "text",
+          "x": 0,
+          "y": 50,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Ort"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "kunde_ort",
+          "type": "text",
+          "x": 130,
+          "y": 50,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "customer.city"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wartung",
+      "type": "band",
+      "height": 168,
+      "elements": [
+        {
+          "id": "wartung_titel",
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "w": 467.44,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "text": "Wartung"
+            }
+          ],
+          "weight": "bold",
+          "role": "h2"
+        },
+        {
+          "id": "wartung_plan_l",
+          "type": "text",
+          "x": 0,
+          "y": 18,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Wartungsplan"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "wartung_plan",
+          "type": "text",
+          "x": 130,
+          "y": 18,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "maintenance.plan.procedure"
+            }
+          ]
+        },
+        {
+          "id": "wartung_pruefplan_l",
+          "type": "text",
+          "x": 0,
+          "y": 34,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Prüfplan"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "wartung_pruefplan",
+          "type": "text",
+          "x": 130,
+          "y": 34,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "maintenance.run.checklist"
+            }
+          ]
+        },
+        {
+          "id": "wartung_version_l",
+          "type": "text",
+          "x": 0,
+          "y": 50,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Prüfplan-Version"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "wartung_version",
+          "type": "text",
+          "x": 130,
+          "y": 50,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "maintenance.run.checklist_version"
+            }
+          ]
+        },
+        {
+          "id": "wartung_intervall_l",
+          "type": "text",
+          "x": 0,
+          "y": 66,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Intervall"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "wartung_intervall",
+          "type": "text",
+          "x": 130,
+          "y": 66,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "maintenance.plan.interval"
+            }
+          ]
+        },
+        {
+          "id": "wartung_faellig_l",
+          "type": "text",
+          "x": 0,
+          "y": 82,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Nächste Fälligkeit"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "wartung_faellig",
+          "type": "text",
+          "x": 130,
+          "y": 82,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "maintenance.plan.next_due_on",
+              "format": "date"
+            }
+          ]
+        },
+        {
+          "id": "wartung_datum_l",
+          "type": "text",
+          "x": 0,
+          "y": 98,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Wartungsdatum"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "wartung_datum",
+          "type": "text",
+          "x": 130,
+          "y": 98,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "repair.repair_date",
+              "format": "date"
+            },
+            {
+              "text": " "
+            },
+            {
+              "field": "repair.repair_time",
+              "format": "time"
+            }
+          ]
+        },
+        {
+          "id": "wartung_status_l",
+          "type": "text",
+          "x": 0,
+          "y": 114,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Status"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "wartung_status",
+          "type": "text",
+          "x": 130,
+          "y": 114,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "repair.status"
+            }
+          ]
+        },
+        {
+          "id": "wartung_durch_l",
+          "type": "text",
+          "x": 0,
+          "y": 130,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Durchgeführt von"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "wartung_durch",
+          "type": "text",
+          "x": 130,
+          "y": 130,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "maintenance.run.completed_by"
+            }
+          ]
+        },
+        {
+          "id": "wartung_ende_l",
+          "type": "text",
+          "x": 0,
+          "y": 146,
+          "w": 130,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Abgeschlossen am"
+            }
+          ],
+          "weight": "bold",
+          "show": {
+            "field": "maintenance.run.completed_at",
+            "is": "present"
+          }
+        },
+        {
+          "id": "wartung_ende",
+          "type": "text",
+          "x": 130,
+          "y": 146,
+          "w": 337.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "maintenance.run.completed_at",
+              "format": "date"
+            },
+            {
+              "text": " "
+            },
+            {
+              "field": "maintenance.run.completed_at",
+              "format": "time"
+            }
+          ],
+          "show": {
+            "field": "maintenance.run.completed_at",
+            "is": "present"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ergebnis",
+      "type": "band",
+      "height": 86,
+      "elements": [
+        {
+          "id": "ergebnis_rahmen",
+          "type": "rect",
+          "x": 0,
+          "y": 4,
+          "w": 467.44,
+          "h": 74,
+          "stroke": 0.75
+        },
+        {
+          "id": "ergebnis_l",
+          "type": "text",
+          "x": 8,
+          "y": 14,
+          "w": 110,
+          "h": 14,
+          "size": 8,
+          "content": [
+            {
+              "text": "Ergebnis"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "ergebnis_text",
+          "type": "text",
+          "x": 130,
+          "y": 12,
+          "w": 329.44,
+          "h": 16,
+          "size": 12,
+          "content": [
+            {
+              "field": "maintenance.run.result_label"
+            }
+          ],
+          "weight": "bold",
+          "show": {
+            "field": "maintenance.run.result_label",
+            "is": "present"
+          },
+          "highlight": [
+            {
+              "field": "maintenance.run.result",
+              "is": "equals",
+              "value": "failed",
+              "color": "#B00020"
+            },
+            {
+              "field": "maintenance.run.result",
+              "is": "equals",
+              "value": "conditional",
+              "color": "#8A5A00"
+            },
+            {
+              "field": "maintenance.run.result",
+              "is": "equals",
+              "value": "passed",
+              "color": "#1E6B34"
+            }
+          ]
+        },
+        {
+          "id": "ergebnis_urteil",
+          "type": "text",
+          "x": 130,
+          "y": 12,
+          "w": 329.44,
+          "h": 16,
+          "size": 12,
+          "content": [
+            {
+              "field": "maintenance.run.verdict_label"
+            }
+          ],
+          "weight": "bold",
+          "show": [
+            {
+              "field": "maintenance.run.result_label",
+              "is": "empty"
+            },
+            {
+              "field": "maintenance.run.verdict_label",
+              "is": "present"
+            }
+          ],
+          "highlight": [
+            {
+              "field": "maintenance.run.verdict",
+              "is": "equals",
+              "value": "Fail",
+              "color": "#B00020"
+            },
+            {
+              "field": "maintenance.run.verdict",
+              "is": "equals",
+              "value": "Conditional",
+              "color": "#8A5A00"
+            },
+            {
+              "field": "maintenance.run.verdict",
+              "is": "equals",
+              "value": "Pass",
+              "color": "#1E6B34"
+            }
+          ]
+        },
+        {
+          "id": "ergebnis_keins",
+          "type": "text",
+          "x": 130,
+          "y": 12,
+          "w": 329.44,
+          "h": 16,
+          "size": 12,
+          "content": [
+            {
+              "text": "Kein Wartungslauf erfasst"
+            }
+          ],
+          "weight": "bold",
+          "show": [
+            {
+              "field": "maintenance.run.result_label",
+              "is": "empty"
+            },
+            {
+              "field": "maintenance.run.verdict_label",
+              "is": "empty"
+            }
+          ]
+        },
+        {
+          "id": "ergebnis_summe",
+          "type": "text",
+          "x": 130,
+          "y": 32,
+          "w": 329.44,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "maintenance.run.summary.total"
+            },
+            {
+              "text": " Prüfpunkte: "
+            },
+            {
+              "field": "maintenance.run.summary.passed"
+            },
+            {
+              "text": " in Ordnung, "
+            },
+            {
+              "field": "maintenance.run.summary.failed"
+            },
+            {
+              "text": " nicht in Ordnung"
+            }
+          ],
+          "show": {
+            "field": "maintenance.run.summary.total",
+            "is": "present"
+          }
+        },
+        {
+          "id": "ergebnis_rest",
+          "type": "text",
+          "x": 130,
+          "y": 45,
+          "w": 329.44,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "maintenance.run.summary.conditional"
+            },
+            {
+              "text": " bedingt, "
+            },
+            {
+              "field": "maintenance.run.summary.recorded"
+            },
+            {
+              "text": " erfasst, "
+            },
+            {
+              "field": "maintenance.run.summary.open"
+            },
+            {
+              "text": " offen"
+            }
+          ],
+          "show": {
+            "field": "maintenance.run.summary.total",
+            "is": "present"
+          }
+        },
+        {
+          "id": "ergebnis_offen",
+          "type": "text",
+          "x": 130,
+          "y": 60,
+          "w": 329.44,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "text": "Der Wartungslauf ist noch nicht abgeschlossen."
+            }
+          ],
+          "style": "italic",
+          "show": [
+            {
+              "field": "maintenance.run.status",
+              "is": "present"
+            },
+            {
+              "field": "maintenance.run.status",
+              "is": "not_equals",
+              "value": "completed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "punkte_kopf",
+      "type": "band",
+      "height": 22,
+      "elements": [
+        {
+          "id": "punkte_titel",
+          "type": "text",
+          "x": 0,
+          "y": 4,
+          "w": 467.44,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "text": "Prüfpunkte"
+            }
+          ],
+          "weight": "bold",
+          "role": "h2"
+        }
+      ]
+    },
+    {
+      "id": "punkte_leer",
+      "type": "band",
+      "height": 18,
+      "show": {
+        "field": "maintenance.run.points",
+        "is": "empty"
+      },
+      "elements": [
+        {
+          "id": "punkte_hinweis",
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "w": 467.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "text": "Zu dieser Wartung wurde kein Prüfplan abgearbeitet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "punkte",
+      "type": "table",
+      "rows": "maintenance.run.points",
+      "x": 0,
+      "size": 8,
+      "header_size": 8,
+      "row_padding": 2,
+      "rule": true,
+      "columns": [
+        {
+          "id": "nr",
+          "label": "Nr.",
+          "field": "number",
+          "w": 40
+        },
+        {
+          "id": "punkt",
+          "label": "Prüfpunkt",
+          "field": "description",
+          "w": 160
+        },
+        {
+          "id": "wert",
+          "label": "Wert",
+          "field": "value",
+          "w": 75
+        },
+        {
+          "id": "urteil",
+          "label": "Urteil",
+          "field": "status_label",
+          "w": 72,
+          "highlight": [
+            {
+              "field": "status",
+              "is": "equals",
+              "value": "failed",
+              "color": "#B00020",
+              "weight": "bold"
+            },
+            {
+              "field": "status",
+              "is": "equals",
+              "value": "conditional",
+              "color": "#8A5A00",
+              "weight": "bold"
+            },
+            {
+              "field": "status",
+              "is": "equals",
+              "value": "open",
+              "color": "#5F5F5F",
+              "style": "italic"
+            }
+          ]
+        },
+        {
+          "id": "bemerkung",
+          "label": "Bemerkung",
+          "field": "remark",
+          "w": 120.44
+        }
+      ],
+      "group": {
+        "field": "section",
+        "content": [
+          {
+            "field": "section"
+          }
+        ]
+      },
+      "show": {
+        "field": "maintenance.run.points",
+        "is": "present"
+      }
+    },
+    {
+      "id": "anlass",
+      "type": "band",
+      "height": 40,
+      "elements": [
+        {
+          "id": "anlass_titel",
+          "type": "text",
+          "x": 0,
+          "y": 8,
+          "w": 467.44,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "text": "Anlass"
+            }
+          ],
+          "weight": "bold",
+          "role": "h2"
+        },
+        {
+          "id": "anlass_text",
+          "type": "text",
+          "x": 0,
+          "y": 26,
+          "w": 467.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "repair.description"
+            }
+          ],
+          "stretch": true
+        }
+      ]
+    },
+    {
+      "id": "arbeiten",
+      "type": "band",
+      "height": 40,
+      "elements": [
+        {
+          "id": "arbeiten_titel",
+          "type": "text",
+          "x": 0,
+          "y": 8,
+          "w": 467.44,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "text": "Durchgeführte Arbeiten und Bemerkungen"
+            }
+          ],
+          "weight": "bold",
+          "role": "h2"
+        },
+        {
+          "id": "arbeiten_text",
+          "type": "text",
+          "x": 0,
+          "y": 26,
+          "w": 467.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "repair.notes"
+            }
+          ],
+          "stretch": true
+        }
+      ]
+    },
+    {
+      "id": "unterschriften",
+      "type": "band",
+      "height": 64,
+      "elements": [
+        {
+          "id": "unterschrift_technik",
+          "type": "block",
+          "block": "stamp",
+          "x": 0,
+          "y": 24,
+          "w": 200,
+          "h": 40,
+          "options": {
+            "caption": "Datum, Unterschrift Techniker",
+            "frame": false
+          }
+        },
+        {
+          "id": "unterschrift_freigabe",
+          "type": "block",
+          "block": "stamp",
+          "x": 267.44,
+          "y": 24,
+          "w": 200,
+          "h": 40,
+          "options": {
+            "caption": "Datum, Unterschrift Freigabe",
+            "frame": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -37,10 +37,16 @@
   if s == "" or f == none { s }
   else if f == "date" { iso-date(s) }
   else if f == "upper" { upper(s) }
+  else if f == "time" {
+    // Uhrzeit (HH:MM) aus "08:30:00" oder einem ISO-Zeitpunkt.
+    let t = if s.contains("T") { s.split("T").at(1) } else if s.len() > 11 and s.at(10) == " " { s.slice(11) } else { s }
+    if t.match(regex("^[0-9]{2}:[0-9]{2}")) != none { t.slice(0, 5) } else { s }
+  }
   else if not _numeric(s) { s }
   else if f == "number" { fmt-num(s) }
   else if f == "integer" { fmt-num(s, max-dec: 0) }
   else if f == "money" { fmt-num(s, min-dec: 2) + " " + _currency }
+  else if f == "percent" { fmt-num(s) + " %" }
   else { s }
 }
 
@@ -57,17 +63,34 @@
   if parts.len() == 0 { "" } else { parts.join() }
 }
 
-// Sichtbarkeit: ohne Regel immer; sonst nach Feld oder Parameter. Eine
-// Liste gilt als vorhanden, wenn sie Zeilen hat.
-#let _shown(e, from) = {
-  let s = e.at("show", default: none)
-  if s == none { return true }
+// Eine Regel über ein Feld oder einen Parameter. Eine Liste gilt als
+// vorhanden, wenn sie Zeilen hat.
+#let _rule(s, from) = {
   let raw = if "field" in s { get(s.field, from: from, fallback: none) } else { none }
   let v = if "param" in s { param(s.param) }
     else if type(raw) == array { if raw.len() > 0 { "1" } else { "" } }
     else { _scalar(raw) }
   let mode = s.at("is", default: "present")
   if mode == "empty" { v == "" } else if mode == "equals" { v == str(s.at("value", default: "")) } else if mode == "not_equals" { v != str(s.at("value", default: "")) } else { v != "" }
+}
+
+// Sichtbarkeit: ohne Regel immer; sonst nach einer Regel oder nach einer
+// Liste von Regeln, die alle gelten müssen.
+#let _shown(e, from) = {
+  let s = e.at("show", default: none)
+  if s == none { true } else if type(s) == array { s.all(r => _rule(r, from)) } else { _rule(s, from) }
+}
+
+// Hervorhebung: die erste Regel, die gilt, setzt Farbe, Schnitt oder
+// Stil (etwa ein Ergebnis „nicht in Ordnung“ rot und fett).
+#let _highlight(e, from) = {
+  let hit = e.at("highlight", default: ()).find(h => _rule(h, from))
+  if hit == none { return (:) }
+  let out = (:)
+  if "color" in hit { out.insert("fill", rgb(hit.color)) }
+  if "weight" in hit { out.insert("weight", hit.weight) }
+  if "style" in hit { out.insert("style", hit.style) }
+  out
 }
 
 #let _ha(e) = {
@@ -249,7 +272,7 @@
   } else {
     let size = e.at("size", default: 9) * 1pt
     let style = (weight: e.at("weight", default: "regular"), style: e.at("style", default: "normal"),
-      fill: _color(e, "color", black))
+      fill: _color(e, "color", black)) + _highlight(e, from)
     let body = _body(e.at("content", default: ()), from)
     let role = e.at("role", default: "text")
     if role in ("h1", "h2") {
@@ -266,8 +289,13 @@
 // In der Vorschau meldet auch das Band seinen Rahmen: der Editor braucht
 // ihn, um ein Element in ein anderes Band zu ziehen und die Bandhöhe an der
 // Unterkante zu greifen. Kopf- und Fußband heißen wie ihr Platz.
+// Ein ausgeblendetes Element hinterlässt eine Lücke: überlappt kein
+// gedrucktes Element ihre Zeile, fällt die Zeile weg und alles darunter
+// rückt hoch (Jaspers isRemoveLineWhenBlank). Eine wahlweise Zeile im
+// Datenblatt lässt so kein Loch.
+#let _gap(e) = if e.type == "line" { none } else { gap(e.x * 1pt, e.y * 1pt, e.w * 1pt, e.h * 1pt, float: e.at("float", default: false)) }
 #let _band(s, from, id: none) = band(s.height * 1pt,
-  s.at("elements", default: ()).filter(e => _shown(e, from)).map(e => _element(e, from)).flatten(),
+  s.at("elements", default: ()).map(e => if _shown(e, from) { _element(e, from) } else { _gap(e) }).flatten(),
   split: s.at("split", default: false),
   param: if design-preview { let name = if id != none { id } else { s.at("id", default: none) }; if name != none { (name,) } })
 
@@ -278,14 +306,36 @@
   let rows = if type(rows) == array { rows.filter(r => type(r) == dictionary) } else { () }
   let size = s.at("size", default: 9) * 1pt
   let head = s.at("header_size", default: 8) * 1pt
-  let cell(c, body, sz, weight) = align(_ha(c), jr(sz, body, weight: weight))
+  let cell(c, body, sz, weight, ..style) = align(_ha(c), jr(sz, body, weight: weight, ..style))
   // Inhalt einer Zelle: Feld der Zeile, laufende Nummer oder ein leeres
   // Kästchen zum Abhaken.
   let value(c, r, i) = {
     let kind = c.at("kind", default: "field")
     if kind == "number" { cell(c, str(i + 1), size, "regular") }
     else if kind == "check" { align(_ha(c), box(width: 0.8 * size, height: 0.8 * size, stroke: 0.5pt, baseline: 0pt)) }
-    else { cell(c, _fmt(get(c.field, from: r, fallback: none), c.at("format", default: none)), size, "regular") }
+    else {
+      let hl = _highlight(c, r)
+      cell(c, _fmt(get(c.field, from: r, fallback: none), c.at("format", default: none)), size,
+        hl.at("weight", default: "regular"), ..hl.pairs().filter(((k, v)) => k != "weight").to-dict())
+    }
+  }
+  // Gruppen: wechselt der Wert des Gruppenfelds, steht vor der Zeile ein
+  // Kopf über die ganze Breite (Abschnitte einer Prüfliste, Aufträge eines
+  // Sammelbelegs).
+  let group = s.at("group", default: none)
+  let group-fill = if group == none { none } else { _color(group, "fill", rgb("#EEEEEE")) }
+  let lines = ()
+  let last = none
+  for (i, r) in rows.enumerate() {
+    if group != none {
+      let key = _scalar(get(group.field, from: r, fallback: none))
+      if i == 0 or key != last {
+        lines.push(table.cell(colspan: s.columns.len(), fill: group-fill,
+          jr(head, _body(group.at("content", default: ()), r), weight: "bold")))
+      }
+      last = key
+    }
+    lines.push(s.columns.map(c => value(c, r, i)))
   }
   let body = table(
     columns: s.columns.map(c => c.w * 1pt),
@@ -293,7 +343,7 @@
     stroke: none,
     table.header(..s.columns.map(c => cell(c, c.at("label", default: ""), head, "bold"))),
     ..if s.at("rule", default: true) { (table.hline(stroke: 0.5pt),) } else { () },
-    ..rows.enumerate().map(((i, r)) => s.columns.map(c => value(c, r, i))).flatten(),
+    ..lines.flatten(),
   )
   block(width: 100%, above: 0pt, below: 0pt, breakable: true, inset: (left: s.at("x", default: 0) * 1pt), {
     if design-preview {
