@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LIB = ROOT / "engine-compare" / "typst-lib"
 
 FORMAT = "calserver.report-layout"
-FORMATS = ("date", "time", "number", "integer", "money", "percent", "signed", "upper", "month", "first_word", "lines", "html")
+FORMATS = ("date", "time", "number", "integer", "money", "percent", "signed", "upper", "month", "first_word", "lines", "html", "quantity")
 RULE_MODES = ("present", "empty", "equals", "not_equals", "contains", "not_contains")
 MAX_RULES = 4
 MAX_HIGHLIGHTS = 6
@@ -254,6 +254,10 @@ class Check:
             elif "param" in piece:
                 self.params.add(str(piece["param"]))
                 self.format(piece.get("format"), at)
+                # Vorsatz und Einheit liegen neben einem Feld, nicht neben
+                # einem Parameter.
+                if piece.get("format") == "quantity":
+                    self.err(at, "quantity nur an einem Feld (Vorsatz und Einheit aus <feld>_p und <feld>_u)")
 
     # ── Seite ──
 

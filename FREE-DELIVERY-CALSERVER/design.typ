@@ -69,6 +69,23 @@
   else { s }
 }
 
+// Ein Messwert mit SI-Vorsatz und Einheit aus den Schwesterfeldern
+// <feld>_p und <feld>_u (format quantity; Messwerte einer Kalibrierung:
+// fixq, fixq_p, fixq_u), gesetzt wie auf dem Kalibrierschein: ein Komma
+// zwischen Ziffern wird Punkt, ohm wird Ω, und ein Wert mit eigenem Text
+// (">10 MOhm") bekommt keine zweite Einheit.
+#let _quantity(path, from) = {
+  let at(p) = _scalar(get(p, from: from, fallback: none)).trim()
+  let v = at(path)
+  if v == "" { return "" }
+  let pu = at(path + "_p") + at(path + "_u")
+  let dot = m => m.captures.at(0) + "." + m.captures.at(1)
+  let shown = v.replace(regex("(\d),(\d)"), dot).replace(regex("(\d),(\d)"), dot)
+  let rest = v.replace(regex("^[+-]?\d+([.,]\d+)?([eE][+-]?\d+)?"), "")
+  let unit = if rest.match(regex("\p{L}")) != none or pu == "" { "" } else { " " + pu }
+  (shown + unit).trim().replace(regex("(?i)ohm"), "Ω")
+}
+
 // Eine Regel über ein Feld oder einen Parameter. Eine Liste gilt als
 // vorhanden, wenn sie Zeilen hat.
 // Ja/Nein-Felder gelten als vorhanden, wenn sie ja sind ("1"), und als
@@ -115,7 +132,9 @@
 #let _plain(p, from) = {
   if "text" in p { p.text }
   else if "field" in p {
-    let v = _fmt(get(p.field, from: from, fallback: none), p.at("format", default: none))
+    let f = p.at("format", default: none)
+    let v = if f == "quantity" { _quantity(p.field, from) }
+      else { _fmt(get(p.field, from: from, fallback: none), f) }
     if v == "" { "" } else { p.at("prefix", default: "") + v + p.at("suffix", default: "") }
   }
   else if "param" in p { _fmt(param(p.param), p.at("format", default: none)) }
@@ -673,7 +692,8 @@
     else if kind == "check" { align(_ha(c), box(width: 0.8 * size, height: 0.8 * size, stroke: 0.5pt, baseline: 0pt)) }
     else {
       let hl = _highlight(c, r)
-      cell(c, _fmt(get(c.field, from: r, fallback: none), c.at("format", default: none)), size,
+      let f = c.at("format", default: none)
+      cell(c, if f == "quantity" { _quantity(c.field, r) } else { _fmt(get(c.field, from: r, fallback: none), f) }, size,
         hl.at("weight", default: "regular"), ..hl.pairs().filter(((k, v)) => k != "weight").to-dict())
     }
   }

@@ -179,6 +179,16 @@ geändert hat sich nur, dass er jetzt ein Layout ist. Dafür kennt das Format:
 - Band `collapse: false`: Zeilen fallen nicht weg (Deckblatt, Kopf der
   Ergebnisse), damit nichts unter der Kalibriermarke verrutscht.
 
+### Messwerte mit Einheit (Format `quantity`)
+
+Die Messwerte einer Kalibrierung (Liste `results`) tragen Zahl, SI-Vorsatz
+und Einheit in drei Feldern: `fixq`, `fixq_p`, `fixq_u` (Sollwert), ebenso
+`varq` (Messwert), `uut_ind` (Anzeige), `error` (Abweichung), `exp_uncert`
+(erweiterte Messunsicherheit), `lower_limit`, `upper_limit`, `tol`,
+`uut_range`. Das Format `quantity` an einem Feld oder einer Spalte setzt die
+drei zusammen wie der Kalibrierschein: `10.0002 kΩ`, `35 µV`. Es nimmt
+`<feld>_p` und `<feld>_u` neben dem Feld; fehlen sie, steht die Zahl allein.
+
 ### Aufkleber und Etiketten (`STICKER-*`)
 
 Papier `custom` in der Größe des Aufklebers, Rand 0, ein Band so hoch wie
