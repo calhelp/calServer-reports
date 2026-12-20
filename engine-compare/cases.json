@@ -347,7 +347,8 @@
           }
         }
       ],
-      "accepted": true
+      "accepted": true,
+      "detached": "2026-12-19: Vorlage als Layout (layout.json) für den KI-Berichtseditor, gesetzt von design.typ. Maßblatt engine-compare/typst-lib/LAYOUT.md: Ränder 25/20/30/30 mm, Datum als TT.MM.JJJJ, eine Angabe je Zeile statt zusammengesetzter Zeilen, Fußzeile mit Berichtsname und „Seite x von y“, Brief nach DIN 5008 Form B mit Anschriftfeld (Baustein address, Rücksendeangabe aus den Company-Parametern), Informationsblock sowie Falz- und Lochmarken, Hersteller und Modell in eigenen Spalten, laufende Nummer und Abhak-Kästchen als Tabellenspalten, Ansprechperson aus delivery_contact.name, Rückgabebestätigung mit Abhak-Kästchen und Baustein Stempel."
     },
     {
       "typst": "FREE-DELIVERY-CALSERVER",
@@ -381,7 +382,8 @@
           }
         }
       ],
-      "accepted": true
+      "accepted": true,
+      "detached": "2026-12-19: Vorlage als Layout (layout.json) für den KI-Berichtseditor, gesetzt von design.typ. Maßblatt engine-compare/typst-lib/LAYOUT.md: Ränder 25/20/30/30 mm, Datum als TT.MM.JJJJ, eine Angabe je Zeile statt zusammengesetzter Zeilen, Fußzeile mit Berichtsname und „Seite x von y“, Brief nach DIN 5008 Form B mit Anschriftfeld (Baustein address, Rücksendeangabe aus den Company-Parametern), Informationsblock sowie Falz- und Lochmarken, Hersteller und Modell in eigenen Spalten, laufende Nummer und Abhak-Kästchen als Tabellenspalten, Empfangsbestätigung mit Baustein Stempel."
     },
     {
       "typst": "ORDER-CALSERVER",
@@ -435,7 +437,7 @@
           ]
         }
       ],
-      "detached": "2026-12-09: Zusatzfelder per Parameter oben/unten und in Reihenfolge, ISO-Datum als TT.MM.JJJJ, ohne Gesamtrabatt keine Leerzeile vor den Steuern."
+      "detached": "2026-12-09: Zusatzfelder per Parameter oben/unten und in Reihenfolge, ISO-Datum als TT.MM.JJJJ, ohne Gesamtrabatt keine Leerzeile vor den Steuern. 2026-12-20: Vorlage als Layout (layout.json) für den KI-Berichtseditor, gesetzt von design.typ. Maßblatt engine-compare/typst-lib/LAYOUT.md: Ränder 25/20/30/30 mm, Brief nach DIN 5008 Form B mit Anschriftfeld (Baustein address), Informationsblock links bündig sowie Falz- und Lochmarken, Belegdatum als TT.MM.JJJJ, Positionen als Tabelle mit Kopf auf jeder Seite (Sammelbeleg mit Gruppenkopf je Auftrag), Steuergruppen als Tabelle mit Kopf unter der Zwischensumme, Zusatzfelder als Baustein custom_fields (unten nach den Summen statt daneben, leere nicht gedruckt), Lieferantenangaben in drei Zeilen samt Geschäftsführung."
     },
     {
       "typst": "PRICE-LIST-CALSERVER",
@@ -463,7 +465,7 @@
         }
       ],
       "accepted": true,
-      "detached": "2026-12-09: Briefpapier-Freiraum als Parameter, lange Bezeichnungen umbrechen, Sprache nicht mehr auf der Linie, „auf Anfrage“ bei Preisklassen ohne Betrag."
+      "detached": "2026-12-09: Briefpapier-Freiraum als Parameter, lange Bezeichnungen umbrechen, Sprache nicht mehr auf der Linie, „auf Anfrage“ bei Preisklassen ohne Betrag. 2026-12-20: Vorlage als Layout (layout.json) für den KI-Berichtseditor, gesetzt von design.typ. Maßblatt engine-compare/typst-lib/LAYOUT.md: Datenblatt mit Rändern 25/20/30/30 mm statt 17/17/12/12 pt, das Briefpapier hat im oberen Rand Platz (Letterhead_space entfällt), Kopf als Elemente (Sprache und zweite Überschrift fallen weg, wenn sie fehlen, die Linie rückt hoch), Preise als Abschnitts-Bausteine price_calibration, price_services, price_articles und price_conditions mit vier Betragsspalten zu 54 pt, Spaltenköpfe gleich hoch, Preisklasse der Ebene 0 nicht allein am Seitenende, Konditionen nur mit Auf- oder Abschlägen, Fußzeile mit Titel, Preisgruppe und Stichtag. Ein eigener Titel „Preisliste“ gilt als eigener Titel (früher: wie leer)."
     },
     {
       "typst": "MAINTENANCE-CALSERVER",
@@ -507,7 +509,8 @@
           "params": {}
         }
       ],
-      "accepted": true
+      "accepted": true,
+      "detached": "2026-12-19: Vorlage als Layout (layout.json) für den KI-Berichtseditor, gesetzt von design.typ. Maßblatt engine-compare/typst-lib/LAYOUT.md: Ränder 25/20/30/30 mm, Datum als TT.MM.JJJJ, eine Angabe je Zeile statt zusammengesetzter Zeilen, Fußzeile mit Berichtsname und „Seite x von y“, Ergebnis farbig über highlight (nie nur Farbe), Zählung der Prüfpunkte mit allen Zuständen in zwei Zeilen, Prüfpunkte als Tabelle mit Abschnittsköpfen (group) und Urteil nach Wert hervorgehoben, Anlass, Arbeiten und Unterschriften (Baustein Stempel) als eigene Bänder."
     },
     {
       "typst": "STICKER-CAL-INV-ZEBRA-CALSERVER",

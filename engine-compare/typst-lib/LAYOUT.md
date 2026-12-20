@@ -20,7 +20,7 @@ die eine Quelle für Layouts und Bausteine (ADRs in calServer-yii unter
 |---|---|
 | `design.typ` | Interpreter des Layouts; calServer trägt eine byte-gleiche Kopie (`laravel/resources/report-editor/package/design.typ`) |
 | `layout-main.typ` | `main.typ` jeder Vorlage als Layout |
-| `jr.typ`, `codes.typ`, `results.typ`, `kalibriermarke.typ`, `kalibriermarke/`, `vendor/tiaoma/` | Bausteine; ein Paket bekommt nur, was sein Layout nutzt |
+| `jr.typ`, `codes.typ`, `results.typ`, `price-list.typ`, `certificate.typ`, `kalibriermarke.typ`, `kalibriermarke/`, `vendor/tiaoma/` | Bausteine; ein Paket bekommt nur, was sein Layout nutzt |
 | `blocks.json` | Parameter-Module der Bausteine; calServer trägt eine byte-gleiche Kopie (`laravel/resources/report-editor/blocks.json`) |
 
 `scripts/sync_typst_lib.py` verteilt die Dateien in die Pakete,
@@ -30,7 +30,8 @@ Datei hier ändert, zieht die Kopie in calServer im selben Zug nach.
 Die Parameter stehen nur in `parameters.json` des Pakets, nicht in
 `layout.json`; calServer liest sie beim Öffnen im Editor dazu. Nutzt ein
 Layout einen Baustein mit eigenen Parametern (Kalibrierzeichen,
-Ergebnistabelle, Falzmarken), stehen dessen Einträge unverändert wie in
+Ergebnistabelle, Preisabschnitte, Falzmarken, Seitenzählung, Umgebung,
+Konformitätslegende), stehen dessen Einträge unverändert wie in
 `blocks.json` in `parameters.json`.
 
 ## Maße
@@ -58,6 +59,33 @@ Briefkopf, den calServer unter jeden Bericht legt (Logo, Firmenangaben).
   damit kein Trenner ohne Wert stehen bleibt.
 - Tabelle: 8 pt, Kopf 8 pt fett mit Linie, wiederholt sich auf jeder Seite.
 - Datum als TT.MM.JJJJ (Format `date`).
+- Wahlweise Zeile: Bezeichnung und Wert tragen dieselbe Regel (`show`).
+  Ist sie aus und liegt nichts anderes in der Zeile, fällt die Zeile weg und
+  alles darunter im Band rückt hoch. Mehrere Bedingungen stehen als Liste in
+  `show` und müssen alle gelten.
+- Zustände (Ergebnis, Urteil) dürfen farbig stehen (`highlight`), nie nur
+  farbig: Rot `#b00020` für nicht in Ordnung, Braun `#8a5a00` für bedingt,
+  Grün `#1e6b34` für in Ordnung, Grau kursiv für offen.
+- Abschnitte einer Liste (Prüfpunkte, Aufträge eines Sammelbelegs) als
+  Gruppenkopf der Tabelle (`group`), grau hinterlegt.
+- Ein Band, das über die Seite reißen könnte, teilt sich nicht: Titel und
+  wachsender Text bilden ein Band, die Unterschriften ein eigenes.
+- Angaben, die fehlen können, in einer Zeile („Name · Straße · PLZ Ort“):
+  das Feld trägt `sep` (Trenner, steht nur zwischen zwei gedruckten
+  Stücken) und wahlweise `prefix`/`suffix` (stehen nur, wenn das Feld etwas
+  hat, etwa „USt-IdNr. “). So bleibt kein Trenner ohne Wert stehen.
+- Zwei Sprachen: die zweite steht kursiv und nicht fett hinter der ersten
+  („**Preisgruppe** / *Price group*“), als eigenes Stück mit `style` und
+  `weight`, das nur mit seinem Feld erscheint (`prefix` " / ").
+- Preisliste: Kopf mit Überschrift links und Preisgruppe, Stichtag, Währung,
+  Sprache rechts (Bezeichnung 110 pt ab 258 pt, Wert rechtsbündig bis zum
+  Rand, 14 pt Zeilenabstand), Ableitung vom Listenpreis links (Format
+  `signed`: Vorzeichen auch bei Plus), Linie bei 57 pt. Stichtag als
+  JJJJ-MM-TT wie im Datensatz: die Liste geht auch an Kunden im Ausland.
+  Die Preise in den Abschnitts-Bausteinen `price_calibration`,
+  `price_services`, `price_articles` und `price_conditions`
+  (`price-list.typ`): vier Betragsspalten zu 54 pt im Abstand von 57 pt,
+  rechts davon 34 pt für „abgel.“ und „geerbt“, links die Bezeichnung.
 
 ### Brief (Lieferschein, Versandschein, Auftragsbeleg, Leihschein) nach DIN 5008 Form B
 
@@ -74,15 +102,98 @@ Das Anschriftfeld setzt die Rücksendeangabe an den Fuß der Zusatz- und
 Vermerkzone (17,7 mm) und die Anschrift darunter, fehlende Zeilen rücken
 auf, das Land nur, wenn es von dem des Absenders abweicht.
 
+Die Rücksendeangabe kommt aus einem Datensatz (`sender`, etwa der
+Mandant) oder, wo der Bericht keinen trägt, aus den Parametern:
+`sender: "@parameters"` nimmt `Company_sender_line` oder setzt sie aus
+`Company_name`, `Company_street`, `Company_zip` und `Company_city` zusammen;
+`Company_country` ist das Heimatland. Die Parameter stehen im Modul
+`address_sender` von `blocks.json`. Die Ansprechperson nimmt das Feld aus
+`contact_field`, sonst die Ansprechperson der Anschrift.
+
+Informationsblock: Zeilen 13 pt, Bezeichnung 8 pt fett (85 pt breit), Wert
+9 pt. Eine wahlweise Zeile, die ausfällt, schließt sich nur in der Spalte des
+Informationsblocks; das Anschriftfeld daneben bleibt, wo es ist. Was nur
+gilt, wenn zwei Felder sich unterscheiden (Kontakt neben der Anschrift,
+abweichende Liefer- oder Rechnungsadresse), vergleicht die Regel mit
+`value_field` statt mit einem festen Wert. Zusatzfelder eines Belegs setzt
+der Baustein `custom_fields` (Modul in `blocks.json`, Parameter
+`Info_fields_top`/`Info_fields_bottom`): `place: top` unter die Zeilen des
+Informationsblocks, `place: bottom` nach den Summen.
+
+Belege mehrerer Arten aus einer Vorlage (Angebot, Auftrag, Lieferschein,
+Rechnung): was nur zu einer Art gehört, trägt eine Regel auf
+`document.type`. Summen rechtsbündig, 231 pt breit, Steuergruppen als
+Tabelle darunter; der Sammelbeleg gliedert die Positionen mit `group`, dessen
+eigene `show` den Datensatz fragt (`collective.is_collective`).
+
+Geräteliste eines Briefs: erste Spalte laufende Nummer (`kind: "number"`),
+letzte Spalte Kästchen zum Abhaken (`kind: "check"`), Hersteller und Modell
+in eigenen Spalten. Die Empfangs- oder Rückgabebestätigung steht einmal nach
+der Liste, mit Baustein `stamp`.
+
 ### Fußzeile (alle Datenblätter und Briefe)
 
 Fußband 30 pt: Linie 0,5 pt, links Berichtsname mit Nummer (7 pt), rechts
-„Seite x von y“ (7 pt), darunter der Parameter `Company_footer`.
+„Seite x von y“ (7 pt), darunter der Parameter `Company_footer`. Ein
+Geschäftsbrief mit Pflichtangaben des Lieferanten (Auftragsbeleg) setzt sie
+dazwischen in drei Zeilen 6 pt (Anschrift und Geschäftsführung, Steuer und
+Register, Bank), Fußband 56 pt.
 
 ### Eigene Maße
 
 Kalibrierschein (DAkkS) und Etiketten (`STICKER-*`) haben eigene Maße; für
 sie prüft `check_layouts.py` nur Geometrie, Felder und Parameter.
+
+### Kalibrierschein (`DAKKS-CALSERVER`)
+
+Der Schein behält die Maße der DAkkS-Vorlage (Ränder 33/27/12/12 pt,
+Inhaltsbreite 535 pt), weil Labore ihn so bei der DAkkS vorgelegt haben;
+geändert hat sich nur, dass er jetzt ein Layout ist. Dafür kennt das Format:
+
+- `cover`: ein eigenes Deckblatt je Datensatz ohne Kopfband (das Fußband
+  bleibt). Bezeichnung deutsch 9 pt fett, darunter englisch 7,5 pt kursiv
+  (0 bis 184 pt), Wert ab 186 pt mit `shrink`.
+- Kalibrierzeichen `form: "auto"`: Art und Lage kommen aus
+  `ShowCalibrationMark` und `CalibrationMarkStyle` (Modul `calmark_style`);
+  `landscape`, `qr`, `enlarge` und `stroke` für das Zeichen im Kopf der
+  Folgeseiten.
+- Baustein `page_number` (Modul `page_number`): Seitenzählung im Kopf oder
+  Fuß, Lage, Gesamtzahl, zweisprachig und Versatz aus den Parametern; ein
+  Versatz nach unten macht das Kopfband höher.
+- Abschnitte mit `break_before`/`break_after`; ein Stück mit `page_of:
+  "<abschnitt>"` setzt dessen erste Seite für `{0}` ein („Ergebnisse ab
+  Seite 4“).
+- Fließtext: `format: "html"` an einem Stück (fett, kursiv, Absätze,
+  Listen; `\n` und `/n` brechen um), `align: "justify"` für Blocksatz.
+  Ein Stück trägt eine eigene Regel (`show`) und ein Parameter ein Format.
+- Regeln `contains`/`not_contains` (Teiltext, Groß- und Kleinschreibung
+  egal), etwa für den Kalibrierort.
+- Bausteine aus `certificate.typ`: `text_blocks` (Textbausteine mit
+  Bildern aus calServer, Parameter in `options.param`), `environment`
+  (Umgebungsbedingungen, Modul `environment`), `standards` (Normale der
+  Rückführung) und `legend` (Konformitätslegende, Modul `legend`).
+- Freigabe: Ein Text mit `slot` (`stamp.release_name`,
+  `stamp.release_date`, `stamp.release_signature`) ist der Platz, den
+  calServer nach dem Erzeugen mit Name, Datum und Unterschrift der
+  Freigabe füllt (ADR 2026-11-26, Freigabestempel).
+- Band `collapse: false`: Zeilen fallen nicht weg (Deckblatt, Kopf der
+  Ergebnisse), damit nichts unter der Kalibriermarke verrutscht.
+
+### Aufkleber und Etiketten (`STICKER-*`)
+
+Papier `custom` in der Größe des Aufklebers, Rand 0, ein Band so hoch wie
+der Aufkleber; der Stapeldruck (select `stickers`) setzt je Datensatz eine
+Seite. Felder mittig (`valign: middle`) und mit `shrink`: Passt der Text
+nicht, wird die Schrift kleiner (wie Jaspers ScaleFont), statt Zeilen zu
+verlieren. Monate als JJJJ-MM (Format `month`), Akkreditierungszeichen mit
+`first_word` (Zeile 1) und `lines` (Zeile 2, Umbruch bei `\n` oder `/n`).
+Was eins von mehreren Werten sein kann (Codeart Code 128 oder Code 39),
+prüft eine Regel mit einer Liste in `value`. Der Baustein Barcode nimmt die
+Codeart aus den Barcode-Einstellungen des Mandanten (`code_field:
+"barcode.type"`) und kennt die Fehlerkorrektur des QR-Codes (`ecc`). Eine
+senkrechte Trennlinie ist die Kante eines Rahmens, dessen übrige Kanten
+unter dem Außenrahmen liegen. Die Etiketten bleiben dicht an der
+Jasper-Vorlage und tragen im Engine-Vergleich kein `detached`.
 
 ## Prüfen
 
@@ -94,4 +205,5 @@ python3 scripts/check_parameters_manifest.py
 
 Gerendert wird jede Vorlage im Engine-Vergleich (`compare-engines.yml`).
 Eine Vorlage als Layout trägt dort `detached`: Sie folgt dem Maßblatt, nicht
-mehr der Jasper-Vorlage.
+mehr der Jasper-Vorlage. Ausnahme sind die Etiketten und der Kalibrierschein,
+die der Jasper-Vorlage weiter gleichen.

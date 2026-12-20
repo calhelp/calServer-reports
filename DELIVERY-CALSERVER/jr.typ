@@ -100,8 +100,11 @@
   (if neg and (ip != 0 or fs != "") { "-" } else { "" }) + ints + (if fs != "" { ds + fs } else { "" })
 }
 
-// HTML aus Textbausteinen (markup="html" bei Jasper): Absatz, Zeilenumbruch,
-// fett, kursiv, unterstrichen, Listenpunkt; andere Tags fallen weg.
+// HTML aus Textbausteinen (markup="html" bei Jasper): Absatz,
+// Zeilenumbruch, fett, kursiv, unterstrichen, durchgestrichen, hoch- und
+// tiefgestellt, Listen (Punkt bzw. Nummer, je Eintrag eine Zeile); andere
+// Tags fallen weg, Bilder auch. Die Vorschau im Textbaustein-Dialog von
+// calServer (utils/report-text-block-preview.ts) rechnet das nach.
 #let entities(s) = {
   s.replace("&nbsp;", " ").replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"").replace("&#39;", "'").replace("&amp;", "&")
 }
@@ -110,33 +113,61 @@
   let s = str(s)
   if not s.contains("<") and not s.contains("&") { return s }
   let out = ()
-  let (bold, ital, under) = (false, false, false)
+  let (bold, ital, under, strk, low, high) = (false, false, false, false, false, false)
+  let lists = ()
   let pos = 0
   let fresh = true
-  let piece(t) = {
-    let c = text(weight: if bold { "bold" } else { "regular" },
-      style: if ital { "italic" } else { "normal" }, entities(t))
-    if under { underline(c) } else { c }
+  // Die Schalter gehen als Argument mit: Eine Typst-Funktion sieht die
+  // Variablen, wie sie beim Anlegen waren, nicht ihren späteren Wert. (Bis
+  // 2026-12-14 druckte html() deshalb weder fett noch kursiv.)
+  let piece(t, f) = {
+    let c = text(weight: if f.bold { "bold" } else { "regular" },
+      style: if f.ital { "italic" } else { "normal" }, entities(t))
+    if f.under { c = underline(c) }
+    if f.strk { c = strike(c) }
+    if f.low { c = sub(c) } else if f.high { c = super(c) }
+    c
   }
   for m in s.matches(regex("<[^>]*>")) {
     let chunk = s.slice(pos, m.start).replace("\n", " ")
     if fresh { chunk = chunk.trim(at: start) }
-    if chunk != "" { out.push(piece(chunk)); fresh = false }
+    if chunk != "" {
+      out.push(piece(chunk, (bold: bold, ital: ital, under: under, strk: strk, low: low, high: high)))
+      fresh = false
+    }
     pos = m.end
     let tag = lower(m.text).replace(" ", "").replace("/>", ">")
     if tag.starts-with("<br") { out.push(linebreak()); fresh = true }
-    else if tag in ("</p>", "</div>", "</li>", "</h1>", "</h2>", "</h3>") { out.push(parbreak()); fresh = true }
-    else if tag == "<li>" { out.push([• ]) }
+    else if tag in ("</p>", "</div>", "</h1>", "</h2>", "</h3>") { out.push(parbreak()); fresh = true }
+    else if tag in ("</ul>", "</ol>") {
+      if lists.len() > 0 { let _ = lists.pop() }
+      out.push(parbreak()); fresh = true
+    }
+    else if tag == "</li>" { out.push(linebreak()); fresh = true }
+    else if tag in ("<ul>", "<ol>") { lists.push((tag == "<ol>", 0)) }
+    else if tag.starts-with("<li") {
+      if lists.len() > 0 {
+        let (ordered, n) = lists.last()
+        lists.last() = (ordered, n + 1)
+        out.push(if ordered { [#(n + 1). ] } else { [• ] })
+      } else { out.push([• ]) }
+    }
     else if tag in ("<b>", "<strong>") { bold = true }
     else if tag in ("</b>", "</strong>") { bold = false }
     else if tag in ("<i>", "<em>") { ital = true }
     else if tag in ("</i>", "</em>") { ital = false }
     else if tag == "<u>" { under = true }
     else if tag == "</u>" { under = false }
+    else if tag in ("<s>", "<strike>", "<del>") { strk = true }
+    else if tag in ("</s>", "</strike>", "</del>") { strk = false }
+    else if tag == "<sub>" { low = true }
+    else if tag == "</sub>" { low = false }
+    else if tag == "<sup>" { high = true }
+    else if tag == "</sup>" { high = false }
   }
   let rest = s.slice(pos).replace("\n", " ")
   if fresh { rest = rest.trim(at: start) }
-  if rest.trim() != "" { out.push(piece(rest)) }
+  if rest.trim() != "" { out.push(piece(rest, (bold: bold, ital: ital, under: under, strk: strk, low: low, high: high))) }
   out.join()
 }
 

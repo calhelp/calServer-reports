@@ -1,0 +1,1253 @@
+{
+  "format": "calserver.report-layout",
+  "version": 1,
+  "page": {
+    "paper": "a4",
+    "orientation": "portrait",
+    "margin": {
+      "left": 70.87,
+      "right": 56.69,
+      "top": 85.04,
+      "bottom": 85.04
+    },
+    "fold_marks": true
+  },
+  "title": {
+    "text": "Beleg ",
+    "field": "document.number"
+  },
+  "footer": {
+    "height": 56,
+    "elements": [
+      {
+        "id": "fuss_linie",
+        "type": "line",
+        "x": 0,
+        "y": 0,
+        "w": 467.44,
+        "stroke": 0.5
+      },
+      {
+        "id": "fuss_name",
+        "type": "text",
+        "x": 0,
+        "y": 4,
+        "w": 347.44,
+        "h": 11,
+        "size": 7,
+        "content": [
+          {
+            "field": "document.type_label"
+          },
+          {
+            "field": "document.number",
+            "sep": " · "
+          }
+        ]
+      },
+      {
+        "id": "fuss_seite",
+        "type": "text",
+        "x": 347.44,
+        "y": 4,
+        "w": 120,
+        "h": 11,
+        "size": 7,
+        "content": [
+          {
+            "text": "Seite "
+          },
+          {
+            "page": "number"
+          },
+          {
+            "text": " von "
+          },
+          {
+            "page": "total"
+          }
+        ],
+        "align": "right"
+      },
+      {
+        "id": "fuss_lieferant",
+        "type": "text",
+        "x": 0,
+        "y": 16,
+        "w": 467.44,
+        "h": 9,
+        "size": 6,
+        "content": [
+          {
+            "field": "supplier.name"
+          },
+          {
+            "field": "supplier.street",
+            "sep": " · "
+          },
+          {
+            "field": "supplier.zip",
+            "sep": " · "
+          },
+          {
+            "field": "supplier.city",
+            "sep": " "
+          },
+          {
+            "field": "supplier.managing_director",
+            "prefix": "Geschäftsführung ",
+            "sep": " · "
+          }
+        ],
+        "show": {
+          "param": "Show_supplier_footer",
+          "is": "not_equals",
+          "value": "0"
+        }
+      },
+      {
+        "id": "fuss_register",
+        "type": "text",
+        "x": 0,
+        "y": 25,
+        "w": 467.44,
+        "h": 9,
+        "size": 6,
+        "content": [
+          {
+            "field": "supplier.vat_id",
+            "prefix": "USt-IdNr. "
+          },
+          {
+            "field": "supplier.tax_number",
+            "prefix": "Steuernummer ",
+            "sep": " · "
+          },
+          {
+            "field": "supplier.commercial_register",
+            "sep": " · "
+          }
+        ],
+        "show": {
+          "param": "Show_supplier_footer",
+          "is": "not_equals",
+          "value": "0"
+        }
+      },
+      {
+        "id": "fuss_bank",
+        "type": "text",
+        "x": 0,
+        "y": 34,
+        "w": 467.44,
+        "h": 9,
+        "size": 6,
+        "content": [
+          {
+            "field": "supplier.bank_name"
+          },
+          {
+            "field": "supplier.iban",
+            "prefix": "IBAN ",
+            "sep": " · "
+          },
+          {
+            "field": "supplier.bic",
+            "prefix": "BIC ",
+            "sep": " · "
+          }
+        ],
+        "show": {
+          "param": "Show_supplier_footer",
+          "is": "not_equals",
+          "value": "0"
+        }
+      },
+      {
+        "id": "fuss_firma",
+        "type": "text",
+        "x": 0,
+        "y": 44,
+        "w": 467.44,
+        "h": 11,
+        "size": 7,
+        "content": [
+          {
+            "param": "Company_footer"
+          }
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "kopf",
+      "type": "band",
+      "height": 290.06,
+      "elements": [
+        {
+          "id": "anschrift",
+          "type": "block",
+          "block": "address",
+          "x": 0,
+          "y": 42.52,
+          "w": 226.77,
+          "h": 127.56,
+          "options": {
+            "source": "recipient",
+            "sender": "supplier",
+            "contact": true,
+            "country": "auto"
+          }
+        },
+        {
+          "id": "info_nummer_l",
+          "type": "text",
+          "x": 283.46,
+          "y": 56.69,
+          "w": 85,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "text": "Belegnummer"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "info_nummer",
+          "type": "text",
+          "x": 368.46,
+          "y": 56.69,
+          "w": 98.98,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "document.number"
+            }
+          ]
+        },
+        {
+          "id": "info_datum_l",
+          "type": "text",
+          "x": 283.46,
+          "y": 69.69,
+          "w": 85,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "text": "Datum"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "info_datum",
+          "type": "text",
+          "x": 368.46,
+          "y": 69.69,
+          "w": 98.98,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "document.date",
+              "format": "date"
+            }
+          ]
+        },
+        {
+          "id": "info_kunde_l",
+          "type": "text",
+          "x": 283.46,
+          "y": 82.69,
+          "w": 85,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "text": "Kunden-Nr."
+            }
+          ],
+          "weight": "bold",
+          "show": {
+            "field": "recipient.customer_number",
+            "is": "present"
+          }
+        },
+        {
+          "id": "info_kunde",
+          "type": "text",
+          "x": 368.46,
+          "y": 82.69,
+          "w": 98.98,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "recipient.customer_number"
+            }
+          ],
+          "show": {
+            "field": "recipient.customer_number",
+            "is": "present"
+          }
+        },
+        {
+          "id": "info_kontakt_l",
+          "type": "text",
+          "x": 283.46,
+          "y": 95.69,
+          "w": 85,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "text": "Kontakt"
+            }
+          ],
+          "weight": "bold",
+          "show": [
+            {
+              "field": "customer.contact.name",
+              "is": "present"
+            },
+            {
+              "field": "customer.contact.name",
+              "is": "not_equals",
+              "value_field": "recipient.contact.name"
+            }
+          ]
+        },
+        {
+          "id": "info_kontakt",
+          "type": "text",
+          "x": 368.46,
+          "y": 95.69,
+          "w": 98.98,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "customer.contact.name"
+            }
+          ],
+          "show": [
+            {
+              "field": "customer.contact.name",
+              "is": "present"
+            },
+            {
+              "field": "customer.contact.name",
+              "is": "not_equals",
+              "value_field": "recipient.contact.name"
+            }
+          ]
+        },
+        {
+          "id": "info_lieferung_l",
+          "type": "text",
+          "x": 283.46,
+          "y": 108.69,
+          "w": 85,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "text": "Lieferung"
+            }
+          ],
+          "weight": "bold",
+          "show": {
+            "field": "document.delivery_condition",
+            "is": "present"
+          }
+        },
+        {
+          "id": "info_lieferung",
+          "type": "text",
+          "x": 368.46,
+          "y": 108.69,
+          "w": 98.98,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "document.delivery_condition"
+            }
+          ],
+          "show": {
+            "field": "document.delivery_condition",
+            "is": "present"
+          }
+        },
+        {
+          "id": "info_kosten_l",
+          "type": "text",
+          "x": 283.46,
+          "y": 121.69,
+          "w": 85,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "text": "Lieferkosten"
+            }
+          ],
+          "weight": "bold",
+          "show": [
+            {
+              "field": "document.delivery_costs",
+              "is": "present"
+            },
+            {
+              "field": "document.delivery_costs",
+              "is": "not_equals",
+              "value": "0"
+            },
+            {
+              "field": "document.type",
+              "is": "not_equals",
+              "value": "delivery_note"
+            }
+          ]
+        },
+        {
+          "id": "info_kosten",
+          "type": "text",
+          "x": 368.46,
+          "y": 121.69,
+          "w": 98.98,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "document.delivery_costs",
+              "format": "money"
+            }
+          ],
+          "show": [
+            {
+              "field": "document.delivery_costs",
+              "is": "present"
+            },
+            {
+              "field": "document.delivery_costs",
+              "is": "not_equals",
+              "value": "0"
+            },
+            {
+              "field": "document.type",
+              "is": "not_equals",
+              "value": "delivery_note"
+            }
+          ]
+        },
+        {
+          "id": "zusatz_oben",
+          "type": "block",
+          "block": "custom_fields",
+          "x": 283.46,
+          "y": 134.69,
+          "w": 183.98,
+          "h": 53.37,
+          "options": {
+            "place": "top",
+            "label_w": 85
+          }
+        },
+        {
+          "id": "betreff",
+          "type": "text",
+          "x": 0,
+          "y": 194.06,
+          "w": 467.44,
+          "h": 18,
+          "size": 13,
+          "content": [
+            {
+              "field": "document.type_label"
+            },
+            {
+              "text": " "
+            },
+            {
+              "field": "document.number"
+            }
+          ],
+          "weight": "bold",
+          "role": "h1",
+          "float": true,
+          "show": {
+            "field": "document.type_label",
+            "is": "present"
+          }
+        },
+        {
+          "id": "betreff_status",
+          "type": "text",
+          "x": 0,
+          "y": 194.06,
+          "w": 467.44,
+          "h": 18,
+          "size": 13,
+          "content": [
+            {
+              "field": "document.status"
+            },
+            {
+              "text": " "
+            },
+            {
+              "field": "document.number"
+            }
+          ],
+          "weight": "bold",
+          "role": "h1",
+          "float": true,
+          "show": [
+            {
+              "field": "document.type_label",
+              "is": "empty"
+            },
+            {
+              "field": "document.status",
+              "is": "present"
+            }
+          ]
+        },
+        {
+          "id": "betreff_beleg",
+          "type": "text",
+          "x": 0,
+          "y": 194.06,
+          "w": 467.44,
+          "h": 18,
+          "size": 13,
+          "content": [
+            {
+              "text": "Beleg "
+            },
+            {
+              "field": "document.number"
+            }
+          ],
+          "weight": "bold",
+          "role": "h1",
+          "float": true,
+          "show": [
+            {
+              "field": "document.type_label",
+              "is": "empty"
+            },
+            {
+              "field": "document.status",
+              "is": "empty"
+            }
+          ]
+        },
+        {
+          "id": "kommentar",
+          "type": "text",
+          "x": 0,
+          "y": 218.06,
+          "w": 467.44,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "document.comment"
+            }
+          ],
+          "stretch": true,
+          "float": true,
+          "show": {
+            "field": "document.comment",
+            "is": "present"
+          }
+        },
+        {
+          "id": "lieferadresse_titel",
+          "type": "text",
+          "x": 0,
+          "y": 238.06,
+          "w": 175,
+          "h": 11,
+          "size": 8,
+          "content": [
+            {
+              "text": "Lieferadresse"
+            }
+          ],
+          "weight": "bold",
+          "show": [
+            {
+              "field": "delivery.customer_number",
+              "is": "present"
+            },
+            {
+              "field": "delivery.customer_number",
+              "is": "not_equals",
+              "value_field": "customer.customer_number"
+            },
+            {
+              "field": "document.type",
+              "is": "not_equals",
+              "value": "delivery_note"
+            }
+          ],
+          "float": true
+        },
+        {
+          "id": "lieferadresse",
+          "type": "text",
+          "x": 0,
+          "y": 250.06,
+          "w": 175,
+          "h": 36,
+          "size": 9,
+          "content": [
+            {
+              "field": "delivery.name"
+            },
+            {
+              "text": "\n"
+            },
+            {
+              "field": "delivery.street"
+            },
+            {
+              "text": "\n"
+            },
+            {
+              "field": "delivery.zip"
+            },
+            {
+              "text": " "
+            },
+            {
+              "field": "delivery.city"
+            }
+          ],
+          "show": [
+            {
+              "field": "delivery.customer_number",
+              "is": "present"
+            },
+            {
+              "field": "delivery.customer_number",
+              "is": "not_equals",
+              "value_field": "customer.customer_number"
+            },
+            {
+              "field": "document.type",
+              "is": "not_equals",
+              "value": "delivery_note"
+            }
+          ],
+          "float": true
+        },
+        {
+          "id": "rechnungsadresse_titel",
+          "type": "text",
+          "x": 190,
+          "y": 238.06,
+          "w": 175,
+          "h": 11,
+          "size": 8,
+          "content": [
+            {
+              "text": "Rechnungsadresse"
+            }
+          ],
+          "weight": "bold",
+          "show": [
+            {
+              "field": "invoice.customer_number",
+              "is": "present"
+            },
+            {
+              "field": "invoice.customer_number",
+              "is": "not_equals",
+              "value_field": "customer.customer_number"
+            },
+            {
+              "field": "document.type",
+              "is": "not_equals",
+              "value": "invoice"
+            }
+          ],
+          "float": true
+        },
+        {
+          "id": "rechnungsadresse",
+          "type": "text",
+          "x": 190,
+          "y": 250.06,
+          "w": 175,
+          "h": 36,
+          "size": 9,
+          "content": [
+            {
+              "field": "invoice.name"
+            },
+            {
+              "text": "\n"
+            },
+            {
+              "field": "invoice.street"
+            },
+            {
+              "text": "\n"
+            },
+            {
+              "field": "invoice.zip"
+            },
+            {
+              "text": " "
+            },
+            {
+              "field": "invoice.city"
+            }
+          ],
+          "show": [
+            {
+              "field": "invoice.customer_number",
+              "is": "present"
+            },
+            {
+              "field": "invoice.customer_number",
+              "is": "not_equals",
+              "value_field": "customer.customer_number"
+            },
+            {
+              "field": "document.type",
+              "is": "not_equals",
+              "value": "invoice"
+            }
+          ],
+          "float": true
+        }
+      ]
+    },
+    {
+      "id": "positionen",
+      "type": "table",
+      "rows": "positions",
+      "x": 0,
+      "size": 9,
+      "header_size": 8,
+      "row_padding": 2,
+      "rule": true,
+      "columns": [
+        {
+          "id": "pos",
+          "label": "Pos",
+          "field": "pos_number",
+          "w": 26
+        },
+        {
+          "id": "bezeichnung",
+          "label": "Beschreibung",
+          "field": "name",
+          "w": 161.44
+        },
+        {
+          "id": "menge",
+          "label": "Menge",
+          "field": "quantity",
+          "w": 40,
+          "format": "number",
+          "align": "right"
+        },
+        {
+          "id": "einheit",
+          "label": "Einheit",
+          "field": "unit",
+          "w": 30
+        },
+        {
+          "id": "preis",
+          "label": "Einzelpreis",
+          "field": "price",
+          "w": 64,
+          "format": "money",
+          "align": "right"
+        },
+        {
+          "id": "pos_rabatt",
+          "label": "Rabatt",
+          "field": "discount",
+          "w": 40,
+          "format": "percent",
+          "align": "right"
+        },
+        {
+          "id": "betrag",
+          "label": "Betrag",
+          "field": "line_net",
+          "w": 70,
+          "format": "money",
+          "align": "right"
+        },
+        {
+          "id": "mwst",
+          "label": "MwSt",
+          "field": "tax",
+          "w": 36,
+          "format": "percent",
+          "align": "right"
+        }
+      ],
+      "group": {
+        "field": "source_order.number",
+        "show": {
+          "field": "collective.is_collective",
+          "is": "present"
+        },
+        "content": [
+          {
+            "text": "Auftrag "
+          },
+          {
+            "field": "source_order.number"
+          },
+          {
+            "field": "source_order.delivery_recipient",
+            "prefix": "Lieferung: ",
+            "sep": "  ·  "
+          }
+        ]
+      },
+      "show": {
+        "field": "document.type",
+        "is": "not_equals",
+        "value": "delivery_note"
+      }
+    },
+    {
+      "id": "positionen_ls",
+      "type": "table",
+      "rows": "positions",
+      "x": 0,
+      "size": 9,
+      "header_size": 8,
+      "row_padding": 2,
+      "rule": true,
+      "columns": [
+        {
+          "id": "ls_pos",
+          "label": "Pos",
+          "field": "pos_number",
+          "w": 30
+        },
+        {
+          "id": "ls_bezeichnung",
+          "label": "Beschreibung",
+          "field": "name",
+          "w": 307.44
+        },
+        {
+          "id": "ls_menge",
+          "label": "Menge",
+          "field": "quantity",
+          "w": 70,
+          "format": "number",
+          "align": "right"
+        },
+        {
+          "id": "ls_einheit",
+          "label": "Einheit",
+          "field": "unit",
+          "w": 60
+        }
+      ],
+      "group": {
+        "field": "source_order.number",
+        "show": {
+          "field": "collective.is_collective",
+          "is": "present"
+        },
+        "content": [
+          {
+            "text": "Auftrag "
+          },
+          {
+            "field": "source_order.number"
+          },
+          {
+            "field": "source_order.delivery_recipient",
+            "prefix": "Lieferung: ",
+            "sep": "  ·  "
+          }
+        ]
+      },
+      "show": {
+        "field": "document.type",
+        "is": "equals",
+        "value": "delivery_note"
+      }
+    },
+    {
+      "id": "summen",
+      "type": "band",
+      "height": 46,
+      "show": {
+        "field": "document.type",
+        "is": "not_equals",
+        "value": "delivery_note"
+      },
+      "elements": [
+        {
+          "id": "summen_linie",
+          "type": "line",
+          "x": 236.44,
+          "y": 10,
+          "w": 231,
+          "stroke": 0.5
+        },
+        {
+          "id": "netto_l",
+          "type": "text",
+          "x": 236.44,
+          "y": 14,
+          "w": 150,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Zwischensumme netto"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "netto",
+          "type": "text",
+          "x": 386.44,
+          "y": 14,
+          "w": 81,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "field": "statistics.net_total",
+              "format": "money"
+            }
+          ],
+          "align": "right"
+        },
+        {
+          "id": "rabatt_l",
+          "type": "text",
+          "x": 236.44,
+          "y": 30,
+          "w": 150,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "text": "Rabatt "
+            },
+            {
+              "field": "statistics.order_discount_percent",
+              "format": "percent"
+            }
+          ],
+          "weight": "bold",
+          "show": [
+            {
+              "field": "statistics.discount_amount",
+              "is": "present"
+            },
+            {
+              "field": "statistics.discount_amount",
+              "is": "not_equals",
+              "value": "0"
+            }
+          ]
+        },
+        {
+          "id": "rabatt_betrag",
+          "type": "text",
+          "x": 386.44,
+          "y": 30,
+          "w": 81,
+          "h": 13,
+          "size": 9,
+          "content": [
+            {
+              "text": "-"
+            },
+            {
+              "field": "statistics.discount_amount",
+              "format": "money"
+            }
+          ],
+          "align": "right",
+          "show": [
+            {
+              "field": "statistics.discount_amount",
+              "is": "present"
+            },
+            {
+              "field": "statistics.discount_amount",
+              "is": "not_equals",
+              "value": "0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steuern",
+      "type": "table",
+      "rows": "statistics.tax_groups",
+      "x": 236.44,
+      "size": 8,
+      "header_size": 8,
+      "row_padding": 1,
+      "rule": false,
+      "columns": [
+        {
+          "id": "st_satz",
+          "label": "USt.-Satz",
+          "field": "rate",
+          "w": 70,
+          "format": "percent"
+        },
+        {
+          "id": "st_netto",
+          "label": "Netto",
+          "field": "net",
+          "w": 80,
+          "format": "money",
+          "align": "right"
+        },
+        {
+          "id": "st_betrag",
+          "label": "Umsatzsteuer",
+          "field": "vat",
+          "w": 81,
+          "format": "money",
+          "align": "right"
+        }
+      ],
+      "show": [
+        {
+          "field": "document.type",
+          "is": "not_equals",
+          "value": "delivery_note"
+        },
+        {
+          "field": "statistics.tax_groups",
+          "is": "present"
+        }
+      ]
+    },
+    {
+      "id": "gesamt",
+      "type": "band",
+      "height": 26,
+      "show": {
+        "field": "document.type",
+        "is": "not_equals",
+        "value": "delivery_note"
+      },
+      "elements": [
+        {
+          "id": "gesamt_linie",
+          "type": "line",
+          "x": 236.44,
+          "y": 4,
+          "w": 231,
+          "stroke": 0.5
+        },
+        {
+          "id": "gesamt_l",
+          "type": "text",
+          "x": 236.44,
+          "y": 8,
+          "w": 150,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "text": "Gesamtbetrag"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "gesamt_betrag",
+          "type": "text",
+          "x": 386.44,
+          "y": 8,
+          "w": 81,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "field": "statistics.gross_total",
+              "format": "money"
+            }
+          ],
+          "weight": "bold",
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "id": "zusatz",
+      "type": "band",
+      "height": 20,
+      "show": {
+        "field": "document.custom_fields_list",
+        "is": "present"
+      },
+      "elements": [
+        {
+          "id": "zusatz_unten",
+          "type": "block",
+          "block": "custom_fields",
+          "x": 0,
+          "y": 8,
+          "w": 300,
+          "h": 12,
+          "options": {
+            "place": "bottom",
+            "label_w": 120
+          }
+        }
+      ]
+    },
+    {
+      "id": "beschreibung",
+      "type": "band",
+      "height": 22,
+      "show": {
+        "field": "document.description",
+        "is": "present"
+      },
+      "elements": [
+        {
+          "id": "beschreibung_text",
+          "type": "text",
+          "x": 0,
+          "y": 10,
+          "w": 467.44,
+          "h": 12,
+          "size": 7,
+          "content": [
+            {
+              "field": "document.description"
+            }
+          ],
+          "stretch": true
+        }
+      ]
+    },
+    {
+      "id": "zahlung",
+      "type": "band",
+      "height": 38,
+      "show": {
+        "field": "document.type",
+        "is": "equals",
+        "value": "invoice"
+      },
+      "elements": [
+        {
+          "id": "leistungsdatum",
+          "type": "text",
+          "x": 0,
+          "y": 10,
+          "w": 467.44,
+          "h": 12,
+          "size": 7,
+          "content": [
+            {
+              "text": "Soweit nicht anders angegeben, entspricht das Liefer-/Leistungsdatum dem Rechnungsdatum."
+            }
+          ]
+        },
+        {
+          "id": "zahlungsbedingungen",
+          "type": "text",
+          "x": 0,
+          "y": 24,
+          "w": 467.44,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "field": "supplier.payment_terms"
+            }
+          ],
+          "weight": "bold",
+          "stretch": true,
+          "show": {
+            "field": "supplier.payment_terms",
+            "is": "present"
+          }
+        }
+      ]
+    },
+    {
+      "id": "empfang",
+      "type": "band",
+      "height": 70,
+      "show": {
+        "field": "document.type",
+        "is": "equals",
+        "value": "delivery_note"
+      },
+      "elements": [
+        {
+          "id": "empfang_text",
+          "type": "text",
+          "x": 0,
+          "y": 14,
+          "w": 467.44,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "text": "Empfang der aufgeführten Positionen bestätigt:"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "empfang_datum",
+          "type": "block",
+          "block": "stamp",
+          "x": 0,
+          "y": 30,
+          "w": 150,
+          "h": 40,
+          "options": {
+            "caption": "Datum",
+            "frame": false
+          }
+        },
+        {
+          "id": "empfang_unterschrift",
+          "type": "block",
+          "block": "stamp",
+          "x": 200,
+          "y": 30,
+          "w": 220,
+          "h": 40,
+          "options": {
+            "caption": "Name, Unterschrift Empfänger",
+            "frame": false
+          }
+        }
+      ]
+    }
+  ]
+}

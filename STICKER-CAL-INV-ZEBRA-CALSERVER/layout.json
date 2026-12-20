@@ -1,0 +1,321 @@
+{
+  "format": "calserver.report-layout",
+  "version": 1,
+  "page": {
+    "paper": "custom",
+    "orientation": "portrait",
+    "width": 240,
+    "height": 120,
+    "margin": {
+      "left": 0,
+      "right": 0,
+      "top": 0,
+      "bottom": 0
+    }
+  },
+  "title": {
+    "text": "Inventar- und Kalibrieretikett Zebra"
+  },
+  "sections": [
+    {
+      "id": "aufkleber",
+      "type": "band",
+      "height": 120,
+      "elements": [
+        {
+          "id": "code",
+          "type": "block",
+          "block": "barcode",
+          "x": 6,
+          "y": 20,
+          "w": 80,
+          "h": 80,
+          "options": {
+            "code": "datamatrix",
+            "field": "barcode.value",
+            "code_field": "barcode.type"
+          },
+          "show": [
+            {
+              "field": "barcode.type",
+              "is": "not_equals",
+              "value": [
+                "code128",
+                "code39"
+              ]
+            },
+            {
+              "field": "barcode.value",
+              "is": "present"
+            }
+          ]
+        },
+        {
+          "id": "code_inventar",
+          "type": "block",
+          "block": "barcode",
+          "x": 6,
+          "y": 20,
+          "w": 80,
+          "h": 80,
+          "options": {
+            "code": "datamatrix",
+            "field": "device.asset_number",
+            "code_field": "barcode.type"
+          },
+          "show": [
+            {
+              "field": "barcode.type",
+              "is": "not_equals",
+              "value": [
+                "code128",
+                "code39"
+              ]
+            },
+            {
+              "field": "barcode.value",
+              "is": "empty"
+            }
+          ]
+        },
+        {
+          "id": "strichcode",
+          "type": "block",
+          "block": "barcode",
+          "x": 6,
+          "y": 34,
+          "w": 80,
+          "h": 52,
+          "options": {
+            "code": "code128",
+            "field": "barcode.value",
+            "code_field": "barcode.type",
+            "text": true
+          },
+          "show": [
+            {
+              "field": "barcode.type",
+              "is": "equals",
+              "value": [
+                "code128",
+                "code39"
+              ]
+            },
+            {
+              "field": "barcode.value",
+              "is": "present"
+            }
+          ]
+        },
+        {
+          "id": "strichcode_inventar",
+          "type": "block",
+          "block": "barcode",
+          "x": 6,
+          "y": 34,
+          "w": 80,
+          "h": 52,
+          "options": {
+            "code": "code128",
+            "field": "device.asset_number",
+            "code_field": "barcode.type",
+            "text": true
+          },
+          "show": [
+            {
+              "field": "barcode.type",
+              "is": "equals",
+              "value": [
+                "code128",
+                "code39"
+              ]
+            },
+            {
+              "field": "barcode.value",
+              "is": "empty"
+            }
+          ]
+        },
+        {
+          "id": "code_l",
+          "type": "text",
+          "x": 6,
+          "y": 102,
+          "w": 80,
+          "h": 10,
+          "size": 6,
+          "content": [
+            {
+              "text": "Inventar-Nr."
+            }
+          ],
+          "align": "center",
+          "show": {
+            "field": "barcode.value",
+            "is": "present"
+          }
+        },
+        {
+          "id": "code_inventar_l",
+          "type": "text",
+          "x": 6,
+          "y": 102,
+          "w": 80,
+          "h": 10,
+          "size": 6,
+          "content": [
+            {
+              "text": "Inventar-Nr."
+            }
+          ],
+          "align": "center",
+          "show": [
+            {
+              "field": "barcode.value",
+              "is": "empty"
+            },
+            {
+              "field": "device.asset_number",
+              "is": "present"
+            }
+          ]
+        },
+        {
+          "id": "inventar_nr",
+          "type": "text",
+          "x": 94,
+          "y": 6,
+          "w": 140,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "device.asset_number"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "kunde",
+          "type": "text",
+          "x": 94,
+          "y": 20,
+          "w": 140,
+          "h": 10,
+          "size": 6,
+          "content": [
+            {
+              "field": "customer.name"
+            }
+          ]
+        },
+        {
+          "id": "kostenstelle",
+          "type": "text",
+          "x": 94,
+          "y": 32,
+          "w": 140,
+          "h": 10,
+          "size": 6,
+          "content": [
+            {
+              "text": "Kostenstelle: "
+            },
+            {
+              "field": "device.cost_center"
+            }
+          ]
+        },
+        {
+          "id": "ort",
+          "type": "text",
+          "x": 94,
+          "y": 44,
+          "w": 140,
+          "h": 10,
+          "size": 6,
+          "content": [
+            {
+              "text": "Ort: "
+            },
+            {
+              "field": "device.active_location.location_1"
+            },
+            {
+              "field": "device.active_location.location_2",
+              "prefix": " / "
+            }
+          ]
+        },
+        {
+          "id": "linie",
+          "type": "line",
+          "x": 94,
+          "y": 58,
+          "w": 140,
+          "stroke": 1
+        },
+        {
+          "id": "kalibriert_l",
+          "type": "text",
+          "x": 94,
+          "y": 62,
+          "w": 70,
+          "h": 10,
+          "size": 6,
+          "content": [
+            {
+              "text": "Kalibriert:"
+            }
+          ]
+        },
+        {
+          "id": "kalibriert",
+          "type": "text",
+          "x": 164,
+          "y": 62,
+          "w": 70,
+          "h": 10,
+          "size": 6,
+          "content": [
+            {
+              "field": "device.last_calibration_date"
+            }
+          ],
+          "weight": "bold",
+          "align": "right"
+        },
+        {
+          "id": "naechste_l",
+          "type": "text",
+          "x": 94,
+          "y": 76,
+          "w": 70,
+          "h": 10,
+          "size": 6,
+          "content": [
+            {
+              "text": "Nächste Kal.:"
+            }
+          ]
+        },
+        {
+          "id": "naechste",
+          "type": "text",
+          "x": 164,
+          "y": 76,
+          "w": 70,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "field": "device.next_calibration_date"
+            }
+          ],
+          "weight": "bold",
+          "align": "right"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,392 @@
+{
+  "format": "calserver.report-layout",
+  "version": 1,
+  "page": {
+    "paper": "custom",
+    "orientation": "portrait",
+    "width": 113,
+    "height": 85,
+    "margin": {
+      "left": 0,
+      "right": 0,
+      "top": 0,
+      "bottom": 0
+    }
+  },
+  "title": {
+    "text": "DAkkS-Kalibrieraufkleber 40×30 mm mit QR-Code"
+  },
+  "sections": [
+    {
+      "id": "aufkleber",
+      "type": "band",
+      "height": 85,
+      "elements": [
+        {
+          "id": "haelfte_links",
+          "type": "rect",
+          "x": 2,
+          "y": 2,
+          "w": 53,
+          "h": 81,
+          "stroke": 0.75
+        },
+        {
+          "id": "rahmen",
+          "type": "rect",
+          "x": 2,
+          "y": 2,
+          "w": 109,
+          "h": 81,
+          "stroke": 1
+        },
+        {
+          "id": "linie_oben",
+          "type": "line",
+          "x": 2,
+          "y": 33,
+          "w": 53,
+          "stroke": 0.75
+        },
+        {
+          "id": "linie_unten",
+          "type": "line",
+          "x": 2,
+          "y": 57,
+          "w": 53,
+          "stroke": 0.75
+        },
+        {
+          "id": "zeichen_1",
+          "type": "text",
+          "x": 5,
+          "y": 5,
+          "w": 47,
+          "h": 9,
+          "size": 6,
+          "content": [
+            {
+              "field": "accreditation.mark_number_1",
+              "format": "first_word"
+            }
+          ],
+          "align": "center",
+          "valign": "middle",
+          "shrink": true
+        },
+        {
+          "id": "zeichen_2",
+          "type": "text",
+          "x": 5,
+          "y": 14,
+          "w": 47,
+          "h": 17,
+          "size": 8,
+          "content": [
+            {
+              "field": "accreditation.mark_number_2",
+              "format": "lines"
+            }
+          ],
+          "align": "center",
+          "valign": "middle",
+          "shrink": true,
+          "weight": "bold"
+        },
+        {
+          "id": "schein_l",
+          "type": "text",
+          "x": 5,
+          "y": 6,
+          "w": 47,
+          "h": 8,
+          "size": 5,
+          "content": [
+            {
+              "text": "Schein-Nr."
+            }
+          ],
+          "align": "center",
+          "valign": "middle",
+          "show": [
+            {
+              "field": "accreditation.mark_number_1",
+              "is": "empty"
+            },
+            {
+              "field": "accreditation.mark_number_2",
+              "is": "empty"
+            },
+            {
+              "field": "calibration.certificate_display",
+              "is": "present"
+            }
+          ]
+        },
+        {
+          "id": "schein",
+          "type": "text",
+          "x": 5,
+          "y": 14,
+          "w": 47,
+          "h": 16,
+          "size": 8,
+          "content": [
+            {
+              "field": "calibration.certificate_display"
+            }
+          ],
+          "align": "center",
+          "valign": "middle",
+          "shrink": true,
+          "weight": "bold",
+          "show": [
+            {
+              "field": "accreditation.mark_number_1",
+              "is": "empty"
+            },
+            {
+              "field": "accreditation.mark_number_2",
+              "is": "empty"
+            }
+          ]
+        },
+        {
+          "id": "kalibriert_l",
+          "type": "text",
+          "x": 5,
+          "y": 35,
+          "w": 47,
+          "h": 7,
+          "size": 5,
+          "content": [
+            {
+              "text": "Kalibriert"
+            }
+          ],
+          "align": "center",
+          "valign": "middle"
+        },
+        {
+          "id": "kalibriert",
+          "type": "text",
+          "x": 5,
+          "y": 42,
+          "w": 47,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "field": "calibration.calibration_date",
+              "format": "month"
+            }
+          ],
+          "align": "center",
+          "valign": "middle",
+          "shrink": true,
+          "weight": "bold"
+        },
+        {
+          "id": "naechste_l",
+          "type": "text",
+          "x": 5,
+          "y": 59,
+          "w": 47,
+          "h": 7,
+          "size": 5,
+          "content": [
+            {
+              "text": "Nächste"
+            }
+          ],
+          "align": "center",
+          "valign": "middle"
+        },
+        {
+          "id": "naechste",
+          "type": "text",
+          "x": 5,
+          "y": 66,
+          "w": 47,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "field": "calibration.next_calibration_date",
+              "format": "month"
+            }
+          ],
+          "align": "center",
+          "valign": "middle",
+          "shrink": true
+        },
+        {
+          "id": "qr",
+          "type": "block",
+          "block": "barcode",
+          "x": 58,
+          "y": 6,
+          "w": 50,
+          "h": 50,
+          "options": {
+            "code": "qr",
+            "field": "qr.url",
+            "ecc": "M"
+          }
+        },
+        {
+          "id": "scannen",
+          "type": "text",
+          "x": 56,
+          "y": 58,
+          "w": 54,
+          "h": 8,
+          "size": 5,
+          "content": [
+            {
+              "text": "Gerät scannen"
+            }
+          ],
+          "align": "center",
+          "valign": "middle",
+          "show": {
+            "field": "qr.url",
+            "is": "present"
+          }
+        },
+        {
+          "id": "nummer_l",
+          "type": "text",
+          "x": 56,
+          "y": 24,
+          "w": 54,
+          "h": 10,
+          "size": 7,
+          "content": [
+            {
+              "text": "Inventar-Nr."
+            }
+          ],
+          "align": "center",
+          "valign": "middle",
+          "show": {
+            "field": "qr.url",
+            "is": "empty"
+          }
+        },
+        {
+          "id": "nummer_gross",
+          "type": "text",
+          "x": 56,
+          "y": 36,
+          "w": 54,
+          "h": 26,
+          "size": 14,
+          "content": [
+            {
+              "field": "barcode.value"
+            }
+          ],
+          "align": "center",
+          "valign": "middle",
+          "shrink": true,
+          "weight": "bold",
+          "show": [
+            {
+              "field": "qr.url",
+              "is": "empty"
+            },
+            {
+              "field": "barcode.value",
+              "is": "present"
+            }
+          ]
+        },
+        {
+          "id": "inventar_gross",
+          "type": "text",
+          "x": 56,
+          "y": 36,
+          "w": 54,
+          "h": 26,
+          "size": 14,
+          "content": [
+            {
+              "field": "device.asset_number"
+            }
+          ],
+          "align": "center",
+          "valign": "middle",
+          "shrink": true,
+          "weight": "bold",
+          "show": [
+            {
+              "field": "qr.url",
+              "is": "empty"
+            },
+            {
+              "field": "barcode.value",
+              "is": "empty"
+            }
+          ]
+        },
+        {
+          "id": "nummer",
+          "type": "text",
+          "x": 56,
+          "y": 66,
+          "w": 54,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "field": "barcode.value"
+            }
+          ],
+          "align": "center",
+          "valign": "middle",
+          "shrink": true,
+          "weight": "bold",
+          "show": [
+            {
+              "field": "qr.url",
+              "is": "present"
+            },
+            {
+              "field": "barcode.value",
+              "is": "present"
+            }
+          ]
+        },
+        {
+          "id": "inventar",
+          "type": "text",
+          "x": 56,
+          "y": 66,
+          "w": 54,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "field": "device.asset_number"
+            }
+          ],
+          "align": "center",
+          "valign": "middle",
+          "shrink": true,
+          "weight": "bold",
+          "show": [
+            {
+              "field": "qr.url",
+              "is": "present"
+            },
+            {
+              "field": "barcode.value",
+              "is": "empty"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

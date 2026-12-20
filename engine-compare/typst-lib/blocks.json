@@ -144,6 +144,98 @@
       "default": "none"
     }
   ],
+  "calmark_style": [
+    {
+      "name": "ShowCalibrationMark",
+      "label": {
+        "de": "Kalibrierzeichen anzeigen",
+        "en": "Show calibration mark"
+      },
+      "description": {
+        "de": "Steuert den Kalibrierzeichen-Kasten auf allen Seiten. „nur Werte“ ist für Briefpapier gedacht, das das komplette Kalibrierzeichen mit leerem Kasten trägt: der Bericht druckt dann nur laufende Nummer, D-K-Nummer und Kalibriermonat an dieselbe Stelle. „ausblenden“ hat Vorrang vor „Kalibrierzeichen auf Folgeseiten“.",
+        "en": "Controls the calibration-mark box on every page. \"values only\" is meant for letterhead that carries the complete calibration mark with an empty box: the report then prints only the serial number, the D-K number and the calibration month in the same place. \"hide\" takes precedence over \"Mark on following pages\"."
+      },
+      "role": "variable",
+      "group": "Kalibrierzeichen",
+      "order": 85,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "anzeigen",
+            "en": "show"
+          },
+          "description": {
+            "de": "Der Bericht druckt Kasten, Beschriftung „Kalibrierzeichen“ und die drei Werte. Für Briefpapier ohne Kalibrierzeichen.",
+            "en": "The report prints the box, the caption \"Calibration mark\" and the three values. For letterhead without a calibration mark."
+          }
+        },
+        {
+          "value": "V",
+          "label": {
+            "de": "nur Werte",
+            "en": "values only"
+          },
+          "description": {
+            "de": "Der Bericht druckt nur laufende Nummer, D-K-Nummer und Kalibriermonat, ohne Rahmen und Beschriftung. Für Briefpapier, das DAkkS-Symbol, Kasten und Beschriftung bereits trägt.",
+            "en": "The report prints only the serial number, the D-K number and the calibration month, without frame and caption. For letterhead that already carries the DAkkS symbol, the box and the caption."
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "ausblenden",
+            "en": "hide"
+          },
+          "description": {
+            "de": "Der Bericht druckt an dieser Stelle nichts, auch nicht auf dem Deckblatt. Für Scheine ohne Kalibrierzeichen, etwa Werkskalibrierscheine.",
+            "en": "The report prints nothing in this place, not even on the cover page. For certificates without a calibration mark, such as factory calibration certificates."
+          }
+        }
+      ],
+      "default": "Y"
+    },
+    {
+      "name": "CalibrationMarkStyle",
+      "label": {
+        "de": "Form des Kalibrierzeichens",
+        "en": "Calibration mark style"
+      },
+      "description": {
+        "de": "„Kasten“ ist der bisherige Kasten mit drei Werten. „DAkkS-Kalibriermarke quer/hoch“ druckt die Marke mit Haken-Symbol nach der DAkkS-Vorlage: Symbol, Scheinnummer, Akkreditierungszeichen, Kalibrierdatum, wahlweise nächste Kalibrierung und QR-Code. Auf den Folgeseiten steht die Marke immer quer und ohne QR-Code. Gilt nur bei „Kalibrierzeichen anzeigen“ = anzeigen.",
+        "en": "\"Box\" is the previous box with three values. \"DAkkS calibration mark landscape/portrait\" prints the mark with the tick symbol after the DAkkS template: symbol, certificate number, accreditation mark, calibration date, optionally next calibration and QR code. On following pages the mark is always landscape and without QR code. Applies only when \"Show calibration mark\" = show."
+      },
+      "role": "variable",
+      "group": "Kalibrierzeichen",
+      "order": 91,
+      "input": "select",
+      "options": [
+        {
+          "value": "classic",
+          "label": {
+            "de": "Kasten",
+            "en": "box"
+          }
+        },
+        {
+          "value": "horizontal",
+          "label": {
+            "de": "DAkkS-Kalibriermarke quer",
+            "en": "DAkkS calibration mark landscape"
+          }
+        },
+        {
+          "value": "vertical",
+          "label": {
+            "de": "DAkkS-Kalibriermarke hoch",
+            "en": "DAkkS calibration mark portrait"
+          }
+        }
+      ],
+      "default": "classic"
+    }
+  ],
   "results": [
     {
       "name": "MeasurementDetails",
@@ -915,6 +1007,204 @@
       "default": "---Ende des Ergebnisberichts---"
     }
   ],
+  "page_number": [
+    {
+      "name": "PageNumberPosition",
+      "label": {
+        "de": "Position der Seitenzahl",
+        "en": "Page number position"
+      },
+      "description": {
+        "de": "HeaderLeft/HeaderCenter/HeaderRight bzw. FooterLeft/FooterCenter/FooterRight; None blendet die Seitenzahl aus. Links fluchtet sie mit dem Fließtext.",
+        "en": "HeaderLeft/HeaderCenter/HeaderRight or FooterLeft/FooterCenter/FooterRight; None hides the page number. Left positions align with the body text."
+      },
+      "role": "variable",
+      "group": "Seitenzählung",
+      "order": 120,
+      "default": "HeaderLeft",
+      "input": "select",
+      "options": [
+        {
+          "value": "HeaderLeft",
+          "label": {
+            "de": "Kopf links",
+            "en": "header left"
+          }
+        },
+        {
+          "value": "HeaderCenter",
+          "label": {
+            "de": "Kopf Mitte",
+            "en": "header centre"
+          }
+        },
+        {
+          "value": "HeaderRight",
+          "label": {
+            "de": "Kopf rechts",
+            "en": "header right"
+          }
+        },
+        {
+          "value": "FooterLeft",
+          "label": {
+            "de": "Fuß links",
+            "en": "footer left"
+          }
+        },
+        {
+          "value": "FooterCenter",
+          "label": {
+            "de": "Fuß Mitte",
+            "en": "footer centre"
+          }
+        },
+        {
+          "value": "FooterRight",
+          "label": {
+            "de": "Fuß rechts",
+            "en": "footer right"
+          }
+        },
+        {
+          "value": "None",
+          "label": {
+            "de": "keine Seitenzahl",
+            "en": "no page number"
+          }
+        }
+      ]
+    },
+    {
+      "name": "PageNumberShowTotal",
+      "label": {
+        "de": "Gesamtseitenzahl anzeigen",
+        "en": "Show total page count"
+      },
+      "description": {
+        "de": "„Y“ druckt „Seite x von y“, „N“ nur „Seite x“ wie im früheren Layout.",
+        "en": "\"Y\" prints \"Page x of y\", \"N\" only \"Page x\" as in the former layout."
+      },
+      "role": "variable",
+      "group": "Seitenzählung",
+      "order": 125,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "Seite x von y",
+            "en": "Page x of y"
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "Seite x",
+            "en": "Page x"
+          }
+        }
+      ],
+      "default": "Y"
+    },
+    {
+      "name": "PageNumberBilingual",
+      "label": {
+        "de": "Seitenzahl zweisprachig",
+        "en": "Bilingual page numbers"
+      },
+      "description": {
+        "de": "„Y“ ergänzt unter der deutschen Seitenzeile die englische (Page x of y).",
+        "en": "\"Y\" adds the English line (Page x of y) below the German one."
+      },
+      "role": "variable",
+      "group": "Seitenzählung",
+      "order": 130,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "anzeigen",
+            "en": "show"
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "ausblenden",
+            "en": "hide"
+          }
+        }
+      ],
+      "default": "Y"
+    },
+    {
+      "name": "PageNumberOffsetY",
+      "label": {
+        "de": "Seitenzahl vertikal verschieben (pt)",
+        "en": "Move page number vertically (pt)"
+      },
+      "description": {
+        "de": "Ergänzt „Position der Seitenzahl“ (links, mittig, rechts) um die Höhe, 1 pt = 0,35 mm. 0 = bisherige Lage. Positiv rückt nach unten: 30 etwa auf die Höhe eines Logos im Briefpapier; im Seitenkopf (bis 300) rücken Trennlinie und Seiteninhalt mit, in der Fußzeile (bis 22) bleibt die Seitenzahl in der Fußzeile. Negativ hebt nur die Seitenzahl an, im Kopf höchstens bis knapp unter die Blattkante, in der Fußzeile um bis zu 20.",
+        "en": "Adds the height to \"Page number position\" (left, centre, right), 1 pt = 0.35 mm. 0 = previous position. Positive moves down: 30 roughly to the height of a logo on the letterhead; in the page header (up to 300) the separator line and the page content move along, in the footer (up to 22) the page number stays inside the footer. Negative lifts only the page number, in the header at most to just below the sheet edge, in the footer by up to 20."
+      },
+      "role": "variable",
+      "group": "Seitenzählung",
+      "order": 126,
+      "input": "number",
+      "default": "0"
+    }
+  ],
+  "environment": [
+    {
+      "name": "environmental_conditions",
+      "label": {
+        "de": "Umgebungsbedingungen-Ressource",
+        "en": "Environmental-conditions resource"
+      },
+      "description": {
+        "de": "Name der calServer-Ressource, deren Klimabereich („Temp|Feuchte“) gedruckt wird (kleingeschriebener V1-Parametername; speist auch environment.working_hours im Datensatz). Tipp: Gelesen wird das Feld „Umgebungsbedingungen“ der Ressource, ein Text mit `|` als Trenner — links die Temperatur, rechts die Feuchte, jeweils mit Einheit, z. B. `21,0 ... 23,0 °C|40 ... 60 %`. Jede Hälfte fällt für sich auf den an der Kalibrierung erfassten Wert zurück, wenn sie leer bleibt. So steht der Klimabereich des Labors einmal an der Ressource und nicht in jedem Bericht erneut.",
+        "en": "Name of the calServer resource whose climate range (\"temp|humidity\") is printed (lowercase V1 parameter name; also feeds environment.working_hours in the dataset). Tip: what is read is the resource's \"environmental conditions\" field, a text using `|` as the separator — temperature on the left, humidity on the right, each with its unit, e.g. `21.0 ... 23.0 °C|40 ... 60 %`. Each half falls back on its own to the value recorded on the calibration when left empty. That way the lab's climate range lives on the resource once instead of in every report."
+      },
+      "role": "variable",
+      "group": "Abschnitte",
+      "order": 360,
+      "example": "Labor Klima"
+    }
+  ],
+  "legend": [
+    {
+      "name": "Conformity_description_2",
+      "label": {
+        "de": "Konformität Symbolliste",
+        "en": "Conformity symbol list"
+      },
+      "description": {
+        "de": "Zeichen der Konformitätslegende (HTML-Zeilenumbrüche), eines je Absatz der Symboltexte. calServer setzt sie nach der Entscheidungsregel der Kalibrierung. Eine Variable mit Text geht vor; leer lassen für die Zeichen der Regel, ohne bewertete Punkte für den V1-Standardtext.",
+        "en": "Symbols of the conformity legend (HTML line breaks), one per paragraph of the symbol details. calServer sets them from the calibration's decision rule. A variable with text takes precedence; leave empty for the rule's symbols, or the V1 default when no point was judged."
+      },
+      "role": "variable",
+      "group": "Textbausteine",
+      "order": 470,
+      "input": "textarea"
+    },
+    {
+      "name": "Conformity_description_3",
+      "label": {
+        "de": "Konformität Symboltexte",
+        "en": "Conformity symbol details"
+      },
+      "description": {
+        "de": "Erläuterungstexte zu den Konformitätssymbolen, ein Absatz je Zeichen. calServer setzt sie nach der Entscheidungsregel der Kalibrierung. Eine Variable mit Text geht vor; leer lassen für die Texte der Regel, ohne bewertete Punkte für den V1-Standardtext.",
+        "en": "Explanations of the conformity symbols, one paragraph per symbol. calServer sets them from the calibration's decision rule. A variable with text takes precedence; leave empty for the rule's texts, or the V1 default text when no point was judged."
+      },
+      "role": "variable",
+      "group": "Textbausteine",
+      "order": 480,
+      "input": "textarea"
+    }
+  ],
   "fold_marks": [
     {
       "name": "Show_fold_marks",
@@ -933,6 +1223,225 @@
       "group": "Layout",
       "default": "1",
       "example": "1"
+    }
+  ],
+  "address_sender": [
+    {
+      "name": "Company_sender_line",
+      "label": {
+        "de": "Rücksendeangabe",
+        "en": "Return address line"
+      },
+      "description": {
+        "de": "Die kleine einzeilige Absenderangabe über der Empfängeranschrift im Briefumschlagfenster. Leer lassen, um sie aus Firmenname, Straße, PLZ und Ort zusammensetzen zu lassen.",
+        "en": "The small one-line sender note printed above the recipient address in the envelope window. Leave empty to have it composed from company name, street, postcode and city."
+      },
+      "role": "variable",
+      "scope": "global",
+      "input": "text",
+      "required": false,
+      "group": "Absender",
+      "order": 1,
+      "example": "Musterfirma GmbH · Musterstraße 1 · 12345 Musterstadt"
+    },
+    {
+      "name": "Company_name",
+      "label": {
+        "de": "Absender: Firmenname",
+        "en": "Sender: company name"
+      },
+      "description": {
+        "de": "Firmenname des Absenders. Wird für die Rücksendeangabe verwendet, wenn keine eigene Rücksendeangabe gepflegt ist.",
+        "en": "Sender company name. Used for the return address line when no explicit one is configured."
+      },
+      "role": "variable",
+      "scope": "global",
+      "input": "text",
+      "required": false,
+      "group": "Absender",
+      "order": 2,
+      "example": "Musterfirma GmbH"
+    },
+    {
+      "name": "Company_street",
+      "label": {
+        "de": "Absender: Straße",
+        "en": "Sender: street"
+      },
+      "description": {
+        "de": "Straße und Hausnummer des Absenders, für die Rücksendeangabe.",
+        "en": "Sender street and number, used for the return address line."
+      },
+      "role": "variable",
+      "scope": "global",
+      "input": "text",
+      "required": false,
+      "group": "Absender",
+      "order": 3,
+      "example": "Musterstraße 1"
+    },
+    {
+      "name": "Company_zip",
+      "label": {
+        "de": "Absender: PLZ",
+        "en": "Sender: postcode"
+      },
+      "description": {
+        "de": "Postleitzahl des Absenders, für die Rücksendeangabe.",
+        "en": "Sender postcode, used for the return address line."
+      },
+      "role": "variable",
+      "scope": "global",
+      "input": "text",
+      "required": false,
+      "group": "Absender",
+      "order": 4,
+      "example": "12345"
+    },
+    {
+      "name": "Company_city",
+      "label": {
+        "de": "Absender: Ort",
+        "en": "Sender: city"
+      },
+      "description": {
+        "de": "Ort des Absenders, für die Rücksendeangabe.",
+        "en": "Sender city, used for the return address line."
+      },
+      "role": "variable",
+      "scope": "global",
+      "input": "text",
+      "required": false,
+      "group": "Absender",
+      "order": 5,
+      "example": "Musterstadt"
+    },
+    {
+      "name": "Company_country",
+      "label": {
+        "de": "Absender: Land",
+        "en": "Sender: country"
+      },
+      "description": {
+        "de": "Land des Absenders. Steuert zugleich die Landzeile der Empfängeranschrift: Sie wird nur gedruckt, wenn das Land der Lieferadresse davon abweicht — eine Inlandsanschrift bekommt also keine überflüssige Landzeile ins Fenster.",
+        "en": "Sender country. It also controls the recipient's country line: that line is printed only when the delivery country differs, so a domestic address gets no redundant country line in the window."
+      },
+      "role": "variable",
+      "scope": "global",
+      "input": "text",
+      "required": false,
+      "group": "Absender",
+      "order": 6,
+      "example": "DE"
+    }
+  ],
+  "custom_fields": [
+    {
+      "name": "Info_fields_top",
+      "label": {
+        "de": "Zusatzfelder oben im Kopf",
+        "en": "Additional fields in the header"
+      },
+      "description": {
+        "de": "Zusatzfelder des Auftrags, die oben im Informationsblock stehen (Baustein Zusatzfelder oben, unter Belegnummer, Datum, Kunden-Nr. und Lieferung). Je Zeile oder durch Komma getrennt ein Feld, in der gewünschten Reihenfolge, mit seinem Namen wie auf dem Beleg (z. B. „Bestellnummer“) oder seinem Feldcode (z. B. W4101). „*“ steht für alle Zusatzfelder, die keine der beiden Listen ausdrücklich nennt, „-“ für keine. Leere Zusatzfelder druckt der Beleg nie. Vorgabe: keine.",
+        "en": "Order fields printed at the top in the information block (block additional fields, top; below document number, date, customer number and delivery). One field per line or comma-separated, in the order wanted, by its name as printed (e.g. \"Bestellnummer\") or its field code (e.g. W4101). \"*\" stands for every additional field neither list names explicitly, \"-\" for none. Empty fields are never printed. Default: none."
+      },
+      "role": "variable",
+      "scope": "type",
+      "input": "textarea",
+      "required": false,
+      "group": "Zusatzfelder",
+      "example": "Bestellnummer\nZieldatum"
+    },
+    {
+      "name": "Info_fields_bottom",
+      "label": {
+        "de": "Zusatzfelder unten",
+        "en": "Additional fields at the bottom"
+      },
+      "description": {
+        "de": "Zusatzfelder des Auftrags, die unten nach den Summen stehen (Baustein Zusatzfelder unten). Je Zeile oder durch Komma getrennt ein Feld, in der gewünschten Reihenfolge, mit seinem Namen wie auf dem Beleg (z. B. „Bestellnummer“) oder seinem Feldcode (z. B. W4101). „*“ steht für alle Zusatzfelder, die keine der beiden Listen ausdrücklich nennt, „-“ für keine. Leere Zusatzfelder druckt der Beleg nie. Vorgabe „*“: alle, die nicht oben stehen.",
+        "en": "Order fields printed at the bottom after the totals (block additional fields, bottom). One field per line or comma-separated, in the order wanted, by its name as printed (e.g. \"Bestellnummer\") or its field code (e.g. W4101). \"*\" stands for every additional field neither list names explicitly, \"-\" for none. Empty fields are never printed. Default \"*\": all not shown in the header."
+      },
+      "role": "variable",
+      "scope": "type",
+      "input": "textarea",
+      "required": false,
+      "default": "*",
+      "group": "Zusatzfelder",
+      "example": "Auftragstyp, *"
+    }
+  ],
+  "price_calibration": [
+    {
+      "name": "Leader_style",
+      "label": {
+        "de": "Führungslinie",
+        "en": "Leader line"
+      },
+      "description": {
+        "de": "Gepunktete Linie zwischen der Bezeichnung und dem ersten Betrag einer Zeile der Kalibrierpreise und Zusatzleistungen. Sie überbrückt die Lücke, wenn eine Zeile in den vorderen Betragsspalten nichts hat, damit das Auge die Zeile hält. „dots“ zeichnet sie, „none“ lässt sie weg.",
+        "en": "Dotted line between the label and the first amount of a row in the calibration prices and additional services. It bridges the gap when a row has nothing in the leading amount columns, so the eye stays on the row. \"dots\" draws it, \"none\" leaves it out."
+      },
+      "role": "variable",
+      "scope": "type",
+      "input": "select",
+      "options": [
+        {
+          "value": "dots",
+          "label": {
+            "de": "Gepunktet",
+            "en": "Dotted"
+          }
+        },
+        {
+          "value": "none",
+          "label": {
+            "de": "Ohne",
+            "en": "None"
+          }
+        }
+      ],
+      "required": false,
+      "default": "dots",
+      "group": "Preisliste",
+      "example": "dots"
+    }
+  ],
+  "price_services": [
+    {
+      "name": "Leader_style",
+      "label": {
+        "de": "Führungslinie",
+        "en": "Leader line"
+      },
+      "description": {
+        "de": "Gepunktete Linie zwischen der Bezeichnung und dem ersten Betrag einer Zeile der Kalibrierpreise und Zusatzleistungen. Sie überbrückt die Lücke, wenn eine Zeile in den vorderen Betragsspalten nichts hat, damit das Auge die Zeile hält. „dots“ zeichnet sie, „none“ lässt sie weg.",
+        "en": "Dotted line between the label and the first amount of a row in the calibration prices and additional services. It bridges the gap when a row has nothing in the leading amount columns, so the eye stays on the row. \"dots\" draws it, \"none\" leaves it out."
+      },
+      "role": "variable",
+      "scope": "type",
+      "input": "select",
+      "options": [
+        {
+          "value": "dots",
+          "label": {
+            "de": "Gepunktet",
+            "en": "Dotted"
+          }
+        },
+        {
+          "value": "none",
+          "label": {
+            "de": "Ohne",
+            "en": "None"
+          }
+        }
+      ],
+      "required": false,
+      "default": "dots",
+      "group": "Preisliste",
+      "example": "dots"
     }
   ]
 }

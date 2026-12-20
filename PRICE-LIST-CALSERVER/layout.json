@@ -1,0 +1,561 @@
+{
+  "format": "calserver.report-layout",
+  "version": 1,
+  "page": {
+    "paper": "a4",
+    "orientation": "portrait",
+    "margin": {
+      "left": 70.87,
+      "right": 56.69,
+      "top": 85.04,
+      "bottom": 85.04
+    }
+  },
+  "title": {
+    "text": "Preisliste ",
+    "field": "list.group.name"
+  },
+  "footer": {
+    "height": 30,
+    "elements": [
+      {
+        "id": "fuss_linie",
+        "type": "line",
+        "x": 0,
+        "y": 0,
+        "w": 467.44,
+        "stroke": 0.5
+      },
+      {
+        "id": "fuss_name",
+        "type": "text",
+        "x": 0,
+        "y": 4,
+        "w": 347.44,
+        "h": 11,
+        "size": 7,
+        "content": [
+          {
+            "field": "list.captions.title"
+          },
+          {
+            "field": "list.group.name",
+            "sep": " · "
+          },
+          {
+            "field": "list.date",
+            "sep": " · "
+          }
+        ]
+      },
+      {
+        "id": "fuss_seite",
+        "type": "text",
+        "x": 347.44,
+        "y": 4,
+        "w": 120,
+        "h": 11,
+        "size": 7,
+        "content": [
+          {
+            "field": "list.captions.page"
+          },
+          {
+            "field": "list.captions.page_secondary",
+            "prefix": " / "
+          },
+          {
+            "text": " "
+          },
+          {
+            "page": "number"
+          }
+        ],
+        "align": "right"
+      },
+      {
+        "id": "fuss_firma",
+        "type": "text",
+        "x": 0,
+        "y": 17,
+        "w": 467.44,
+        "h": 11,
+        "size": 7,
+        "content": [
+          {
+            "param": "Company_footer"
+          }
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "kopf",
+      "type": "band",
+      "height": 62,
+      "elements": [
+        {
+          "id": "titel",
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "w": 250,
+          "h": 18,
+          "size": 14,
+          "content": [
+            {
+              "param": "List_title"
+            }
+          ],
+          "weight": "bold",
+          "role": "h1",
+          "show": {
+            "param": "List_title",
+            "is": "present"
+          }
+        },
+        {
+          "id": "titel_std",
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "w": 250,
+          "h": 18,
+          "size": 14,
+          "content": [
+            {
+              "field": "list.captions.title"
+            }
+          ],
+          "weight": "bold",
+          "role": "h1",
+          "show": {
+            "param": "List_title",
+            "is": "empty"
+          }
+        },
+        {
+          "id": "titel_en",
+          "type": "text",
+          "x": 0,
+          "y": 18,
+          "w": 250,
+          "h": 12,
+          "size": 10,
+          "content": [
+            {
+              "field": "list.captions.title_secondary"
+            }
+          ],
+          "style": "italic",
+          "show": [
+            {
+              "param": "List_title",
+              "is": "empty"
+            },
+            {
+              "field": "list.captions.title_secondary",
+              "is": "present"
+            }
+          ]
+        },
+        {
+          "id": "ableitung_percent",
+          "type": "text",
+          "x": 0,
+          "y": 31,
+          "w": 250,
+          "h": 9,
+          "size": 7,
+          "content": [
+            {
+              "field": "list.captions.derivation"
+            },
+            {
+              "field": "list.derivation.value",
+              "format": "signed",
+              "prefix": " ",
+              "suffix": " %."
+            }
+          ],
+          "style": "italic",
+          "show": {
+            "field": "list.derivation.mode",
+            "is": "equals",
+            "value": "percent"
+          }
+        },
+        {
+          "id": "ableitung_absolute",
+          "type": "text",
+          "x": 0,
+          "y": 31,
+          "w": 250,
+          "h": 9,
+          "size": 7,
+          "content": [
+            {
+              "field": "list.captions.derivation"
+            },
+            {
+              "field": "list.derivation.value",
+              "format": "signed",
+              "prefix": " "
+            },
+            {
+              "field": "list.currency",
+              "prefix": " ",
+              "suffix": "."
+            }
+          ],
+          "style": "italic",
+          "show": {
+            "field": "list.derivation.mode",
+            "is": "equals",
+            "value": "absolute"
+          }
+        },
+        {
+          "id": "ableitung_en_percent",
+          "type": "text",
+          "x": 0,
+          "y": 40,
+          "w": 250,
+          "h": 9,
+          "size": 7,
+          "content": [
+            {
+              "field": "list.captions.derivation_secondary"
+            },
+            {
+              "field": "list.derivation.value",
+              "format": "signed",
+              "prefix": " ",
+              "suffix": " %."
+            }
+          ],
+          "style": "italic",
+          "show": [
+            {
+              "field": "list.derivation.mode",
+              "is": "equals",
+              "value": "percent"
+            },
+            {
+              "field": "list.captions.derivation_secondary",
+              "is": "present"
+            }
+          ]
+        },
+        {
+          "id": "ableitung_en_absolute",
+          "type": "text",
+          "x": 0,
+          "y": 40,
+          "w": 250,
+          "h": 9,
+          "size": 7,
+          "content": [
+            {
+              "field": "list.captions.derivation_secondary"
+            },
+            {
+              "field": "list.derivation.value",
+              "format": "signed",
+              "prefix": " "
+            },
+            {
+              "field": "list.currency",
+              "prefix": " ",
+              "suffix": "."
+            }
+          ],
+          "style": "italic",
+          "show": [
+            {
+              "field": "list.derivation.mode",
+              "is": "equals",
+              "value": "absolute"
+            },
+            {
+              "field": "list.captions.derivation_secondary",
+              "is": "present"
+            }
+          ]
+        },
+        {
+          "id": "gruppe_l",
+          "type": "text",
+          "x": 258,
+          "y": 0,
+          "w": 110,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "field": "list.captions.group"
+            },
+            {
+              "field": "list.captions.group_secondary",
+              "prefix": " / ",
+              "style": "italic",
+              "weight": "regular"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "gruppe",
+          "type": "text",
+          "x": 370,
+          "y": 0,
+          "w": 97.44,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "list.group.name"
+            }
+          ],
+          "align": "right",
+          "show": {
+            "field": "list.group.name",
+            "is": "present"
+          }
+        },
+        {
+          "id": "gruppe_1",
+          "type": "text",
+          "x": 370,
+          "y": 0,
+          "w": 97.44,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "list.captions.list_prices"
+            },
+            {
+              "field": "list.captions.list_prices_secondary",
+              "prefix": " / ",
+              "style": "italic"
+            }
+          ],
+          "align": "right",
+          "show": {
+            "field": "list.group.name",
+            "is": "empty"
+          }
+        },
+        {
+          "id": "stichtag_l",
+          "type": "text",
+          "x": 258,
+          "y": 14,
+          "w": 110,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "field": "list.captions.date"
+            },
+            {
+              "field": "list.captions.date_secondary",
+              "prefix": " / ",
+              "style": "italic",
+              "weight": "regular"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "stichtag",
+          "type": "text",
+          "x": 370,
+          "y": 14,
+          "w": 97.44,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "list.date"
+            }
+          ],
+          "align": "right"
+        },
+        {
+          "id": "waehrung_l",
+          "type": "text",
+          "x": 258,
+          "y": 28,
+          "w": 110,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "field": "list.captions.currency"
+            },
+            {
+              "field": "list.captions.currency_secondary",
+              "prefix": " / ",
+              "style": "italic",
+              "weight": "regular"
+            }
+          ],
+          "weight": "bold"
+        },
+        {
+          "id": "waehrung",
+          "type": "text",
+          "x": 370,
+          "y": 28,
+          "w": 97.44,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "list.currency"
+            }
+          ],
+          "align": "right"
+        },
+        {
+          "id": "sprache_l",
+          "type": "text",
+          "x": 258,
+          "y": 42,
+          "w": 110,
+          "h": 12,
+          "size": 8,
+          "content": [
+            {
+              "field": "list.captions.language"
+            },
+            {
+              "field": "list.captions.language_secondary",
+              "prefix": " / ",
+              "style": "italic",
+              "weight": "regular"
+            }
+          ],
+          "weight": "bold",
+          "show": [
+            {
+              "field": "list.language.mode",
+              "is": "present"
+            },
+            {
+              "field": "list.language.mode",
+              "is": "not_equals",
+              "value": "primary"
+            }
+          ]
+        },
+        {
+          "id": "sprache",
+          "type": "text",
+          "x": 370,
+          "y": 42,
+          "w": 97.44,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "list.language.primary_label"
+            },
+            {
+              "field": "list.language.secondary_label",
+              "sep": " / "
+            }
+          ],
+          "align": "right",
+          "show": {
+            "field": "list.language.mode",
+            "is": "equals",
+            "value": "both"
+          }
+        },
+        {
+          "id": "sprache_1",
+          "type": "text",
+          "x": 370,
+          "y": 42,
+          "w": 97.44,
+          "h": 12,
+          "size": 9,
+          "content": [
+            {
+              "field": "list.language.secondary_label"
+            }
+          ],
+          "align": "right",
+          "show": {
+            "field": "list.language.mode",
+            "is": "equals",
+            "value": "secondary"
+          }
+        },
+        {
+          "id": "kopf_linie",
+          "type": "line",
+          "x": 0,
+          "y": 57,
+          "w": 467.44,
+          "stroke": 0.5
+        }
+      ]
+    },
+    {
+      "id": "kalibrierpreise",
+      "type": "block",
+      "block": "price_calibration"
+    },
+    {
+      "id": "zusatzleistungen",
+      "type": "block",
+      "block": "price_services"
+    },
+    {
+      "id": "standardartikel",
+      "type": "block",
+      "block": "price_articles"
+    },
+    {
+      "id": "konditionen",
+      "type": "block",
+      "block": "price_conditions"
+    },
+    {
+      "id": "gekuerzt",
+      "type": "band",
+      "height": 20,
+      "show": {
+        "field": "list.complexities_truncated",
+        "is": "present"
+      },
+      "elements": [
+        {
+          "id": "gekuerzt_text",
+          "type": "text",
+          "x": 0,
+          "y": 8,
+          "w": 467.44,
+          "h": 10,
+          "size": 7,
+          "content": [
+            {
+              "field": "list.captions.truncated"
+            },
+            {
+              "field": "list.captions.truncated_secondary",
+              "prefix": "\n"
+            }
+          ],
+          "style": "italic",
+          "stretch": true
+        }
+      ]
+    }
+  ]
+}
