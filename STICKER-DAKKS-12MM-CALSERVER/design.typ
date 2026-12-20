@@ -86,6 +86,14 @@
   (shown + unit).trim().replace(regex("(?i)ohm"), "Ω")
 }
 
+// Das Feld, das ein Stück oder eine Spalte druckt. Ist es leer, gilt ein
+// Ersatzfeld (fallback): der Sollwert, den das Normal gemessen hat
+// (sys_actual), wo keiner vorgegeben ist (fixq), wie auf dem Kalibrierschein.
+#let _source(p, from) = {
+  let fb = p.at("fallback", default: none)
+  if fb == none or _scalar(get(p.field, from: from, fallback: none)).trim() != "" { p.field } else { fb }
+}
+
 // Eine Regel über ein Feld oder einen Parameter. Eine Liste gilt als
 // vorhanden, wenn sie Zeilen hat.
 // Ja/Nein-Felder gelten als vorhanden, wenn sie ja sind ("1"), und als
@@ -133,8 +141,9 @@
   if "text" in p { p.text }
   else if "field" in p {
     let f = p.at("format", default: none)
-    let v = if f == "quantity" { _quantity(p.field, from) }
-      else { _fmt(get(p.field, from: from, fallback: none), f) }
+    let path = _source(p, from)
+    let v = if f == "quantity" { _quantity(path, from) }
+      else { _fmt(get(path, from: from, fallback: none), f) }
     if v == "" { "" } else { p.at("prefix", default: "") + v + p.at("suffix", default: "") }
   }
   else if "param" in p { _fmt(param(p.param), p.at("format", default: none)) }
@@ -693,7 +702,8 @@
     else {
       let hl = _highlight(c, r)
       let f = c.at("format", default: none)
-      cell(c, if f == "quantity" { _quantity(c.field, r) } else { _fmt(get(c.field, from: r, fallback: none), f) }, size,
+      let path = _source(c, r)
+      cell(c, if f == "quantity" { _quantity(path, r) } else { _fmt(get(path, from: r, fallback: none), f) }, size,
         hl.at("weight", default: "regular"), ..hl.pairs().filter(((k, v)) => k != "weight").to-dict())
     }
   }

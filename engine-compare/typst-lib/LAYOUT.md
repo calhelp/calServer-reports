@@ -189,6 +189,12 @@ und Einheit in drei Feldern: `fixq`, `fixq_p`, `fixq_u` (Sollwert), ebenso
 drei zusammen wie der Kalibrierschein: `10.0002 kΩ`, `35 µV`. Es nimmt
 `<feld>_p` und `<feld>_u` neben dem Feld; fehlen sie, steht die Zahl allein.
 
+Ein Feld oder eine Spalte mit `fallback` druckt das Ersatzfeld, wenn das
+Feld leer ist, mitsamt dessen Vorsatz und Einheit: den Sollwert als
+`{"field": "fixq", "fallback": "sys_actual"}` (gemessen vom Normal, wo keiner
+vorgegeben ist), den Messwert als `{"field": "varq", "fallback": "uut_ind"}`
+(abgelesen am Prüfling), wie die Ergebnistabelle der Bibliothek.
+
 ### Aufkleber und Etiketten (`STICKER-*`)
 
 Papier `custom` in der Größe des Aufklebers, Rand 0, ein Band so hoch wie
