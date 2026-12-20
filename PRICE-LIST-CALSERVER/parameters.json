@@ -20,24 +20,6 @@
       "example": "Preisliste Kalibrierdienstleistungen 2026"
     },
     {
-      "name": "Letterhead_space",
-      "label": {
-        "de": "Platz für Briefpapier (mm)",
-        "en": "Letterhead space (mm)"
-      },
-      "description": {
-        "de": "Freiraum oben auf der ersten Seite, in dem das Briefpapier des Berichts (Kopf mit Logo und Anschrift) steht. Vorgabe 59 mm. 0, wenn der Bericht ohne Briefpapier gedruckt wird, dann beginnt die Überschrift direkt oben.",
-        "en": "Free space at the top of the first page for the report's letterhead (logo and address). Default 59 mm. 0 when the report is printed without letterhead; the title then starts at the top."
-      },
-      "role": "variable",
-      "scope": "type",
-      "input": "number",
-      "required": false,
-      "default": "59",
-      "group": "Layout",
-      "example": "0"
-    },
-    {
       "name": "Company_footer",
       "label": {
         "de": "Fußzeile",
@@ -61,8 +43,8 @@
         "en": "Leader line"
       },
       "description": {
-        "de": "Gepunktete Linie zwischen Kategoriebezeichnung und Betragsblock. Sie überbrückt die Lücke, die entsteht, wenn weniger Kalibrierarten gepflegt sind als das Raster Spalten hat — ohne sie wandert das Auge über weißen Grund. „dots\" zeichnet sie, „none\" lässt sie weg.",
-        "en": "Dotted line between the category label and the amount block. It bridges the gap that appears when fewer calibration types are maintained than the grid has columns. \"dots\" draws it, \"none\" leaves it out."
+        "de": "Gepunktete Linie zwischen der Bezeichnung und dem ersten Betrag einer Zeile der Kalibrierpreise und Zusatzleistungen. Sie überbrückt die Lücke, wenn eine Zeile in den vorderen Betragsspalten nichts hat, damit das Auge die Zeile hält. „dots“ zeichnet sie, „none“ lässt sie weg.",
+        "en": "Dotted line between the label and the first amount of a row in the calibration prices and additional services. It bridges the gap when a row has nothing in the leading amount columns, so the eye stays on the row. \"dots\" draws it, \"none\" leaves it out."
       },
       "role": "variable",
       "scope": "type",
@@ -85,7 +67,7 @@
       ],
       "required": false,
       "default": "dots",
-      "group": "Layout",
+      "group": "Preisliste",
       "example": "dots"
     }
   ]

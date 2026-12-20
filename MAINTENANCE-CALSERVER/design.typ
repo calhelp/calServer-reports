@@ -6,9 +6,10 @@
 // Seite. Was hier nicht gedeutet wird, kann ein Layout nicht auslösen.
 //
 // Bausteine (ADR 2026-12-19, Bausteine): Anschrift, Barcode und QR-Code,
-// Kalibriermarke, Stempelfeld als Elemente, die Ergebnistabelle als
-// Abschnitt, Falz- und Lochmarken an der Seite. Ihr Typst kommt aus der
-// Bibliothek (codes.typ, kalibriermarke.typ, results.typ, vendor/tiaoma)
+// Kalibriermarke, Stempelfeld als Elemente, die Ergebnistabelle und die
+// Abschnitte einer Preisliste als Abschnitt, Falz- und Lochmarken an der
+// Seite. Ihr Typst kommt aus der Bibliothek (codes.typ, kalibriermarke.typ,
+// results.typ, price-list.typ, vendor/tiaoma)
 // und wird nur geladen, wenn ein Layout den Baustein nutzt: das Paket
 // bringt nur mit, was es braucht.
 //
@@ -47,6 +48,7 @@
   else if f == "integer" { fmt-num(s, max-dec: 0) }
   else if f == "money" { fmt-num(s, min-dec: 2) + " " + _currency }
   else if f == "percent" { fmt-num(s) + " %" }
+  else if f == "signed" { (if float(s.replace(",", ".")) >= 0 { "+" } else { "" }) + fmt-num(s) }
   else { s }
 }
 
@@ -55,7 +57,9 @@
 // steht, wenn das Feld etwas hat („USt-IdNr. “ vor einer leeren Nummer
 // fällt weg), und einen Trenner (sep), der nur zwischen zwei gedruckten
 // Stücken steht (" · " in einer Zeile mit Angaben, die fehlen können).
-#let _piece(p, from) = {
+// Ein Stück kann einen eigenen Schnitt tragen (style, weight): die zweite
+// Sprache kursiv neben der ersten.
+#let _plain(p, from) = {
   if "text" in p { p.text }
   else if "field" in p {
     let v = _fmt(get(p.field, from: from, fallback: none), p.at("format", default: none))
@@ -64,6 +68,11 @@
   else if "param" in p { param(p.param) }
   else if "page" in p { if p.page == "total" { page-total() } else { page-no() } }
   else { "" }
+}
+#let _piece(p, from) = {
+  let v = _plain(p, from)
+  if v == "" or ("style" not in p and "weight" not in p) { v }
+  else { text(style: p.at("style", default: "normal"), weight: p.at("weight", default: "regular"), v) }
 }
 #let _body(pieces, from) = {
   let parts = ()
@@ -313,6 +322,29 @@
   })
 }
 
+// Abschnitte einer Preisliste (price-list.typ) über die Liste list des
+// Datensatzes; die Betragsspalten richten sich nach der Inhaltsbreite.
+#let _price-blocks = ("price_calibration", "price_services", "price_articles", "price_conditions")
+#let _price(s, from, width) = {
+  import "price-list.typ": price-calibration, price-services, price-articles, price-conditions
+  let L = get("list", from: from, fallback: (:))
+  let L = if type(L) == dictionary { L } else { (:) }
+  let body = if s.block == "price_calibration" { price-calibration(L, width) }
+    else if s.block == "price_services" { price-services(L, width) }
+    else if s.block == "price_articles" { price-articles(L, width) }
+    else { price-conditions(L, width) }
+  let names = if design-preview { (s.id,) } else if s.block in ("price_calibration", "price_services") { ("Leader_style",) } else { () }
+  block(width: 100%, above: 0pt, below: 0pt, breakable: true, {
+    if names.len() > 0 {
+      context {
+        let m = measure(block(width: width, body))
+        param-mark(names, width, calc.max(1pt, calc.min(m.height, 720pt)))
+      }
+    }
+    body
+  })
+}
+
 // Falz- und Lochmarken nach DIN 5008 am linken Blattrand der ersten Seite:
 // Falzmarken bei 105 und 210 mm, Lochmarke bei 148,5 mm. Der Hintergrund
 // der Seite beginnt am Rand oben links, daher die Verschiebung.
@@ -488,6 +520,7 @@
   let ml = m.at("left", default: 40) * 1pt
   let mt = m.at("top", default: 40) * 1pt
   let marks = p.at("fold_marks", default: false) == true and param("Show_fold_marks", fallback: "1") != "0"
+  let width = (w - m.at("left", default: 40) - m.at("right", default: 40)) * 1pt
   show heading: it => it.body
   show: jr-page.with(
     width: w * 1pt, height: h * 1pt,
@@ -506,7 +539,10 @@
     for s in L.sections {
       if not _shown(s, rec) { continue }
       if s.type == "table" { _table(s, rec) }
-      else if s.type == "block" { if s.at("block", default: "") == "results" { _results(s, rec) } }
+      else if s.type == "block" {
+        let b = s.at("block", default: "")
+        if b == "results" { _results(s, rec) } else if b in _price-blocks { _price(s, rec, width) }
+      }
       else { _band(s, rec) }
     }
   }

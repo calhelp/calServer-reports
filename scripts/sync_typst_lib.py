@@ -8,7 +8,8 @@ Ein Paket mit layout.json ist eine Vorlage als Layout (wie die Berichte des
 KI-Berichtseditors in calServer): seine main.typ ist layout-main.typ, dazu
 design.typ und jr.typ, und je Baustein im Layout dessen Dateien
 (Barcode: codes.typ und vendor/tiaoma; Kalibrierzeichen: kalibriermarke.typ
-mit Symbolen und vendor/tiaoma; Ergebnistabelle: results.typ). Welche Datei
+mit Symbolen und vendor/tiaoma; Ergebnistabelle: results.typ; Abschnitte
+einer Preisliste: price-list.typ). Welche Datei
 zu welchem Baustein gehört, steht hier und in calServer
 (ReportLayoutBlocks::FILES) gleich.
 
@@ -34,6 +35,10 @@ BLOCK_FILES = {
     "barcode": ["codes.typ", *TIAOMA],
     "calmark": [*MARK, *TIAOMA],
     "results": ["results.typ"],
+    "price_calibration": ["price-list.typ"],
+    "price_services": ["price-list.typ"],
+    "price_articles": ["price-list.typ"],
+    "price_conditions": ["price-list.typ"],
 }
 # Dateien je Import einer handgeschriebenen Vorlage.
 IMPORT_FILES = {
@@ -107,7 +112,7 @@ def main() -> int:
                 copy.write_bytes(src)
         # Bibliotheksdateien, die das Paket nicht (mehr) braucht.
         if (pkg / "layout.json").exists():
-            shared = {"codes.typ", "results.typ", *MARK, *TIAOMA}
+            shared = {"codes.typ", "results.typ", "price-list.typ", *MARK, *TIAOMA}
             for name in sorted(shared - set(files)):
                 if (pkg / name).exists():
                     extra.append(str((pkg / name).relative_to(ROOT)))

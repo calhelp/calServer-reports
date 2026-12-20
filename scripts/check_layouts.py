@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LIB = ROOT / "engine-compare" / "typst-lib"
 
 FORMAT = "calserver.report-layout"
-FORMATS = ("date", "time", "number", "integer", "money", "percent", "upper")
+FORMATS = ("date", "time", "number", "integer", "money", "percent", "signed", "upper")
 MAX_RULES = 4
 MAX_HIGHLIGHTS = 6
 MAX_ELEMENTS = 60
@@ -77,7 +77,14 @@ FAMILIES = {
 LABEL_PREFIX = "STICKER-"
 
 BLOCK_ELEMENTS = {"address", "barcode", "calmark", "stamp", "custom_fields"}
-BLOCK_SECTIONS = {"results": ("results", 535.0)}
+# Abschnitts-Bausteine: Liste, ohne die sie nichts drucken, und Mindestbreite.
+BLOCK_SECTIONS = {
+    "results": ("results", 535.0),
+    "price_calibration": ("list.calibration", 400.0),
+    "price_services": ("list.services", 400.0),
+    "price_articles": ("list.articles", 400.0),
+    "price_conditions": ("list.surcharges", 0.0),
+}
 
 errors: list[str] = []
 
@@ -210,6 +217,10 @@ class Check:
             for key in ("prefix", "suffix", "sep"):
                 if key in piece and not isinstance(piece[key], str):
                     self.err(at, f"{key} ist Text")
+            if piece.get("style", "normal") not in ("normal", "italic"):
+                self.err(at, "style ist normal oder italic")
+            if piece.get("weight", "regular") not in ("regular", "bold"):
+                self.err(at, "weight ist regular oder bold")
             if "field" in piece:
                 if rows is None:
                     self.field(piece["field"], at)

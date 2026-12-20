@@ -1081,5 +1081,77 @@
       "group": "Zusatzfelder",
       "example": "Auftragstyp, *"
     }
+  ],
+  "price_calibration": [
+    {
+      "name": "Leader_style",
+      "label": {
+        "de": "Führungslinie",
+        "en": "Leader line"
+      },
+      "description": {
+        "de": "Gepunktete Linie zwischen der Bezeichnung und dem ersten Betrag einer Zeile der Kalibrierpreise und Zusatzleistungen. Sie überbrückt die Lücke, wenn eine Zeile in den vorderen Betragsspalten nichts hat, damit das Auge die Zeile hält. „dots“ zeichnet sie, „none“ lässt sie weg.",
+        "en": "Dotted line between the label and the first amount of a row in the calibration prices and additional services. It bridges the gap when a row has nothing in the leading amount columns, so the eye stays on the row. \"dots\" draws it, \"none\" leaves it out."
+      },
+      "role": "variable",
+      "scope": "type",
+      "input": "select",
+      "options": [
+        {
+          "value": "dots",
+          "label": {
+            "de": "Gepunktet",
+            "en": "Dotted"
+          }
+        },
+        {
+          "value": "none",
+          "label": {
+            "de": "Ohne",
+            "en": "None"
+          }
+        }
+      ],
+      "required": false,
+      "default": "dots",
+      "group": "Preisliste",
+      "example": "dots"
+    }
+  ],
+  "price_services": [
+    {
+      "name": "Leader_style",
+      "label": {
+        "de": "Führungslinie",
+        "en": "Leader line"
+      },
+      "description": {
+        "de": "Gepunktete Linie zwischen der Bezeichnung und dem ersten Betrag einer Zeile der Kalibrierpreise und Zusatzleistungen. Sie überbrückt die Lücke, wenn eine Zeile in den vorderen Betragsspalten nichts hat, damit das Auge die Zeile hält. „dots“ zeichnet sie, „none“ lässt sie weg.",
+        "en": "Dotted line between the label and the first amount of a row in the calibration prices and additional services. It bridges the gap when a row has nothing in the leading amount columns, so the eye stays on the row. \"dots\" draws it, \"none\" leaves it out."
+      },
+      "role": "variable",
+      "scope": "type",
+      "input": "select",
+      "options": [
+        {
+          "value": "dots",
+          "label": {
+            "de": "Gepunktet",
+            "en": "Dotted"
+          }
+        },
+        {
+          "value": "none",
+          "label": {
+            "de": "Ohne",
+            "en": "None"
+          }
+        }
+      ],
+      "required": false,
+      "default": "dots",
+      "group": "Preisliste",
+      "example": "dots"
+    }
   ]
 }

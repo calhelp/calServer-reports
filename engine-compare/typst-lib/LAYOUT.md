@@ -20,7 +20,7 @@ die eine Quelle für Layouts und Bausteine (ADRs in calServer-yii unter
 |---|---|
 | `design.typ` | Interpreter des Layouts; calServer trägt eine byte-gleiche Kopie (`laravel/resources/report-editor/package/design.typ`) |
 | `layout-main.typ` | `main.typ` jeder Vorlage als Layout |
-| `jr.typ`, `codes.typ`, `results.typ`, `kalibriermarke.typ`, `kalibriermarke/`, `vendor/tiaoma/` | Bausteine; ein Paket bekommt nur, was sein Layout nutzt |
+| `jr.typ`, `codes.typ`, `results.typ`, `price-list.typ`, `kalibriermarke.typ`, `kalibriermarke/`, `vendor/tiaoma/` | Bausteine; ein Paket bekommt nur, was sein Layout nutzt |
 | `blocks.json` | Parameter-Module der Bausteine; calServer trägt eine byte-gleiche Kopie (`laravel/resources/report-editor/blocks.json`) |
 
 `scripts/sync_typst_lib.py` verteilt die Dateien in die Pakete,
@@ -30,7 +30,7 @@ Datei hier ändert, zieht die Kopie in calServer im selben Zug nach.
 Die Parameter stehen nur in `parameters.json` des Pakets, nicht in
 `layout.json`; calServer liest sie beim Öffnen im Editor dazu. Nutzt ein
 Layout einen Baustein mit eigenen Parametern (Kalibrierzeichen,
-Ergebnistabelle, Falzmarken), stehen dessen Einträge unverändert wie in
+Ergebnistabelle, Preisabschnitte, Falzmarken), stehen dessen Einträge unverändert wie in
 `blocks.json` in `parameters.json`.
 
 ## Maße
@@ -73,6 +73,18 @@ Briefkopf, den calServer unter jeden Bericht legt (Logo, Firmenangaben).
   das Feld trägt `sep` (Trenner, steht nur zwischen zwei gedruckten
   Stücken) und wahlweise `prefix`/`suffix` (stehen nur, wenn das Feld etwas
   hat, etwa „USt-IdNr. “). So bleibt kein Trenner ohne Wert stehen.
+- Zwei Sprachen: die zweite steht kursiv und nicht fett hinter der ersten
+  („**Preisgruppe** / *Price group*“), als eigenes Stück mit `style` und
+  `weight`, das nur mit seinem Feld erscheint (`prefix` " / ").
+- Preisliste: Kopf mit Überschrift links und Preisgruppe, Stichtag, Währung,
+  Sprache rechts (Bezeichnung 110 pt ab 258 pt, Wert rechtsbündig bis zum
+  Rand, 14 pt Zeilenabstand), Ableitung vom Listenpreis links (Format
+  `signed`: Vorzeichen auch bei Plus), Linie bei 57 pt. Stichtag als
+  JJJJ-MM-TT wie im Datensatz: die Liste geht auch an Kunden im Ausland.
+  Die Preise in den Abschnitts-Bausteinen `price_calibration`,
+  `price_services`, `price_articles` und `price_conditions`
+  (`price-list.typ`): vier Betragsspalten zu 54 pt im Abstand von 57 pt,
+  rechts davon 34 pt für „abgel.“ und „geerbt“, links die Bezeichnung.
 
 ### Brief (Lieferschein, Versandschein, Auftragsbeleg, Leihschein) nach DIN 5008 Form B
 
