@@ -12,7 +12,7 @@ zusätzlich verspricht:
     Ränder; ein Brief hat Falzmarken und das Anschriftfeld nach DIN 5008
     Form B an seiner Stelle.
   - Geometrie: ids einmalig, jedes Element in seinem Band, Tabellen nicht
-    breiter als der Inhalt, höchstens 60 Elemente und 30 Abschnitte.
+    breiter als der Inhalt, höchstens 120 Elemente und 30 Abschnitte.
   - Felder: jedes Feld, jede Liste und jede Quelle eines Bausteins steht in
     sample-data.json des Pakets. Aus den Beispieldaten baut calServer den
     Feldkatalog; ein Feld, das dort fehlt, kennt der Editor nicht.
@@ -36,14 +36,17 @@ ROOT = Path(__file__).resolve().parent.parent
 LIB = ROOT / "engine-compare" / "typst-lib"
 
 FORMAT = "calserver.report-layout"
-FORMATS = ("date", "time", "number", "integer", "money", "percent", "signed", "upper", "month", "first_word", "lines")
+FORMATS = ("date", "time", "number", "integer", "money", "percent", "signed", "upper", "month", "first_word", "lines", "html")
+RULE_MODES = ("present", "empty", "equals", "not_equals", "contains", "not_contains")
 MAX_RULES = 4
 MAX_HIGHLIGHTS = 6
 MAX_VALUES = 10
-MAX_ELEMENTS = 60
+MAX_ELEMENTS = 120
 MAX_SECTIONS = 30
 ID = re.compile(r"^[a-z][a-z0-9_]{0,23}$")
-RESERVED = {"page", "title", "header", "footer"}
+RESERVED = {"page", "title", "header", "footer", "cover"}
+# Plätze, die calServer nach dem Erzeugen füllt (Freigabe, ADR 2026-11-26).
+SLOTS = ("stamp.release_name", "stamp.release_date", "stamp.release_signature")
 TOL = 0.05
 
 PT_PER_MM = 72 / 25.4
@@ -77,7 +80,8 @@ FAMILIES = {
 }
 LABEL_PREFIX = "STICKER-"
 
-BLOCK_ELEMENTS = {"address", "barcode", "calmark", "stamp", "custom_fields"}
+BLOCK_ELEMENTS = {"address", "barcode", "calmark", "stamp", "custom_fields", "page_number",
+                  "text_blocks", "environment", "standards", "legend"}
 CODES = ("qr", "datamatrix", "code128", "code39")
 # Abschnitts-Bausteine: Liste, ohne die sie nichts drucken, und Mindestbreite.
 BLOCK_SECTIONS = {
@@ -128,6 +132,7 @@ class Check:
         self.elements = 0
         self.params: set[str] = set()
         self.blocks: set[str] = set()
+        self.page_refs: list[tuple[str, str]] = []
 
     # ── Grundlagen ──
 
@@ -136,7 +141,7 @@ class Check:
 
     def id(self, raw: object, where: str) -> None:
         if not isinstance(raw, str) or not ID.match(raw) or raw in RESERVED:
-            self.err(where, f"id „{raw}“: a-z, 0-9 und _, höchstens 24 Zeichen, nicht page/title/header/footer")
+            self.err(where, f"id „{raw}“: a-z, 0-9 und _, höchstens 24 Zeichen, nicht page/title/header/footer/cover")
         elif raw in self.ids:
             self.err(where, f"id „{raw}“ ist doppelt")
         else:
@@ -159,7 +164,7 @@ class Check:
             self.err(where, "eine Regel ist ein Objekt")
             return
         mode = rule.get("is", "present")
-        if mode not in ("present", "empty", "equals", "not_equals"):
+        if mode not in RULE_MODES:
             self.err(where, f"is „{mode}“ unbekannt")
         if "value_field" in rule:
             # Vergleich mit einem zweiten Feld statt mit einem festen Wert.
@@ -169,9 +174,9 @@ class Check:
         if isinstance(rule.get("value"), list):
             # Eine Liste von Werten: equals heißt eins davon, not_equals keins.
             values = rule["value"]
-            if mode not in ("equals", "not_equals") or not 1 <= len(values) <= MAX_VALUES \
+            if mode not in ("equals", "not_equals", "contains", "not_contains") or not 1 <= len(values) <= MAX_VALUES \
                     or not all(isinstance(v, str) for v in values):
-                self.err(where, f"eine Liste in value hat 1 bis {MAX_VALUES} Texte und gilt mit equals oder not_equals")
+                self.err(where, f"eine Liste in value hat 1 bis {MAX_VALUES} Texte und gilt mit equals, not_equals, contains oder not_contains")
         if "param" in rule:
             self.params.add(str(rule["param"]))
         elif "field" in rule and rows is not None:
@@ -222,6 +227,17 @@ class Check:
                 continue
             if any(k in piece for k in ("prefix", "suffix", "sep", "style", "weight")) and "field" not in piece:
                 self.err(at, "prefix, suffix, sep, style und weight nur an einem Feld")
+            # Ein Stück mit eigener Regel steht nur, wenn sie gilt.
+            self.show(piece.get("show"), at)
+            if "format" in piece and "page" in piece:
+                self.err(at, "eine Seitenzahl hat kein Format")
+            if "text" in piece and piece.get("format") not in (None, "html"):
+                self.err(at, "fester Text kennt nur das Format html")
+            if "page_of" in piece:
+                # „ab Seite {0}“: Seite, auf der der Abschnitt beginnt.
+                self.page_refs.append((str(piece["page_of"]), at))
+                if "{0}" not in str(piece.get("text", "{0}")):
+                    self.err(at, "page_of braucht {0} im Text")
             for key in ("prefix", "suffix", "sep"):
                 if key in piece and not isinstance(piece[key], str):
                     self.err(at, f"{key} ist Text")
@@ -237,6 +253,7 @@ class Check:
                 self.format(piece.get("format"), at)
             elif "param" in piece:
                 self.params.add(str(piece["param"]))
+                self.format(piece.get("format"), at)
 
     # ── Seite ──
 
@@ -291,6 +308,10 @@ class Check:
                 self.err(where, "valign ist top, middle oder bottom")
             if e.get("shrink", False) not in (True, False) or (e.get("shrink") and e.get("stretch")):
                 self.err(where, "shrink ist true oder fehlt und schließt stretch aus")
+            if e.get("align", "left") not in ("left", "center", "right", "justify"):
+                self.err(where, "align ist left, center, right oder justify")
+            if "slot" in e and e["slot"] not in SLOTS:
+                self.err(where, f"slot ist {', '.join(SLOTS)}")
         if kind == "block":
             block = e.get("block")
             if block not in BLOCK_ELEMENTS:
@@ -319,6 +340,28 @@ class Check:
                     self.field(options["code_field"], where + ".options.code_field")
                 if options.get("ecc", "L") not in ("L", "M", "Q", "H"):
                     self.err(where, "options.ecc ist L, M, Q oder H")
+            elif block == "calmark":
+                form = options.get("form", "horizontal")
+                if form not in ("horizontal", "vertical", "auto"):
+                    self.err(where, "options.form ist horizontal, vertical oder auto")
+                if form == "auto":
+                    # Kasten oder Marke nach den Parametern des Scheins.
+                    self.blocks.add("calmark_style")
+                for key in ("qr", "landscape", "enlarge"):
+                    if options.get(key, False) not in (True, False):
+                        self.err(where, f"options.{key} ist true oder false")
+                stroke = options.get("stroke", 1)
+                if not isinstance(stroke, (int, float)) or not 0.25 <= stroke <= 3:
+                    self.err(where, "options.stroke ist eine Linienstärke von 0,25 bis 3 pt")
+            elif block == "page_number":
+                if options.get("place", "header") not in ("header", "footer"):
+                    self.err(where, "options.place ist header oder footer")
+            elif block == "text_blocks":
+                name = options.get("param")
+                if not isinstance(name, str) or not name:
+                    self.err(where, "options.param nennt den Parameter mit den Textbausteinen")
+                else:
+                    self.params.add(name)
             elif block == "custom_fields":
                 # Zusatzfelder des Belegs, Auswahl über Info_fields_top/_bottom.
                 self.field("document.custom_fields_list", where)
@@ -330,6 +373,8 @@ class Check:
 
     def band(self, band: dict, where: str, cw: float) -> None:
         height = float(band.get("height", 0))
+        if band.get("collapse", True) not in (True, False):
+            self.err(where, "collapse ist true oder false")
         for i, e in enumerate(band.get("elements", [])):
             if isinstance(e, dict):
                 self.element(e, f"{where}.elements[{i}]", height, cw)
@@ -395,7 +440,7 @@ class Check:
             self.err("title", "der Dokumenttitel fehlt (PDF/UA)")
         if "field" in title:
             self.field(title["field"], "title.field")
-        for edge in ("header", "footer"):
+        for edge in ("cover", "header", "footer"):
             if isinstance(self.layout.get(edge), dict):
                 self.band(self.layout[edge], edge, cw)
         sections = self.layout.get("sections", [])
@@ -410,6 +455,9 @@ class Check:
                 continue
             self.id(s.get("id"), where)
             self.show(s.get("show"), where)
+            for key in ("break_before", "break_after"):
+                if s.get(key, False) not in (True, False):
+                    self.err(where, f"{key} ist true oder false")
             kind = s.get("type", "band")
             if kind == "band":
                 self.band(s, where, cw)
@@ -423,6 +471,10 @@ class Check:
                     self.err(where, f"der Baustein braucht {min_width:.0f} pt Inhaltsbreite")
             else:
                 self.err(where, f"Abschnitt „{kind}“ unbekannt")
+        section_ids = {s.get("id") for s in sections if isinstance(s, dict)}
+        for target, at in self.page_refs:
+            if target not in section_ids:
+                self.err(at, f"page_of „{target}“ ist kein Abschnitt")
         if self.elements > MAX_ELEMENTS:
             self.err("sections", f"{self.elements} Elemente und Tabellen, höchstens {MAX_ELEMENTS}")
         if family_of(self.name) == "letter":

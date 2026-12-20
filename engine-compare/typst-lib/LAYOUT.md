@@ -20,7 +20,7 @@ die eine Quelle für Layouts und Bausteine (ADRs in calServer-yii unter
 |---|---|
 | `design.typ` | Interpreter des Layouts; calServer trägt eine byte-gleiche Kopie (`laravel/resources/report-editor/package/design.typ`) |
 | `layout-main.typ` | `main.typ` jeder Vorlage als Layout |
-| `jr.typ`, `codes.typ`, `results.typ`, `price-list.typ`, `kalibriermarke.typ`, `kalibriermarke/`, `vendor/tiaoma/` | Bausteine; ein Paket bekommt nur, was sein Layout nutzt |
+| `jr.typ`, `codes.typ`, `results.typ`, `price-list.typ`, `certificate.typ`, `kalibriermarke.typ`, `kalibriermarke/`, `vendor/tiaoma/` | Bausteine; ein Paket bekommt nur, was sein Layout nutzt |
 | `blocks.json` | Parameter-Module der Bausteine; calServer trägt eine byte-gleiche Kopie (`laravel/resources/report-editor/blocks.json`) |
 
 `scripts/sync_typst_lib.py` verteilt die Dateien in die Pakete,
@@ -30,7 +30,8 @@ Datei hier ändert, zieht die Kopie in calServer im selben Zug nach.
 Die Parameter stehen nur in `parameters.json` des Pakets, nicht in
 `layout.json`; calServer liest sie beim Öffnen im Editor dazu. Nutzt ein
 Layout einen Baustein mit eigenen Parametern (Kalibrierzeichen,
-Ergebnistabelle, Preisabschnitte, Falzmarken), stehen dessen Einträge unverändert wie in
+Ergebnistabelle, Preisabschnitte, Falzmarken, Seitenzählung, Umgebung,
+Konformitätslegende), stehen dessen Einträge unverändert wie in
 `blocks.json` in `parameters.json`.
 
 ## Maße
@@ -143,6 +144,41 @@ Register, Bank), Fußband 56 pt.
 Kalibrierschein (DAkkS) und Etiketten (`STICKER-*`) haben eigene Maße; für
 sie prüft `check_layouts.py` nur Geometrie, Felder und Parameter.
 
+### Kalibrierschein (`DAKKS-CALSERVER`)
+
+Der Schein behält die Maße der DAkkS-Vorlage (Ränder 33/27/12/12 pt,
+Inhaltsbreite 535 pt), weil Labore ihn so bei der DAkkS vorgelegt haben;
+geändert hat sich nur, dass er jetzt ein Layout ist. Dafür kennt das Format:
+
+- `cover`: ein eigenes Deckblatt je Datensatz ohne Kopfband (das Fußband
+  bleibt). Bezeichnung deutsch 9 pt fett, darunter englisch 7,5 pt kursiv
+  (0 bis 184 pt), Wert ab 186 pt mit `shrink`.
+- Kalibrierzeichen `form: "auto"`: Art und Lage kommen aus
+  `ShowCalibrationMark` und `CalibrationMarkStyle` (Modul `calmark_style`);
+  `landscape`, `qr`, `enlarge` und `stroke` für das Zeichen im Kopf der
+  Folgeseiten.
+- Baustein `page_number` (Modul `page_number`): Seitenzählung im Kopf oder
+  Fuß, Lage, Gesamtzahl, zweisprachig und Versatz aus den Parametern; ein
+  Versatz nach unten macht das Kopfband höher.
+- Abschnitte mit `break_before`/`break_after`; ein Stück mit `page_of:
+  "<abschnitt>"` setzt dessen erste Seite für `{0}` ein („Ergebnisse ab
+  Seite 4“).
+- Fließtext: `format: "html"` an einem Stück (fett, kursiv, Absätze,
+  Listen; `\n` und `/n` brechen um), `align: "justify"` für Blocksatz.
+  Ein Stück trägt eine eigene Regel (`show`) und ein Parameter ein Format.
+- Regeln `contains`/`not_contains` (Teiltext, Groß- und Kleinschreibung
+  egal), etwa für den Kalibrierort.
+- Bausteine aus `certificate.typ`: `text_blocks` (Textbausteine mit
+  Bildern aus calServer, Parameter in `options.param`), `environment`
+  (Umgebungsbedingungen, Modul `environment`), `standards` (Normale der
+  Rückführung) und `legend` (Konformitätslegende, Modul `legend`).
+- Freigabe: Ein Text mit `slot` (`stamp.release_name`,
+  `stamp.release_date`, `stamp.release_signature`) ist der Platz, den
+  calServer nach dem Erzeugen mit Name, Datum und Unterschrift der
+  Freigabe füllt (ADR 2026-11-26, Freigabestempel).
+- Band `collapse: false`: Zeilen fallen nicht weg (Deckblatt, Kopf der
+  Ergebnisse), damit nichts unter der Kalibriermarke verrutscht.
+
 ### Aufkleber und Etiketten (`STICKER-*`)
 
 Papier `custom` in der Größe des Aufklebers, Rand 0, ein Band so hoch wie
@@ -169,5 +205,5 @@ python3 scripts/check_parameters_manifest.py
 
 Gerendert wird jede Vorlage im Engine-Vergleich (`compare-engines.yml`).
 Eine Vorlage als Layout trägt dort `detached`: Sie folgt dem Maßblatt, nicht
-mehr der Jasper-Vorlage. Ausnahme sind die Etiketten, die der Jasper-Vorlage
-weiter gleichen.
+mehr der Jasper-Vorlage. Ausnahme sind die Etiketten und der Kalibrierschein,
+die der Jasper-Vorlage weiter gleichen.

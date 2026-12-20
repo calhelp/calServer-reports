@@ -5,7 +5,9 @@ Der DAkkS-Kalibrierschein, Standardbericht für calServer V2; löst `DAKKS-JSON-
 
 | Datei | Zweck |
 |-------|-------|
-| `main.typ` | die Vorlage (Deckblatt, Abschnitte, Seitenkopf) |
+| `layout.json` | die Vorlage als Layout (Deckblatt, Seitenkopf, Abschnitte), Format `calserver.report-layout` |
+| `main.typ`, `design.typ`, `jr.typ` | setzen das Layout (Kopien aus `engine-compare/typst-lib/`, nicht hier ändern) |
+| `certificate.typ` | Bausteine des Scheins: Textbausteine mit Bildern, Umgebungsbedingungen, Normale, Konformitätslegende |
 | `results.typ` | die Ergebnistabelle mit allen Messwertvarianten, Nachbau von `subreports/Results.jrxml` |
 | `kalibriermarke.typ` | die DAkkS-Kalibriermarke (quer/hoch, mit Symbol, nächster Kalibrierung, QR-Code) |
 | `kalibriermarke/` | DAkkS-Symbol, farbig und schwarz-weiß (siehe unten) |
@@ -13,6 +15,19 @@ Der DAkkS-Kalibrierschein, Standardbericht für calServer V2; löst `DAKKS-JSON-
 | `parameters.json` | Parameter-Katalog, nur die Parameter, die die Vorlage wirklich liest |
 | `sample-data.json` | Beispieldatensatz (Vertrag `calibration-certificate`), für den Bau ohne calServer |
 | `exports.json` | Zeilen und Spalten für CSV, CSVMeta und XLSX (schreibt calServer selbst) |
+
+## Als Layout
+
+Seit 2026-12-20 steht der Schein als `layout.json` im Paket, wie die übrigen Standardberichte
+(Maßblatt und Format: `engine-compare/typst-lib/LAYOUT.md`). Der KI-Berichtseditor von calServer
+öffnet ihn damit mit allen Parametern; eine Anpassung bleibt beim nächsten Paketstand erhalten.
+Maße, Texte und Parameter sind die der handgeschriebenen Fassung davor: im Vergleich aller Fälle
+und Parametervarianten gleiche Seiten und gleiche Wörter. Kleine Abweichungen zur Fassung davor:
+mehrzeilige Angaben auf dem Deckblatt stehen bis 3 pt tiefer, Fließtext driftet um höchstens
+1 pt, die Linie des kompakten Kopfs steht bei 41 statt 44 pt, die Seitenzahl in der Kopfmitte neben
+dem Kalibrierzeichen steht mittig auf der Seite, der Versionsvermerk am linken Rand, `/n` in
+einem Text mit HTML bricht jetzt die Zeile um (vorher ein Leerzeichen), zwischen HTML-Absätzen
+steht eine Zeile Abstand, und ein mehrzeiliges `ExpUncType` macht den Ergebniskopf 2 pt höher.
 
 ## In calServer einsetzen
 
@@ -50,7 +65,7 @@ seine Lage (`position`): `left` (Vorgabe), `center`, `right`, `left_with_text` b
 `right_with_text` (der folgende Texteintrag steht in einer Spalte neben dem Bild, 12 pt Abstand)
 und `beside_previous` (in derselben Zeile wie das Bild davor, zu breite Zeilen schrumpfen
 gemeinsam). Die Vorschau im Textbaustein-Dialog von calServer rechnet dieselben Zeilen nach;
-wer `html()` oder `text-blocks()` ändert, ändert sie mit. Reine Textbausteine der vier
+wer `html()` (`jr.typ`) oder `text-blocks()` (`certificate.typ`) ändert, ändert sie mit. Reine Textbausteine der vier
 Prozedur-Abschnitte setzt calServer direkt in den `procedure`-Block des Datensatzes (Vertrag
 ab 1.19 für Gegenstand, Verfahrensanweisung und Messbedingungen). Den Prozedur-Block findet
 calServer auch ohne die Variable `procedure_field`.
@@ -130,10 +145,9 @@ Datum, Name und Unterschrift der Freigabe sind Stempelplätze (`stamp.release_da
 
 ### Parameter per Klick in der Vorschau
 
-Die Vorlage kennzeichnet die Blöcke, die ein Parameter prägt (Kalibrierzeichen, Texte des
-Deckblatts, jeder Abschnitt mit seinem Schalter und Text, Umgebungsbedingungen, Seitenzahl,
-Ergebniskopf), mit
-`param-mark`/`param-at`/`param-area` (metadata mit Label `<param-area>`). Ab Runner 2.7.0
+Die Vorlage kennzeichnet jedes Element mit den Parametern, die es liest (Kalibrierzeichen,
+Texte des Deckblatts, jeder Abschnitt mit seinem Schalter und Text, Umgebungsbedingungen,
+Seitenzahl, Ergebniskopf), mit `param-mark` (metadata mit Label `<param-area>`). Ab Runner 2.7.0
 meldet der Runner deren Lage, wenn die Vorschau im Parameter-Editor danach fragt; ein Klick
 auf einen gerahmten Bereich wählt dort den Parameter aus. Im PDF ändert sich nichts.
 

@@ -1,0 +1,2381 @@
+{
+  "format": "calserver.report-layout",
+  "version": 1,
+  "page": {
+    "paper": "a4",
+    "orientation": "portrait",
+    "margin": {
+      "left": 33,
+      "right": 27,
+      "top": 12,
+      "bottom": 12
+    }
+  },
+  "title": {
+    "text": "Kalibrierschein ",
+    "field": "calibration.certificate_display"
+  },
+  "cover": {
+    "height": 752,
+    "collapse": false,
+    "elements": [
+      {
+        "id": "version",
+        "type": "text",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 10,
+        "size": 8,
+        "content": [
+          {
+            "param": "ReportVersion"
+          }
+        ],
+        "color": "#808080",
+        "show": [
+          {
+            "param": "ReportVersion",
+            "is": "present"
+          },
+          {
+            "param": "ReportVersion",
+            "is": "not_equals",
+            "value": "-"
+          }
+        ]
+      },
+      {
+        "id": "kalibrierzeichen",
+        "type": "block",
+        "block": "calmark",
+        "x": 0,
+        "y": 120,
+        "w": 535,
+        "h": 213,
+        "options": {
+          "form": "auto",
+          "stroke": 1
+        },
+        "align": "right",
+        "valign": "bottom"
+      },
+      {
+        "id": "kalibrierzeichen_l",
+        "type": "text",
+        "x": 379,
+        "y": 296,
+        "w": 90,
+        "h": 14,
+        "size": 10,
+        "content": [
+          {
+            "text": "Kalibrierzeichen"
+          }
+        ],
+        "valign": "middle",
+        "show": [
+          {
+            "param": "ShowCalibrationMark",
+            "is": "equals",
+            "value": "Y"
+          },
+          {
+            "param": "CalibrationMarkStyle",
+            "is": "equals",
+            "value": "classic"
+          }
+        ]
+      },
+      {
+        "id": "kalibrierzeichen_en",
+        "type": "text",
+        "x": 379,
+        "y": 310,
+        "w": 90,
+        "h": 12,
+        "size": 8,
+        "content": [
+          {
+            "text": "Calibration mark"
+          }
+        ],
+        "style": "italic",
+        "show": [
+          {
+            "param": "ShowCalibrationMark",
+            "is": "equals",
+            "value": "Y"
+          },
+          {
+            "param": "CalibrationMarkStyle",
+            "is": "equals",
+            "value": "classic"
+          }
+        ]
+      },
+      {
+        "id": "linie_oben",
+        "type": "line",
+        "x": 0,
+        "y": 346,
+        "w": 535,
+        "stroke": 1
+      },
+      {
+        "id": "gegenstand_l",
+        "type": "text",
+        "x": 0,
+        "y": 356,
+        "w": 184,
+        "h": 14,
+        "size": 9,
+        "content": [
+          {
+            "text": "Gegenstand"
+          }
+        ],
+        "weight": "bold",
+        "valign": "middle"
+      },
+      {
+        "id": "gegenstand_en",
+        "type": "text",
+        "x": 0,
+        "y": 370,
+        "w": 184,
+        "h": 12,
+        "size": 7.5,
+        "content": [
+          {
+            "text": "Object"
+          }
+        ],
+        "style": "italic"
+      },
+      {
+        "id": "hersteller_l",
+        "type": "text",
+        "x": 0,
+        "y": 384,
+        "w": 184,
+        "h": 15,
+        "size": 9,
+        "content": [
+          {
+            "text": "Hersteller"
+          }
+        ],
+        "weight": "bold",
+        "valign": "middle"
+      },
+      {
+        "id": "hersteller_en",
+        "type": "text",
+        "x": 0,
+        "y": 399,
+        "w": 184,
+        "h": 12,
+        "size": 7.5,
+        "content": [
+          {
+            "text": "Manufacturer"
+          }
+        ],
+        "style": "italic"
+      },
+      {
+        "id": "typ_l",
+        "type": "text",
+        "x": 0,
+        "y": 413,
+        "w": 184,
+        "h": 15,
+        "size": 9,
+        "content": [
+          {
+            "text": "Typ"
+          }
+        ],
+        "weight": "bold",
+        "valign": "top"
+      },
+      {
+        "id": "typ_en",
+        "type": "text",
+        "x": 0,
+        "y": 428,
+        "w": 184,
+        "h": 12,
+        "size": 7.5,
+        "content": [
+          {
+            "text": "Type"
+          }
+        ],
+        "style": "italic"
+      },
+      {
+        "id": "seriennummer_l",
+        "type": "text",
+        "x": 0,
+        "y": 442,
+        "w": 184,
+        "h": 15,
+        "size": 9,
+        "content": [
+          {
+            "text": "Fabrikat/Serien-Nr."
+          }
+        ],
+        "weight": "bold",
+        "valign": "top"
+      },
+      {
+        "id": "seriennummer_en",
+        "type": "text",
+        "x": 0,
+        "y": 458,
+        "w": 184,
+        "h": 12,
+        "size": 7.5,
+        "content": [
+          {
+            "text": "Serial number"
+          }
+        ],
+        "style": "italic"
+      },
+      {
+        "id": "auftraggeber_l",
+        "type": "text",
+        "x": 0,
+        "y": 488,
+        "w": 184,
+        "h": 15,
+        "size": 9,
+        "content": [
+          {
+            "text": "Auftraggeber"
+          }
+        ],
+        "weight": "bold",
+        "valign": "top"
+      },
+      {
+        "id": "auftraggeber_en",
+        "type": "text",
+        "x": 0,
+        "y": 503,
+        "w": 184,
+        "h": 12,
+        "size": 7.5,
+        "content": [
+          {
+            "text": "Customer"
+          }
+        ],
+        "style": "italic"
+      },
+      {
+        "id": "kalibrierdatum_l",
+        "type": "text",
+        "x": 0,
+        "y": 531,
+        "w": 184,
+        "h": 15,
+        "size": 9,
+        "content": [
+          {
+            "text": "Datum der Kalibrierung"
+          }
+        ],
+        "weight": "bold",
+        "valign": "top"
+      },
+      {
+        "id": "kalibrierdatum_en",
+        "type": "text",
+        "x": 0,
+        "y": 546,
+        "w": 184,
+        "h": 12,
+        "size": 7.5,
+        "content": [
+          {
+            "text": "Date of calibration"
+          }
+        ],
+        "style": "italic"
+      },
+      {
+        "id": "auftragsnummer_l",
+        "type": "text",
+        "x": 0,
+        "y": 560,
+        "w": 184,
+        "h": 15,
+        "size": 9,
+        "content": [
+          {
+            "text": "Auftragsnummer"
+          }
+        ],
+        "weight": "bold",
+        "valign": "top"
+      },
+      {
+        "id": "auftragsnummer_en",
+        "type": "text",
+        "x": 0,
+        "y": 575,
+        "w": 184,
+        "h": 12,
+        "size": 7.5,
+        "content": [
+          {
+            "text": "Order No."
+          }
+        ],
+        "style": "italic"
+      },
+      {
+        "id": "seiten_l",
+        "type": "text",
+        "x": 0,
+        "y": 589,
+        "w": 184,
+        "h": 15,
+        "size": 9,
+        "content": [
+          {
+            "text": "Anzahl Seiten des Kalibrierscheins"
+          }
+        ],
+        "weight": "bold",
+        "valign": "top"
+      },
+      {
+        "id": "seiten_en",
+        "type": "text",
+        "x": 0,
+        "y": 604,
+        "w": 184,
+        "h": 12,
+        "size": 7.5,
+        "content": [
+          {
+            "text": "Number of Pages of the certificate"
+          }
+        ],
+        "style": "italic"
+      },
+      {
+        "id": "gegenstand_wert",
+        "type": "text",
+        "x": 186,
+        "y": 358.76,
+        "w": 116,
+        "h": 25.24,
+        "size": 9,
+        "content": [
+          {
+            "field": "device.description"
+          },
+          {
+            "text": "--",
+            "show": {
+              "field": "device.description",
+              "is": "empty"
+            }
+          }
+        ],
+        "shrink": true
+      },
+      {
+        "id": "hersteller_wert",
+        "type": "text",
+        "x": 186,
+        "y": 386.76,
+        "w": 116,
+        "h": 25.24,
+        "size": 9,
+        "content": [
+          {
+            "field": "device.manufacturer"
+          },
+          {
+            "text": "--",
+            "show": {
+              "field": "device.manufacturer",
+              "is": "empty"
+            }
+          }
+        ],
+        "shrink": true
+      },
+      {
+        "id": "typ_wert",
+        "type": "text",
+        "x": 186,
+        "y": 415.76,
+        "w": 116,
+        "h": 25.24,
+        "size": 9,
+        "content": [
+          {
+            "field": "device.model"
+          },
+          {
+            "text": "--",
+            "show": {
+              "field": "device.model",
+              "is": "empty"
+            }
+          }
+        ],
+        "shrink": true
+      },
+      {
+        "id": "seriennummer_wert",
+        "type": "text",
+        "x": 186,
+        "y": 444.76,
+        "w": 116,
+        "h": 13.24,
+        "size": 9,
+        "content": [
+          {
+            "field": "device.serial_number"
+          }
+        ],
+        "shrink": true,
+        "show": {
+          "field": "device.asset_number",
+          "is": "present"
+        }
+      },
+      {
+        "id": "seriennummer_lang_wert",
+        "type": "text",
+        "x": 186,
+        "y": 444.76,
+        "w": 116,
+        "h": 41.24,
+        "size": 9,
+        "content": [
+          {
+            "field": "device.serial_number"
+          }
+        ],
+        "shrink": true,
+        "show": {
+          "field": "device.asset_number",
+          "is": "empty"
+        }
+      },
+      {
+        "id": "inventarnummer",
+        "type": "text",
+        "x": 186,
+        "y": 459,
+        "w": 116,
+        "h": 16,
+        "size": 9,
+        "content": [
+          {
+            "field": "device.asset_number",
+            "prefix": "(Inv. Nr.: ",
+            "suffix": ")"
+          }
+        ],
+        "show": {
+          "field": "device.asset_number",
+          "is": "present"
+        }
+      },
+      {
+        "id": "auftraggeber",
+        "type": "text",
+        "x": 186,
+        "y": 488,
+        "w": 116,
+        "h": 40,
+        "size": 9,
+        "content": [
+          {
+            "field": "customer.address_block"
+          },
+          {
+            "text": "intern",
+            "show": {
+              "field": "customer.address_block",
+              "is": "empty"
+            }
+          }
+        ],
+        "shrink": true
+      },
+      {
+        "id": "kalibrierdatum",
+        "type": "text",
+        "x": 186,
+        "y": 531,
+        "w": 116,
+        "h": 20,
+        "size": 9,
+        "content": [
+          {
+            "field": "calibration.calibration_date",
+            "format": "date"
+          }
+        ],
+        "valign": "middle"
+      },
+      {
+        "id": "auftragsnummer",
+        "type": "text",
+        "x": 186,
+        "y": 560,
+        "w": 116,
+        "h": 20,
+        "size": 9,
+        "content": [
+          {
+            "field": "calibration.custom_fields.C2314"
+          },
+          {
+            "text": "ohne",
+            "show": {
+              "field": "calibration.custom_fields.C2314",
+              "is": "empty"
+            }
+          }
+        ],
+        "valign": "middle"
+      },
+      {
+        "id": "seiten",
+        "type": "text",
+        "x": 186,
+        "y": 589,
+        "w": 116,
+        "h": 20,
+        "size": 9,
+        "content": [
+          {
+            "text": "- "
+          },
+          {
+            "page": "total"
+          },
+          {
+            "text": " -"
+          }
+        ],
+        "valign": "middle"
+      },
+      {
+        "id": "scheintext",
+        "type": "text",
+        "x": 313,
+        "y": 356,
+        "w": 222,
+        "h": 253,
+        "size": 9,
+        "content": [
+          {
+            "param": "Cert_description",
+            "format": "html",
+            "show": {
+              "param": "Cert_description",
+              "is": "present"
+            }
+          },
+          {
+            "text": "Dieser Kalibrierschein dokumentiert die Rückführung auf nationale Normale zur Darstellung der Einheiten in Übereinstimmung mit dem Internationalen Einheitensystem (SI). Die DAkkS ist Unterzeichner der multilateralen Übereinkommen der European co-operation for Accreditation (EA) und der International Laboratory Accreditation Cooperation (ILAC) zur gegenseitigen Anerkennung der Kalibrierscheine. Für die Einhaltung einer angemessenen Frist zur Wiederholung der Kalibrierung ist der Benutzer verantwortlich. Die den Messwerten beigeordnete erweiterte Messunsicherheit ergibt sich aus der Standardmessunsicherheit durch Multiplikation mit dem Erweiterungsfaktor k = 2. Sie wurde gemäß DAkkS DKD-3 ermittelt. Der Wert der Messgröße liegt mit einer Wahrscheinlichkeit von 95% im zugeordneten Werteintervall.",
+            "format": "html",
+            "show": {
+              "param": "Cert_description",
+              "is": "empty"
+            }
+          }
+        ],
+        "shrink": true,
+        "align": "justify"
+      },
+      {
+        "id": "scheintext_2",
+        "type": "text",
+        "x": 0,
+        "y": 618,
+        "w": 535,
+        "h": 38,
+        "size": 9,
+        "content": [
+          {
+            "param": "Cert_description_1",
+            "format": "html",
+            "show": {
+              "param": "Cert_description_1",
+              "is": "present"
+            }
+          },
+          {
+            "text": "Dieser Kalibrierschein darf nur vollständig und unverändert weiterverbreitet werden. Auszüge oder Änderungen bedürfen der Genehmigung sowohl der Deutschen Akkreditierungsstelle als auch des ausstellenden Kalibrierlaboratoriums. Kalibrierscheine ohne Unterschrift haben keine Gültigkeit.",
+            "format": "html",
+            "show": {
+              "param": "Cert_description_1",
+              "is": "empty"
+            }
+          }
+        ],
+        "shrink": true
+      },
+      {
+        "id": "linie_freigabe",
+        "type": "line",
+        "x": 0,
+        "y": 660,
+        "w": 535,
+        "stroke": 1
+      },
+      {
+        "id": "datum_l",
+        "type": "text",
+        "x": 0,
+        "y": 674,
+        "w": 134,
+        "h": 15,
+        "size": 9,
+        "content": [
+          {
+            "text": "Datum"
+          }
+        ],
+        "weight": "bold"
+      },
+      {
+        "id": "datum_en",
+        "type": "text",
+        "x": 0,
+        "y": 689,
+        "w": 134,
+        "h": 15,
+        "size": 7,
+        "content": [
+          {
+            "text": "Date"
+          }
+        ],
+        "style": "italic"
+      },
+      {
+        "id": "freigabe_l",
+        "type": "text",
+        "x": 176,
+        "y": 674,
+        "w": 189,
+        "h": 15,
+        "size": 9,
+        "content": [
+          {
+            "text": "Freigabe des Kalibrierscheins durch"
+          }
+        ],
+        "weight": "bold"
+      },
+      {
+        "id": "freigabe_en",
+        "type": "text",
+        "x": 176,
+        "y": 689,
+        "w": 189,
+        "h": 15,
+        "size": 7,
+        "content": [
+          {
+            "text": "Approval of the certificate of calibration by"
+          }
+        ],
+        "style": "italic"
+      },
+      {
+        "id": "bearbeiter_l",
+        "type": "text",
+        "x": 400,
+        "y": 674,
+        "w": 134,
+        "h": 15,
+        "size": 9,
+        "content": [
+          {
+            "text": "Bearbeiter"
+          }
+        ],
+        "weight": "bold"
+      },
+      {
+        "id": "bearbeiter_en",
+        "type": "text",
+        "x": 400,
+        "y": 689,
+        "w": 135,
+        "h": 15,
+        "size": 7,
+        "content": [
+          {
+            "text": "Person in charge"
+          }
+        ],
+        "style": "italic"
+      },
+      {
+        "id": "unterschrift",
+        "type": "text",
+        "x": 176,
+        "y": 703,
+        "w": 120,
+        "h": 21,
+        "size": 9,
+        "content": [],
+        "valign": "middle",
+        "slot": "stamp.release_signature"
+      },
+      {
+        "id": "freigabe_datum",
+        "type": "text",
+        "x": 0,
+        "y": 720,
+        "w": 134,
+        "h": 20,
+        "size": 10,
+        "content": [
+          {
+            "field": "release.issue_date",
+            "format": "date"
+          }
+        ],
+        "valign": "middle",
+        "slot": "stamp.release_date"
+      },
+      {
+        "id": "freigabe_name",
+        "type": "text",
+        "x": 176,
+        "y": 720,
+        "w": 179,
+        "h": 20,
+        "size": 8,
+        "content": [
+          {
+            "field": "release.approved_by_name"
+          }
+        ],
+        "valign": "middle",
+        "slot": "stamp.release_name",
+        "show": {
+          "param": "sign_names",
+          "is": "not_equals",
+          "value": "N"
+        }
+      },
+      {
+        "id": "bearbeiter",
+        "type": "text",
+        "x": 400,
+        "y": 720,
+        "w": 135,
+        "h": 20,
+        "size": 10,
+        "content": [
+          {
+            "field": "calibration.technician"
+          }
+        ],
+        "valign": "middle",
+        "show": {
+          "param": "sign_names",
+          "is": "not_equals",
+          "value": "N"
+        }
+      },
+      {
+        "id": "linie_unten",
+        "type": "line",
+        "x": 0,
+        "y": 748,
+        "w": 535,
+        "stroke": 1
+      }
+    ]
+  },
+  "header": {
+    "height": 88,
+    "elements": [
+      {
+        "id": "kopf_abstand",
+        "type": "text",
+        "x": 0,
+        "y": 0,
+        "w": 535,
+        "h": 42,
+        "size": 9,
+        "content": [],
+        "show": {
+          "param": "CompactHeaderWithoutMark",
+          "is": "not_equals",
+          "value": "Y"
+        }
+      },
+      {
+        "id": "kalibrierzeichen_folge",
+        "type": "block",
+        "block": "calmark",
+        "x": 0,
+        "y": 7,
+        "w": 534,
+        "h": 74,
+        "options": {
+          "form": "auto",
+          "landscape": true,
+          "qr": false,
+          "enlarge": true,
+          "stroke": 0.75
+        },
+        "align": "right",
+        "valign": "middle",
+        "show": [
+          {
+            "param": "ShowCalibrationMark",
+            "is": "not_equals",
+            "value": "N"
+          },
+          {
+            "param": "ShowMarkOnFollowingPages",
+            "is": "equals",
+            "value": "Y"
+          }
+        ]
+      },
+      {
+        "id": "seitenzahl_marke",
+        "type": "block",
+        "block": "page_number",
+        "x": 0,
+        "y": 8,
+        "w": 472,
+        "h": 29,
+        "options": {
+          "place": "header"
+        },
+        "show": [
+          {
+            "param": "ShowCalibrationMark",
+            "is": "not_equals",
+            "value": "N"
+          },
+          {
+            "param": "ShowMarkOnFollowingPages",
+            "is": "equals",
+            "value": "Y"
+          }
+        ]
+      },
+      {
+        "id": "seitenzahl",
+        "type": "block",
+        "block": "page_number",
+        "x": 0,
+        "y": 50,
+        "w": 535,
+        "h": 29,
+        "options": {
+          "place": "header"
+        },
+        "show": {
+          "param": "ShowMarkOnFollowingPages",
+          "is": "equals",
+          "value": "N"
+        }
+      },
+      {
+        "id": "seitenzahl_ohne",
+        "type": "block",
+        "block": "page_number",
+        "x": 0,
+        "y": 50,
+        "w": 535,
+        "h": 29,
+        "options": {
+          "place": "header"
+        },
+        "show": [
+          {
+            "param": "ShowCalibrationMark",
+            "is": "equals",
+            "value": "N"
+          },
+          {
+            "param": "ShowMarkOnFollowingPages",
+            "is": "equals",
+            "value": "Y"
+          }
+        ]
+      },
+      {
+        "id": "trennlinie",
+        "type": "line",
+        "x": 0,
+        "y": 83,
+        "w": 535,
+        "stroke": 0.75,
+        "float": true
+      }
+    ]
+  },
+  "footer": {
+    "height": 63,
+    "elements": [
+      {
+        "id": "seitenzahl_fuss",
+        "type": "block",
+        "block": "page_number",
+        "x": 0,
+        "y": 8,
+        "w": 535,
+        "h": 29,
+        "options": {
+          "place": "footer"
+        }
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "gegenstand",
+      "type": "band",
+      "height": 58,
+      "show": {
+        "param": "ShowGroup1CalibrationItem",
+        "is": "equals",
+        "value": "Y"
+      },
+      "elements": [
+        {
+          "id": "gegenstand_titel",
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "w": 168,
+          "h": 20,
+          "size": 12,
+          "content": [
+            {
+              "text": "KALIBRIERGEGENSTAND"
+            }
+          ],
+          "weight": "bold",
+          "valign": "bottom"
+        },
+        {
+          "id": "gegenstand_titel_en",
+          "type": "text",
+          "x": 168,
+          "y": 0,
+          "w": 367,
+          "h": 20,
+          "size": 8,
+          "content": [
+            {
+              "text": "UNIT UNDER TEST"
+            }
+          ],
+          "style": "italic",
+          "valign": "bottom"
+        },
+        {
+          "id": "gegenstand_text",
+          "type": "text",
+          "x": 0,
+          "y": 24,
+          "w": 535,
+          "h": 30,
+          "size": 10,
+          "content": [
+            {
+              "field": "procedure.calibration_item",
+              "format": "html"
+            },
+            {
+              "param": "Asset_description",
+              "format": "html",
+              "show": [
+                {
+                  "field": "procedure.calibration_item",
+                  "is": "empty"
+                }
+              ]
+            }
+          ],
+          "stretch": true,
+          "show": {
+            "param": "Text_blocks_item",
+            "is": "empty"
+          }
+        },
+        {
+          "id": "gegenstand_bausteine",
+          "type": "block",
+          "block": "text_blocks",
+          "x": 0,
+          "y": 24,
+          "w": 535,
+          "h": 30,
+          "options": {
+            "param": "Text_blocks_item"
+          },
+          "show": {
+            "param": "Text_blocks_item",
+            "is": "present"
+          }
+        }
+      ]
+    },
+    {
+      "id": "anlieferung",
+      "type": "band",
+      "height": 48,
+      "show": {
+        "param": "ShowGroup1IncomingDate",
+        "is": "equals",
+        "value": "Y"
+      },
+      "elements": [
+        {
+          "id": "anlieferung_titel",
+          "type": "text",
+          "x": 0,
+          "y": 6,
+          "w": 185,
+          "h": 20,
+          "size": 12,
+          "content": [
+            {
+              "text": "DATUM DER ANLIEFERUNG"
+            }
+          ],
+          "weight": "bold",
+          "valign": "bottom"
+        },
+        {
+          "id": "anlieferung_titel_en",
+          "type": "text",
+          "x": 185,
+          "y": 5,
+          "w": 350,
+          "h": 20,
+          "size": 8,
+          "content": [
+            {
+              "text": "INCOMING DATE"
+            }
+          ],
+          "style": "italic",
+          "valign": "bottom"
+        },
+        {
+          "id": "anlieferung_text",
+          "type": "text",
+          "x": 0,
+          "y": 28,
+          "w": 535,
+          "h": 20,
+          "size": 10,
+          "content": [
+            {
+              "param": "IncomingDate_override",
+              "format": "html",
+              "show": {
+                "param": "IncomingDate_override",
+                "is": "present"
+              }
+            },
+            {
+              "field": "device.accuracy_class",
+              "format": "date",
+              "show": {
+                "param": "IncomingDate_override",
+                "is": "empty"
+              }
+            }
+          ],
+          "stretch": true
+        }
+      ]
+    },
+    {
+      "id": "zustand",
+      "type": "band",
+      "height": 56,
+      "show": {
+        "param": "ShowGroup1Condition",
+        "is": "equals",
+        "value": "Y"
+      },
+      "elements": [
+        {
+          "id": "zustand_titel",
+          "type": "text",
+          "x": 0,
+          "y": 8,
+          "w": 231,
+          "h": 20,
+          "size": 12,
+          "content": [
+            {
+              "text": "ZUSTAND BEI EINGANG/AUSGANG"
+            }
+          ],
+          "weight": "bold",
+          "valign": "bottom"
+        },
+        {
+          "id": "zustand_titel_en",
+          "type": "text",
+          "x": 231,
+          "y": 7,
+          "w": 304,
+          "h": 20,
+          "size": 8,
+          "content": [
+            {
+              "text": "INCOMING/OUTGOING CONDITION"
+            }
+          ],
+          "style": "italic",
+          "valign": "bottom"
+        },
+        {
+          "id": "zustand_text",
+          "type": "text",
+          "x": 0,
+          "y": 30,
+          "w": 535,
+          "h": 20,
+          "size": 10,
+          "content": [
+            {
+              "param": "Condition_override",
+              "format": "html",
+              "show": {
+                "param": "Condition_override",
+                "is": "present"
+              }
+            },
+            {
+              "text": "Der Ergebnisbericht beschreibt den Zustand des Gerätes bei Eingang und bei Ausgang.",
+              "show": {
+                "param": "Condition_override",
+                "is": "empty"
+              }
+            }
+          ],
+          "stretch": true
+        }
+      ]
+    },
+    {
+      "id": "verfahren",
+      "type": "band",
+      "height": 73,
+      "show": {
+        "param": "ShowGroup1Procedure",
+        "is": "equals",
+        "value": "Y"
+      },
+      "elements": [
+        {
+          "id": "verfahren_titel",
+          "type": "text",
+          "x": 0,
+          "y": 4,
+          "w": 161,
+          "h": 20,
+          "size": 12,
+          "content": [
+            {
+              "text": "KALIBRIERVERFAHREN"
+            }
+          ],
+          "weight": "bold",
+          "valign": "bottom"
+        },
+        {
+          "id": "verfahren_titel_en",
+          "type": "text",
+          "x": 161,
+          "y": 3,
+          "w": 374,
+          "h": 20,
+          "size": 8,
+          "content": [
+            {
+              "text": "CALIBRATION PROCEDURE"
+            }
+          ],
+          "style": "italic",
+          "valign": "bottom"
+        },
+        {
+          "id": "verfahren_text",
+          "type": "text",
+          "x": 0,
+          "y": 27,
+          "w": 535,
+          "h": 42,
+          "size": 10,
+          "content": [
+            {
+              "field": "procedure.calibration_method",
+              "format": "html"
+            },
+            {
+              "param": "Calibration_document",
+              "format": "html",
+              "show": [
+                {
+                  "field": "procedure.calibration_method",
+                  "is": "empty"
+                }
+              ]
+            },
+            {
+              "text": "Verfahrensanweisung nicht angegeben",
+              "show": [
+                {
+                  "field": "procedure.calibration_method",
+                  "is": "empty"
+                },
+                {
+                  "param": "Calibration_document",
+                  "is": "empty"
+                },
+                {
+                  "param": "Sprache",
+                  "is": "not_equals",
+                  "value": "Englisch"
+                }
+              ]
+            },
+            {
+              "text": "Procedure document not provided",
+              "show": [
+                {
+                  "field": "procedure.calibration_method",
+                  "is": "empty"
+                },
+                {
+                  "param": "Calibration_document",
+                  "is": "empty"
+                },
+                {
+                  "param": "Sprache",
+                  "is": "equals",
+                  "value": "Englisch"
+                }
+              ]
+            }
+          ],
+          "stretch": true,
+          "show": {
+            "param": "Text_blocks_method",
+            "is": "empty"
+          }
+        },
+        {
+          "id": "verfahren_bausteine",
+          "type": "block",
+          "block": "text_blocks",
+          "x": 0,
+          "y": 27,
+          "w": 535,
+          "h": 42,
+          "options": {
+            "param": "Text_blocks_method"
+          },
+          "show": {
+            "param": "Text_blocks_method",
+            "is": "present"
+          }
+        }
+      ]
+    },
+    {
+      "id": "anweisung",
+      "type": "band",
+      "height": 62,
+      "show": {
+        "param": "ShowGroup1ProcedureDocument",
+        "is": "equals",
+        "value": "Y"
+      },
+      "elements": [
+        {
+          "id": "anweisung_titel",
+          "type": "text",
+          "x": 0,
+          "y": 4,
+          "w": 176,
+          "h": 20,
+          "size": 12,
+          "content": [
+            {
+              "text": "VERFAHRENSANWEISUNG"
+            }
+          ],
+          "weight": "bold",
+          "valign": "bottom"
+        },
+        {
+          "id": "anweisung_titel_en",
+          "type": "text",
+          "x": 176,
+          "y": 3,
+          "w": 359,
+          "h": 20,
+          "size": 8,
+          "content": [
+            {
+              "text": "PROCEDURAL DOCUMENT"
+            }
+          ],
+          "style": "italic",
+          "valign": "bottom"
+        },
+        {
+          "id": "anweisung_text",
+          "type": "text",
+          "x": 0,
+          "y": 28,
+          "w": 535,
+          "h": 30,
+          "size": 10,
+          "content": [
+            {
+              "field": "procedure.description",
+              "format": "html"
+            },
+            {
+              "param": "Calibration_procedure_1",
+              "format": "html",
+              "show": [
+                {
+                  "field": "procedure.description",
+                  "is": "empty"
+                }
+              ]
+            },
+            {
+              "text": "Kalibrierverfahren nicht angegeben",
+              "show": [
+                {
+                  "field": "procedure.description",
+                  "is": "empty"
+                },
+                {
+                  "param": "Calibration_procedure_1",
+                  "is": "empty"
+                },
+                {
+                  "param": "Sprache",
+                  "is": "not_equals",
+                  "value": "Englisch"
+                }
+              ]
+            },
+            {
+              "text": "Calibration procedure not specified",
+              "show": [
+                {
+                  "field": "procedure.description",
+                  "is": "empty"
+                },
+                {
+                  "param": "Calibration_procedure_1",
+                  "is": "empty"
+                },
+                {
+                  "param": "Sprache",
+                  "is": "equals",
+                  "value": "Englisch"
+                }
+              ]
+            }
+          ],
+          "stretch": true,
+          "show": {
+            "param": "Text_blocks_document",
+            "is": "empty"
+          }
+        },
+        {
+          "id": "anweisung_bausteine",
+          "type": "block",
+          "block": "text_blocks",
+          "x": 0,
+          "y": 28,
+          "w": 535,
+          "h": 30,
+          "options": {
+            "param": "Text_blocks_document"
+          },
+          "show": {
+            "param": "Text_blocks_document",
+            "is": "present"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bedingungen",
+      "type": "band",
+      "height": 62,
+      "show": {
+        "param": "ShowGroup1MeasurementConditions",
+        "is": "equals",
+        "value": "Y"
+      },
+      "elements": [
+        {
+          "id": "bedingungen_titel",
+          "type": "text",
+          "x": 0,
+          "y": 4,
+          "w": 143,
+          "h": 20,
+          "size": 12,
+          "content": [
+            {
+              "text": "MESSBEDINGUNGEN"
+            }
+          ],
+          "weight": "bold",
+          "valign": "bottom"
+        },
+        {
+          "id": "bedingungen_titel_en",
+          "type": "text",
+          "x": 143,
+          "y": 3,
+          "w": 392,
+          "h": 20,
+          "size": 8,
+          "content": [
+            {
+              "text": "MEASUREMENT CONDITION"
+            }
+          ],
+          "style": "italic",
+          "valign": "bottom"
+        },
+        {
+          "id": "bedingungen_text",
+          "type": "text",
+          "x": 0,
+          "y": 28,
+          "w": 535,
+          "h": 30,
+          "size": 10,
+          "content": [
+            {
+              "field": "procedure.measurement_conditions",
+              "format": "html"
+            },
+            {
+              "text": "im permanenten Labor",
+              "show": [
+                {
+                  "field": "procedure.measurement_conditions",
+                  "is": "empty"
+                },
+                {
+                  "param": "Sprache",
+                  "is": "not_equals",
+                  "value": "Englisch"
+                }
+              ]
+            },
+            {
+              "text": "in the permanent laboratory",
+              "show": [
+                {
+                  "field": "procedure.measurement_conditions",
+                  "is": "empty"
+                },
+                {
+                  "param": "Sprache",
+                  "is": "equals",
+                  "value": "Englisch"
+                }
+              ]
+            }
+          ],
+          "stretch": true,
+          "show": {
+            "param": "Text_blocks_conditions",
+            "is": "empty"
+          }
+        },
+        {
+          "id": "bedingungen_bausteine",
+          "type": "block",
+          "block": "text_blocks",
+          "x": 0,
+          "y": 28,
+          "w": 535,
+          "h": 30,
+          "options": {
+            "param": "Text_blocks_conditions"
+          },
+          "show": {
+            "param": "Text_blocks_conditions",
+            "is": "present"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ort",
+      "type": "band",
+      "height": 54,
+      "show": {
+        "param": "ShowGroup1CalibrationPlace",
+        "is": "equals",
+        "value": "Y"
+      },
+      "elements": [
+        {
+          "id": "ort_titel",
+          "type": "text",
+          "x": 0,
+          "y": 7,
+          "w": 169,
+          "h": 20,
+          "size": 12,
+          "content": [
+            {
+              "text": "ORT DER KALIBRIERUNG"
+            }
+          ],
+          "weight": "bold",
+          "valign": "bottom"
+        },
+        {
+          "id": "ort_titel_en",
+          "type": "text",
+          "x": 169,
+          "y": 6,
+          "w": 366,
+          "h": 20,
+          "size": 8,
+          "content": [
+            {
+              "text": "PLACE OF CALIBRATION"
+            }
+          ],
+          "style": "italic",
+          "valign": "bottom"
+        },
+        {
+          "id": "ort_eigen",
+          "type": "text",
+          "x": 0,
+          "y": 29,
+          "w": 535,
+          "h": 20,
+          "size": 10,
+          "content": [
+            {
+              "param": "CalibrationPlace_override",
+              "format": "html"
+            }
+          ],
+          "stretch": true,
+          "show": {
+            "param": "CalibrationPlace_override",
+            "is": "present"
+          }
+        },
+        {
+          "id": "ort_text",
+          "type": "text",
+          "x": 0,
+          "y": 29,
+          "w": 535,
+          "h": 20,
+          "size": 10,
+          "content": [
+            {
+              "field": "calibration.place_display"
+            },
+            {
+              "field": "calibration.place",
+              "show": {
+                "field": "calibration.place_display",
+                "is": "empty"
+              }
+            },
+            {
+              "field": "calibration.workstation.name",
+              "prefix": ", Messplatz ",
+              "show": [
+                {
+                  "param": "ShowWorkstation",
+                  "is": "equals",
+                  "value": "Y"
+                },
+                {
+                  "field": "calibration.workstation.mobile",
+                  "is": "empty"
+                },
+                {
+                  "param": "Sprache",
+                  "is": "not_equals",
+                  "value": "Englisch"
+                },
+                {
+                  "field": "calibration.workstation.name",
+                  "is": "not_contains",
+                  "value": "Messplatz"
+                }
+              ]
+            },
+            {
+              "field": "calibration.workstation.name",
+              "prefix": ", ",
+              "show": [
+                {
+                  "param": "ShowWorkstation",
+                  "is": "equals",
+                  "value": "Y"
+                },
+                {
+                  "field": "calibration.workstation.mobile",
+                  "is": "empty"
+                },
+                {
+                  "param": "Sprache",
+                  "is": "not_equals",
+                  "value": "Englisch"
+                },
+                {
+                  "field": "calibration.workstation.name",
+                  "is": "contains",
+                  "value": "Messplatz"
+                }
+              ]
+            },
+            {
+              "field": "calibration.workstation.name",
+              "prefix": ", Workstation ",
+              "show": [
+                {
+                  "param": "ShowWorkstation",
+                  "is": "equals",
+                  "value": "Y"
+                },
+                {
+                  "field": "calibration.workstation.mobile",
+                  "is": "empty"
+                },
+                {
+                  "param": "Sprache",
+                  "is": "equals",
+                  "value": "Englisch"
+                },
+                {
+                  "field": "calibration.workstation.name",
+                  "is": "not_contains",
+                  "value": "Workstation"
+                }
+              ]
+            },
+            {
+              "field": "calibration.workstation.name",
+              "prefix": ", ",
+              "show": [
+                {
+                  "param": "ShowWorkstation",
+                  "is": "equals",
+                  "value": "Y"
+                },
+                {
+                  "field": "calibration.workstation.mobile",
+                  "is": "empty"
+                },
+                {
+                  "param": "Sprache",
+                  "is": "equals",
+                  "value": "Englisch"
+                },
+                {
+                  "field": "calibration.workstation.name",
+                  "is": "contains",
+                  "value": "Workstation"
+                }
+              ]
+            }
+          ],
+          "stretch": true,
+          "show": {
+            "param": "CalibrationPlace_override",
+            "is": "empty"
+          }
+        }
+      ]
+    },
+    {
+      "id": "umgebung",
+      "type": "band",
+      "height": 75,
+      "show": {
+        "param": "ShowGroup1EnvironmentalConditions",
+        "is": "equals",
+        "value": "Y"
+      },
+      "elements": [
+        {
+          "id": "umgebung_titel",
+          "type": "text",
+          "x": 0,
+          "y": 5,
+          "w": 191,
+          "h": 20,
+          "size": 12,
+          "content": [
+            {
+              "text": "UMGEBUNGSBEDINGUNGEN"
+            }
+          ],
+          "weight": "bold",
+          "valign": "bottom"
+        },
+        {
+          "id": "umgebung_titel_en",
+          "type": "text",
+          "x": 191,
+          "y": 4,
+          "w": 344,
+          "h": 20,
+          "size": 8,
+          "content": [
+            {
+              "text": "ENVIRONMENTAL CONDITIONS"
+            }
+          ],
+          "style": "italic",
+          "valign": "bottom"
+        },
+        {
+          "id": "umgebung_werte",
+          "type": "block",
+          "block": "environment",
+          "x": 0,
+          "y": 27,
+          "w": 535,
+          "h": 32
+        }
+      ]
+    },
+    {
+      "id": "normale",
+      "type": "band",
+      "height": 50,
+      "show": {
+        "param": "ShowGroup1StandardsTraceability",
+        "is": "equals",
+        "value": "Y"
+      },
+      "elements": [
+        {
+          "id": "normale_titel",
+          "type": "text",
+          "x": 0,
+          "y": 8,
+          "w": 284,
+          "h": 20,
+          "size": 12,
+          "content": [
+            {
+              "text": "VERWENDETE NORMALE / RÜCKFÜHRUNG"
+            }
+          ],
+          "weight": "bold",
+          "valign": "bottom"
+        },
+        {
+          "id": "normale_titel_en",
+          "type": "text",
+          "x": 284,
+          "y": 8,
+          "w": 251,
+          "h": 20,
+          "size": 8,
+          "content": [
+            {
+              "text": "STANDARDS USED / TRACEABILITY"
+            }
+          ],
+          "style": "italic",
+          "valign": "bottom"
+        },
+        {
+          "id": "normale_tabelle",
+          "type": "block",
+          "block": "standards",
+          "x": 0,
+          "y": 32,
+          "w": 535,
+          "h": 15
+        }
+      ],
+      "break_after": true
+    },
+    {
+      "id": "einleitung",
+      "type": "band",
+      "height": 67,
+      "show": {
+        "param": "ShowGroup1ResultsIntro",
+        "is": "equals",
+        "value": "Y"
+      },
+      "elements": [
+        {
+          "id": "einleitung_titel",
+          "type": "text",
+          "x": 0,
+          "y": 8,
+          "w": 131,
+          "h": 20,
+          "size": 12,
+          "content": [
+            {
+              "text": "MESSERGEBNISSE"
+            }
+          ],
+          "weight": "bold",
+          "valign": "bottom"
+        },
+        {
+          "id": "einleitung_titel_en",
+          "type": "text",
+          "x": 131,
+          "y": 6,
+          "w": 404,
+          "h": 20,
+          "size": 8,
+          "content": [
+            {
+              "text": "MEASUREMENTS RESULTS"
+            }
+          ],
+          "style": "italic",
+          "valign": "bottom"
+        },
+        {
+          "id": "einleitung_text",
+          "type": "text",
+          "x": 0,
+          "y": 32,
+          "w": 535,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "param": "Results_description",
+              "format": "html",
+              "show": {
+                "param": "Results_description",
+                "is": "present"
+              },
+              "page_of": "messergebnisse"
+            },
+            {
+              "text": "Die Messergebnisse sind ab Seite {0} wiedergegeben.",
+              "format": "html",
+              "show": [
+                {
+                  "param": "Results_description",
+                  "is": "empty"
+                },
+                {
+                  "param": "Sprache",
+                  "is": "not_equals",
+                  "value": "Englisch"
+                }
+              ],
+              "page_of": "messergebnisse"
+            },
+            {
+              "text": "The measurement results are listed from page {0} on.",
+              "format": "html",
+              "show": [
+                {
+                  "param": "Results_description",
+                  "is": "empty"
+                },
+                {
+                  "param": "Sprache",
+                  "is": "equals",
+                  "value": "Englisch"
+                }
+              ],
+              "page_of": "messergebnisse"
+            }
+          ],
+          "stretch": true
+        },
+        {
+          "id": "einleitung_text_2",
+          "type": "text",
+          "x": 0,
+          "y": 46,
+          "w": 535,
+          "h": 14,
+          "size": 10,
+          "content": [
+            {
+              "text": "Alle angegebenen Messergebnisse beschreiben den kalibrierten Gegenstand zum Zeitpunkt und am Ort der Kalibrierung. Eine Aussage über das Langzeitverhalten ist damit nicht verbunden.",
+              "format": "html",
+              "show": {
+                "param": "Sprache",
+                "is": "not_equals",
+                "value": "Englisch"
+              }
+            },
+            {
+              "text": "All listed results describe the unit under test at the time and site of the calibration. A statement about the long-term stability is not included.",
+              "format": "html",
+              "show": {
+                "param": "Sprache",
+                "is": "equals",
+                "value": "Englisch"
+              }
+            }
+          ],
+          "stretch": true,
+          "float": true,
+          "show": {
+            "param": "Results_description",
+            "is": "empty"
+          }
+        }
+      ]
+    },
+    {
+      "id": "unsicherheit",
+      "type": "band",
+      "height": 64,
+      "show": {
+        "param": "ShowGroup1MeasurementUncertainty",
+        "is": "equals",
+        "value": "Y"
+      },
+      "elements": [
+        {
+          "id": "unsicherheit_titel",
+          "type": "text",
+          "x": 0,
+          "y": 4,
+          "w": 178,
+          "h": 20,
+          "size": 12,
+          "content": [
+            {
+              "text": "MESSUNSICHERHEITEN"
+            }
+          ],
+          "weight": "bold",
+          "valign": "bottom"
+        },
+        {
+          "id": "unsicherheit_titel_en",
+          "type": "text",
+          "x": 178,
+          "y": 3,
+          "w": 357,
+          "h": 20,
+          "size": 8,
+          "content": [
+            {
+              "text": "UNCERTAINTY OF MEASUREMENTS"
+            }
+          ],
+          "style": "italic",
+          "valign": "bottom"
+        },
+        {
+          "id": "unsicherheit_text",
+          "type": "text",
+          "x": 0,
+          "y": 30,
+          "w": 535,
+          "h": 30,
+          "size": 10,
+          "content": [
+            {
+              "param": "Uncertainty_description",
+              "format": "html",
+              "show": {
+                "param": "Uncertainty_description",
+                "is": "present"
+              }
+            },
+            {
+              "text": "Angegeben ist die erweiterte Messunsicherheit, die sich aus der Standardmessunsicherheit durch Multiplikation<br/>mit dem Erweiterungsfaktor k = 2 ergibt. Sie wurde gemäß EA-4/02 M: 2022 Ermittlung der Messunsicherheit bei<br/>Kalibrierungen und JCGM 104:2009 Leitfaden zur Angabe der Messunsicherheit (GUM) ermittelt. Der Wert der<br/>Messgröße liegt mit einer Wahrscheinlichkeit von > 95 % im zugeordneten Werteintervall.<br/><br/><i>The uncertainties shown are the expanded uncertainties, which are calculated from the standard uncertainties, multiplied by a<br/>coverage factor k = 2. They were calculated in accordance with EA-4/02 M: 2022 Evaluation of the uncertainty of measurement<br/>in calibration and JCGM104:2009 Guide to the expression of uncertainty in measurement (GUM). The measured value is within<br/>the corresponding interval with a probability of > 95%.</i><br/><br/>Die Messunsicherheiten wurden mit der Software „GUM-Workbench“ abgeschätzt, die Ergebnisse werden<br/>dokumentiert.<br/><br/><i>The calculations of uncertainty were performed using the software „GUM-Workbench“, the results are documented.</i>",
+              "format": "html",
+              "show": [
+                {
+                  "param": "Uncertainty_description",
+                  "is": "empty"
+                },
+                {
+                  "param": "Sprache",
+                  "is": "not_equals",
+                  "value": "Englisch"
+                }
+              ]
+            },
+            {
+              "text": "<i>The uncertainties shown are the expanded uncertainties, which are calculated from the standard uncertainties, multiplied by a<br/>coverage factor k = 2. They were calculated in accordance with EA-4/02 M: 2022 Evaluation of the uncertainty of measurement<br/>in calibration and JCGM104:2009 Guide to the expression of uncertainty in measurement (GUM). The measured value is within<br/>the corresponding interval with a probability of > 95%.</i><br/><br/><i>The calculations of uncertainty were performed using the software „GUM-Workbench“, the results are documented.</i>",
+              "format": "html",
+              "show": [
+                {
+                  "param": "Uncertainty_description",
+                  "is": "empty"
+                },
+                {
+                  "param": "Sprache",
+                  "is": "equals",
+                  "value": "Englisch"
+                }
+              ]
+            }
+          ],
+          "stretch": true,
+          "show": {
+            "param": "Text_blocks_uncertainty",
+            "is": "empty"
+          }
+        },
+        {
+          "id": "unsicherheit_bausteine",
+          "type": "block",
+          "block": "text_blocks",
+          "x": 0,
+          "y": 30,
+          "w": 535,
+          "h": 30,
+          "options": {
+            "param": "Text_blocks_uncertainty"
+          },
+          "show": {
+            "param": "Text_blocks_uncertainty",
+            "is": "present"
+          }
+        }
+      ]
+    },
+    {
+      "id": "konformitaet",
+      "type": "band",
+      "height": 186,
+      "show": {
+        "param": "ShowGroup1Conformity",
+        "is": "equals",
+        "value": "Y"
+      },
+      "elements": [
+        {
+          "id": "konformitaet_titel",
+          "type": "text",
+          "x": 0,
+          "y": 4,
+          "w": 106,
+          "h": 20,
+          "size": 12,
+          "content": [
+            {
+              "text": "KONFORMITÄT"
+            }
+          ],
+          "weight": "bold",
+          "valign": "bottom"
+        },
+        {
+          "id": "konformitaet_titel_en",
+          "type": "text",
+          "x": 106,
+          "y": 3,
+          "w": 429,
+          "h": 20,
+          "size": 8,
+          "content": [
+            {
+              "text": "CONFORMITY"
+            }
+          ],
+          "style": "italic",
+          "valign": "bottom"
+        },
+        {
+          "id": "konformitaet_text",
+          "type": "text",
+          "x": 0,
+          "y": 30,
+          "w": 535,
+          "h": 10,
+          "size": 10,
+          "content": [
+            {
+              "param": "Conformity_description_1",
+              "format": "html",
+              "show": {
+                "param": "Conformity_description_1",
+                "is": "present"
+              }
+            },
+            {
+              "text": "Sofern Konformitätsaussagen erfolgen, werden diese unter Berücksichtigung der Messunsicherheit gemacht.\nEinschränkungen werden wie folgt gekennzeichnet:",
+              "show": [
+                {
+                  "param": "Conformity_description_1",
+                  "is": "empty"
+                },
+                {
+                  "param": "Sprache",
+                  "is": "not_equals",
+                  "value": "Englisch"
+                }
+              ]
+            },
+            {
+              "text": "If statements of conformity are made, they consider the uncertainty of measurement.\nLimitations are marked as follows:",
+              "show": [
+                {
+                  "param": "Conformity_description_1",
+                  "is": "empty"
+                },
+                {
+                  "param": "Sprache",
+                  "is": "equals",
+                  "value": "Englisch"
+                }
+              ]
+            }
+          ],
+          "stretch": true
+        },
+        {
+          "id": "konformitaet_legende",
+          "type": "block",
+          "block": "legend",
+          "x": 0,
+          "y": 100,
+          "w": 535,
+          "h": 10
+        }
+      ]
+    },
+    {
+      "id": "hinweise",
+      "type": "band",
+      "height": 55,
+      "show": {
+        "param": "ShowGroup1AdditionalInformation",
+        "is": "equals",
+        "value": "Y"
+      },
+      "elements": [
+        {
+          "id": "hinweise_titel",
+          "type": "text",
+          "x": 0,
+          "y": 3,
+          "w": 137,
+          "h": 20,
+          "size": 12,
+          "content": [
+            {
+              "text": "WEITERE HINWEISE"
+            }
+          ],
+          "weight": "bold",
+          "valign": "bottom"
+        },
+        {
+          "id": "hinweise_titel_en",
+          "type": "text",
+          "x": 137,
+          "y": 2,
+          "w": 398,
+          "h": 20,
+          "size": 8,
+          "content": [
+            {
+              "text": "ADDITIONAL INFORMATION"
+            }
+          ],
+          "style": "italic",
+          "valign": "bottom"
+        },
+        {
+          "id": "hinweise_text",
+          "type": "text",
+          "x": 0,
+          "y": 25,
+          "w": 535,
+          "h": 25,
+          "size": 10,
+          "content": [
+            {
+              "param": "Additional_information",
+              "format": "html",
+              "show": {
+                "param": "Additional_information",
+                "is": "present"
+              }
+            },
+            {
+              "text": "Die Deutsche Akkreditierungsstelle GmbH ist Unterzeichner der EA- und ILAC-Abkommen zur gegenseitigen Anerkennung von Kalibrierscheinen. Weitere Unterzeichner sind auf den Seiten von EA (www.european-accreditation.org) und ILAC (www.ilac.org) gelistet.",
+              "show": [
+                {
+                  "param": "Additional_information",
+                  "is": "empty"
+                },
+                {
+                  "param": "Sprache",
+                  "is": "not_equals",
+                  "value": "Englisch"
+                }
+              ]
+            },
+            {
+              "text": "The Deutsche Akkreditierungsstelle GmbH is a signatory to the EA and ILAC agreements on mutual recognition of calibration certificates. Other signatories are listed on the EA (www.european-accreditation.org) and ILAC (www.ilac.org) websites.",
+              "show": [
+                {
+                  "param": "Additional_information",
+                  "is": "empty"
+                },
+                {
+                  "param": "Sprache",
+                  "is": "equals",
+                  "value": "Englisch"
+                }
+              ]
+            }
+          ],
+          "stretch": true,
+          "show": {
+            "param": "Text_blocks_notes",
+            "is": "empty"
+          }
+        },
+        {
+          "id": "hinweise_bausteine",
+          "type": "block",
+          "block": "text_blocks",
+          "x": 0,
+          "y": 25,
+          "w": 535,
+          "h": 25,
+          "options": {
+            "param": "Text_blocks_notes"
+          },
+          "show": {
+            "param": "Text_blocks_notes",
+            "is": "present"
+          }
+        }
+      ]
+    },
+    {
+      "id": "messergebnisse",
+      "type": "band",
+      "height": 57,
+      "show": {
+        "param": "ShowGroup1ResultsDetails",
+        "is": "equals",
+        "value": "Y"
+      },
+      "elements": [
+        {
+          "id": "messergebnisse_titel",
+          "type": "text",
+          "x": 0,
+          "y": 17,
+          "w": 133,
+          "h": 20,
+          "size": 12,
+          "content": [
+            {
+              "text": "MESSERGEBNISSE"
+            }
+          ],
+          "weight": "bold",
+          "valign": "bottom"
+        },
+        {
+          "id": "messergebnisse_titel_en",
+          "type": "text",
+          "x": 133,
+          "y": 15,
+          "w": 402,
+          "h": 20,
+          "size": 8,
+          "content": [
+            {
+              "text": "MEASUREMENTS RESULTS"
+            }
+          ],
+          "style": "italic",
+          "valign": "bottom"
+        },
+        {
+          "id": "messergebnisse_typ",
+          "type": "text",
+          "x": 0,
+          "y": 39,
+          "w": 535,
+          "h": 18,
+          "size": 10,
+          "content": [
+            {
+              "param": "ExpUncType",
+              "format": "lines"
+            }
+          ],
+          "stretch": true,
+          "show": {
+            "param": "ExpUncType",
+            "is": "present"
+          }
+        }
+      ],
+      "break_before": true,
+      "collapse": false
+    },
+    {
+      "id": "ergebnisse",
+      "type": "block",
+      "block": "results",
+      "show": {
+        "param": "ShowGroup1ResultsDetails",
+        "is": "equals",
+        "value": "Y"
+      }
+    }
+  ]
+}

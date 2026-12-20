@@ -9,7 +9,8 @@ KI-Berichtseditors in calServer): seine main.typ ist layout-main.typ, dazu
 design.typ und jr.typ, und je Baustein im Layout dessen Dateien
 (Barcode: codes.typ und vendor/tiaoma; Kalibrierzeichen: kalibriermarke.typ
 mit Symbolen und vendor/tiaoma; Ergebnistabelle: results.typ; Abschnitte
-einer Preisliste: price-list.typ). Welche Datei
+einer Preisliste: price-list.typ; Textbausteine, Umgebungsbedingungen,
+Normale und Legende des Kalibrierscheins: certificate.typ). Welche Datei
 zu welchem Baustein gehört, steht hier und in calServer
 (ReportLayoutBlocks::FILES) gleich.
 
@@ -39,6 +40,10 @@ BLOCK_FILES = {
     "price_services": ["price-list.typ"],
     "price_articles": ["price-list.typ"],
     "price_conditions": ["price-list.typ"],
+    "text_blocks": ["certificate.typ"],
+    "environment": ["certificate.typ"],
+    "standards": ["certificate.typ"],
+    "legend": ["certificate.typ"],
 }
 # Dateien je Import einer handgeschriebenen Vorlage.
 IMPORT_FILES = {
@@ -54,7 +59,7 @@ PROGRAM = {"main.typ": "layout-main.typ", "design.typ": "design.typ", "jr.typ": 
 def blocks_used(layout: dict) -> set[str]:
     """Bausteine eines Layouts, wie ReportLayoutBlocks::used() in calServer."""
     used = set()
-    bands = [layout.get(edge) for edge in ("header", "footer") if isinstance(layout.get(edge), dict)]
+    bands = [layout.get(edge) for edge in ("cover", "header", "footer") if isinstance(layout.get(edge), dict)]
     for section in layout.get("sections", []):
         if not isinstance(section, dict):
             continue
@@ -112,7 +117,7 @@ def main() -> int:
                 copy.write_bytes(src)
         # Bibliotheksdateien, die das Paket nicht (mehr) braucht.
         if (pkg / "layout.json").exists():
-            shared = {"codes.typ", "results.typ", "price-list.typ", *MARK, *TIAOMA}
+            shared = {"codes.typ", "results.typ", "price-list.typ", "certificate.typ", *MARK, *TIAOMA}
             for name in sorted(shared - set(files)):
                 if (pkg / name).exists():
                     extra.append(str((pkg / name).relative_to(ROOT)))

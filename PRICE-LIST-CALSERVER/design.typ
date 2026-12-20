@@ -6,10 +6,12 @@
 // Seite. Was hier nicht gedeutet wird, kann ein Layout nicht auslösen.
 //
 // Bausteine (ADR 2026-12-19, Bausteine): Anschrift, Barcode und QR-Code,
-// Kalibriermarke, Stempelfeld als Elemente, die Ergebnistabelle und die
-// Abschnitte einer Preisliste als Abschnitt, Falz- und Lochmarken an der
-// Seite. Ihr Typst kommt aus der Bibliothek (codes.typ, kalibriermarke.typ,
-// results.typ, price-list.typ, vendor/tiaoma)
+// Kalibriermarke, Stempelfeld, Seitenzahl, Textbausteine mit Bildern,
+// Umgebungsbedingungen, Normale und Legende als Elemente, die
+// Ergebnistabelle und die Abschnitte einer Preisliste als Abschnitt, Falz-
+// und Lochmarken an der Seite. Ihr Typst kommt aus der Bibliothek
+// (codes.typ, kalibriermarke.typ, results.typ, price-list.typ,
+// certificate.typ, vendor/tiaoma)
 // und wird nur geladen, wenn ein Layout den Baustein nutzt: das Paket
 // bringt nur mit, was es braucht.
 //
@@ -23,6 +25,14 @@
 #let L = json("layout.json")
 #let design-preview = param("Design_preview") == "1"
 #let _currency = L.at("currency", default: "€")
+// Sprache für Seitenzahl und Kalibriermarke: calServer setzt den Parameter
+// Sprache ("Deutsch"/"Englisch") aus der Sprache des Vorgangs; ohne Wert
+// entscheidet die Locale, nicht die Vorgabe eines Katalogs.
+#let _de = {
+  let s = (from-file + from-inputs).at("Sprache", default: none)
+  if s != none and str(s) != "" { str(s) == "Deutsch" } else { de }
+}
+#let _tr(de-text, en-text) = if _de { de-text } else { en-text }
 
 // Ein Wert des Datensatzes als Text. Listen und Objekte druckt ein Feld
 // nie: dafür gibt es die Tabelle.
@@ -59,6 +69,42 @@
   else { s }
 }
 
+// Eine Regel über ein Feld oder einen Parameter. Eine Liste gilt als
+// vorhanden, wenn sie Zeilen hat.
+// Ja/Nein-Felder gelten als vorhanden, wenn sie ja sind ("1"), und als
+// leer, wenn nein; ein Vergleich mit "value_field" nimmt ein zweites Feld
+// (etwa: Lieferadresse weicht vom Kunden ab). Ist "value" eine Liste, heißt
+// equals „eins davon“ und not_equals „keins davon“. contains und
+// not_contains fragen, ob der Text einen Wert enthält, ohne auf Groß- und
+// Kleinschreibung zu achten („Messplatz Elektrik 1“ enthält „Messplatz“).
+#let _rule-value(raw) = {
+  if type(raw) == bool { if raw { "1" } else { "" } }
+  else if type(raw) == array { if raw.len() > 0 { "1" } else { "" } }
+  else { _scalar(raw) }
+}
+#let _rule(s, from) = {
+  let v = if "param" in s { param(s.param) }
+    else if "field" in s { _rule-value(get(s.field, from: from, fallback: none)) }
+    else { "" }
+  let raw = s.at("value", default: "")
+  let targets = if "value_field" in s { (_rule-value(get(s.value_field, from: from, fallback: none)),) }
+    else if type(raw) == array { raw.map(str) } else { (str(raw),) }
+  let mode = s.at("is", default: "present")
+  if mode == "empty" { v == "" } else if mode == "equals" { v in targets } else if mode == "not_equals" { v not in targets }
+  else if mode in ("contains", "not_contains") {
+    let hit = targets.any(t => t != "" and lower(v).contains(lower(t)))
+    if mode == "contains" { hit } else { not hit }
+  }
+  else { v != "" }
+}
+
+// Sichtbarkeit: ohne Regel immer; sonst nach einer Regel oder nach einer
+// Liste von Regeln, die alle gelten müssen.
+#let _shown(e, from) = {
+  let s = e.at("show", default: none)
+  if s == none { true } else if type(s) == array { s.all(r => _rule(r, from)) } else { _rule(s, from) }
+}
+
 // Ein Stück Inhalt: fester Text, Feld des Datensatzes, Parameter, Seitenzahl.
 // Ein Feld kann Text davor (prefix) und danach (suffix) tragen, der nur
 // steht, wenn das Feld etwas hat („USt-IdNr. “ vor einer leeren Nummer
@@ -72,12 +118,30 @@
     let v = _fmt(get(p.field, from: from, fallback: none), p.at("format", default: none))
     if v == "" { "" } else { p.at("prefix", default: "") + v + p.at("suffix", default: "") }
   }
-  else if "param" in p { param(p.param) }
+  else if "param" in p { _fmt(param(p.param), p.at("format", default: none)) }
   else if "page" in p { if p.page == "total" { page-total() } else { page-no() } }
   else { "" }
 }
+// Seite, auf der ein Abschnitt des Layouts beginnt („ab Seite {0}“); gibt
+// es ihn nicht, die letzte Seite.
+#let _section-page(id) = context {
+  let hit = query(<layout-section>).filter(m => m.value == id)
+  str(if hit.len() > 0 { hit.first().location().page() } else { counter(page).final().first() })
+}
+// Text mit Auszeichnung wie in den Textbausteinen (format html): Absatz,
+// Umbruch, fett, kursiv, Listen; "\n" und "/n" brechen die Zeile um.
+#let _markup(t) = html(t.replace("\\n", "<br>").replace("/n", "<br>"))
 #let _piece(p, from) = {
+  // Ein Stück mit eigener Regel steht nur, wenn sie gilt (Rückfalltext,
+  // Fassung je Sprache).
+  if not _shown(p, from) { return "" }
   let v = _plain(p, from)
+  let markup = p.at("format", default: none) == "html"
+  let v = if type(v) != str or v == "" { v }
+    else if "page_of" in p and v.contains("{0}") {
+      v.split("{0}").map(t => if markup { _markup(t) } else { t }).join(_section-page(p.page_of))
+    }
+    else if markup { _markup(v) } else { v }
   let look = (:)
   if "style" in p { look.insert("style", p.style) }
   if "weight" in p { look.insert("weight", p.weight) }
@@ -92,35 +156,6 @@
     parts.push(v)
   }
   if parts.len() == 0 { "" } else { parts.join() }
-}
-
-// Eine Regel über ein Feld oder einen Parameter. Eine Liste gilt als
-// vorhanden, wenn sie Zeilen hat.
-// Ja/Nein-Felder gelten als vorhanden, wenn sie ja sind ("1"), und als
-// leer, wenn nein; ein Vergleich mit "value_field" nimmt ein zweites Feld
-// (etwa: Lieferadresse weicht vom Kunden ab). Ist "value" eine Liste, heißt
-// equals „eins davon“ und not_equals „keins davon“.
-#let _rule-value(raw) = {
-  if type(raw) == bool { if raw { "1" } else { "" } }
-  else if type(raw) == array { if raw.len() > 0 { "1" } else { "" } }
-  else { _scalar(raw) }
-}
-#let _rule(s, from) = {
-  let v = if "param" in s { param(s.param) }
-    else if "field" in s { _rule-value(get(s.field, from: from, fallback: none)) }
-    else { "" }
-  let raw = s.at("value", default: "")
-  let targets = if "value_field" in s { (_rule-value(get(s.value_field, from: from, fallback: none)),) }
-    else if type(raw) == array { raw.map(str) } else { (str(raw),) }
-  let mode = s.at("is", default: "present")
-  if mode == "empty" { v == "" } else if mode == "equals" { v in targets } else if mode == "not_equals" { v not in targets } else { v != "" }
-}
-
-// Sichtbarkeit: ohne Regel immer; sonst nach einer Regel oder nach einer
-// Liste von Regeln, die alle gelten müssen.
-#let _shown(e, from) = {
-  let s = e.at("show", default: none)
-  if s == none { true } else if type(s) == array { s.all(r => _rule(r, from)) } else { _rule(s, from) }
 }
 
 // Hervorhebung: die erste Regel, die gilt, setzt Farbe, Schnitt oder
@@ -139,6 +174,9 @@
   let a = e.at("align", default: "left")
   if a == "right" { right } else if a == "center" { center } else { left }
 }
+// Fließtext: Absätze eine Zeile auseinander (Text mit Auszeichnung),
+// Blocksatz (align justify).
+#let _running(e) = e.at("content", default: ()).any(p => p.at("format", default: none) == "html")
 #let _va(e) = {
   let a = e.at("valign", default: "top")
   if a == "middle" { horizon } else if a == "bottom" { bottom } else { top }
@@ -147,9 +185,21 @@
   let c = e.at(key, default: none)
   if c == none or c == "" { fallback } else { rgb(c) }
 }
+// Parameter, die eine Regel fragt (einzeln oder als Liste).
+#let _rule-params(r) = {
+  let rules = if r == none { () } else if type(r) == array { r } else { (r,) }
+  rules.filter(x => type(x) == dictionary and "param" in x).map(x => x.param)
+}
+// Für die Parameter-Vorschau: ein Element nennt die Parameter, die es
+// druckt, und die, von denen abhängt, ob es (oder ein Stück) steht; so
+// wählt ein Klick auch den Schalter eines Abschnitts.
 #let _mark(e) = {
   if design-preview { return (e.id,) }
-  let names = e.at("content", default: ()).filter(p => "param" in p).map(p => p.param)
+  let content = e.at("content", default: ())
+  let names = content.filter(p => "param" in p).map(p => p.param)
+  for p in content { names += _rule-params(p.at("show", default: none)) }
+  names += _rule-params(e.at("show", default: none))
+  let names = names.dedup()
   if names.len() > 0 { names } else { none }
 }
 
@@ -219,14 +269,57 @@
   }
 }
 
+// Text, der sich in sein Feld verkleinert (beide Richtungen), mittig.
+#let _jr-fit(w, h, size, body) = context {
+  let m = measure(jr(size, body))
+  let f = calc.min(1.0, w / calc.max(m.width, 0.01pt), h / calc.max(m.height, 0.01pt))
+  box(width: w, height: h, align(center + horizon, jr(size * f, body)))
+}
+
 // DAkkS-Kalibriermarke wie auf dem Kalibrierschein der Bibliothek, mit
-// denselben Parametern; verkleinert sich in ihren Rahmen.
-#let _calmark(o, from, w, h) = {
+// denselben Parametern; verkleinert sich in ihren Rahmen und steht dort,
+// wo align und valign des Elements sie hinsetzen.
+//
+// form "auto" folgt den Parametern des Scheins (Modul calmark_style):
+// ShowCalibrationMark N druckt nichts, V nur die Werte (für Briefpapier mit
+// gedrucktem Kasten), Y den Kasten; CalibrationMarkStyle classic ist der
+// Kasten 57 x 74 pt mit Scheinnummer, Akkreditierungszeichen und Monat,
+// horizontal und vertical die neue Marke. landscape setzt eine hohe Marke
+// quer (Folgeseiten), qr false lässt den QR-Code weg, enlarge lässt die
+// Marke größer werden, bis sie den Rahmen füllt, stroke ist die Linie des
+// Kastens.
+#let _calmark(o, from, w, h, e) = {
   import "kalibriermarke.typ": dakks-mark
   let g(path) = _scalar(get(path, from: from, fallback: none)).trim()
   let own = str(param("MarkNumber1")).trim()
   let line1 = if own != "" { own.split(regex("\s+")).first() } else { g("calibration.certificate_display") }
   let line2 = html(param("MarkNumber2", fallback: "D-K-<br>YYYYY-ZZ-N").replace("\n", "<br>").replace("\\n", "<br>"))
+  let anchor = _ha(e) + _va(e)
+  let form = o.at("form", default: "horizontal")
+  let mode = "Y"
+  if form == "auto" {
+    let m = lower(str(param("ShowCalibrationMark", fallback: "Y")).trim())
+    mode = if m in ("n", "no", "false", "0") { "N" } else if m in ("v", "values") { "V" } else { "Y" }
+    let style = lower(param("CalibrationMarkStyle", fallback: "classic"))
+    form = if mode == "Y" and style in ("horizontal", "vertical") { style } else { "classic" }
+  }
+  if mode == "N" { return box(width: w, height: h) }
+  if form == "classic" {
+    let stroke = o.at("stroke", default: 1) * 1pt
+    let mark = box(width: 57pt, height: 74pt, {
+      if mode == "Y" {
+        place(top + left, rect(width: 57pt, height: 74pt, stroke: stroke))
+        place(top + left, dy: 20pt, line(length: 57pt, stroke: stroke))
+        place(top + left, dy: 53pt, line(length: 57pt, stroke: stroke))
+      }
+      place(top + left, dx: 3pt, dy: 2pt, _jr-fit(51pt, 17pt, 10pt, html(line1)))
+      place(top + left, dx: 3pt, dy: 25pt, _jr-fit(51pt, 25pt, 10pt, line2))
+      place(top + left, dx: 3pt, dy: 56pt, box(width: 51pt, height: 15pt,
+        align(center + horizon, jr(9pt, g("calibration.calibration_month")))))
+    })
+    return box(width: w, height: h, align(anchor, mark))
+  }
+  if form == "vertical" and o.at("landscape", default: false) { form = "horizontal" }
   let ym(s) = if s.len() >= 7 { s.slice(0, 7) } else { "" }
   let next = if on("CalibrationMarkNextCalibration", fallback: "N") and ym(g("calibration.next_calibration_date")) != "" {
     ym(g("calibration.next_calibration_date"))
@@ -235,20 +328,58 @@
     let v = lower(param("CalibrationMarkSymbol", fallback: "color"))
     if v in ("color", "black", "none") { v } else { "color" }
   }
-  let qr = {
+  let qr = if o.at("qr", default: true) {
     let v = lower(param("CalibrationMarkQr", fallback: "none"))
     let value = if v == "asset_number" { g("device.asset_number") } else if v == "device_link" { g("qr.url") } else { "" }
     if value != "" { value }
   }
-  let form = if o.at("form", default: "horizontal") == "vertical" { "vertical" } else { "horizontal" }
+  let form = if form == "vertical" { "vertical" } else { "horizontal" }
   let mark = dakks-mark(html(line1), line2, g("calibration.calibration_month"), next: next, qr: qr, form: form,
-    symbol: symbol, labels: (tr("Kalibrierdatum", "Calibration date"), tr("Nächste Kalibrierung", "Next calibration")),
+    symbol: symbol, labels: (_tr("Kalibrierdatum", "Calibration date"), _tr("Nächste Kalibrierung", "Next calibration")),
     s: if form == "vertical" { 0.5pt } else { 0.6pt })
   context {
     let m = measure(mark)
-    let f = calc.min(1.0, w / calc.max(m.width, 0.01pt), h / calc.max(m.height, 0.01pt))
-    box(width: w, height: h, align(left + top, scale(f * 100%, origin: top + left, reflow: true, mark)))
+    let f = calc.min(w / calc.max(m.width, 0.01pt), h / calc.max(m.height, 0.01pt))
+    let f = if o.at("enlarge", default: false) { f } else { calc.min(1.0, f) }
+    box(width: w, height: h, align(anchor, scale(f * 100%, origin: top + left, reflow: true, mark)))
   }
+}
+
+// Seitenzahl „Seite x von y“ nach den Parametern der Seitenzählung (Modul
+// page_number): PageNumberPosition sagt, ob sie im Kopf oder im Fuß steht
+// und links, mittig oder rechts; ein Baustein mit place header druckt nur
+// die Lagen Header*, einer mit place footer nur Footer*.
+// PageNumberShowTotal hängt „von y“ an, PageNumberBilingual setzt die
+// zweite Sprache kursiv 17 pt darunter. PageNumberOffsetY verschiebt sie:
+// im Kopf rückt ein positiver Wert sie samt allem darunter (Trennlinie,
+// Seiteninhalt) nach unten, bis 300 pt, ein negativer hebt nur die Zahl,
+// höchstens bis 4 pt unter die Blattkante; im Fuß von 20 pt höher bis
+// 22 pt tiefer.
+#let _pn-offset() = {
+  let v = str(param("PageNumberOffsetY", fallback: "0")).trim().replace(",", ".")
+  if v.match(regex("^-?\d+(\.\d+)?$")) != none { float(v) } else { 0.0 }
+}
+// Um so viel wächst ein Kopf mit der Seitenzahl.
+#let _pn-grow(o) = if o.at("place", default: "header") == "header" { calc.max(0, calc.min(300, _pn-offset())) * 1pt } else { 0pt }
+#let _page-number(o, e, w, h) = {
+  let where = o.at("place", default: "header")
+  let pos = param("PageNumberPosition", fallback: "HeaderLeft")
+  let off = _pn-offset()
+  let grow = _pn-grow(o)
+  let mine = pos != "None" and lower(pos).starts-with(where)
+  let dy = if where == "header" {
+    if off > 0 { grow } else { calc.max(off * 1pt, 4pt - L.page.at("margin", default: (:)).at("top", default: 40) * 1pt - e.y * 1pt) }
+  } else { calc.max(-20, calc.min(22, off)) * 1pt }
+  let al = if pos.ends-with("Center") { center } else if pos.ends-with("Right") { right } else { left }
+  let total = on("PageNumberShowTotal")
+  let de-pn = if total [Seite #page-no() von #page-total()] else [Seite #page-no()]
+  let en-pn = if total [Page #page-no() of #page-total()] else [Page #page-no()]
+  box(width: w, height: h + grow, if mine {
+    place(top + left, dy: dy, box(width: w, align(al, jr(10pt, if _de { de-pn } else { en-pn }))))
+    if on("PageNumberBilingual") {
+      place(top + left, dy: dy + 17pt, box(width: w, align(al, jr(8pt, style: "italic", if _de { en-pn } else { de-pn }))))
+    }
+  })
 }
 
 // Stempelfeld: Platz für Stempel und Unterschrift, unten Linie und Hinweis.
@@ -312,22 +443,37 @@
 #let _block-params = (
   calmark: ("MarkNumber1", "MarkNumber2", "CalibrationMarkSymbol", "CalibrationMarkNextCalibration", "CalibrationMarkQr"),
   custom_fields: ("Info_fields_top", "Info_fields_bottom"),
+  page_number: ("PageNumberPosition", "PageNumberShowTotal", "PageNumberBilingual", "PageNumberOffsetY"),
+  environment: ("environmental_conditions",),
+  legend: ("Conformity_description_2", "Conformity_description_3"),
 )
+// Bausteine, die mit ihrem Inhalt nach unten wachsen; was darunter liegt
+// und float trägt, rückt nach.
+#let _growing = ("custom_fields", "page_number", "text_blocks", "environment", "standards", "legend")
 #let _block(e, from) = {
   let o = e.at("options", default: (:))
   let (x, y, w, h) = (e.x * 1pt, e.y * 1pt, e.w * 1pt, e.h * 1pt)
   let body = if e.block == "address" { _address(o, from, w, h) }
     else if e.block == "barcode" { _barcode(o, from, w, h) }
-    else if e.block == "calmark" { _calmark(o, from, w, h) }
+    else if e.block == "calmark" { _calmark(o, from, w, h, e) }
     else if e.block == "stamp" { _stamp(o, w, h) }
     else if e.block == "custom_fields" { _custom-fields(o, from, w) }
+    else if e.block == "page_number" { _page-number(o, e, w, h) }
+    else if e.block in ("text_blocks", "environment", "standards", "legend") {
+      import "certificate.typ": text-blocks-of, environment-rows, standards-table, conformity-legend
+      if e.block == "text_blocks" { text-blocks-of(o.at("param", default: ""), w) }
+      else if e.block == "environment" { environment-rows(from, w) }
+      else if e.block == "standards" { standards-table(from, w) }
+      else { conformity-legend(w) }
+    }
     else { [] }
   let names = if e.block == "address" and o.at("sender", default: "") == "@parameters" {
     ("Company_sender_line", "Company_name", "Company_street", "Company_zip", "Company_city", "Company_country")
-  } else { _block-params.at(e.block, default: ()) }
-  // Die Zusatzfelder wachsen mit ihrer Zahl; was darunter liegt und
-  // float trägt, rückt nach.
-  el(x, y, w, h, body, kind: "box", float: e.at("float", default: false), stretch: e.block == "custom_fields",
+  } else if e.block == "calmark" and o.at("form", default: "") == "auto" {
+    _block-params.calmark + ("ShowCalibrationMark", "CalibrationMarkStyle")
+  } else if e.block == "text_blocks" { (o.at("param", default: ""),).filter(n => n != "") }
+  else { _block-params.at(e.block, default: ()) }
+  el(x, y, w, h, body, kind: "box", float: e.at("float", default: false), stretch: e.block in _growing,
     param: if design-preview { (e.id,) } else if names.len() > 0 { names })
 }
 
@@ -400,8 +546,25 @@
     let style = (weight: e.at("weight", default: "regular"), style: e.at("style", default: "normal"),
       fill: _color(e, "color", black)) + _highlight(e, from)
     let body = _body(e.at("content", default: ()), from)
+    let justify = e.at("align", default: "left") == "justify"
+    let body = if _running(e) or justify {
+      // Fließtext mit Absätzen eine Zeile auseinander; Blocksatz bricht
+      // ausgeglichen um.
+      { set par(spacing: if _running(e) { 1.164em } else { 0pt }, justify: justify, linebreaks: auto); body }
+    } else { body }
     let role = e.at("role", default: "text")
-    if role in ("h1", "h2") {
+    if "slot" in e {
+      // Platz, den calServer nach dem Erzeugen füllt (Name, Datum und
+      // Unterschrift der Freigabe): der report-runner meldet seine Lage
+      // über das metadata <stamp-slot> (ADR 2026-11-26). Was der Datensatz
+      // schon kennt, steht gleich darin.
+      let info = (key: e.slot, width: e.w, height: e.h, fontSize: e.at("size", default: 9),
+        align: e.at("align", default: "left"), valign: e.at("valign", default: "top"))
+      el(x, y, w, e.h * 1pt, box(width: w, height: e.h * 1pt, {
+        place(top + left, [#metadata(info) <stamp-slot>])
+        align(_ha(e) + _va(e), jr(size, body, ..style))
+      }), kind: "box", float: float, param: _mark(e))
+    } else if role in ("h1", "h2") {
       // Überschrift im Dokumentbaum (PDF/UA), gesetzt wie jeder andere Text.
       el(x, y, w, e.h * 1pt, heading(level: if role == "h1" { 1 } else { 2 }, outlined: false, jr(size, body, ..style)),
         kind: "box", ha: _ha(e), va: _va(e), stretch: e.at("stretch", default: false), float: float, param: _mark(e))
@@ -426,7 +589,10 @@
 // Anschriftfeld. Steht etwas Gedrucktes in der Lücke oder daneben (die
 // Rückfallzeile an derselben Stelle, die Bezeichnung vor einem leeren
 // Wert), bleibt alles, wo es ist.
-#let _collapse(elements, from, height) = {
+#let _collapse(elements, from, height, keep: false) = {
+  // Ein Band mit collapse false (ein Formular wie das Deckblatt) hält
+  // seine Zeilen: Ausgeblendetes lässt eine Lücke.
+  if keep { return (elements.filter(e => _shown(e, from)), height) }
   let tall(e) = if e.type == "line" { 0 } else { e.h }
   let shown = elements.filter(e => _shown(e, from))
   let hidden = elements.filter(e => e.type != "line" and e.h > 0 and not _shown(e, from))
@@ -460,11 +626,16 @@
   (moved, height - rows.map(r => r.y1 - r.y0).sum(default: 0))
 }
 
-#let _band(s, from, id: none) = {
-  let (elements, height) = _collapse(s.at("elements", default: ()), from, s.height)
-  band(height * 1pt, elements.map(e => _element(e, from)).flatten(),
+#let _band(s, from, id: none, mark: none) = {
+  let (elements, height) = _collapse(s.at("elements", default: ()), from, s.height,
+    keep: s.at("collapse", default: true) == false)
+  // Der Anfang eines Abschnitts als metadata im Band selbst: so zählt die
+  // Seite, auf der das Band steht, auch wenn es auf die nächste rückt.
+  let start = if mark != none { (el(0pt, 0pt, 0pt, 0pt, [#metadata(mark) <layout-section>], kind: "box"),) } else { () }
+  band(height * 1pt, start + elements.map(e => _element(e, from)).flatten(),
     split: s.at("split", default: false),
-    param: if design-preview { let name = if id != none { id } else { s.at("id", default: none) }; if name != none { (name,) } })
+    param: if design-preview { let name = if id != none { id } else { s.at("id", default: none) }; if name != none { (name,) } }
+      else { let n = _rule-params(s.at("show", default: none)); if n.len() > 0 { n } })
 }
 
 // Tabelle über eine Liste des Datensatzes; die Kopfzeile wiederholt sich
@@ -544,9 +715,23 @@
   let title = t.at("text", default: "") + (if "field" in t { _scalar(get(t.field, from: first, fallback: none)) } else { "" })
   let hdr = L.at("header", default: none)
   let ftr = L.at("footer", default: none)
+  let cov = L.at("cover", default: none)
   let ml = m.at("left", default: 40) * 1pt
   let mt = m.at("top", default: 40) * 1pt
   let marks = p.at("fold_marks", default: false) == true and param("Show_fold_marks", fallback: "1") != "0"
+  // Kopfband: fallen seine wahlweisen Zeilen weg, wird es kürzer, und der
+  // Inhalt rückt hoch; eine Seitenzahl, die nach unten rückt, nimmt den
+  // Inhalt mit.
+  let hh = if hdr != none {
+    let (shown, height) = _collapse(hdr.at("elements", default: ()), first, hdr.height,
+      keep: hdr.at("collapse", default: true) == false)
+    let grow = shown.filter(e => e.type == "block" and e.block == "page_number")
+      .map(e => _pn-grow(e.at("options", default: (:)))).fold(0pt, calc.max)
+    height * 1pt + grow
+  }
+  // Ein Deckblatt (cover) steht allein auf der ersten Seite eines
+  // Datensatzes, ohne Kopfband; das Fußband trägt es mit.
+  let on-cover(n) = query(<layout-cover>).any(m => m.location().page() == n)
   let width = (w - m.at("left", default: 40) - m.at("right", default: 40)) * 1pt
   show heading: it => it.body
   show: jr-page.with(
@@ -554,7 +739,7 @@
     left: ml, right: m.at("right", default: 40) * 1pt,
     top: mt, bottom: m.at("bottom", default: 40) * 1pt,
     back: if marks { n => if n == 1 { _fold-marks(ml, mt) } },
-    header: if hdr != none { (hdr.height * 1pt, n => _band(hdr, first, id: "header")) },
+    header: if hdr != none { (hh, n => if cov == none or not on-cover(n) { _band(hdr, first, id: "header") }) },
     footer: if ftr != none { (ftr.height * 1pt, n => _band(ftr, first, id: "footer")) },
     title: if title.trim() != "" { title } else { param("title", fallback: tr("Bericht", "Report")) },
   )
@@ -562,15 +747,29 @@
   // neue Seite. Der Normalfall ist ein Datensatz.
   for (i, rec) in records.enumerate() {
     if type(rec) != dictionary { continue }
-    if i > 0 { pagebreak() }
+    if i > 0 and cov == none { pagebreak() }
+    if cov != none {
+      page(margin: (left: ml, right: m.at("right", default: 40) * 1pt, top: mt,
+          bottom: m.at("bottom", default: 40) * 1pt + (if ftr != none { ftr.height * 1pt } else { 0pt })), {
+        [#metadata("cover") <layout-cover>]
+        _band(cov, rec, id: "cover")
+      })
+    }
     for s in L.sections {
       if not _shown(s, rec) { continue }
-      if s.type == "table" { _table(s, rec) }
+      // Seitenwechsel vor oder nach einem Abschnitt, nur wenn er steht und
+      // die Seite nicht ohnehin frisch ist.
+      if s.at("break_before", default: false) { pagebreak(weak: true) }
+      let id = s.at("id", default: none)
+      let start = if id != none { [#metadata(id) <layout-section>] }
+      if s.type == "table" { start; _table(s, rec) }
       else if s.type == "block" {
         let b = s.at("block", default: "")
+        start
         if b == "results" { _results(s, rec) } else if b in _price-blocks { _price(s, rec, width) }
       }
-      else { _band(s, rec) }
+      else { _band(s, rec, mark: id) }
+      if s.at("break_after", default: false) { pagebreak(weak: true) }
     }
   }
 }
