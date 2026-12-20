@@ -197,8 +197,7 @@
             "text": "Typ"
           }
         ],
-        "weight": "bold",
-        "valign": "top"
+        "weight": "bold"
       },
       {
         "id": "typ_en",
@@ -228,8 +227,7 @@
             "text": "Fabrikat/Serien-Nr."
           }
         ],
-        "weight": "bold",
-        "valign": "top"
+        "weight": "bold"
       },
       {
         "id": "seriennummer_en",
@@ -259,8 +257,7 @@
             "text": "Auftraggeber"
           }
         ],
-        "weight": "bold",
-        "valign": "top"
+        "weight": "bold"
       },
       {
         "id": "auftraggeber_en",
@@ -290,8 +287,7 @@
             "text": "Datum der Kalibrierung"
           }
         ],
-        "weight": "bold",
-        "valign": "top"
+        "weight": "bold"
       },
       {
         "id": "kalibrierdatum_en",
@@ -321,8 +317,7 @@
             "text": "Auftragsnummer"
           }
         ],
-        "weight": "bold",
-        "valign": "top"
+        "weight": "bold"
       },
       {
         "id": "auftragsnummer_en",
@@ -352,8 +347,7 @@
             "text": "Anzahl Seiten des Kalibrierscheins"
           }
         ],
-        "weight": "bold",
-        "valign": "top"
+        "weight": "bold"
       },
       {
         "id": "seiten_en",
@@ -1010,12 +1004,10 @@
             {
               "param": "Asset_description",
               "format": "html",
-              "show": [
-                {
-                  "field": "procedure.calibration_item",
-                  "is": "empty"
-                }
-              ]
+              "show": {
+                "field": "procedure.calibration_item",
+                "is": "empty"
+              }
             }
           ],
           "stretch": true,
@@ -1243,12 +1235,10 @@
             {
               "param": "Calibration_document",
               "format": "html",
-              "show": [
-                {
-                  "field": "procedure.calibration_method",
-                  "is": "empty"
-                }
-              ]
+              "show": {
+                "field": "procedure.calibration_method",
+                "is": "empty"
+              }
             },
             {
               "text": "Verfahrensanweisung nicht angegeben",
@@ -1369,12 +1359,10 @@
             {
               "param": "Calibration_procedure_1",
               "format": "html",
-              "show": [
-                {
-                  "field": "procedure.description",
-                  "is": "empty"
-                }
-              ]
+              "show": {
+                "field": "procedure.description",
+                "is": "empty"
+              }
             },
             {
               "text": "Kalibrierverfahren nicht angegeben",
