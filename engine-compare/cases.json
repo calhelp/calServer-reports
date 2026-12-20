@@ -437,7 +437,7 @@
           ]
         }
       ],
-      "detached": "2026-12-09: Zusatzfelder per Parameter oben/unten und in Reihenfolge, ISO-Datum als TT.MM.JJJJ, ohne Gesamtrabatt keine Leerzeile vor den Steuern."
+      "detached": "2026-12-09: Zusatzfelder per Parameter oben/unten und in Reihenfolge, ISO-Datum als TT.MM.JJJJ, ohne Gesamtrabatt keine Leerzeile vor den Steuern. 2026-12-20: Vorlage als Layout (layout.json) für den KI-Berichtseditor, gesetzt von design.typ. Maßblatt engine-compare/typst-lib/LAYOUT.md: Ränder 25/20/30/30 mm, Brief nach DIN 5008 Form B mit Anschriftfeld (Baustein address), Informationsblock links bündig sowie Falz- und Lochmarken, Belegdatum als TT.MM.JJJJ, Positionen als Tabelle mit Kopf auf jeder Seite (Sammelbeleg mit Gruppenkopf je Auftrag), Steuergruppen als Tabelle mit Kopf unter der Zwischensumme, Zusatzfelder als Baustein custom_fields (unten nach den Summen statt daneben, leere nicht gedruckt), Lieferantenangaben in drei Zeilen samt Geschäftsführung."
     },
     {
       "typst": "PRICE-LIST-CALSERVER",

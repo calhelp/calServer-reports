@@ -76,7 +76,7 @@ FAMILIES = {
 }
 LABEL_PREFIX = "STICKER-"
 
-BLOCK_ELEMENTS = {"address", "barcode", "calmark", "stamp"}
+BLOCK_ELEMENTS = {"address", "barcode", "calmark", "stamp", "custom_fields"}
 BLOCK_SECTIONS = {"results": ("results", 535.0)}
 
 errors: list[str] = []
@@ -152,6 +152,11 @@ class Check:
         mode = rule.get("is", "present")
         if mode not in ("present", "empty", "equals", "not_equals"):
             self.err(where, f"is „{mode}“ unbekannt")
+        if "value_field" in rule:
+            # Vergleich mit einem zweiten Feld statt mit einem festen Wert.
+            if mode not in ("equals", "not_equals") or "value" in rule:
+                self.err(where, "value_field nur mit equals oder not_equals und ohne value")
+            self.rule({"field": rule["value_field"]}, where + ".value_field", rows)
         if "param" in rule:
             self.params.add(str(rule["param"]))
         elif "field" in rule and rows is not None:
@@ -192,13 +197,25 @@ class Check:
         if fmt is not None and fmt not in FORMATS:
             self.err(where, f"Format „{fmt}“ unbekannt ({', '.join(FORMATS)})")
 
-    def pieces(self, content: object, where: str) -> None:
+    def pieces(self, content: object, where: str, rows: list | None = None) -> None:
+        """Inhalt aus Stücken. rows: die Zeilen einer Tabelle, wenn die
+        Felder in der Zeile liegen (Gruppenkopf)."""
         for i, piece in enumerate(content if isinstance(content, list) else []):
+            at = f"{where}.content[{i}]"
             if not isinstance(piece, dict):
-                self.err(f"{where}.content[{i}]", "ein Stück ist ein Objekt")
-            elif "field" in piece:
-                self.field(piece["field"], f"{where}.content[{i}]")
-                self.format(piece.get("format"), f"{where}.content[{i}]")
+                self.err(at, "ein Stück ist ein Objekt")
+                continue
+            if any(k in piece for k in ("prefix", "suffix", "sep")) and "field" not in piece:
+                self.err(at, "prefix, suffix und sep nur an einem Feld")
+            for key in ("prefix", "suffix", "sep"):
+                if key in piece and not isinstance(piece[key], str):
+                    self.err(at, f"{key} ist Text")
+            if "field" in piece:
+                if rows is None:
+                    self.field(piece["field"], at)
+                else:
+                    self.rule({"field": piece["field"]}, at, rows)
+                self.format(piece.get("format"), at)
             elif "param" in piece:
                 self.params.add(str(piece["param"]))
 
@@ -272,6 +289,14 @@ class Check:
                             self.err(where, f"options.{key} „{options[key]}“ ist kein Objekt in sample-data.json")
             elif block == "barcode":
                 self.field(options.get("field"), where + ".options.field")
+            elif block == "custom_fields":
+                # Zusatzfelder des Belegs, Auswahl über Info_fields_top/_bottom.
+                self.field("document.custom_fields_list", where)
+                if options.get("place", "bottom") not in ("top", "bottom"):
+                    self.err(where, "options.place ist top oder bottom")
+                label_w = options.get("label_w", 85)
+                if not isinstance(label_w, (int, float)) or not 20 <= label_w <= w:
+                    self.err(where, "options.label_w ist eine Breite in pt zwischen 20 und der Breite des Bausteins")
 
     def band(self, band: dict, where: str, cw: float) -> None:
         height = float(band.get("height", 0))
@@ -309,12 +334,9 @@ class Check:
                 self.err(where + ".group", "group braucht field (in der Zeile)")
             else:
                 self.rule({"field": group["field"]}, where + ".group", rows_)
-                for i, piece in enumerate(group.get("content", [])):
-                    if isinstance(piece, dict) and "field" in piece:
-                        self.rule({"field": piece["field"]}, f"{where}.group.content[{i}]", rows_)
-                        self.format(piece.get("format"), f"{where}.group.content[{i}]")
-                    elif isinstance(piece, dict) and "param" in piece:
-                        self.params.add(str(piece["param"]))
+                self.pieces(group.get("content", []), where + ".group", rows_)
+                # Eine Regel am Gruppenkopf fragt den Datensatz, nicht die Zeile.
+                self.show(group.get("show"), where + ".group")
 
     def letter(self) -> None:
         sections = self.layout.get("sections", [])

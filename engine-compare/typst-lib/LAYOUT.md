@@ -69,6 +69,10 @@ Briefkopf, den calServer unter jeden Bericht legt (Logo, Firmenangaben).
   Gruppenkopf der Tabelle (`group`), grau hinterlegt.
 - Ein Band, das über die Seite reißen könnte, teilt sich nicht: Titel und
   wachsender Text bilden ein Band, die Unterschriften ein eigenes.
+- Angaben, die fehlen können, in einer Zeile („Name · Straße · PLZ Ort“):
+  das Feld trägt `sep` (Trenner, steht nur zwischen zwei gedruckten
+  Stücken) und wahlweise `prefix`/`suffix` (stehen nur, wenn das Feld etwas
+  hat, etwa „USt-IdNr. “). So bleibt kein Trenner ohne Wert stehen.
 
 ### Brief (Lieferschein, Versandschein, Auftragsbeleg, Leihschein) nach DIN 5008 Form B
 
@@ -93,6 +97,22 @@ Mandant) oder, wo der Bericht keinen trägt, aus den Parametern:
 `address_sender` von `blocks.json`. Die Ansprechperson nimmt das Feld aus
 `contact_field`, sonst die Ansprechperson der Anschrift.
 
+Informationsblock: Zeilen 13 pt, Bezeichnung 8 pt fett (85 pt breit), Wert
+9 pt. Eine wahlweise Zeile, die ausfällt, schließt sich nur in der Spalte des
+Informationsblocks; das Anschriftfeld daneben bleibt, wo es ist. Was nur
+gilt, wenn zwei Felder sich unterscheiden (Kontakt neben der Anschrift,
+abweichende Liefer- oder Rechnungsadresse), vergleicht die Regel mit
+`value_field` statt mit einem festen Wert. Zusatzfelder eines Belegs setzt
+der Baustein `custom_fields` (Modul in `blocks.json`, Parameter
+`Info_fields_top`/`Info_fields_bottom`): `place: top` unter die Zeilen des
+Informationsblocks, `place: bottom` nach den Summen.
+
+Belege mehrerer Arten aus einer Vorlage (Angebot, Auftrag, Lieferschein,
+Rechnung): was nur zu einer Art gehört, trägt eine Regel auf
+`document.type`. Summen rechtsbündig, 231 pt breit, Steuergruppen als
+Tabelle darunter; der Sammelbeleg gliedert die Positionen mit `group`, dessen
+eigene `show` den Datensatz fragt (`collective.is_collective`).
+
 Geräteliste eines Briefs: erste Spalte laufende Nummer (`kind: "number"`),
 letzte Spalte Kästchen zum Abhaken (`kind: "check"`), Hersteller und Modell
 in eigenen Spalten. Die Empfangs- oder Rückgabebestätigung steht einmal nach
@@ -101,7 +121,10 @@ der Liste, mit Baustein `stamp`.
 ### Fußzeile (alle Datenblätter und Briefe)
 
 Fußband 30 pt: Linie 0,5 pt, links Berichtsname mit Nummer (7 pt), rechts
-„Seite x von y“ (7 pt), darunter der Parameter `Company_footer`.
+„Seite x von y“ (7 pt), darunter der Parameter `Company_footer`. Ein
+Geschäftsbrief mit Pflichtangaben des Lieferanten (Auftragsbeleg) setzt sie
+dazwischen in drei Zeilen 6 pt (Anschrift und Geschäftsführung, Steuer und
+Register, Bank), Fußband 56 pt.
 
 ### Eigene Maße
 

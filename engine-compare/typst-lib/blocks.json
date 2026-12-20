@@ -1044,5 +1044,42 @@
       "order": 6,
       "example": "DE"
     }
+  ],
+  "custom_fields": [
+    {
+      "name": "Info_fields_top",
+      "label": {
+        "de": "Zusatzfelder oben im Kopf",
+        "en": "Additional fields in the header"
+      },
+      "description": {
+        "de": "Zusatzfelder des Auftrags, die oben im Informationsblock stehen (Baustein Zusatzfelder oben, unter Belegnummer, Datum, Kunden-Nr. und Lieferung). Je Zeile oder durch Komma getrennt ein Feld, in der gewünschten Reihenfolge, mit seinem Namen wie auf dem Beleg (z. B. „Bestellnummer“) oder seinem Feldcode (z. B. W4101). „*“ steht für alle Zusatzfelder, die keine der beiden Listen ausdrücklich nennt, „-“ für keine. Leere Zusatzfelder druckt der Beleg nie. Vorgabe: keine.",
+        "en": "Order fields printed at the top in the information block (block additional fields, top; below document number, date, customer number and delivery). One field per line or comma-separated, in the order wanted, by its name as printed (e.g. \"Bestellnummer\") or its field code (e.g. W4101). \"*\" stands for every additional field neither list names explicitly, \"-\" for none. Empty fields are never printed. Default: none."
+      },
+      "role": "variable",
+      "scope": "type",
+      "input": "textarea",
+      "required": false,
+      "group": "Zusatzfelder",
+      "example": "Bestellnummer\nZieldatum"
+    },
+    {
+      "name": "Info_fields_bottom",
+      "label": {
+        "de": "Zusatzfelder unten",
+        "en": "Additional fields at the bottom"
+      },
+      "description": {
+        "de": "Zusatzfelder des Auftrags, die unten nach den Summen stehen (Baustein Zusatzfelder unten). Je Zeile oder durch Komma getrennt ein Feld, in der gewünschten Reihenfolge, mit seinem Namen wie auf dem Beleg (z. B. „Bestellnummer“) oder seinem Feldcode (z. B. W4101). „*“ steht für alle Zusatzfelder, die keine der beiden Listen ausdrücklich nennt, „-“ für keine. Leere Zusatzfelder druckt der Beleg nie. Vorgabe „*“: alle, die nicht oben stehen.",
+        "en": "Order fields printed at the bottom after the totals (block additional fields, bottom). One field per line or comma-separated, in the order wanted, by its name as printed (e.g. \"Bestellnummer\") or its field code (e.g. W4101). \"*\" stands for every additional field neither list names explicitly, \"-\" for none. Empty fields are never printed. Default \"*\": all not shown in the header."
+      },
+      "role": "variable",
+      "scope": "type",
+      "input": "textarea",
+      "required": false,
+      "default": "*",
+      "group": "Zusatzfelder",
+      "example": "Auftragstyp, *"
+    }
   ]
 }

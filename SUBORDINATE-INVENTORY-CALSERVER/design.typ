@@ -51,27 +51,49 @@
 }
 
 // Ein Stück Inhalt: fester Text, Feld des Datensatzes, Parameter, Seitenzahl.
+// Ein Feld kann Text davor (prefix) und danach (suffix) tragen, der nur
+// steht, wenn das Feld etwas hat („USt-IdNr. “ vor einer leeren Nummer
+// fällt weg), und einen Trenner (sep), der nur zwischen zwei gedruckten
+// Stücken steht (" · " in einer Zeile mit Angaben, die fehlen können).
 #let _piece(p, from) = {
   if "text" in p { p.text }
-  else if "field" in p { _fmt(get(p.field, from: from, fallback: none), p.at("format", default: none)) }
+  else if "field" in p {
+    let v = _fmt(get(p.field, from: from, fallback: none), p.at("format", default: none))
+    if v == "" { "" } else { p.at("prefix", default: "") + v + p.at("suffix", default: "") }
+  }
   else if "param" in p { param(p.param) }
   else if "page" in p { if p.page == "total" { page-total() } else { page-no() } }
   else { "" }
 }
 #let _body(pieces, from) = {
-  let parts = pieces.map(p => _piece(p, from))
+  let parts = ()
+  for p in pieces {
+    let v = _piece(p, from)
+    if v == "" { continue }
+    if "sep" in p and "field" in p and parts.len() > 0 { parts.push(p.sep) }
+    parts.push(v)
+  }
   if parts.len() == 0 { "" } else { parts.join() }
 }
 
 // Eine Regel über ein Feld oder einen Parameter. Eine Liste gilt als
 // vorhanden, wenn sie Zeilen hat.
+// Ja/Nein-Felder gelten als vorhanden, wenn sie ja sind ("1"), und als
+// leer, wenn nein; ein Vergleich mit "value_field" nimmt ein zweites Feld
+// (etwa: Lieferadresse weicht vom Kunden ab).
+#let _rule-value(raw) = {
+  if type(raw) == bool { if raw { "1" } else { "" } }
+  else if type(raw) == array { if raw.len() > 0 { "1" } else { "" } }
+  else { _scalar(raw) }
+}
 #let _rule(s, from) = {
-  let raw = if "field" in s { get(s.field, from: from, fallback: none) } else { none }
   let v = if "param" in s { param(s.param) }
-    else if type(raw) == array { if raw.len() > 0 { "1" } else { "" } }
-    else { _scalar(raw) }
+    else if "field" in s { _rule-value(get(s.field, from: from, fallback: none)) }
+    else { "" }
+  let target = if "value_field" in s { _rule-value(get(s.value_field, from: from, fallback: none)) }
+    else { str(s.at("value", default: "")) }
   let mode = s.at("is", default: "present")
-  if mode == "empty" { v == "" } else if mode == "equals" { v == str(s.at("value", default: "")) } else if mode == "not_equals" { v != str(s.at("value", default: "")) } else { v != "" }
+  if mode == "empty" { v == "" } else if mode == "equals" { v == target } else if mode == "not_equals" { v != target } else { v != "" }
 }
 
 // Sichtbarkeit: ohne Regel immer; sonst nach einer Regel oder nach einer
@@ -208,10 +230,54 @@
   })
 }
 
+// Zusatzfelder eines Belegs (document.custom_fields_list): welche oben im
+// Informationsblock und welche unten stehen, in welcher Reihenfolge, sagen
+// die Parameter Info_fields_top und Info_fields_bottom. Ein Eintrag ist ein
+// Feldname (Beschriftung) oder Feldcode (key), je Zeile oder durch Komma
+// oder Semikolon getrennt; "*" steht für alle Felder, die keine Liste
+// ausdrücklich nennt, "-" für keine. Vorgabe: nichts oben, alles unten.
+#let _cf-norm(t) = lower(str(t).trim().trim(":", at: end).trim())
+#let _cf-tokens(name, fallback) = str(param(name, fallback: fallback)).split(regex("[\n,;]")).map(_cf-norm).filter(t => t != "")
+#let _custom-fields(o, from, w) = {
+  let all = get("document.custom_fields_list", from: from, fallback: ())
+  // Ein leeres Zusatzfeld druckt der Beleg nie.
+  let all = if type(all) == array {
+    all.filter(f => type(f) == dictionary and _scalar(get("value", from: f, fallback: none)).trim() != "")
+  } else { () }
+  let top = _cf-tokens("Info_fields_top", "")
+  let bottom = _cf-tokens("Info_fields_bottom", "*")
+  let matches(f, t) = _cf-norm(get("key", from: f)) == t or _cf-norm(get("label", from: f)) == t
+  let named = all.filter(f => (top + bottom).any(t => t not in ("*", "-") and matches(f, t)))
+  let pick(toks, rest) = {
+    if "-" in toks { return () }
+    let out = ()
+    for t in toks {
+      for f in (if t == "*" { rest } else { all.filter(f => matches(f, t)) }) { if f not in out { out.push(f) } }
+    }
+    out
+  }
+  let upper-rows = pick(top, all.filter(f => f not in named))
+  let rows = if o.at("place", default: "bottom") == "top" { upper-rows }
+    else { pick(bottom, all.filter(f => f not in named and f not in upper-rows)).filter(f => f not in upper-rows) }
+  let lw = calc.min(o.at("label_w", default: 85) * 1pt, w)
+  // Ein Datum (ISO) wie die übrigen Daten des Belegs.
+  let value(f) = {
+    let v = get("value", from: f)
+    if type(v) == str and v.match(regex("^[0-9]{4}-[0-9]{2}-[0-9]{2}$")) != none { iso-date(v) } else { _scalar(v) }
+  }
+  // Zeilen wie die des Informationsblocks (13 pt); eine lange Bezeichnung
+  // oder ein langer Wert bricht um, und die Zeile wächst.
+  let cell(width, body) = block(width: width, inset: (bottom: 2.5pt, right: 4pt), body)
+  block(width: w, grid(columns: (lw, w - lw),
+    ..rows.map(f => (cell(lw, jr(8pt, get("label", from: f), weight: "bold")),
+      cell(w - lw, jr(9pt, value(f))))).flatten()))
+}
+
 // Parameter, die ein Baustein prägt: im gedruckten Bericht der Rahmen für
 // den Parameter-Editor am Dokument, in der Vorschau des Editors die id.
 #let _block-params = (
   calmark: ("MarkNumber1", "MarkNumber2", "CalibrationMarkSymbol", "CalibrationMarkNextCalibration", "CalibrationMarkQr"),
+  custom_fields: ("Info_fields_top", "Info_fields_bottom"),
 )
 #let _block(e, from) = {
   let o = e.at("options", default: (:))
@@ -220,11 +286,14 @@
     else if e.block == "barcode" { _barcode(o, from, w, h) }
     else if e.block == "calmark" { _calmark(o, from, w, h) }
     else if e.block == "stamp" { _stamp(o, w, h) }
+    else if e.block == "custom_fields" { _custom-fields(o, from, w) }
     else { [] }
   let names = if e.block == "address" and o.at("sender", default: "") == "@parameters" {
     ("Company_sender_line", "Company_name", "Company_street", "Company_zip", "Company_city", "Company_country")
   } else { _block-params.at(e.block, default: ()) }
-  el(x, y, w, h, body, kind: "box", float: e.at("float", default: false),
+  // Die Zusatzfelder wachsen mit ihrer Zahl; was darunter liegt und
+  // float trägt, rückt nach.
+  el(x, y, w, h, body, kind: "box", float: e.at("float", default: false), stretch: e.block == "custom_fields",
     param: if design-preview { (e.id,) } else if names.len() > 0 { names })
 }
 
@@ -289,15 +358,55 @@
 // In der Vorschau meldet auch das Band seinen Rahmen: der Editor braucht
 // ihn, um ein Element in ein anderes Band zu ziehen und die Bandhöhe an der
 // Unterkante zu greifen. Kopf- und Fußband heißen wie ihr Platz.
-// Ein ausgeblendetes Element hinterlässt eine Lücke: überlappt kein
-// gedrucktes Element ihre Zeile, fällt die Zeile weg und alles darunter
-// rückt hoch (Jaspers isRemoveLineWhenBlank). Eine wahlweise Zeile im
-// Datenblatt lässt so kein Loch.
-#let _gap(e) = if e.type == "line" { none } else { gap(e.x * 1pt, e.y * 1pt, e.w * 1pt, e.h * 1pt, float: e.at("float", default: false)) }
-#let _band(s, from, id: none) = band(s.height * 1pt,
-  s.at("elements", default: ()).map(e => if _shown(e, from) { _element(e, from) } else { _gap(e) }).flatten(),
-  split: s.at("split", default: false),
-  param: if design-preview { let name = if id != none { id } else { s.at("id", default: none) }; if name != none { (name,) } })
+// Wahlweise Zeilen schließen sich. Ausgeblendete Elemente einer Zeile
+// (gleiche Lage und Höhe, aneinanderstoßend) bilden eine Lücke. Liegt auf
+// ihrer Zeile nichts Gedrucktes, fällt die Zeile ganz weg, alles darunter
+// rückt hoch und das Band wird kürzer (Jaspers isRemoveLineWhenBlank).
+// Berührt nichts Gedrucktes die Lücke, rückt nur nach, was darunter in
+// ihrer Breite liegt: die Zeilen des Informationsblocks neben dem
+// Anschriftfeld. Steht etwas Gedrucktes in der Lücke oder daneben (die
+// Rückfallzeile an derselben Stelle, die Bezeichnung vor einem leeren
+// Wert), bleibt alles, wo es ist.
+#let _collapse(elements, from, height) = {
+  let tall(e) = if e.type == "line" { 0 } else { e.h }
+  let shown = elements.filter(e => _shown(e, from))
+  let hidden = elements.filter(e => e.type != "line" and e.h > 0 and not _shown(e, from))
+  if hidden.len() == 0 { return (shown, height) }
+  let gaps = ()
+  for e in hidden.sorted(key: e => e.y * 10000 + e.x) {
+    let k = gaps.position(g => calc.abs(g.y - e.y) < 0.5 and calc.abs(g.h - e.h) < 0.5 and e.x <= g.x1 + 1)
+    if k == none { gaps.push((y: e.y, h: e.h, x0: e.x, x1: e.x + e.w)) } else {
+      let g = gaps.at(k)
+      gaps.at(k) = (y: g.y, h: g.h, x0: calc.min(g.x0, e.x), x1: calc.max(g.x1, e.x + e.w))
+    }
+  }
+  let on-line(g, p) = if tall(p) == 0 { p.y >= g.y and p.y < g.y + g.h } else { p.y < g.y + g.h and p.y + tall(p) > g.y }
+  let full = ()
+  let column = ()
+  for g in gaps {
+    let line = shown.filter(p => on-line(g, p))
+    if line.len() == 0 { full.push(g) }
+    else if not line.any(p => p.x <= g.x1 + 1 and p.x + p.w >= g.x0 - 1) { column.push(g) }
+  }
+  // Ganze Zeilen als Vereinigung, damit zwei Lücken auf derselben Höhe
+  // nicht doppelt zählen.
+  let rows = ()
+  for g in full.sorted(key: g => g.y) {
+    if rows.len() > 0 and g.y < rows.at(-1).y1 { rows.at(-1) = (y0: rows.at(-1).y0, y1: calc.max(rows.at(-1).y1, g.y + g.h)) }
+    else { rows.push((y0: g.y, y1: g.y + g.h)) }
+  }
+  let shift(e) = (rows.filter(r => e.y >= r.y1 - 0.5).map(r => r.y1 - r.y0).sum(default: 0)
+    + column.filter(g => e.y >= g.y + g.h - 0.5 and e.x >= g.x0 - 0.5 and e.x + e.w <= g.x1 + 0.5).map(g => g.h).sum(default: 0))
+  let moved = shown.map(e => { let d = shift(e); if d == 0 { e } else { e + (y: e.y - d) } })
+  (moved, height - rows.map(r => r.y1 - r.y0).sum(default: 0))
+}
+
+#let _band(s, from, id: none) = {
+  let (elements, height) = _collapse(s.at("elements", default: ()), from, s.height)
+  band(height * 1pt, elements.map(e => _element(e, from)).flatten(),
+    split: s.at("split", default: false),
+    param: if design-preview { let name = if id != none { id } else { s.at("id", default: none) }; if name != none { (name,) } })
+}
 
 // Tabelle über eine Liste des Datensatzes; die Kopfzeile wiederholt sich
 // auf jeder Seite.
@@ -323,6 +432,9 @@
   // Kopf über die ganze Breite (Abschnitte einer Prüfliste, Aufträge eines
   // Sammelbelegs).
   let group = s.at("group", default: none)
+  // Eine Regel am Gruppenkopf fragt den Datensatz (nur Sammelrechnungen
+  // gliedern nach Auftrag).
+  let group = if group != none and _shown(group, from) { group } else { none }
   let group-fill = if group == none { none } else { _color(group, "fill", rgb("#EEEEEE")) }
   let lines = ()
   let last = none
