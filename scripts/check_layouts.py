@@ -36,9 +36,10 @@ ROOT = Path(__file__).resolve().parent.parent
 LIB = ROOT / "engine-compare" / "typst-lib"
 
 FORMAT = "calserver.report-layout"
-FORMATS = ("date", "time", "number", "integer", "money", "percent", "signed", "upper")
+FORMATS = ("date", "time", "number", "integer", "money", "percent", "signed", "upper", "month", "first_word", "lines")
 MAX_RULES = 4
 MAX_HIGHLIGHTS = 6
+MAX_VALUES = 10
 MAX_ELEMENTS = 60
 MAX_SECTIONS = 30
 ID = re.compile(r"^[a-z][a-z0-9_]{0,23}$")
@@ -77,6 +78,7 @@ FAMILIES = {
 LABEL_PREFIX = "STICKER-"
 
 BLOCK_ELEMENTS = {"address", "barcode", "calmark", "stamp", "custom_fields"}
+CODES = ("qr", "datamatrix", "code128", "code39")
 # Abschnitts-Bausteine: Liste, ohne die sie nichts drucken, und Mindestbreite.
 BLOCK_SECTIONS = {
     "results": ("results", 535.0),
@@ -164,6 +166,12 @@ class Check:
             if mode not in ("equals", "not_equals") or "value" in rule:
                 self.err(where, "value_field nur mit equals oder not_equals und ohne value")
             self.rule({"field": rule["value_field"]}, where + ".value_field", rows)
+        if isinstance(rule.get("value"), list):
+            # Eine Liste von Werten: equals heißt eins davon, not_equals keins.
+            values = rule["value"]
+            if mode not in ("equals", "not_equals") or not 1 <= len(values) <= MAX_VALUES \
+                    or not all(isinstance(v, str) for v in values):
+                self.err(where, f"eine Liste in value hat 1 bis {MAX_VALUES} Texte und gilt mit equals oder not_equals")
         if "param" in rule:
             self.params.add(str(rule["param"]))
         elif "field" in rule and rows is not None:
@@ -279,6 +287,10 @@ class Check:
         if kind == "text":
             self.pieces(e.get("content"), where)
             self.highlight(e.get("highlight"), where)
+            if e.get("valign", "top") not in ("top", "middle", "bottom"):
+                self.err(where, "valign ist top, middle oder bottom")
+            if e.get("shrink", False) not in (True, False) or (e.get("shrink") and e.get("stretch")):
+                self.err(where, "shrink ist true oder fehlt und schließt stretch aus")
         if kind == "block":
             block = e.get("block")
             if block not in BLOCK_ELEMENTS:
@@ -300,6 +312,13 @@ class Check:
                             self.err(where, f"options.{key} „{options[key]}“ ist kein Objekt in sample-data.json")
             elif block == "barcode":
                 self.field(options.get("field"), where + ".options.field")
+                if options.get("code", "qr") not in CODES:
+                    self.err(where, f"options.code ist {', '.join(CODES)}")
+                if "code_field" in options:
+                    # Codeart aus dem Datensatz (Barcode-Einstellungen).
+                    self.field(options["code_field"], where + ".options.code_field")
+                if options.get("ecc", "L") not in ("L", "M", "Q", "H"):
+                    self.err(where, "options.ecc ist L, M, Q oder H")
             elif block == "custom_fields":
                 # Zusatzfelder des Belegs, Auswahl über Info_fields_top/_bottom.
                 self.field("document.custom_fields_list", where)

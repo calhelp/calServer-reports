@@ -38,6 +38,13 @@
   if s == "" or f == none { s }
   else if f == "date" { iso-date(s) }
   else if f == "upper" { upper(s) }
+  // Monat eines ISO-Datums (2026-06), wie Kalibriermarke und Aufkleber.
+  else if f == "month" { if s.match(regex("^[0-9]{4}-[0-9]{2}")) != none { s.slice(0, 7) } else { "" } }
+  // Erstes Wort (Akkreditierungszeichen ohne Zusatz).
+  else if f == "first_word" { s.trim().split(regex("\\s+")).at(0) }
+  // Zeilenumbruch, wo der Text "\n" oder "/n" trägt (Zeichen der
+  // Akkreditierung auf zwei Zeilen).
+  else if f == "lines" { s.replace("/n", "\n").replace("\\n", "\n").trim() }
   else if f == "time" {
     // Uhrzeit (HH:MM) aus "08:30:00" oder einem ISO-Zeitpunkt.
     let t = if s.contains("T") { s.split("T").at(1) } else if s.len() > 11 and s.at(10) == " " { s.slice(11) } else { s }
@@ -91,7 +98,8 @@
 // vorhanden, wenn sie Zeilen hat.
 // Ja/Nein-Felder gelten als vorhanden, wenn sie ja sind ("1"), und als
 // leer, wenn nein; ein Vergleich mit "value_field" nimmt ein zweites Feld
-// (etwa: Lieferadresse weicht vom Kunden ab).
+// (etwa: Lieferadresse weicht vom Kunden ab). Ist "value" eine Liste, heißt
+// equals „eins davon“ und not_equals „keins davon“.
 #let _rule-value(raw) = {
   if type(raw) == bool { if raw { "1" } else { "" } }
   else if type(raw) == array { if raw.len() > 0 { "1" } else { "" } }
@@ -101,10 +109,11 @@
   let v = if "param" in s { param(s.param) }
     else if "field" in s { _rule-value(get(s.field, from: from, fallback: none)) }
     else { "" }
-  let target = if "value_field" in s { _rule-value(get(s.value_field, from: from, fallback: none)) }
-    else { str(s.at("value", default: "")) }
+  let raw = s.at("value", default: "")
+  let targets = if "value_field" in s { (_rule-value(get(s.value_field, from: from, fallback: none)),) }
+    else if type(raw) == array { raw.map(str) } else { (str(raw),) }
   let mode = s.at("is", default: "present")
-  if mode == "empty" { v == "" } else if mode == "equals" { v == target } else if mode == "not_equals" { v != target } else { v != "" }
+  if mode == "empty" { v == "" } else if mode == "equals" { v in targets } else if mode == "not_equals" { v not in targets } else { v != "" }
 }
 
 // Sichtbarkeit: ohne Regel immer; sonst nach einer Regel oder nach einer
@@ -129,6 +138,10 @@
 #let _ha(e) = {
   let a = e.at("align", default: "left")
   if a == "right" { right } else if a == "center" { center } else { left }
+}
+#let _va(e) = {
+  let a = e.at("valign", default: "top")
+  if a == "middle" { horizon } else if a == "bottom" { bottom } else { top }
 }
 #let _color(e, key, fallback) = {
   let c = e.at(key, default: none)
@@ -180,14 +193,23 @@
   })
 }
 
-// Barcode oder QR-Code über einem Feld (tiaoma, wie die Etiketten).
+// Barcode oder QR-Code über einem Feld (tiaoma, wie die Etiketten). Die
+// Codeart kann aus dem Datensatz kommen (code_field, etwa barcode.type aus
+// den Barcode-Einstellungen des Mandanten); fehlt sie dort oder ist sie
+// unbekannt, gilt code. ecc: Fehlerkorrektur des QR-Codes (L, M, Q, H).
 #let _barcode(o, from, w, h) = {
   import "codes.typ": qr-box, dm-box, linear-box
   import "vendor/tiaoma/lib.typ": code128, code39
   let v = _scalar(get(o.at("field", default: ""), from: from, fallback: none)).trim()
   if v == "" { return [] }
   let code = o.at("code", default: "qr")
-  if code == "qr" { qr-box(v, calc.min(w, h)) }
+  if "code_field" in o {
+    let named = lower(_scalar(get(o.code_field, from: from, fallback: none)).trim())
+    let named = if named == "qrcode" { "qr" } else { named }
+    if named in ("qr", "datamatrix", "code128", "code39") { code = named }
+  }
+  let ecc = (L: 1, M: 2, Q: 3, H: 4).at(o.at("ecc", default: "L"), default: 1)
+  if code == "qr" { qr-box(v, calc.min(w, h), ecc: ecc) }
   else if code == "datamatrix" { dm-box(v, calc.min(w, h)) }
   else {
     let kind = if code == "code39" { code39 } else { code128 }
@@ -381,10 +403,12 @@
     if role in ("h1", "h2") {
       // Überschrift im Dokumentbaum (PDF/UA), gesetzt wie jeder andere Text.
       el(x, y, w, e.h * 1pt, heading(level: if role == "h1" { 1 } else { 2 }, outlined: false, jr(size, body, ..style)),
-        kind: "box", ha: _ha(e), stretch: e.at("stretch", default: false), float: float, param: _mark(e))
+        kind: "box", ha: _ha(e), va: _va(e), stretch: e.at("stretch", default: false), float: float, param: _mark(e))
     } else {
-      el(x, y, w, e.h * 1pt, body, size: size, ha: _ha(e), stretch: e.at("stretch", default: false),
-        float: float, param: _mark(e), ..style)
+      // shrink: passt der Text nicht, wird die Schrift kleiner, bis er
+      // passt (Aufkleber mit festem Feld).
+      el(x, y, w, e.h * 1pt, body, size: size, ha: _ha(e), va: _va(e), stretch: e.at("stretch", default: false),
+        scale-font: e.at("shrink", default: false), float: float, param: _mark(e), ..style)
     }
   }
 }

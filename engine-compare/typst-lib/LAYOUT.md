@@ -143,6 +143,22 @@ Register, Bank), Fußband 56 pt.
 Kalibrierschein (DAkkS) und Etiketten (`STICKER-*`) haben eigene Maße; für
 sie prüft `check_layouts.py` nur Geometrie, Felder und Parameter.
 
+### Aufkleber und Etiketten (`STICKER-*`)
+
+Papier `custom` in der Größe des Aufklebers, Rand 0, ein Band so hoch wie
+der Aufkleber; der Stapeldruck (select `stickers`) setzt je Datensatz eine
+Seite. Felder mittig (`valign: middle`) und mit `shrink`: Passt der Text
+nicht, wird die Schrift kleiner (wie Jaspers ScaleFont), statt Zeilen zu
+verlieren. Monate als JJJJ-MM (Format `month`), Akkreditierungszeichen mit
+`first_word` (Zeile 1) und `lines` (Zeile 2, Umbruch bei `\n` oder `/n`).
+Was eins von mehreren Werten sein kann (Codeart Code 128 oder Code 39),
+prüft eine Regel mit einer Liste in `value`. Der Baustein Barcode nimmt die
+Codeart aus den Barcode-Einstellungen des Mandanten (`code_field:
+"barcode.type"`) und kennt die Fehlerkorrektur des QR-Codes (`ecc`). Eine
+senkrechte Trennlinie ist die Kante eines Rahmens, dessen übrige Kanten
+unter dem Außenrahmen liegen. Die Etiketten bleiben dicht an der
+Jasper-Vorlage und tragen im Engine-Vergleich kein `detached`.
+
 ## Prüfen
 
 ```bash
@@ -153,4 +169,5 @@ python3 scripts/check_parameters_manifest.py
 
 Gerendert wird jede Vorlage im Engine-Vergleich (`compare-engines.yml`).
 Eine Vorlage als Layout trägt dort `detached`: Sie folgt dem Maßblatt, nicht
-mehr der Jasper-Vorlage.
+mehr der Jasper-Vorlage. Ausnahme sind die Etiketten, die der Jasper-Vorlage
+weiter gleichen.
