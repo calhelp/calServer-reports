@@ -196,6 +196,8 @@
 #let _mark(e) = {
   if design-preview { return (e.id,) }
   let content = e.at("content", default: ())
+  // Ein leeres Element (Abstandhalter) druckt nichts, also kein Rahmen.
+  if content.len() == 0 { return none }
   let names = content.filter(p => "param" in p).map(p => p.param)
   for p in content { names += _rule-params(p.at("show", default: none)) }
   names += _rule-params(e.at("show", default: none))
@@ -288,6 +290,11 @@
 // quer (Folgeseiten), qr false lässt den QR-Code weg, enlarge lässt die
 // Marke größer werden, bis sie den Rahmen füllt, stroke ist die Linie des
 // Kastens.
+// ShowCalibrationMark: N nichts, V nur die Werte, sonst Y.
+#let _calmark-mode() = {
+  let m = lower(str(param("ShowCalibrationMark", fallback: "Y")).trim())
+  if m in ("n", "no", "false", "0") { "N" } else if m in ("v", "values") { "V" } else { "Y" }
+}
 #let _calmark(o, from, w, h, e) = {
   import "kalibriermarke.typ": dakks-mark
   let g(path) = _scalar(get(path, from: from, fallback: none)).trim()
@@ -298,8 +305,7 @@
   let form = o.at("form", default: "horizontal")
   let mode = "Y"
   if form == "auto" {
-    let m = lower(str(param("ShowCalibrationMark", fallback: "Y")).trim())
-    mode = if m in ("n", "no", "false", "0") { "N" } else if m in ("v", "values") { "V" } else { "Y" }
+    mode = _calmark-mode()
     let style = lower(param("CalibrationMarkStyle", fallback: "classic"))
     form = if mode == "Y" and style in ("horizontal", "vertical") { style } else { "classic" }
   }
@@ -361,12 +367,17 @@
 }
 // Um so viel wächst ein Kopf mit der Seitenzahl.
 #let _pn-grow(o) = if o.at("place", default: "header") == "header" { calc.max(0, calc.min(300, _pn-offset())) * 1pt } else { 0pt }
+// Druckt dieser Baustein die Seitenzahl (Kopf oder Fuß, wie die Lage sagt)?
+#let _pn-mine(o) = {
+  let pos = param("PageNumberPosition", fallback: "HeaderLeft")
+  pos != "None" and lower(pos).starts-with(o.at("place", default: "header"))
+}
 #let _page-number(o, e, w, h) = {
   let where = o.at("place", default: "header")
   let pos = param("PageNumberPosition", fallback: "HeaderLeft")
   let off = _pn-offset()
   let grow = _pn-grow(o)
-  let mine = pos != "None" and lower(pos).starts-with(where)
+  let mine = _pn-mine(o)
   let dy = if where == "header" {
     if off > 0 { grow } else { calc.max(off * 1pt, 4pt - L.page.at("margin", default: (:)).at("top", default: 40) * 1pt - e.y * 1pt) }
   } else { calc.max(-20, calc.min(22, off)) * 1pt }
@@ -467,12 +478,16 @@
       else { conformity-legend(w) }
     }
     else { [] }
+  // Ein Baustein, der nichts druckt (Seitenzahl am anderen Rand,
+  // Kalibrierzeichen aus), meldet keinen Rahmen.
   let names = if e.block == "address" and o.at("sender", default: "") == "@parameters" {
     ("Company_sender_line", "Company_name", "Company_street", "Company_zip", "Company_city", "Company_country")
   } else if e.block == "calmark" and o.at("form", default: "") == "auto" {
-    _block-params.calmark + ("ShowCalibrationMark", "CalibrationMarkStyle")
-  } else if e.block == "text_blocks" { (o.at("param", default: ""),).filter(n => n != "") }
+    if _calmark-mode() == "N" { () } else { _block-params.calmark + ("ShowCalibrationMark", "CalibrationMarkStyle") }
+  } else if e.block == "page_number" { if _pn-mine(o) { _block-params.page_number } else { () } }
+  else if e.block == "text_blocks" { (o.at("param", default: ""),).filter(n => n != "") }
   else { _block-params.at(e.block, default: ()) }
+  let names = if names.len() > 0 { (names + _rule-params(e.at("show", default: none))).dedup() } else { names }
   el(x, y, w, h, body, kind: "box", float: e.at("float", default: false), stretch: e.block in _growing,
     param: if design-preview { (e.id,) } else if names.len() > 0 { names })
 }
@@ -626,15 +641,19 @@
   (moved, height - rows.map(r => r.y1 - r.y0).sum(default: 0))
 }
 
-#let _band(s, from, id: none, mark: none) = {
+#let _band(s, from, id: none, mark: none, marks: true) = {
   let (elements, height) = _collapse(s.at("elements", default: ()), from, s.height,
     keep: s.at("collapse", default: true) == false)
   // Der Anfang eines Abschnitts als metadata im Band selbst: so zählt die
   // Seite, auf der das Band steht, auch wenn es auf die nächste rückt.
   let start = if mark != none { (el(0pt, 0pt, 0pt, 0pt, [#metadata(mark) <layout-section>], kind: "box"),) } else { () }
-  band(height * 1pt, start + elements.map(e => _element(e, from)).flatten(),
+  let items = elements.map(e => _element(e, from)).flatten()
+  // marks false: das Band meldet keine Rahmen (Kopf und Fuß in der Vorschau
+  // nach ihrer ersten Seite).
+  let items = if marks { items } else { items.map(it => if type(it) == dictionary { it + (param: none) } else { it }) }
+  band(height * 1pt, start + items,
     split: s.at("split", default: false),
-    param: if design-preview { let name = if id != none { id } else { s.at("id", default: none) }; if name != none { (name,) } }
+    param: if not marks { none } else if design-preview { let name = if id != none { id } else { s.at("id", default: none) }; if name != none { (name,) } }
       else { let n = _rule-params(s.at("show", default: none)); if n.len() > 0 { n } })
 }
 
@@ -732,6 +751,11 @@
   // Ein Deckblatt (cover) steht allein auf der ersten Seite eines
   // Datensatzes, ohne Kopfband; das Fußband trägt es mit.
   let on-cover(n) = query(<layout-cover>).any(m => m.location().page() == n)
+  // Kopf- und Fußband melden ihre Rahmen (Parameter-Vorschau, Editor) nur
+  // auf der ersten Seite, die sie tragen. Die Rahmen reisen in einem
+  // Antwortkopf des Runners mit festem Budget (rund 6 KB); Wiederholungen
+  // auf jeder Seite nähmen den Abschnitten weiter hinten den Platz.
+  let first-header(n) = range(1, n + 1).find(k => cov == none or not on-cover(k))
   let width = (w - m.at("left", default: 40) - m.at("right", default: 40)) * 1pt
   show heading: it => it.body
   show: jr-page.with(
@@ -739,8 +763,8 @@
     left: ml, right: m.at("right", default: 40) * 1pt,
     top: mt, bottom: m.at("bottom", default: 40) * 1pt,
     back: if marks { n => if n == 1 { _fold-marks(ml, mt) } },
-    header: if hdr != none { (hh, n => if cov == none or not on-cover(n) { _band(hdr, first, id: "header") }) },
-    footer: if ftr != none { (ftr.height * 1pt, n => _band(ftr, first, id: "footer")) },
+    header: if hdr != none { (hh, n => if cov == none or not on-cover(n) { _band(hdr, first, id: "header", marks: n == first-header(n)) }) },
+    footer: if ftr != none { (ftr.height * 1pt, n => _band(ftr, first, id: "footer", marks: n == 1)) },
     title: if title.trim() != "" { title } else { param("title", fallback: tr("Bericht", "Report")) },
   )
   // Ein Lauf über mehrere Datensätze (Etikettenstapel): je Datensatz eine
