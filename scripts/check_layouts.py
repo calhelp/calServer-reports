@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LIB = ROOT / "engine-compare" / "typst-lib"
 
 FORMAT = "calserver.report-layout"
-FORMATS = ("date", "time", "number", "integer", "money", "percent", "signed", "upper", "month", "first_word", "lines", "html")
+FORMATS = ("date", "time", "number", "integer", "money", "percent", "signed", "upper", "month", "first_word", "lines", "html", "quantity")
 RULE_MODES = ("present", "empty", "equals", "not_equals", "contains", "not_contains")
 MAX_RULES = 4
 MAX_HIGHLIGHTS = 6
@@ -245,15 +245,24 @@ class Check:
                 self.err(at, "style ist normal oder italic")
             if piece.get("weight", "regular") not in ("regular", "bold"):
                 self.err(at, "weight ist regular oder bold")
+            if "fallback" in piece and "field" not in piece:
+                self.err(at, "fallback nur an einem Feld")
             if "field" in piece:
-                if rows is None:
-                    self.field(piece["field"], at)
-                else:
-                    self.rule({"field": piece["field"]}, at, rows)
+                for key in ("field", "fallback"):
+                    if key not in piece:
+                        continue
+                    if rows is None:
+                        self.field(piece[key], at)
+                    else:
+                        self.rule({"field": piece[key]}, at, rows)
                 self.format(piece.get("format"), at)
             elif "param" in piece:
                 self.params.add(str(piece["param"]))
                 self.format(piece.get("format"), at)
+                # Vorsatz und Einheit liegen neben einem Feld, nicht neben
+                # einem Parameter.
+                if piece.get("format") == "quantity":
+                    self.err(at, "quantity nur an einem Feld (Vorsatz und Einheit aus <feld>_p und <feld>_u)")
 
     # ── Seite ──
 
@@ -397,8 +406,11 @@ class Check:
             self.highlight(c.get("highlight"), f"{where}.columns[{i}]",
                            sample_rows if isinstance(sample_rows, list) else [])
             if isinstance(sample_rows, list) and sample_rows:
-                if not any(resolve(r, str(c.get("field")))[0] for r in sample_rows if isinstance(r, dict)):
-                    self.err(f"{where}.columns[{i}]", f"Feld „{c.get('field')}“ fehlt in den Zeilen von „{rows}“")
+                for key in ("field", "fallback"):
+                    if key == "fallback" and key not in c:
+                        continue
+                    if not any(resolve(r, str(c.get(key)))[0] for r in sample_rows if isinstance(r, dict)):
+                        self.err(f"{where}.columns[{i}]", f"Feld „{c.get(key)}“ fehlt in den Zeilen von „{rows}“")
         if width > cw + TOL:
             self.err(where, f"Spalten sind {width:.2f} pt breit, der Inhalt {cw:.2f} pt")
         group = section.get("group")
