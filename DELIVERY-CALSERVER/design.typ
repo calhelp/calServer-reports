@@ -71,8 +71,10 @@
 }
 #let _piece(p, from) = {
   let v = _plain(p, from)
-  if v == "" or ("style" not in p and "weight" not in p) { v }
-  else { text(style: p.at("style", default: "normal"), weight: p.at("weight", default: "regular"), v) }
+  let look = (:)
+  if "style" in p { look.insert("style", p.style) }
+  if "weight" in p { look.insert("weight", p.weight) }
+  if v == "" or look.len() == 0 { v } else { text(..look, v) }
 }
 #let _body(pieces, from) = {
   let parts = ()
