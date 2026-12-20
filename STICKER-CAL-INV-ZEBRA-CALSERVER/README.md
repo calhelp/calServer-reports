@@ -11,7 +11,7 @@ läuft unverändert weiter.
 
 Links der Code aus den Barcode-Einstellungen des Mandanten: Wert `barcode.value` (leer: `device.asset_number`),
 Codeart aus `barcode.type` (Baustein Barcode mit `code_field`; QR, DataMatrix, Code 128, Code 39, ohne Angabe
-DataMatrix). Ein Matrixcode hat 80×80 pt, ein Strichcode ist flacher (Regel mit einer Liste von Werten:
+DataMatrix; abgeschaltet oder eine andere Codeart: kein Code, wie bisher). Ein Matrixcode hat 80×80 pt, ein Strichcode ist flacher (Regel mit einer Liste von Werten:
 `barcode.type` ist eins von `code128`, `code39`). Rechts Inventarnummer, Kunde, Kostenstelle, Ort, das Datum der
 letzten und der nächsten Kalibrierung.
 

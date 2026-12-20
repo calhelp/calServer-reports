@@ -89,7 +89,8 @@
           "options": {
             "code": "code128",
             "field": "barcode.value",
-            "code_field": "barcode.type"
+            "code_field": "barcode.type",
+            "text": true
           },
           "show": [
             {
@@ -117,7 +118,8 @@
           "options": {
             "code": "code128",
             "field": "device.asset_number",
-            "code_field": "barcode.type"
+            "code_field": "barcode.type",
+            "text": true
           },
           "show": [
             {

@@ -195,8 +195,9 @@
 
 // Barcode oder QR-Code über einem Feld (tiaoma, wie die Etiketten). Die
 // Codeart kann aus dem Datensatz kommen (code_field, etwa barcode.type aus
-// den Barcode-Einstellungen des Mandanten); fehlt sie dort oder ist sie
-// unbekannt, gilt code. ecc: Fehlerkorrektur des QR-Codes (L, M, Q, H).
+// den Barcode-Einstellungen des Mandanten); fehlt sie dort, gilt code, und
+// eine abgeschaltete (disable) oder hier unbekannte Codeart druckt keinen
+// Code. ecc: Fehlerkorrektur des QR-Codes (L, M, Q, H).
 #let _barcode(o, from, w, h) = {
   import "codes.typ": qr-box, dm-box, linear-box
   import "vendor/tiaoma/lib.typ": code128, code39
@@ -206,7 +207,7 @@
   if "code_field" in o {
     let named = lower(_scalar(get(o.code_field, from: from, fallback: none)).trim())
     let named = if named == "qrcode" { "qr" } else { named }
-    if named in ("qr", "datamatrix", "code128", "code39") { code = named }
+    if named in ("qr", "datamatrix", "code128", "code39") { code = named } else if named != "" { return [] }
   }
   let ecc = (L: 1, M: 2, Q: 3, H: 4).at(o.at("ecc", default: "L"), default: 1)
   if code == "qr" { qr-box(v, calc.min(w, h), ecc: ecc) }
