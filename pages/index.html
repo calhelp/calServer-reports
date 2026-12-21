@@ -194,9 +194,10 @@ set REPORT_ID=cd5797da-e7a9-0bc6-fc73-dedc595bd59b</code></pre>
           </li>
         </ul>
         <p>
-          Hinweis: Die Downloads-Seite funktioniert nur, wenn GitHub Pages auf
-          den Branch <code>gh-pages</code> zeigt und der Workflow
-          <code>publish-downloads</code> erfolgreich gelaufen ist.
+          Hinweis: Die Downloads-Seite zeigt immer den Stand von
+          <code>main</code>. Sie wird nach jedem Merge vom Workflow
+          <code>publish-downloads</code> neu gebaut (Pages-Quelle „GitHub
+          Actions“); der Branch <code>gh-pages</code> ist keine Quelle mehr.
         </p>
       </section>
 
