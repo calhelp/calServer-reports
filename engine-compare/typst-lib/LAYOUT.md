@@ -222,7 +222,15 @@ prüft eine Regel mit einer Liste in `value`. Der Baustein Barcode nimmt die
 Codeart aus den Barcode-Einstellungen des Mandanten (`code_field:
 "barcode.type"`) und kennt die Fehlerkorrektur des QR-Codes (`ecc`). Eine
 senkrechte Trennlinie ist die Kante eines Rahmens, dessen übrige Kanten
-unter dem Außenrahmen liegen. Die Etiketten bleiben dicht an der
+unter dem Außenrahmen liegen.
+
+Runde Aufkleber: Ein Rahmen (`rect`) mit `radius` gleich der halben Breite
+ist ein Kreis; `stroke: 0` zeichnet keine Kante. Die Füllfarbe kann ein
+Parameter sein (`fill_param`, Wert `#rrggbb`, im Katalog `input: color`);
+ist er leer oder keine Farbe, gilt `fill`. Monat und Jahr getrennt geben die
+Formate `month_short` (`Nov`, englisch mit Locale `en`) und `year` (`2021`).
+
+Die Etiketten bleiben dicht an der
 Jasper-Vorlage und tragen im Engine-Vergleich kein `detached`.
 
 ## Prüfen

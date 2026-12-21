@@ -325,6 +325,7 @@ calServer V2 verwendet ein neues Datenbankschema mit **lesbaren Feldnamen** (`se
   | Geräteetikett 40×30 mm mit QR | [`STICKER-INV-40X30MM-QR-CALSERVER`](STICKER-INV-40X30MM-QR-CALSERVER/) | `STICKER-INV-40X30MM-QR-JSON-SAMPLE` |
   | Kalibrieraufkleber 12 mm mit QR | [`STICKER-CAL-12MM-QR-CALSERVER`](STICKER-CAL-12MM-QR-CALSERVER/) | V1 `Kalibrieraufkleber_12mm` (neu, ohne JSON-Vorgänger) |
   | QR-Etikett 9 mm | [`STICKER-INV-9MM-QR-CALSERVER`](STICKER-INV-9MM-QR-CALSERVER/) | V1 `QR_Code_View 9mm` (neu, ohne JSON-Vorgänger) |
+  | Runder Aufkleber „Kalibriert bis“ 20 mm | [`STICKER-CAL-ROUND-20MM-CALSERVER`](STICKER-CAL-ROUND-20MM-CALSERVER/) | neu, Hintergrundfarbe als Parameter |
   | Zebra Inventar-/Kalibrier-Sticker | [`STICKER-CAL-INV-ZEBRA-CALSERVER`](STICKER-CAL-INV-ZEBRA-CALSERVER/) | `STICKER-CAL-INV-ZEBRA-JSON-SAMPLE` |
 
   Die abgelösten `*-JSON-SAMPLE`-Pakete (JasperReports mit JSON-Datasource) werden nicht weitergeführt und nicht mehr veröffentlicht. Sie bleiben nur als Vergleichsorakel im Repository: jedes `*-CALSERVER`-Paket wird in der CI gegen seine Jasper-Vorlage verglichen ([`engine-compare`](engine-compare/), Workflow `compare-engines`). Gemeinsame Bausteine liegen unter [`engine-compare/`](engine-compare/) und werden per Skript in die Pakete kopiert.

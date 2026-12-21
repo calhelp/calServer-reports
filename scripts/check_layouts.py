@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LIB = ROOT / "engine-compare" / "typst-lib"
 
 FORMAT = "calserver.report-layout"
-FORMATS = ("date", "time", "number", "integer", "money", "percent", "signed", "upper", "month", "first_word", "lines", "html", "quantity")
+FORMATS = ("date", "time", "number", "integer", "money", "percent", "signed", "upper", "month", "month_short", "year", "first_word", "lines", "html", "quantity")
 RULE_MODES = ("present", "empty", "equals", "not_equals", "contains", "not_contains")
 MAX_RULES = 4
 MAX_HIGHLIGHTS = 6
@@ -321,6 +321,19 @@ class Check:
                 self.err(where, "align ist left, center, right oder justify")
             if "slot" in e and e["slot"] not in SLOTS:
                 self.err(where, f"slot ist {', '.join(SLOTS)}")
+        if kind == "rect":
+            radius = e.get("radius", 0)
+            if not isinstance(radius, (int, float)) or radius < 0:
+                self.err(where, "radius ist eine Zahl ab 0 (pt)")
+            stroke = e.get("stroke", 1)
+            if not isinstance(stroke, (int, float)) or not 0 <= stroke <= 10:
+                self.err(where, "stroke ist eine Linienstärke von 0 bis 10 pt")
+            if "fill_param" in e:
+                # Füllfarbe aus einem Parameter (#rrggbb), fill ist der Rückfall.
+                if not isinstance(e["fill_param"], str) or not e["fill_param"]:
+                    self.err(where, "fill_param nennt einen Parameter")
+                else:
+                    self.params.add(e["fill_param"])
         if kind == "block":
             block = e.get("block")
             if block not in BLOCK_ELEMENTS:

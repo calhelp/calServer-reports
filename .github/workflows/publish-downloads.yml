@@ -269,6 +269,7 @@ jobs:
               "sticker-inv-40x30mm-qr-calserver":   "Geräteetikett 40×30 mm mit QR",
               "sticker-cal-12mm-qr-calserver":      "Kalibrieraufkleber 12 mm mit QR",
               "sticker-inv-9mm-qr-calserver":       "QR-Etikett 9 mm",
+              "sticker-cal-round-20mm-calserver":   "Runder Aufkleber „Kalibriert bis“ 20 mm",
               "order-calserver":                    "Auftragsbeleg",
               "delivery-calserver":                 "Lieferschein",
               "repair-calserver":                   "Reparaturbericht",
