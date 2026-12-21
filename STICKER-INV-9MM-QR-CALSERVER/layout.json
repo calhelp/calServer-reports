@@ -32,8 +32,51 @@
           "h": 23,
           "options": {
             "code": "qr",
+            "field": "barcode.value",
+            "ecc": "L"
+          },
+          "show": {
+            "field": "barcode.value",
+            "is": "present"
+          }
+        },
+        {
+          "id": "qr_inventar",
+          "type": "block",
+          "block": "barcode",
+          "x": 1,
+          "y": 1,
+          "w": 23,
+          "h": 23,
+          "options": {
+            "code": "qr",
             "field": "device.asset_number",
             "ecc": "L"
+          },
+          "show": {
+            "field": "barcode.value",
+            "is": "empty"
+          }
+        },
+        {
+          "id": "nummer",
+          "type": "text",
+          "x": 24,
+          "y": 6,
+          "w": 45,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "field": "barcode.value"
+            }
+          ],
+          "align": "left",
+          "valign": "middle",
+          "shrink": true,
+          "show": {
+            "field": "barcode.value",
+            "is": "present"
           }
         },
         {
@@ -51,7 +94,11 @@
           ],
           "align": "left",
           "valign": "middle",
-          "shrink": true
+          "shrink": true,
+          "show": {
+            "field": "barcode.value",
+            "is": "empty"
+          }
         }
       ]
     }

@@ -6,11 +6,13 @@ KI-Berichtseditors von calServer; ein in der Berichtsverwaltung importierter Ber
 im Editor öffnen und anpassen. Eigenes Papier (70×25 pt ≈ 25×9 mm, Rand 0), ein Band je Etikett; im Stapeldruck
 kommen die Etiketten als Liste unter `stickers` (select), je Datensatz eine Seite.
 
-Links der QR-Code mit der Inventarnummer (`device.asset_number`, 23×23 pt samt vier Modulen Ruhezone,
-Fehlerkorrektur L wie in V1), rechts daneben dieselbe Nummer als Klarschrift (8 pt, linksbündig, verkleinert sich
-bei langen Nummern). Der QR-Code trägt wie in V1 die Nummer selbst, nicht den Geräte-Link: ein Handscanner liest sie
-als Text. Wer den Link auf die Geräteseite will, nimmt `STICKER-INV-40X30MM-QR-CALSERVER`. Ohne Inventarnummer bleibt
-das Etikett leer.
+Links der QR-Code mit der Nummer aus den Barcode-Einstellungen des Mandanten (`barcode.value`, Grundeinstellungen ›
+Barcode & Etikett, Feld; sonst `device.asset_number`), 23×23 pt samt vier Modulen Ruhezone, Fehlerkorrektur L wie in
+V1. Rechts daneben dieselbe Nummer als Klarschrift (8 pt, linksbündig, verkleinert sich bei langen Nummern). Mit der
+Vorgabe (Barcode-Feld Inventarnummer) codiert das Etikett genau wie V1 die Inventarnummer (`I4201`); wer eine
+Hausnummer aus einem Zusatzfeld codiert, braucht keine eigene Vorlage. Die Codeart der Einstellungen gilt hier nicht,
+das Etikett druckt immer QR. Der QR-Code trägt die Nummer, nicht den Geräte-Link: ein Handscanner liest sie als Text.
+Wer den Link auf die Geräteseite will, nimmt `STICKER-INV-40X30MM-QR-CALSERVER`. Ohne Nummer bleibt das Etikett leer.
 
 Das Paket hat keine Jasper-Vorlage zum Vergleich (die `*-JSON-SAMPLE`-Reihe wird nicht weitergeführt) und steht
 darum nicht in `engine-compare/cases.json`.

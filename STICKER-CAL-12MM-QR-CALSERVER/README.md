@@ -11,6 +11,11 @@ im V1-Aufkleber), darunter die nächste Kalibrierung als JJJJ-MM (`calibration.n
 `month`, 7 pt, verkleinert sich bei Bedarf). Ohne Geräte-Link (QR-Links abgeschaltet) steht an der Stelle des
 QR-Codes die Inventarnummer groß (`device.asset_number`, `shrink`). Ohne Fälligkeit bleibt die untere Zeile leer.
 
+**Druckerauflösung:** Ein Geräte-Link mit uuid (rund 74 Zeichen) ergibt bei Fehlerkorrektur L einen QR-Code der
+Version 4 mit 33 Modulen; auf 28 pt samt Ruhezone ist ein Modul etwa 0,24 mm breit. Das sind knapp 3 Punkte auf einem
+300-dpi-Etikettendrucker, aber unter 2 Punkte bei 203 dpi. Der Aufkleber ist darum für 300 dpi (oder mehr) gedacht;
+wer nur 203 dpi hat und sicher scannen will, nimmt `STICKER-DAKKS-40X30MM-QR-CALSERVER`.
+
 Gegenüber V1: Der QR-Code sitzt mittig statt 2,5 pt nach links versetzt; den Link liefert der Datensatz (`qr.url`),
 kein Parameter. Das Paket hat keine Jasper-Vorlage zum Vergleich (die `*-JSON-SAMPLE`-Reihe wird nicht
 weitergeführt) und steht darum nicht in `engine-compare/cases.json`.

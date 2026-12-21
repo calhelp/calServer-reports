@@ -7,5 +7,10 @@
   },
   "device": {
     "asset_number": "INV-9001"
+  },
+  "barcode": {
+    "type": "datamatrix",
+    "field": "asset_number",
+    "value": "INV-9001"
   }
 }
