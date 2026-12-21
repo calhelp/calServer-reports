@@ -27,6 +27,7 @@
     "id": "812d117c-0000-4000-8000-000000000815",
     "certificate_number": "K-2026-0815",
     "certificate_display": "K-2026-0815",
+    "order_number": "AB-4711",
     "calibration_date": "2026-06-30",
     "calibration_month": "2026-06",
     "next_calibration_date": "2027-06-30",
@@ -59,6 +60,7 @@
     "model": "34401A",
     "type_code": "DMM",
     "accuracy_class": "2026-06-25",
+    "last_order_number": "AU-2026-0142",
     "custom_fields": {}
   },
   "qr": {

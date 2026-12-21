@@ -80,7 +80,7 @@ FAMILIES = {
 }
 LABEL_PREFIX = "STICKER-"
 
-BLOCK_ELEMENTS = {"address", "barcode", "calmark", "stamp", "custom_fields", "page_number",
+BLOCK_ELEMENTS = {"address", "barcode", "calmark", "stamp", "logo", "custom_fields", "page_number",
                   "text_blocks", "environment", "standards", "legend"}
 CODES = ("qr", "datamatrix", "code128", "code39")
 # Abschnitts-Bausteine: Liste, ohne die sie nichts drucken, und Mindestbreite.
@@ -362,6 +362,13 @@ class Check:
                 stroke = options.get("stroke", 1)
                 if not isinstance(stroke, (int, float)) or not 0.25 <= stroke <= 3:
                     self.err(where, "options.stroke ist eine Linienstärke von 0,25 bis 3 pt")
+            elif block == "logo":
+                # Das Logo legt calServer beim Erzeugen ins Paket (Parameter
+                # Report_logo); das Layout sagt nur, wo es steht.
+                if options.get("align", "left") not in ("left", "center", "right"):
+                    self.err(where, "options.align ist left, center oder right")
+                if set(options) - {"align"}:
+                    self.err(where, "Das Logo kennt nur options.align")
             elif block == "page_number":
                 if options.get("place", "header") not in ("header", "footer"):
                     self.err(where, "options.place ist header oder footer")

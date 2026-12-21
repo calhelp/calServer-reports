@@ -139,6 +139,20 @@ Geschäftsbrief mit Pflichtangaben des Lieferanten (Auftragsbeleg) setzt sie
 dazwischen in drei Zeilen 6 pt (Anschrift und Geschäftsführung, Steuer und
 Register, Bank), Fußband 56 pt.
 
+### Logo (Baustein `logo`)
+
+Das Logo der Installation an einer Stelle des Layouts: calServer legt es
+beim Erzeugen als Datei ins Paket (`assets/logo.<endung>`) und nennt den
+Pfad im Parameter `Report_logo`. Es ist das Logo aus dem Briefkopf (am
+Labor, sonst global), sonst das Firmenlogo aus den Grundeinstellungen. Das
+Logo füllt den Rahmen, so groß es ohne Verzerren passt, waagerecht nach
+`options.align` (`left`, `center`, `right`, Vorgabe `left`), senkrecht in der
+Mitte. Ohne Logo bleibt der Platz leer; die Vorschau des Editors
+(`Design_preview`) zeigt dort einen gestrichelten Rahmen. Trägt ein Bericht
+den Baustein, setzt calServer den Briefkopf darunter ohne Logo, damit es
+nicht zweimal erscheint. Eine hochgeladene PDF-Vorlage als Briefpapier
+bleibt, wie sie ist.
+
 ### Eigene Maße
 
 Kalibrierschein (DAkkS) und Etiketten (`STICKER-*`) haben eigene Maße; für

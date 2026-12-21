@@ -6,7 +6,7 @@
 // Seite. Was hier nicht gedeutet wird, kann ein Layout nicht auslösen.
 //
 // Bausteine (ADR 2026-12-19, Bausteine): Anschrift, Barcode und QR-Code,
-// Kalibriermarke, Stempelfeld, Seitenzahl, Textbausteine mit Bildern,
+// Kalibriermarke, Stempelfeld, Logo, Seitenzahl, Textbausteine mit Bildern,
 // Umgebungsbedingungen, Normale und Legende als Elemente, die
 // Ergebnistabelle und die Abschnitte einer Preisliste als Abschnitt, Falz-
 // und Lochmarken an der Seite. Ihr Typst kommt aus der Bibliothek
@@ -434,6 +434,27 @@
   })
 }
 
+// Logo der Installation: calServer legt es beim Erzeugen als Datei ins
+// Paket und nennt den Pfad im Parameter Report_logo (das Logo aus dem
+// Briefkopf, sonst das Firmenlogo). Es füllt den Rahmen, so groß es ohne
+// Verzerren passt, links, mittig oder rechts (align) und senkrecht in der
+// Mitte. Ohne Logo bleibt der Platz leer; die Vorschau des Editors zeigt
+// dort einen gestrichelten Rahmen.
+#let _logo(o, w, h) = {
+  let src = str(param("Report_logo", fallback: "")).trim()
+  let al = (left: left, center: center, right: right).at(o.at("align", default: "left"), default: left)
+  box(width: w, height: h, if src != "" {
+    context {
+      let s = measure(image("/" + src, alt: "Logo"))
+      let k = if s.width > 0pt and s.height > 0pt { calc.min(w / s.width, h / s.height) } else { 1 }
+      align(al + horizon, image("/" + src, width: s.width * k, height: s.height * k, alt: "Logo"))
+    }
+  } else if design-preview {
+    rect(width: w, height: h, stroke: (paint: luma(150), thickness: 0.5pt, dash: "dashed"),
+      align(center + horizon, jr(8pt, "Logo", fill: luma(120))))
+  })
+}
+
 // Zusatzfelder eines Belegs (document.custom_fields_list): welche oben im
 // Informationsblock und welche unten stehen, in welcher Reihenfolge, sagen
 // die Parameter Info_fields_top und Info_fields_bottom. Ein Eintrag ist ein
@@ -496,6 +517,7 @@
     else if e.block == "barcode" { _barcode(o, from, w, h) }
     else if e.block == "calmark" { _calmark(o, from, w, h, e) }
     else if e.block == "stamp" { _stamp(o, w, h) }
+    else if e.block == "logo" { _logo(o, w, h) }
     else if e.block == "custom_fields" { _custom-fields(o, from, w) }
     else if e.block == "page_number" { _page-number(o, e, w, h) }
     else if e.block in ("text_blocks", "environment", "standards", "legend") {
