@@ -536,12 +536,12 @@
         "size": 9,
         "content": [
           {
-            "field": "calibration.custom_fields.C2314"
+            "field": "calibration.order_number"
           },
           {
             "text": "ohne",
             "show": {
-              "field": "calibration.custom_fields.C2314",
+              "field": "calibration.order_number",
               "is": "empty"
             }
           }
