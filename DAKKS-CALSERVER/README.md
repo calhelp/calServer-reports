@@ -71,8 +71,9 @@ ab 1.19 für Gegenstand, Verfahrensanweisung und Messbedingungen). Den Prozedur-
 calServer auch ohne die Variable `procedure_field`.
 
 `MarkNumber1` ersetzt die erste Zeile des Kalibrierzeichens (erstes Wort), leer steht dort die
-Scheinnummer. Die Umgebungsbedingungen kommen aus der Ressource, die `environmental_conditions`
-benennt (`environment.working_hours`, „Temp|Feuchte“); trägt der Parameter selbst einen Text
+Scheinnummer. Die Umgebungsbedingungen kommen aus dem Klimabereich des Messplatzes der Kalibrierung,
+sonst aus dem Messplatz oder der Ressource, die `environmental_conditions` benennt
+(`environment.working_hours`, „Temp|Feuchte“, ab calServer 2026-12-21); trägt der Parameter selbst einen Text
 mit `|`, gilt er als Rückfall wie im JRXML, sonst die an der Kalibrierung erfassten Werte. Ist an der Kalibrierung ein
 Luftdruck eingetragen (`calibration.pressure`), steht er als dritte Zeile darunter (ohne Einheit im
 Wert: hPa), sonst fällt die Zeile weg.

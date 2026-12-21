@@ -82,7 +82,7 @@ Seitenkopf auf Seiten ohne Kalibrierzeichen, der Inhalt beginnt dann rund
 |----------|---------|
 | `cert_field` | Altspaltenname des Zertifikatsnummern-Felds → `calibration.certificate_display` + Zertifikatsspalte der Normale |
 | `procedure_field` | Altspaltenname des Prozedur-Referenzfelds → füllt den `procedure`-Block aus der Prozedur-Tabelle |
-| `environmental_conditions` | Ressourcen-Name → `environment.working_hours` („Temp\|Feuchte") |
+| `environmental_conditions` | Messplatz- oder Ressourcen-Name → `environment.working_hours` („Temp\|Feuchte"), nur wenn der Messplatz der Kalibrierung keinen Klimabereich hat |
 | `reportVariantCode` | Ressourcen-Name → `report_variant.template` („1"/„0", DIM-Layoutvariante) |
 
 ## Datenanbindung
@@ -256,8 +256,9 @@ muss escaped sein — ein „<" verschluckt sonst still den Rest der Zeile („U
 10 V" druckt als „U") —, und ein Zeilenumbruch muss als `<br/>` kommen, weil
 `\n` in HTML ein Leerzeichen ist.
 
-**Umgebungsbedingungen** kommen aus einer **Ressource**: `environmental_conditions`
-benennt sie, gelesen wird ihr Feld „Umgebungsbedingungen"
+**Umgebungsbedingungen** kommen zuerst aus dem Klimabereich des **Messplatzes**, an
+dem kalibriert wurde (ab calServer 2026-12-21). Hat er keinen, gilt der Messplatz oder
+die **Ressource**, die `environmental_conditions` benennt; bei einer Ressource wird ihr Feld „Umgebungsbedingungen"
 (`resource.environment_resources`) → `environment.working_hours`. Das Format ist
 ein Text mit `|` als Trenner — links die Temperatur, rechts die Feuchte, jeweils
 mit Einheit, z. B. `21,0 ... 23,0 °C|40 ... 60 %`. Jede Hälfte fällt für sich auf
