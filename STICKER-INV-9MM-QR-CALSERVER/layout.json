@@ -1,0 +1,106 @@
+{
+  "format": "calserver.report-layout",
+  "version": 1,
+  "page": {
+    "paper": "custom",
+    "orientation": "portrait",
+    "width": 70,
+    "height": 25,
+    "margin": {
+      "left": 0,
+      "right": 0,
+      "top": 0,
+      "bottom": 0
+    }
+  },
+  "title": {
+    "text": "QR-Etikett 9 mm"
+  },
+  "sections": [
+    {
+      "id": "etikett",
+      "type": "band",
+      "height": 25,
+      "elements": [
+        {
+          "id": "qr",
+          "type": "block",
+          "block": "barcode",
+          "x": 1,
+          "y": 1,
+          "w": 23,
+          "h": 23,
+          "options": {
+            "code": "qr",
+            "field": "barcode.value",
+            "ecc": "L"
+          },
+          "show": {
+            "field": "barcode.value",
+            "is": "present"
+          }
+        },
+        {
+          "id": "qr_inventar",
+          "type": "block",
+          "block": "barcode",
+          "x": 1,
+          "y": 1,
+          "w": 23,
+          "h": 23,
+          "options": {
+            "code": "qr",
+            "field": "device.asset_number",
+            "ecc": "L"
+          },
+          "show": {
+            "field": "barcode.value",
+            "is": "empty"
+          }
+        },
+        {
+          "id": "nummer",
+          "type": "text",
+          "x": 24,
+          "y": 6,
+          "w": 45,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "field": "barcode.value"
+            }
+          ],
+          "align": "left",
+          "valign": "middle",
+          "shrink": true,
+          "show": {
+            "field": "barcode.value",
+            "is": "present"
+          }
+        },
+        {
+          "id": "inventar",
+          "type": "text",
+          "x": 24,
+          "y": 6,
+          "w": 45,
+          "h": 13,
+          "size": 8,
+          "content": [
+            {
+              "field": "device.asset_number"
+            }
+          ],
+          "align": "left",
+          "valign": "middle",
+          "shrink": true,
+          "show": {
+            "field": "barcode.value",
+            "is": "empty"
+          }
+        }
+      ]
+    }
+  ]
+}

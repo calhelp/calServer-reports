@@ -1,0 +1,42 @@
+{
+  "$schema": "https://calhelp.github.io/calServer-reports/schema/report-parameters.schema.json",
+  "version": 1,
+  "parameters": [
+    {
+      "name": "Background_color",
+      "label": {
+        "de": "Hintergrundfarbe",
+        "en": "Background colour"
+      },
+      "description": {
+        "de": "Farbe des Aufklebers als #rrggbb, etwa #F39200 (Orange), #FFDD00 (Gelb), #6CB33F (Grün) oder #009FE3 (Blau), um die Fälligkeit nach Jahr oder Quartal zu unterscheiden. Leer oder keine gültige Farbe: Orange.",
+        "en": "Sticker colour as #rrggbb, e.g. #F39200 (orange), #FFDD00 (yellow), #6CB33F (green) or #009FE3 (blue), to tell due dates apart by year or quarter. Empty or not a valid colour: orange."
+      },
+      "role": "variable",
+      "scope": "report",
+      "input": "color",
+      "required": false,
+      "default": "#F39200",
+      "group": "Aufkleber",
+      "example": "#FFDD00"
+    },
+    {
+      "name": "Sticker_text",
+      "label": {
+        "de": "Text oben",
+        "en": "Text at the top"
+      },
+      "description": {
+        "de": "Text in der oberen Hälfte, über der Linie. Ein Zeilenumbruch (oder /n) teilt ihn in zwei Zeilen; zu langer Text wird kleiner gesetzt. Vorgabe: Kalibriert bis.",
+        "en": "Text in the upper half, above the line. A line break (or /n) splits it into two lines; text that does not fit is set smaller. Default: Kalibriert bis."
+      },
+      "role": "variable",
+      "scope": "report",
+      "input": "textarea",
+      "required": false,
+      "default": "Kalibriert bis",
+      "group": "Aufkleber",
+      "example": "Calibrated\\nuntil"
+    }
+  ]
+}

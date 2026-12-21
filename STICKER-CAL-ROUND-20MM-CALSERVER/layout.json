@@ -1,0 +1,115 @@
+{
+  "format": "calserver.report-layout",
+  "version": 1,
+  "page": {
+    "paper": "custom",
+    "orientation": "portrait",
+    "width": 57,
+    "height": 57,
+    "margin": {
+      "left": 0,
+      "right": 0,
+      "top": 0,
+      "bottom": 0
+    }
+  },
+  "title": {
+    "text": "Runder Aufkleber „Kalibriert bis“ 20 mm"
+  },
+  "sections": [
+    {
+      "id": "aufkleber",
+      "type": "band",
+      "height": 57,
+      "elements": [
+        {
+          "id": "grund",
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 57,
+          "h": 57,
+          "radius": 28.5,
+          "stroke": 0,
+          "fill": "#f39200",
+          "fill_param": "Background_color"
+        },
+        {
+          "id": "ring",
+          "type": "rect",
+          "x": 2.5,
+          "y": 2.5,
+          "w": 52,
+          "h": 52,
+          "radius": 26,
+          "stroke": 1
+        },
+        {
+          "id": "mitte",
+          "type": "line",
+          "x": 2.5,
+          "y": 28.5,
+          "w": 52,
+          "stroke": 1
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "x": 9,
+          "y": 9,
+          "w": 39,
+          "h": 18,
+          "size": 8,
+          "weight": "bold",
+          "content": [
+            {
+              "param": "Sticker_text",
+              "format": "lines"
+            }
+          ],
+          "align": "center",
+          "valign": "middle",
+          "shrink": true
+        },
+        {
+          "id": "monat",
+          "type": "text",
+          "x": 11,
+          "y": 30,
+          "w": 35,
+          "h": 11,
+          "size": 10,
+          "weight": "bold",
+          "content": [
+            {
+              "field": "calibration.next_calibration_date",
+              "format": "month_short"
+            }
+          ],
+          "align": "center",
+          "valign": "middle",
+          "shrink": true
+        },
+        {
+          "id": "jahr",
+          "type": "text",
+          "x": 13,
+          "y": 40.5,
+          "w": 31,
+          "h": 10,
+          "size": 10,
+          "weight": "bold",
+          "content": [
+            {
+              "field": "calibration.next_calibration_date",
+              "format": "year"
+            }
+          ],
+          "align": "center",
+          "valign": "middle",
+          "shrink": true
+        }
+      ]
+    }
+  ]
+}

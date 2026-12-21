@@ -50,6 +50,19 @@
   else if f == "upper" { upper(s) }
   // Monat eines ISO-Datums (2026-06), wie Kalibriermarke und Aufkleber.
   else if f == "month" { if s.match(regex("^[0-9]{4}-[0-9]{2}")) != none { s.slice(0, 7) } else { "" } }
+  // Monat eines ISO-Datums als Kürzel („Nov“, englisch „Nov“, „Mär“/„Mar“)
+  // und das Jahr allein: runde Aufkleber „Kalibriert bis Nov 2027“.
+  else if f == "month_short" {
+    if s.match(regex("^[0-9]{4}-[0-9]{2}")) == none { "" } else {
+      let m = int(s.slice(5, 7))
+      if m < 1 or m > 12 { "" } else if _de {
+        ("Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez").at(m - 1)
+      } else {
+        ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec").at(m - 1)
+      }
+    }
+  }
+  else if f == "year" { if s.match(regex("^[0-9]{4}")) != none { s.slice(0, 4) } else { "" } }
   // Erstes Wort (Akkreditierungszeichen ohne Zusatz).
   else if f == "first_word" { s.trim().split(regex("\\s+")).at(0) }
   // Zeilenumbruch, wo der Text "\n" oder "/n" trägt (Zeichen der
@@ -213,6 +226,16 @@
   let c = e.at(key, default: none)
   if c == none or c == "" { fallback } else { rgb(c) }
 }
+// Füllung eines Rahmens: aus dem Parameter fill_param (Farbe als #rrggbb,
+// auch ohne #, etwa die Hintergrundfarbe eines Aufklebers je Jahr), sonst
+// fill. Ein Wert, der keine Farbe ist, fällt auf fill zurück, statt den
+// Bericht scheitern zu lassen.
+#let _fill(e) = {
+  let name = e.at("fill_param", default: none)
+  let v = if name == none or name == "" { "" } else { str(param(name, fallback: "")).trim() }
+  let v = if v != "" and not v.starts-with("#") { "#" + v } else { v }
+  if v.match(regex("^#[0-9a-fA-F]{6}$")) != none { rgb(v) } else { _color(e, "fill", none) }
+}
 // Parameter, die eine Regel fragt (einzeln oder als Liste).
 #let _rule-params(r) = {
   let rules = if r == none { () } else if type(r) == array { r } else { (r,) }
@@ -224,6 +247,9 @@
 #let _mark(e) = {
   if design-preview { return (e.id,) }
   let content = e.at("content", default: ())
+  // Ein Rahmen mit Füllfarbe aus einem Parameter zeigt ihn an.
+  let fp = e.at("fill_param", default: "")
+  if fp != "" { return (fp,) }
   // Ein leeres Element (Abstandhalter) druckt nichts, also kein Rahmen.
   if content.len() == 0 { return none }
   let names = content.filter(p => "param" in p).map(p => p.param)
@@ -603,9 +629,13 @@
     // Eine Linie hat keine Höhe: der Rahmen der Vorschau liegt um sie herum.
     if design-preview { (line, el(x, y - 3pt, w, 6pt, [], kind: "box", float: float, param: (e.id,))) } else { line }
   } else if e.type == "rect" {
+    // stroke 0 ist kein Rand (eine Linie der Stärke 0 druckte sonst die
+    // dünnste Linie des Druckers); radius rundet die Ecken, ab der halben
+    // Seite wird aus dem Quadrat ein Kreis.
+    let sw = e.at("stroke", default: 1)
     el(x, y, w, e.h * 1pt, none, kind: "rect", float: float, param: _mark(e),
-      stroke: e.at("stroke", default: 1) * 1pt + _color(e, "color", black),
-      fill: _color(e, "fill", none))
+      stroke: if sw > 0 { sw * 1pt + _color(e, "color", black) } else { none },
+      fill: _fill(e), radius: e.at("radius", default: 0) * 1pt)
   } else {
     let size = e.at("size", default: 9) * 1pt
     let style = (weight: e.at("weight", default: "regular"), style: e.at("style", default: "normal"),
