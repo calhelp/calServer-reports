@@ -290,10 +290,12 @@ Alle aktuellen und früheren ZIP-Archive stehen zusätzlich als Release-Pakete z
 
 **Hinweis für GitHub Pages:** Die Downloads-Seite wird vom Workflow `publish-downloads` gebaut und über die GitHub-Actions-Pages-Quelle (`actions/deploy-pages`) veröffentlicht — die Pages-Quelle muss in den Repo-Einstellungen auf **„GitHub Actions"** stehen (kein `gh-pages`-Branch nötig). Der Workflow muss mindestens einmal erfolgreich gelaufen sein.
 
+**Die Seite zeigt immer den Stand von `main`.** Eine Änderung in einem offenen Pull Request liegt dort erst nach dem Merge, rund zwei Minuten später (`Package Reports`, danach `Publish Downloads`). Welcher Stand ausgeliefert wird, steht im Kopf der Seite (Commit und Build-Zeit), in [`downloads/latest.json`](https://calhelp.github.io/calServer-reports/downloads/latest.json) (`commitSha`, `generatedAt`) und in der `LIESMICH.txt` des Sammelpakets.
+
 **Troubleshooting-Checkliste (optional):**
-- Existiert der Branch `gh-pages`?
+- Ist die Änderung schon in `main` gemergt?
 - War der letzte `publish-downloads`-Run erfolgreich?
-- Ist die Pages-Source auf `gh-pages` gesetzt?
+- Steht die Pages-Quelle auf „GitHub Actions“? Ein Branch `gh-pages` wird nicht gelesen; ein alter Stand dort ist kein Stand der Seite.
 
 Für Entwickler:innen und zum Testen der jeweils frisch gebauten Version gibt es zusätzlich temporäre „Artifacts“ im Bereich  
 [GitHub Actions](https://github.com/calhelp/calServer-reports/actions).

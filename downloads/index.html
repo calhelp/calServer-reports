@@ -152,6 +152,22 @@
         return FALLBACK_CATEGORY;
       };
 
+      // Der Browser darf ein Paket, das er vor dem letzten Build geladen hat,
+      // nicht noch einmal aus seinem Zwischenspeicher ausgeben (GitHub Pages
+      // erlaubt das zehn Minuten lang). Die Prüfsumme als Zusatz an der
+      // Adresse macht aus jedem neuen Build eine neue Adresse. Die feste
+      // Adresse ohne Zusatz (files/all-reports.zip) gilt weiter.
+      const withBuild = (url, sha256) => {
+        if (!sha256) return url;
+        try {
+          const versioned = new URL(url);
+          versioned.searchParams.set("v", sha256.slice(0, 12));
+          return versioned.toString();
+        } catch (error) {
+          return url;
+        }
+      };
+
       const renderDownloads = (payload, downloadsRoot) => {
         const sectionsRoot = document.getElementById("downloads-sections");
         const meta = document.getElementById("page-meta");
@@ -206,7 +222,10 @@
               </p>
             </div>
             <div class="actions">
-              <a class="button" href="${collectionUrl}" download>Alle herunterladen</a>
+              <a class="button" href="${withBuild(
+                collectionUrl,
+                collection.sha256
+              )}" download>Alle herunterladen</a>
             </div>
           `;
           collectionRoot.hidden = false;
@@ -260,7 +279,10 @@
                       ? `<a class="button button--ghost" href="${artifact.infoUrl}">Info</a>`
                       : ""
                   }
-                  <a class="button" href="${downloadUrl}" download>Download</a>
+                  <a class="button" href="${withBuild(
+                    downloadUrl,
+                    artifact.sha256
+                  )}" download>Download</a>
                 </div>
               </td>
             </tr>
@@ -354,10 +376,13 @@
         categoryFilter.addEventListener("change", applyFilters);
       };
 
+      // Die Paketliste kommt nur von der Seite selbst. Der Branch gh-pages
+      // ist keine Quelle mehr: Die Seite liefert der Workflow
+      // publish-downloads über die Pages-Quelle „GitHub Actions“ aus, der
+      // Branch steht seit 2026-02-22 still und würde alte Pakete nennen.
       const primaryUrl = "./latest.json";
       const fallbackUrls = [
         "https://calhelp.github.io/calServer-reports/downloads/latest.json",
-        "https://raw.githubusercontent.com/calhelp/calServer-reports/gh-pages/downloads/latest.json",
       ];
 
       const fetchLatest = async () => {
@@ -365,7 +390,9 @@
         let lastError;
         for (const url of urls) {
           try {
-            const response = await fetch(url);
+            // Immer frisch vom Server: Direkt nach einem Build zeigte die
+            // Seite sonst bis zu zehn Minuten lang noch die alte Liste.
+            const response = await fetch(url, { cache: "no-store" });
             if (!response.ok) {
               throw new Error(`HTTP ${response.status}`);
             }
@@ -391,7 +418,8 @@
                   <tr>
                     <td colspan="6">
                       <strong>Die Datei latest.json wurde nicht gefunden.</strong>
-                      Bitte stelle sicher, dass GitHub Pages auf den <code>gh-pages</code>-Branch zeigt
+                      Bitte stelle sicher, dass die Pages-Quelle des Repositorys auf
+                      <strong>GitHub Actions</strong> steht (nicht auf einem Branch)
                       und der Workflow <code>publish-downloads</code> erfolgreich gelaufen ist.
                       Mehr Infos: <a href="https://github.com/calhelp/calServer-reports#readme">README</a>
                       oder <a href="https://github.com/calhelp/calServer-reports/actions/workflows/publish-downloads.yml">Workflow-Status</a>.
