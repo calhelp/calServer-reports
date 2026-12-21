@@ -43,6 +43,7 @@ The existing bundles in this repo are the stable **V1 contract**: embedded SQL e
   - V1 (BASE) bundles are legacy and all collect in the single category **"calServer V1 (Legacy)"**, sorted last. That category is the fallback for everything without the `-json-sample` suffix, so V1 bundles need no entry anywhere. No new V1 bundles — see the rules above.
   - `TITLE_MAP` (info pages): V2 titles carry **no** version suffix; V1 titles carry `(calServer V1)` so the legacy twin of a V2 bundle stays distinguishable.
   - For each new V2 bundle: add a `get_last_modified` line + `README_MAP`/`TITLE_MAP` entry in `publish-downloads.yml`.
+  - **calServer Hub (since 2026-12-21):** the templates are published to the hub (devices.calserver.com) via branch `hub`, built by `scripts/build_hub_catalog.py`. Its `category()` mirrors `getCategory()`: change both together. A Typst bundle (`<NAME>-CALSERVER` with `main.typ` + `sample-data.json`) gets a public preview from `scripts/build_previews.py`; it must render with its sample data or the publish fails. Previews only ever show sample data.
 - **No API upload / no release (for now):** V2 bundles are **downloads-page only**. Do NOT add `/api/report/<uuid>` upload steps or `release-reports.yml` entries for them unless that policy is explicitly changed.
 - Structure (`main_reports/` + `subreports/`) and the 6.20.6 pin apply unchanged.
 

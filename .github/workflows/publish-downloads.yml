@@ -33,6 +33,8 @@ jobs:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     permissions:
+      # contents: write für den Zweig `hub` (Vorlagen für den calServer Hub).
+      contents: write
       pages: write
       id-token: write
       actions: read
@@ -549,6 +551,7 @@ jobs:
                           "sizeBytes": int(size_bytes),
                           "sha256": sha256,
                           "url": f"files/{filename}",
+                          "title": TITLE_MAP.get(name),
                           "infoUrl": info_url,
                           "description": description,
                           "lastModified": last_modified.get(name),
@@ -573,6 +576,53 @@ jobs:
           output_path = Path("site/downloads/latest.json")
           output_path.write_text(json.dumps(payload, indent=2))
           PY
+
+      # calServer Hub (René, 2026-12-21): die Vorlagen gibt es nur noch dort,
+      # kostenlos, aber erst nach Anmeldung im Portal und Freischaltung des
+      # Kontos. Öffentlich zeigt der Hub Titel, Beschreibung und ein
+      # Vorschaubild mit Beispieldaten. Der Hub liest den Zweig `hub` über die
+      # GitHub-API (hub.json, files/, info/, previews/). Siehe
+      # scripts/build_hub_catalog.py.
+      - name: Werkzeuge für Vorschaubilder
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q poppler-utils fonts-dejavu-core
+          python -m pip install pillow
+          docker pull "${TYPST_IMAGE}"
+          id=$(docker create "${TYPST_IMAGE}")
+          sudo docker cp "${id}:/bin/typst" /usr/local/bin/typst
+          docker rm "${id}"
+          typst --version
+        env:
+          # Dasselbe Image wie in compare-engines.yml und im Runner.
+          TYPST_IMAGE: ghcr.io/typst/typst:0.15.1@sha256:032e292249bcd378480cc7c142cfa324b63ef8aadeb88d7e7230320c4c9c422f
+
+      - name: Vorschaubilder und Katalog für den Hub
+        run: |
+          set -euo pipefail
+          python scripts/build_previews.py --typst typst \
+            --font-path /usr/share/fonts/truetype/dejavu \
+            --out site/downloads/previews
+          python scripts/build_hub_catalog.py site/downloads
+
+      - name: Vorlagen auf den Zweig hub legen
+        run: |
+          set -euo pipefail
+          hub_dir="$(mktemp -d)"
+          cp -R site/downloads/files site/downloads/info site/downloads/previews \
+            site/downloads/hub.json site/downloads/latest.json "${hub_dir}/"
+          cd "${hub_dir}"
+          git init -q -b hub
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Vorlagen für den calServer Hub (${COMMIT_SHA:-unbekannt})"
+          # Ein Commit je Stand, ohne Verlauf: der Hub liest nur den neuesten,
+          # und die ZIPs blähten das Repository sonst mit jedem Lauf auf.
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" hub:hub
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COMMIT_SHA: ${{ github.event.workflow_run.head_sha || github.event.inputs.commit_sha }}
 
       # calServer Runner: Pakete aus dem privaten calServer-yii-Release unter
       # runner/<version>/ spiegeln. Nicht verlinkt, nicht in latest.json; die
@@ -647,6 +697,20 @@ jobs:
           # Domain-Wurzel läge (calhelp.github.io/robots.txt); hier dokumentiert
           # sie den Ausschluss und schadet nicht.
           printf 'User-agent: *\nDisallow: /calServer-reports/runner/\n' > site/robots.txt
+
+      # Die Downloads-Seite auf GitHub Pages abschalten, sobald der Hub sie
+      # trägt: Repository-Variable PAGES_DOWNLOADS=off. Auf Pages bleiben dann
+      # nur der Runner-Spiegel (calServer lädt ihn ohne Anmeldung), die
+      # JSON-Schemata ($schema-Adressen der Pakete) und ein Hinweis auf den Hub.
+      - name: Downloads auf Pages durch Hinweis auf den Hub ersetzen
+        if: ${{ vars.PAGES_DOWNLOADS == 'off' }}
+        env:
+          HUB_URL: ${{ vars.HUB_TEMPLATES_URL || 'https://devices.calserver.com/vorlagen' }}
+        run: |
+          set -euo pipefail
+          rm -rf site/downloads
+          mkdir -p site/downloads
+          python scripts/hub_notice.py "${HUB_URL}" site/index.html site/downloads/index.html
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
