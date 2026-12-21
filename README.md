@@ -1,5 +1,15 @@
 # 📑 calServer Reports
 
+> **Neu seit Dezember 2026:** Die Vorlagen gibt es im **calServer Hub**
+> (devices.calserver.com): ansehen mit Vorschau für alle, herunterladen
+> kostenlos nach Anmeldung im Portal und Freischaltung. Der Workflow
+> `publish-downloads.yml` legt dafür Pakete, Info-Seiten, Vorschaubilder
+> (`scripts/build_previews.py`) und den Katalog `hub.json`
+> (`scripts/build_hub_catalog.py`) auf den Zweig `hub`. Mit der
+> Repository-Variable `PAGES_DOWNLOADS=off` zeigt GitHub Pages statt der
+> Downloads nur noch einen Hinweis auf den Hub; Runner-Spiegel und Schemata
+> bleiben dort.
+
 **Willkommen beim Community-Projekt für calServer Reportvorlagen!**  
 In diesem Repository bündeln wir Beispielberichte (JRXML) für den calServer, schaffen einen Raum für gemeinsames Bugfixing, aktiven Austausch und die nachhaltige Weiterentwicklung von Reportvorlagen.
 
