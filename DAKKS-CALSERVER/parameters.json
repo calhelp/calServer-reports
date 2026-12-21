@@ -1630,8 +1630,8 @@
         "en": "Section \"environmental conditions\""
       },
       "description": {
-        "de": "„N“ blendet den Abschnitt „Umgebungsbedingungen“ aus. Tipp: Temperatur und Feuchte kommen aus der Ressource, die `environmental_conditions` benennt. Ist dort nichts hinterlegt, fällt der Schein je Zeile auf die an der Kalibrierung erfassten Werte zurück (`C2311` °C, `C2312` %).",
-        "en": "\"N\" hides the \"environmental conditions\" section. Tip: temperature and humidity come from the resource named by `environmental_conditions`. With nothing stored there, each line falls back to the values recorded on the calibration itself (`C2311` °C, `C2312` %)."
+        "de": "„N“ blendet den Abschnitt „Umgebungsbedingungen“ aus. Tipp: Temperatur und Feuchte kommen aus dem Klimabereich des Messplatzes der Kalibrierung, sonst aus dem Messplatz oder der Ressource, die `environmental_conditions` benennt. Ist dort nichts hinterlegt, fällt der Schein je Zeile auf die an der Kalibrierung erfassten Werte zurück (`C2311` °C, `C2312` %).",
+        "en": "\"N\" hides the \"environmental conditions\" section. Tip: temperature and humidity come from the climate range of the workstation of the calibration, otherwise from the workstation or resource named by `environmental_conditions`. With nothing stored there, each line falls back to the values recorded on the calibration itself (`C2311` °C, `C2312` %)."
       },
       "role": "variable",
       "group": "Abschnitte",
@@ -1939,12 +1939,12 @@
     {
       "name": "environmental_conditions",
       "label": {
-        "de": "Umgebungsbedingungen-Ressource",
-        "en": "Environmental-conditions resource"
+        "de": "Umgebungsbedingungen: Messplatz oder Ressource",
+        "en": "Environmental conditions: workstation or resource"
       },
       "description": {
-        "de": "Name der calServer-Ressource, deren Klimabereich („Temp|Feuchte“) gedruckt wird (kleingeschriebener V1-Parametername; speist auch environment.working_hours im Datensatz). Tipp: Gelesen wird das Feld „Umgebungsbedingungen“ der Ressource, ein Text mit `|` als Trenner — links die Temperatur, rechts die Feuchte, jeweils mit Einheit, z. B. `21,0 ... 23,0 °C|40 ... 60 %`. Jede Hälfte fällt für sich auf den an der Kalibrierung erfassten Wert zurück, wenn sie leer bleibt. So steht der Klimabereich des Labors einmal an der Ressource und nicht in jedem Bericht erneut.",
-        "en": "Name of the calServer resource whose climate range (\"temp|humidity\") is printed (lowercase V1 parameter name; also feeds environment.working_hours in the dataset). Tip: what is read is the resource's \"environmental conditions\" field, a text using `|` as the separator — temperature on the left, humidity on the right, each with its unit, e.g. `21.0 ... 23.0 °C|40 ... 60 %`. Each half falls back on its own to the value recorded on the calibration when left empty. That way the lab's climate range lives on the resource once instead of in every report."
+        "de": "Name eines Messplatzes oder einer noch nicht übernommenen Ressource, deren Klimabereich („Temp|Feuchte“) gedruckt wird, wenn der Messplatz der Kalibrierung keinen hat (kleingeschriebener V1-Parametername; speist auch environment.working_hours im Datensatz). Tipp: Vorrang hat der Klimabereich des Messplatzes, an dem kalibriert wurde (Feld „Messplatz“ der Kalibrierung, Bereich gepflegt unter „Labore und Messplätze“); dafür braucht es diesen Parameter nicht. Bei einer Ressource wird das Feld „Umgebungsbedingungen“ gelesen, ein Text mit `|` als Trenner — links die Temperatur, rechts die Feuchte, jeweils mit Einheit, z. B. `21,0 ... 23,0 °C|40 ... 60 %`. Jede Hälfte fällt für sich auf den an der Kalibrierung erfassten Wert zurück, wenn sie leer bleibt.",
+        "en": "Name of a workstation or of a resource not yet adopted whose climate range (\"temp|humidity\") is printed when the workstation of the calibration has none (lowercase V1 parameter name; also feeds environment.working_hours in the dataset). Tip: the climate range of the workstation the calibration was done at takes precedence (\"Workstation\" field of the calibration, range maintained under \"Laboratories and workstations\"); that needs no parameter. For a resource, its \"environmental conditions\" field is read, a text using `|` as the separator — temperature on the left, humidity on the right, each with its unit, e.g. `21.0 ... 23.0 °C|40 ... 60 %`. Each half falls back on its own to the value recorded on the calibration when left empty."
       },
       "role": "variable",
       "group": "Abschnitte",
