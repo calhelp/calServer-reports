@@ -1,0 +1,11 @@
+{
+  "meta": {
+    "contract": "inventory-datasheet",
+    "schema_version": "1.4",
+    "generated_at": "2026-07-15T10:00:00+00:00",
+    "locale": "de-DE"
+  },
+  "device": {
+    "asset_number": "INV-9001"
+  }
+}

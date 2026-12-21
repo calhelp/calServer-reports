@@ -1,0 +1,108 @@
+{
+  "format": "calserver.report-layout",
+  "version": 1,
+  "page": {
+    "paper": "custom",
+    "orientation": "portrait",
+    "width": 34,
+    "height": 34,
+    "margin": {
+      "left": 0,
+      "right": 0,
+      "top": 0,
+      "bottom": 0
+    }
+  },
+  "title": {
+    "text": "Kalibrieraufkleber 12 mm mit QR-Code"
+  },
+  "sections": [
+    {
+      "id": "aufkleber",
+      "type": "band",
+      "height": 34,
+      "elements": [
+        {
+          "id": "qr",
+          "type": "block",
+          "block": "barcode",
+          "x": 3,
+          "y": 0,
+          "w": 28,
+          "h": 28,
+          "options": {
+            "code": "qr",
+            "field": "qr.url",
+            "ecc": "L"
+          }
+        },
+        {
+          "id": "inventar_l",
+          "type": "text",
+          "x": 1,
+          "y": 2,
+          "w": 32,
+          "h": 6,
+          "size": 4.5,
+          "content": [
+            {
+              "text": "Inventar-Nr."
+            }
+          ],
+          "align": "center",
+          "valign": "middle",
+          "show": [
+            {
+              "field": "qr.url",
+              "is": "empty"
+            },
+            {
+              "field": "device.asset_number",
+              "is": "present"
+            }
+          ]
+        },
+        {
+          "id": "inventar",
+          "type": "text",
+          "x": 1,
+          "y": 9,
+          "w": 32,
+          "h": 17,
+          "size": 8,
+          "content": [
+            {
+              "field": "device.asset_number"
+            }
+          ],
+          "align": "center",
+          "valign": "middle",
+          "shrink": true,
+          "weight": "bold",
+          "show": {
+            "field": "qr.url",
+            "is": "empty"
+          }
+        },
+        {
+          "id": "faellig",
+          "type": "text",
+          "x": 0,
+          "y": 28,
+          "w": 34,
+          "h": 6,
+          "size": 7,
+          "content": [
+            {
+              "field": "calibration.next_calibration_date",
+              "format": "month"
+            }
+          ],
+          "align": "center",
+          "valign": "middle",
+          "shrink": true
+        }
+      ]
+    }
+  ]
+}
