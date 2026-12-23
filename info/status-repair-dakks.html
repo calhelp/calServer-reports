@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Status: Reparatur für Kalibrierlabore – Info</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <p class="page__eyebrow"><a href="../">&larr; Zurück zu den Downloads</a></p>
+          <h1>Status: Reparatur für Kalibrierlabore</h1>
+          <p class="page__subhead">Artefakt: <code>status-repair-dakks</code></p>
+        </div>
+      </header>
+      
+      <section class="card report-info">
+        <h1 id="reparaturstatus-fur-kalibrierlabore">Reparaturstatus für Kalibrierlabore</h1>
+<p>Startvorlage für das Statusmodell des Reparaturbereichs: der Weg eines Geräts
+von der Annahme bis zur Rückgabe, samt der Feldfunktionen, die dafür sorgen,
+dass am Ende dokumentiert ist, was gemacht wurde.</p>
+<h2 id="der-ablauf">Der Ablauf</h2>
+<table>
+<thead>
+<tr>
+<th>Reihenfolge</th>
+<th>Status</th>
+<th>Pflichtfelder in diesem Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>Eingegangen</td>
+<td>Fehlerbeschreibung, Inventar</td>
+</tr>
+<tr>
+<td>20</td>
+<td>In Diagnose</td>
+<td>—</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Kostenvoranschlag offen</td>
+<td>Reparaturaktion (Befund und geplanter Aufwand)</td>
+</tr>
+<tr>
+<td>40</td>
+<td>In Reparatur</td>
+<td>—</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Abgeschlossen</td>
+<td>Reparaturaktion, Wartungsdatum</td>
+</tr>
+<tr>
+<td>60</td>
+<td>Nicht repariert</td>
+<td>Reparaturaktion (Begründung)</td>
+</tr>
+</tbody>
+</table>
+<p>Dazu eine Zeitvariable <strong>Durchlaufzeit Reparatur</strong>, die von „Eingegangen" bis
+„Abgeschlossen" misst (Format <code>d:h:m</code>).</p>
+<h2 id="warum-an-drei-stellen-dasselbe-feld-pflicht-ist">Warum an drei Stellen dasselbe Feld Pflicht ist</h2>
+<p><code>notes</code> heißt in der Werksvorgabe <strong>Reparaturaktion</strong> und ist das Feld, in dem
+steht, was tatsächlich getan wurde. Es taucht dreimal als Pflichtfeld auf, und
+jedes Mal aus einem anderen Grund:</p>
+<ul>
+<li><strong>Kostenvoranschlag offen</strong> — hier steht der Befund. Ohne ihn kann niemand
+  entscheiden, ob der Aufwand sich lohnt, und der Kunde bekommt eine Zahl ohne
+  Begründung.</li>
+<li><strong>Abgeschlossen</strong> — hier steht die ausgeführte Arbeit. Ein Gerät, das repariert
+  wurde und dessen Reparatur nicht dokumentiert ist, ist für die nächste
+  Kalibrierung ein unbeschriebenes Blatt.</li>
+<li><strong>Nicht repariert</strong> — hier steht, warum nicht: nicht reparabel, unwirtschaftlich
+  oder vom Kunden abgelehnt. Diese drei Fälle enden gleich und sind fachlich
+  verschieden; ohne Begründung sieht später jeder Abbruch gleich aus.</li>
+</ul>
+<p>Die <strong>Fehlerbeschreibung</strong> (<code>description</code>) ist bei der Annahme Pflicht: was der
+Kunde gemeldet hat, wird beim Eingang aufgeschrieben und nicht später aus der
+Erinnerung rekonstruiert.</p>
+<h2 id="nach-der-reparatur-kommt-die-kalibrierung">Nach der Reparatur kommt die Kalibrierung</h2>
+<p>Ein instandgesetztes Messmittel ist nicht automatisch wieder gültig kalibriert.
+Der Status „Abgeschlossen" schiebt das Gerät deshalb fachlich zurück in den
+Kalibrierablauf — <strong>erzwungen wird das hier nicht</strong>. Eine Folgeaktion, die beim
+Abschluss automatisch eine Kalibrierung anlegt, hängt an den Statusnamen und
+Vorlagen der jeweiligen Installation und gehört in die Statusregeln, nicht in
+eine Vorlage.</p>
+<p>Wer das automatisieren will: Administration → Statusverwaltung → Regeln, dort
+eine Aktion auf den Übergang nach „Abgeschlossen" legen.</p>
+<h2 id="import">Import</h2>
+<p><strong>Administration → Statusverwaltung</strong>, Schaltfläche <strong>Paket</strong> (Berechtigung
+<code>status_import</code>). Wiedererkannt wird ein Status über Bereich und Titel; ein
+zweiter Import legt keine Zwillinge an.</p>
+<p><strong>Feldnamen:</strong> Im Paket stehen die lesbaren Namen (<code>description</code>, <code>notes</code>,
+<code>repair_date</code>, <code>inventory_id</code>). Beim Import legt calServer sie auf die Spalte,
+die die jeweilige Installation verwendet. Ein Feld, das es dort nicht gibt,
+wird übersprungen und im Bericht genannt, statt den Import abzubrechen.</p>
+<h2 id="anpassen">Anpassen</h2>
+<div class="codehilite"><pre><span></span><code>python3<span class="w"> </span>scripts/build_config_manifest.py<span class="w"> </span>--write<span class="w"> </span>STATUS-REPAIR-DAKKS
+python3<span class="w"> </span>scripts/build_config_manifest.py<span class="w"> </span>--check
+</code></pre></div>
+
+<h2 id="grenzen">Grenzen</h2>
+<ul>
+<li><strong>Keine Umlaufregel.</strong> Anders als beim <a href="../STATUS-INVENTORY-DAKKS/">Gerätestatus</a>
+  steht hier kein <code>active = false</code>: Reparaturzeilen sind Vorgänge, keine Geräte,
+  und werden vom Leihmodul nicht ausgewertet. Dass ein Gerät während der
+  Reparatur nicht verliehen wird, regelt sein <strong>Gerätestatus</strong>.</li>
+<li><strong>Keine Preise.</strong> Ob ein Kostenvoranschlag angenommen wurde, steht im Auftrag
+  (<a href="../STATUS-BOOKING-DAKKS/">Auftragsstatus</a>), nicht in der Reparaturzeile.</li>
+<li><strong>Einsprachig (deutsch).</strong></li>
+</ul>
+      </section>
+    </main>
+  </body>
+</html>

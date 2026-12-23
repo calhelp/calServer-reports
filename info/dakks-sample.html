@@ -1,0 +1,1092 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DAkkS-Kalibrierschein (calServer V1) – Info</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <p class="page__eyebrow"><a href="../">&larr; Zurück zu den Downloads</a></p>
+          <h1>DAkkS-Kalibrierschein (calServer V1)</h1>
+          <p class="page__subhead">Artefakt: <code>dakks-sample</code></p>
+        </div>
+      </header>
+      <section class="card report-schema"><details open class="report-schema__panel"><summary>Aufbau des DAkkS-Kalibrierscheins – Parameter im Bericht verorten</summary><p class="report-schema__hint">Klicke auf eine Region oder auf einen Eintrag in der Legende, um zur passenden Parametergruppe in der Tabelle zu springen.</p><div class="report-schema__layout"><div class="report-schema__stage"><svg viewBox="0 0 600 1262" preserveAspectRatio="xMidYMid meet" class="report-schema__svg" role="img" aria-label="Aufbau des DAkkS-Kalibrierscheins"><a href="#params-images" class="report-schema__link"><title>1. Titel &amp; Zertifikatsnummer</title><rect class="schema-block" x="24" y="24" width="552" height="128" rx="14" fill="#eaf0fb" stroke="#9bb3e8" /><circle class="marker" cx="60" cy="60" r="22" /><text class="marker-label" x="60" y="60" text-anchor="middle" dominant-baseline="central">1</text><text class="schema-title" x="102" y="56">Titel &amp; Zertifikatsnummer</text><text class="schema-subtitle" x="102" y="78">Kopfbereich, Akkreditierungssiegel</text><g class="schema-chip"><rect x="102" y="88" width="86" height="22" rx="11" /><text x="145.0" y="103" text-anchor="middle">Cert_field</text></g><g class="schema-chip"><rect x="194" y="88" width="106" height="22" rx="11" /><text x="247.0" y="103" text-anchor="middle">QR_Code_Value</text></g><g class="schema-chip"><rect x="306" y="88" width="106" height="22" rx="11" /><text x="359.0" y="103" text-anchor="middle">ReportVersion</text></g><g class="schema-chip"><rect x="418" y="88" width="99" height="22" rx="11" /><text x="467.5" y="103" text-anchor="middle">P_Image_Path</text></g><g class="schema-chip"><rect x="102" y="114" width="139" height="22" rx="11" /><text x="171.5" y="129" text-anchor="middle">PageNumberPosition</text></g><g class="schema-chip schema-chip--more"><rect x="247" y="114" width="56" height="22" rx="11" /><text x="275.0" y="129" text-anchor="middle">+3</text></g></a><a href="#params-textblocks" class="report-schema__link"><title>2. Messmittel-Stammdaten</title><rect class="schema-block" x="24" y="164" width="552" height="110" rx="14" fill="#ffffff" stroke="#cdd6e4" /><circle class="marker" cx="60" cy="200" r="22" /><text class="marker-label" x="60" y="200" text-anchor="middle" dominant-baseline="central">2</text><text class="schema-title" x="102" y="196">Messmittel-Stammdaten</text><text class="schema-subtitle" x="102" y="218">Bezeichnung, Typ, Inventar-/Seriennummer</text><g class="schema-chip"><rect x="102" y="228" width="132" height="22" rx="11" /><text x="168.0" y="243" text-anchor="middle">Asset_description</text></g></a><a href="#params-required" class="report-schema__link"><title>3. Auftraggeber:in &amp; Kalibrierdatum</title><rect class="schema-block" x="24" y="286" width="552" height="102" rx="14" fill="#ffffff" stroke="#cdd6e4" /><circle class="marker" cx="60" cy="322" r="22" /><text class="marker-label" x="60" y="322" text-anchor="middle" dominant-baseline="central">3</text><text class="schema-title" x="102" y="318">Auftraggeber:in &amp; Kalibrierdatum</text><text class="schema-subtitle" x="102" y="340">Kunde, Adresse, interne Referenzen</text><g class="schema-chip"><rect x="102" y="350" width="60" height="22" rx="11" /><text x="132.0" y="365" text-anchor="middle">P_CTAG</text></g><g class="schema-chip"><rect x="168" y="350" width="93" height="22" rx="11" /><text x="214.5" y="365" text-anchor="middle">PrefixTable</text></g><g class="schema-chip"><rect x="267" y="350" width="66" height="22" rx="11" /><text x="300.0" y="365" text-anchor="middle">Sprache</text></g></a><a href="#params-showgroup" class="report-schema__link"><title>4. Verfahren · Messbedingungen · Umgebung</title><rect class="schema-block" x="24" y="400" width="552" height="180" rx="14" fill="#ffffff" stroke="#cdd6e4" /><circle class="marker" cx="60" cy="436" r="22" /><text class="marker-label" x="60" y="436" text-anchor="middle" dominant-baseline="central">4</text><text class="schema-title" x="102" y="432">Verfahren · Messbedingungen · Umgebung</text><text class="schema-subtitle" x="102" y="454">Eingang, Zustand, Ort, Umgebungsbedingungen</text><g class="schema-chip"><rect x="102" y="464" width="145" height="22" rx="11" /><text x="174.5" y="479" text-anchor="middle">ShowGroup1Procedure</text></g><g class="schema-chip"><rect x="253" y="464" width="198" height="22" rx="11" /><text x="352.0" y="479" text-anchor="middle">ShowGroup1ProcedureDocument</text></g><g class="schema-chip"><rect x="102" y="490" width="225" height="22" rx="11" /><text x="214.5" y="505" text-anchor="middle">ShowGroup1MeasurementConditions</text></g><g class="schema-chip"><rect x="102" y="516" width="238" height="22" rx="11" /><text x="221.0" y="531" text-anchor="middle">ShowGroup1EnvironmentalConditions</text></g><g class="schema-chip"><rect x="346" y="516" width="165" height="22" rx="11" /><text x="428.5" y="531" text-anchor="middle">ShowGroup1IncomingDate</text></g><g class="schema-chip schema-chip--more"><rect x="102" y="542" width="56" height="22" rx="11" /><text x="130.0" y="557" text-anchor="middle">+5</text></g></a><a href="#5-unterberichte" class="report-schema__link"><title>5. Eingesetzte Normale</title><rect class="schema-block" x="24" y="592" width="552" height="128" rx="14" fill="#ffffff" stroke="#cdd6e4" /><circle class="marker" cx="60" cy="628" r="22" /><text class="marker-label" x="60" y="628" text-anchor="middle" dominant-baseline="central">5</text><text class="schema-title" x="102" y="624">Eingesetzte Normale</text><text class="schema-subtitle" x="102" y="646">Subreport Standard.jrxml · Rückführbarkeit</text><g class="schema-chip"><rect x="102" y="656" width="225" height="22" rx="11" /><text x="214.5" y="671" text-anchor="middle">ShowGroup1StandardsTraceability</text></g><g class="schema-chip"><rect x="333" y="656" width="126" height="22" rx="11" /><text x="396.0" y="671" text-anchor="middle">Cert_description</text></g><g class="schema-chip"><rect x="102" y="682" width="139" height="22" rx="11" /><text x="171.5" y="697" text-anchor="middle">Cert_description_1</text></g></a><a href="#params-content" class="report-schema__link"><title>6. Messergebnisse</title><rect class="schema-block" x="24" y="732" width="552" height="200" rx="14" fill="#fff7e6" stroke="#e6b86a" /><circle class="marker" cx="60" cy="768" r="22" /><text class="marker-label" x="60" y="768" text-anchor="middle" dominant-baseline="central">6</text><text class="schema-title" x="102" y="764">Messergebnisse</text><text class="schema-subtitle" x="102" y="786">Subreport Results.jrxml · Toleranzen, Unsicherheit</text><g class="schema-chip"><rect x="102" y="796" width="139" height="22" rx="11" /><text x="171.5" y="811" text-anchor="middle">MeasurementDetails</text></g><g class="schema-chip"><rect x="247" y="796" width="145" height="22" rx="11" /><text x="319.5" y="811" text-anchor="middle">ModernResultsHeader</text></g><g class="schema-chip"><rect x="102" y="822" width="178" height="22" rx="11" /><text x="191.0" y="837" text-anchor="middle">ShowGroup1ResultsDetails</text></g><g class="schema-chip"><rect x="286" y="822" width="165" height="22" rx="11" /><text x="368.5" y="837" text-anchor="middle">ShowGroup1ResultsIntro</text></g><g class="schema-chip"><rect x="102" y="848" width="145" height="22" rx="11" /><text x="174.5" y="863" text-anchor="middle">Results_description</text></g></a><a href="#params-textblocks" class="report-schema__link"><title>7. Messunsicherheit &amp; Konformität</title><rect class="schema-block" x="24" y="944" width="552" height="154" rx="14" fill="#ffffff" stroke="#cdd6e4" /><circle class="marker" cx="60" cy="980" r="22" /><text class="marker-label" x="60" y="980" text-anchor="middle" dominant-baseline="central">7</text><text class="schema-title" x="102" y="976">Messunsicherheit &amp; Konformität</text><text class="schema-subtitle" x="102" y="998">GUM-Hinweise, Symbol-Legende, weitere Hinweise</text><g class="schema-chip"><rect x="102" y="1008" width="172" height="22" rx="11" /><text x="188.0" y="1023" text-anchor="middle">Uncertainty_description</text></g><g class="schema-chip"><rect x="280" y="1008" width="178" height="22" rx="11" /><text x="369.0" y="1023" text-anchor="middle">Measurements_description</text></g><g class="schema-chip"><rect x="102" y="1034" width="192" height="22" rx="11" /><text x="198.0" y="1049" text-anchor="middle">Measurements_description_1</text></g><g class="schema-chip"><rect x="300" y="1034" width="178" height="22" rx="11" /><text x="389.0" y="1049" text-anchor="middle">Conformity_description_1</text></g><g class="schema-chip"><rect x="102" y="1060" width="178" height="22" rx="11" /><text x="191.0" y="1075" text-anchor="middle">Conformity_description_2</text></g><g class="schema-chip schema-chip--more"><rect x="286" y="1060" width="56" height="22" rx="11" /><text x="314.0" y="1075" text-anchor="middle">+6</text></g></a><a href="#params-images" class="report-schema__link"><title>8. Akkreditierung &amp; Unterschriften</title><rect class="schema-block" x="24" y="1110" width="552" height="128" rx="14" fill="#eaf0fb" stroke="#9bb3e8" /><circle class="marker" cx="60" cy="1146" r="22" /><text class="marker-label" x="60" y="1146" text-anchor="middle" dominant-baseline="central">8</text><text class="schema-title" x="102" y="1142">Akkreditierung &amp; Unterschriften</text><text class="schema-subtitle" x="102" y="1164">Markennummern, DAkkS-Logo, Signaturen</text><g class="schema-chip"><rect x="102" y="1174" width="93" height="22" rx="11" /><text x="148.5" y="1189" text-anchor="middle">MarkNumber1</text></g><g class="schema-chip"><rect x="201" y="1174" width="93" height="22" rx="11" /><text x="247.5" y="1189" text-anchor="middle">MarkNumber2</text></g><g class="schema-chip"><rect x="300" y="1174" width="86" height="22" rx="11" /><text x="343.0" y="1189" text-anchor="middle">sign_names</text></g><g class="schema-chip"><rect x="392" y="1174" width="99" height="22" rx="11" /><text x="441.5" y="1189" text-anchor="middle">P_Image_Path</text></g><g class="schema-chip"><rect x="102" y="1200" width="178" height="22" rx="11" /><text x="191.0" y="1215" text-anchor="middle">ShowMarkOnFollowingPages</text></g><g class="schema-chip schema-chip--more"><rect x="286" y="1200" width="56" height="22" rx="11" /><text x="314.0" y="1215" text-anchor="middle">+2</text></g></a></svg></div><ol class="report-schema__legend"><li><a href="#params-images"><span class="legend-num">1</span><span class="legend-text"><strong>Titel &amp; Zertifikatsnummer</strong><span class="legend-params">Cert_field, QR_Code_Value, ReportVersion …</span></span></a></li><li><a href="#params-textblocks"><span class="legend-num">2</span><span class="legend-text"><strong>Messmittel-Stammdaten</strong><span class="legend-params">Asset_description</span></span></a></li><li><a href="#params-required"><span class="legend-num">3</span><span class="legend-text"><strong>Auftraggeber:in &amp; Kalibrierdatum</strong><span class="legend-params">P_CTAG, PrefixTable, Sprache</span></span></a></li><li><a href="#params-showgroup"><span class="legend-num">4</span><span class="legend-text"><strong>Verfahren · Messbedingungen · Umgebung</strong><span class="legend-params">ShowGroup1Procedure, ShowGroup1ProcedureDocument, ShowGroup1MeasurementConditions …</span></span></a></li><li><a href="#5-unterberichte"><span class="legend-num">5</span><span class="legend-text"><strong>Eingesetzte Normale</strong><span class="legend-params">ShowGroup1StandardsTraceability, Cert_description, Cert_description_1</span></span></a></li><li><a href="#params-content"><span class="legend-num">6</span><span class="legend-text"><strong>Messergebnisse</strong><span class="legend-params">MeasurementDetails, ModernResultsHeader, ShowGroup1ResultsDetails …</span></span></a></li><li><a href="#params-textblocks"><span class="legend-num">7</span><span class="legend-text"><strong>Messunsicherheit &amp; Konformität</strong><span class="legend-params">Uncertainty_description, Measurements_description, Measurements_description_1 …</span></span></a></li><li><a href="#params-images"><span class="legend-num">8</span><span class="legend-text"><strong>Akkreditierung &amp; Unterschriften</strong><span class="legend-params">MarkNumber1, MarkNumber2, sign_names …</span></span></a></li></ol></div></details></section>
+      <section class="card report-info">
+        <h1 id="dakks-kalibrierschein-dakks-sample">DAkkS-Kalibrierschein (<code>DAKKS-SAMPLE</code>)</h1>
+<blockquote>
+<p><strong>Artefakt:</strong> <code>dakks-sample</code><br>
+<strong>Hauptbericht:</strong> <code>DAKKS-SAMPLE/main_reports/dakks-sample.jrxml</code><br>
+<strong>Unterberichte:</strong> <code>DAKKS-SAMPLE/subreports/Standard.jrxml</code>, <code>DAKKS-SAMPLE/subreports/Results.jrxml</code>, <code>DAKKS-SAMPLE/subreports/TextBlocks.jrxml</code></p>
+</blockquote>
+<hr>
+<h2 id="1-zweck-des-berichts">1. Zweck des Berichts</h2>
+<p>Der Bericht erzeugt einen vollständig <strong>DAkkS-konformen Kalibrierschein</strong> im
+calServer. Er kombiniert:</p>
+<ul>
+<li>Stammdaten des kalibrierten Messmittels (Bezeichnung, Typ, Serien-/Inventarnummer),</li>
+<li>Auftraggeberdaten (Kunde, Adresse, interne Referenzen),</li>
+<li>Kalibrier­ergebnisse inklusive Toleranzen, Messunsicherheit und Konformitäts­symbolik,</li>
+<li>die normativ vorgeschriebenen Textbausteine (Rückführbarkeit, Messunsicherheit,
+  Konformität, Zusatz­hinweise, Verfahren) sowie</li>
+<li>den DAkkS-Akkreditierungs­block (Markennummer, Logo, Unterschriften).</li>
+</ul>
+<p>Damit deckt der Bericht den typischen Anwendungs­fall einer akkreditierten
+Kalibrierstelle ab und ist gleichzeitig flexibel genug, um über Parameter an
+Kundenwünsche, Sprachen und Messmittel­varianten angepasst zu werden – ohne den
+Report selbst zu verändern.</p>
+<table>
+<thead>
+<tr>
+<th>Zielgruppe</th>
+<th>Nutzen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Anwender:innen</strong></td>
+<td>Erzeugt mit wenigen Parametern einen druckfertigen, mehrsprachigen Kalibrierschein.</td>
+</tr>
+<tr>
+<td><strong>Administrator:innen / Entwickler:innen</strong></td>
+<td>Dokumentierte SQL-Abfrage, Parameter­steuerung und Subreport-Struktur als Basis für individuelle Erweiterungen.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="2-schritt-fur-schritt-kalibrierschein-erzeugen">2. Schritt-für-Schritt: Kalibrierschein erzeugen</h2>
+<ol>
+<li><strong>Report öffnen</strong> – im calServer oder lokal via JasperStarter.</li>
+<li><strong>Kalibrierung wählen</strong> – den Pflicht­parameter <code>P_CTAG</code> mit der gewünschten
+   Kalibrier-ID füllen. Die Abfrage zieht anschließend alle verknüpften Geräte-
+   und Kundendaten.</li>
+<li><strong>Pfad &amp; Sprache setzen</strong> – <code>Reportpath</code> auf das Verzeichnis mit den
+   Unterberichten zeigen lassen und bei Bedarf <code>Sprache</code> (<code>Deutsch</code> /
+   <code>Englisch</code>) anpassen.
+   * Für JasperStarter steht unter
+     <code>DAKKS-SAMPLE/main_reports/dakks-sample_params.properties</code> eine
+     Vorlage bereit (je Parameter eine <code>key=value</code>-Zeile).</li>
+<li><strong>Textbausteine prüfen</strong> – optionale Parameter wie
+   <code>Cert_description</code>, <code>Measurements_description</code> oder
+   <code>Conformity_description_*</code> enthalten bereits DAkkS-konforme Standardtexte
+   und lassen sich bei Bedarf überschreiben.</li>
+<li><strong>Report ausgeben</strong> – typischerweise als PDF, alternativ in jedem von
+   JasperReports unterstützten Format.</li>
+</ol>
+<hr>
+<h2 id="3-inhalt-des-berichts">3. Inhalt des Berichts</h2>
+<ul>
+<li><strong>Titel- und Kopfbereich</strong> – dynamischer Titel (<code>Kalibrierschein</code> /
+  <code>Calibration Certificate</code>) inkl. Zertifikatsnummer aus <code>C2396</code>,
+  optional über <code>Cert_field</code> überschreibbar.</li>
+<li><strong>Messmittel-Stammdaten</strong> – Bezeichnung, Typ, Serien- und Inventarnummern
+  (<code>I4204</code>, <code>I4203</code>, <code>I4202</code>, <code>I4201</code>) sowie optionaler QR-/Barcode-Wert.</li>
+<li><strong>Auftraggeber:in</strong> – Kund:innenname und Adresse (<code>customer</code>), Datum der
+  Kalibrierung (<code>C2301</code>) sowie interne Referenzen (<code>C2307</code>, <code>C2327</code>). Eine
+  Anschrift mit mehr als vier Zeilen setzt die Vorlage kleiner, statt sie über
+  das Datum der Kalibrierung laufen zu lassen (<code>textAdjust="ScaleFont"</code>).</li>
+<li><strong>Kalibrierstatus</strong> – Informationen zu letzter und nächster Kalibrierung
+  (<code>C2308</code>, <code>C2311</code>, <code>C2312</code>) inklusive Hervorhebung der beteiligten Personen.</li>
+<li><strong>Normative Textblöcke</strong> – vordefinierte Absätze zu Rückführbarkeit,
+  Messunsicherheit, Konformität und Zusatzinformationen, um DAkkS-Anforderungen
+  zu erfüllen.</li>
+<li><strong>Unterberichte</strong> – Abschnitt „Eingesetzte Normale“ (Subreport
+  <code>Standard.jrxml</code>) und die mehrseitige Ergebnisdokumentation (Subreport
+  <code>Results.jrxml</code>).</li>
+</ul>
+<h3 id="hinweise-fur-den-alltag">Hinweise für den Alltag</h3>
+<ul>
+<li><strong>Sprachwechsel &amp; Textblöcke:</strong> Über <code>Sprache</code> werden alle Labels und Absätze
+  automatisch auf Deutsch oder Englisch gesetzt. Die JRXML-Datei enthält die
+  vollständigen Standard­formulierungen inline, sodass keine externe
+  <code>messages.properties</code> notwendig ist und Sonderzeichen unverfälscht erhalten
+  bleiben.</li>
+<li><strong>QR-Code &amp; Bilder:</strong> <code>QR_Code_Value</code> sowie <code>P_Image_Path</code> erlauben das
+  Einbinden von QR-Codes und Logos (z. B. DAkkS-Logo in der Fußzeile).</li>
+<li><strong>Unicode-Schrift:</strong> Der Report nutzt die von JasperStarter mitgelieferten
+  <strong>DejaVu-Schriften</strong> mit Identity-H-Encoding, sodass Umlaute und Sonderzeichen
+  ohne eingebettete TTF-Datei erhalten bleiben.</li>
+<li><strong>Seitenzahlen im Fließtext:</strong> Der Platzhalter <code>{0}</code> in <code>Results_description</code>
+  wird durch die Seite ersetzt, auf der die Messergebnisse beginnen. Die Zahl
+  steht erst fest, wenn der Unterbericht gelaufen ist; der Satz mit dem
+  Platzhalter wird deshalb als eigene Zeile am Berichtsende ausgewertet, der
+  restliche Text folgt darunter. Bis dahin druckte der Schein an dieser Stelle
+  immer „ab Seite 1“. Ein Text ohne <code>{0}</code> erscheint unverändert und ohne
+  Seitenzahl.</li>
+</ul>
+<hr>
+<h2 id="4-parameter">4. Parameter</h2>
+<p>Alle Parameter sind Strings, sofern nicht anders angegeben. Defaults stammen aus
+der JRXML-Datei und greifen automatisch, wenn der Parameter beim Aufruf nicht
+gesetzt wird. Die Spalte „Pflicht“ verwendet ✅ für zwingend erforderliche und ➖
+für optionale Parameter.</p>
+<h3 id="params-required">4.1 Pflichtparameter</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Pflicht</th>
+<th>Standardwert</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P_CTAG</code></td>
+<td>✅</td>
+<td>–</td>
+<td>Schlüssel (CTAG) der Kalibrierung in der calServer-Datenbank. Steuert sämtliche Datenbank­abfragen im Haupt- und in den Unterberichten und entscheidet damit, welche Kalibrierung gedruckt wird.</td>
+</tr>
+<tr>
+<td><code>Reportpath</code></td>
+<td>✅</td>
+<td><code>""</code></td>
+<td>Absolutes Basis­verzeichnis, in dem Haupt- und Unterberichte als <code>.jrxml</code>/<code>.jasper</code> liegen (typischerweise <code>.../DAKKS-SAMPLE</code>). Wird vom Hauptreport benötigt, um die Subreports <code>Standard</code> und <code>Results</code> zur Laufzeit auflösen zu können.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="params-locale">4.2 Mandanten-, Sprach- und Anzeige­parameter</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Pflicht</th>
+<th>Standardwert</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PageNumberPosition</code></td>
+<td>➖</td>
+<td><code>HeaderLeft</code></td>
+<td>Position der Seitenzahl »Seite x von y« (Sprachwahl über <code>Sprache</code>). Erlaubte Werte: <code>HeaderLeft</code>, <code>HeaderCenter</code>, <code>HeaderRight</code>, <code>FooterLeft</code>, <code>FooterCenter</code>, <code>FooterRight</code> oder <code>None</code> (Seitenzahl ausblenden). <code>HeaderLeft</code> (Default) entspricht der bisherigen Anzeige oben links. <strong><code>Header*</code>-Positionen erscheinen erst ab Seite 2</strong> – die Titelseite (Seite 1) hat keinen Seitenkopf und weist dort nur die Gesamtseitenzahl (»Anzahl Seiten des Kalibrierscheins«) aus; <strong><code>Footer*</code>-Positionen</strong> werden auch auf Seite 1 in der Fußzeile gedruckt.</td>
+</tr>
+<tr>
+<td><code>PageNumberBilingual</code></td>
+<td>➖</td>
+<td><code>Y</code></td>
+<td>Zweisprachige Seitenzahl. <code>Y</code> (Default) = zweizeilig: primäre Sprache (gemäß <code>Sprache</code>) oben, die andere Sprache darunter (kleiner/kursiv), z. B. »Seite 3 von 7« über »Page 3 of 7«. <code>N</code> = nur eine Sprache gemäß <code>Sprache</code>. Wirkt an der über <code>PageNumberPosition</code> gewählten Position; <code>None</code> blendet weiterhin alles aus. Wie bei <code>PageNumberPosition</code> erscheint die Zahl bei <code>Header*</code>-Positionen erst ab Seite 2 (Titelseite ohne Seitenkopf).</td>
+</tr>
+<tr>
+<td><code>PageNumberShowTotal</code></td>
+<td>➖</td>
+<td><code>Y</code></td>
+<td>Gesamtseitenzahl in der Seitenzahl. <code>Y</code> (Default) = »Seite x von y / Page x of y«, <code>N</code> = nur »Seite x / Page x« wie im früheren Layout. Gilt für alle Positionen aus <code>PageNumberPosition</code>. Links platzierte Seitenzahlen fluchten mit dem Fließtext.</td>
+</tr>
+<tr>
+<td><code>PageNumberOffsetY</code></td>
+<td>➖</td>
+<td><code>0</code></td>
+<td>Vertikaler Versatz der Seitenzahl in Punkt (1 pt = 0,35 mm), ergänzt <code>PageNumberPosition</code> um die Höhe. <code>0</code> (Default) = bisherige Lage, größere Werte schieben nach unten, etwa <code>30</code> auf die Höhe eines Logos im Briefpapier. Im Kopf (bis 300) rücken Trennlinie und Seiteninhalt um denselben Betrag mit; im Fuß (bis 22) bleibt die Seitenzahl in der Fußzeile. Leer, negativ oder keine Zahl = <code>0</code>.</td>
+</tr>
+<tr>
+<td><code>PrefixTable</code></td>
+<td>➖</td>
+<td><code>""</code></td>
+<td>Tabellen­präfix für mandanten­fähige Installationen (z. B. <code>cal_</code>). Wird per <code>$P!{PrefixTable}</code> direkt in die SQL-Statements eingesetzt und gilt zugleich für die Unterberichte.</td>
+</tr>
+<tr>
+<td><code>Sprache</code></td>
+<td>➖</td>
+<td><code>Deutsch</code></td>
+<td>Sprache aller Labels und eingebetteten Textbausteine. Erlaubte Werte: exakt <code>Deutsch</code> oder <code>Englisch</code>; abweichende Werte fallen auf <code>Deutsch</code> zurück.</td>
+</tr>
+<tr>
+<td><code>ReportVersion</code></td>
+<td>➖</td>
+<td><code>V0.8.2</code></td>
+<td>Versions­kennzeichnung, die im Titelbereich des Berichts ausgegeben wird.</td>
+</tr>
+<tr>
+<td><code>ReportVariantCode</code></td>
+<td>➖</td>
+<td><code>""</code></td>
+<td>Ressourcenname für die Layout­steuerung. Steht in <code>resource.report_template</code> für diesen Namen der Wert <code>1</code>, wird Variante <code>1</code> (mit Lücken) aktiviert; sonst läuft Variante <code>0</code> (Standard). Leer = Variante <code>0</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="params-images">4.3 Bilder, Codes und Akkreditierungs­block</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Pflicht</th>
+<th>Standardwert</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ShowMarkOnFollowingPages</code></td>
+<td>➖</td>
+<td><code>Y</code></td>
+<td>Blendet den Kennzeichnungs-/Akkreditierungsblock (<code>MarkNumber1</code>, <code>MarkNumber2</code>, Kalibrierdatum oben rechts) auf Folgeseiten ein/aus. <code>Y</code> = auf allen Seiten anzeigen (Default). <code>N</code> = nur auf Seite 1 anzeigen, ab Seite 2 ausblenden.</td>
+</tr>
+<tr>
+<td><code>ShowCalibrationMark</code></td>
+<td>➖</td>
+<td><code>Y</code></td>
+<td>Steuert den Kalibrierzeichen-Kasten (<code>MarkNumber1</code>, <code>MarkNumber2</code>, Kalibriermonat) samt Beschriftung „Kalibrierzeichen / Calibration mark“. <code>Y</code> = Kasten, Beschriftung und Werte drucken (Default). <code>V</code> = nur die drei Werte drucken, ohne Rahmen und Beschriftung: für Briefpapier, das das komplette Kalibrierzeichen (DAkkS-Symbol, Kasten, Beschriftung) mit leerem Kasten trägt. <code>N</code> = auf allen Seiten ausblenden, auch auf dem Deckblatt: für Scheine ohne Kalibrierzeichen. <code>N</code> hat Vorrang vor <code>ShowMarkOnFollowingPages</code>; bei <code>V</code> entscheidet <code>ShowMarkOnFollowingPages</code> weiter über die Folgeseiten.</td>
+</tr>
+<tr>
+<td><code>CompactHeaderWithoutMark</code></td>
+<td>➖</td>
+<td><code>N</code></td>
+<td>Seitenkopf ohne Kalibrierzeichen verkürzen. <code>N</code> (Default) = der Kopf behält seine Höhe. <code>Y</code> = auf Seiten ohne Kalibrierzeichen (<code>ShowCalibrationMark</code> = <code>N</code>, oder <code>ShowMarkOnFollowingPages</code> = <code>N</code> ab Seite 2) entfällt der Platz des Kastens: Die Trennlinie sitzt knapp unter der Seitenzahl (y 56 statt y 95), der Inhalt beginnt rund 40 pt höher. Mit <code>PageNumberOffsetY</code> wandern Seitenzahl, Linie und Inhalt gemeinsam.</td>
+</tr>
+<tr>
+<td><code>P_Image_Path</code></td>
+<td>➖</td>
+<td><code>""</code></td>
+<td>Pfad zu Logos/Siegeln, die im Kopf- und Fußbereich (z. B. DAkkS-Logo) eingeblendet werden. Wird auch an den Subreport <code>Results</code> durchgereicht.</td>
+</tr>
+<tr>
+<td><code>QR_Code_Value</code></td>
+<td>➖</td>
+<td><code>""</code></td>
+<td>Inhalt für das QR-/Barcode-Element (z. B. URL zum digitalen Zertifikat). Bleibt der Wert leer, wird kein QR-Code gerendert.</td>
+</tr>
+<tr>
+<td><code>MarkNumber1</code></td>
+<td>➖</td>
+<td><code>""</code></td>
+<td>Laufende Nummer im Kalibrierzeichen. Leer (Default): Die Nummer kommt aus der Kalibrierscheinnummer (<code>cert_field</code>, siehe <code>Cert_field</code>), jeder Schein trägt damit seine eigene. Ein gesetzter Wert geht vor. In beiden Fällen wird nur der erste durch Leerzeichen getrennte Teil gedruckt, sodass z. B. <code>123456 (intern)</code> zu <code>123456</code> wird. Vorher war der Standardwert der Platzhalter <code>123456</code>.</td>
+</tr>
+<tr>
+<td><code>MarkNumber2</code></td>
+<td>➖</td>
+<td><code>D-K-\nYYYYY-ZZ-N</code></td>
+<td>Zweite Markennummer (Akkreditierungs­kennung). <code>\n</code> erzeugt einen Zeilenumbruch im gedruckten Block.</td>
+</tr>
+<tr>
+<td><code>sign_names</code></td>
+<td>➖</td>
+<td><code>Y</code></td>
+<td>Steuert die Anzeige der Namen im Unterschriftsbereich. Werte: <code>Y</code> (anzeigen, Default auch bei fehlendem Parameter) oder <code>N</code> (ausblenden).</td>
+</tr>
+</tbody>
+</table>
+<h4 id="letterhead-areas">Briefpapier: was der Bericht frei lässt</h4>
+<p>Der Bericht druckt weder Logo noch Titel noch Laboranschrift. Das trägt das
+Briefpapier, das calServer unter jede Seite legt (Berichtseinstellungen,
+PDF-Vorlage mit einer Seite für das Deckblatt und einer für die Folgeseiten).
+Wer eines baut, braucht die Flächen, die der Bericht selbst belegt. Angaben in
+Punkten von der oberen linken Blattecke, Blatt 595 × 842:</p>
+<table>
+<thead>
+<tr>
+<th>Seite</th>
+<th>Der Bericht belegt</th>
+<th>Frei für das Briefpapier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deckblatt</td>
+<td>Inhalt von y 358 bis 760. Kalibrierzeichen-Kasten x 512–569, y 271–345, Beschriftung x 412–502, y 308–334</td>
+<td>y 22–350 über die ganze Breite (mit Kalibrierzeichen: rechts nur bis y 265), Fuß ab y 770</td>
+</tr>
+<tr>
+<td>Folgeseiten</td>
+<td>Kopf y 12–100: Seitenzahl je nach <code>PageNumberPosition</code> links, mittig oder rechts (y 20–52), Kalibrierzeichen-Kasten x 510–567, y 19–93, Linie auf y 95. Fuß y 767–830, nur bei <code>Footer*</code>-Seitenzahl</td>
+<td>im Kopf, was Seitenzahl und Kasten übrig lassen; im Fuß alles neben der Seitenzahl</td>
+</tr>
+</tbody>
+</table>
+<p>Drei Dinge, die dabei regelmäßig schiefgehen:</p>
+<ul>
+<li>Ein Logo oben links auf den Folgeseiten liegt unter der Seitenzahl, solange
+  <code>PageNumberPosition</code> auf <code>HeaderLeft</code> steht. <code>FooterRight</code> räumt den Kopf.</li>
+<li>Ein Siegel oder Kopffeld für das Kalibrierzeichen gehört bündig über den
+  Kasten (Unterkante y 271), dann wirkt beides wie ein Element.</li>
+<li>Trägt das Briefpapier das komplette Kalibrierzeichen, also DAkkS-Symbol,
+  Kasten und Beschriftung, <code>ShowCalibrationMark</code> auf <code>V</code> setzen: Der Bericht
+  druckt dann nur noch die drei Werte, und zwar an dieselbe Stelle wie mit
+  <code>Y</code>. Der Kasten im Briefpapier muss deshalb genau auf den Flächen der
+  Tabelle oben liegen, mit den Trennlinien auf y 291 und y 324 (Deckblatt)
+  bzw. y 39 und y 72 (Folgeseiten): oben die laufende Nummer, in der Mitte
+  die D-K-Nummer, unten der Kalibriermonat. Mit <code>ShowMarkOnFollowingPages</code> =
+  <code>N</code> druckt der Bericht die Werte nur auf dem Deckblatt; dann darf die
+  Folgeseite des Briefpapiers keinen leeren Kasten tragen.</li>
+<li>Trägt das Briefpapier auch die Nummern oder soll der Schein gar kein
+  Kalibrierzeichen zeigen, <code>ShowCalibrationMark</code> auf <code>N</code> setzen. Mit
+  <code>CompactHeaderWithoutMark</code> = <code>Y</code> gewinnt der Inhalt der Folgeseiten dann den
+  Platz des Kastens (Linie auf y 56 statt y 95).</li>
+<li>Soll die Seitenzahl auf der Höhe eines Logos stehen, <code>PageNumberOffsetY</code>
+  setzen (Punkt nach unten, links/mittig/rechts weiter über
+  <code>PageNumberPosition</code>). Linie und Inhalt rücken im Kopf mit.</li>
+<li>Das Briefpapier liegt unter dem Bericht. Eine Fläche im Briefpapier verdeckt
+  nie Berichtstext, ein Logo unter einer Tabelle scheint aber durch.</li>
+</ul>
+<h3 id="params-content">4.4 Zertifikats- und Inhaltssteuerung</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Pflicht</th>
+<th>Standardwert</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Cert_field</code></td>
+<td>➖</td>
+<td><code>""</code></td>
+<td>Quelle der Zertifikats­nummer und des Kalibrier­kennzeichens. Erlaubte Werte: <code>C2396</code>, <code>C2395</code>, <code>C2364</code> oder <code>C2356</code>; andere Werte fallen auf <code>C2356</code> zurück. Wird zugleich an den Subreport <code>Standard</code> durchgereicht.</td>
+</tr>
+<tr>
+<td><code>MeasurementDetails</code></td>
+<td>➖</td>
+<td><code>1</code></td>
+<td>Wählt eines der Messwert-Layouts im Subreport <code>Results</code> (<code>1</code> Basis­darstellung, <code>2</code>/<code>22</code> formatierte Eingaben, <code>21</code> Kurzform ohne Spezifikations­spalten, <code>3</code> autoformatierte Anzeige, <code>4</code> ISO-konforme Unsicherheit, <code>5</code> MET/CAL-Layout für DAkkS-Scheine, <code>51</code> MET/CAL-Layout für Werkskalibrierscheine, <code>52</code> MET/CAL-Layout mit Konformitätssymbolen statt Pass/Fail und Messunsicherheit im technischen Format). Leere, nicht-numerische <strong>und unbekannte</strong> Eingaben werden als <code>1</code> behandelt — eine unbekannte Zahl druckte bis dahin eine komplett leere Ergebnistabelle, ohne Kopf und ohne Hinweis. <strong>Die Variante entscheidet über das Layout, nicht darüber, ob Zahlen erscheinen</strong> – Sollwert und Messwert greifen auf das jeweils andere Spaltenpaar zurück (siehe Abschnitt 5.2).</td>
+</tr>
+<tr>
+<td><code>ModernResultsHeader</code></td>
+<td>➖</td>
+<td><code>Y</code></td>
+<td>Tabellenkopf-Stil im <code>Results</code>-Unterbericht. Standard ist der moderne Kopf ohne umlaufende Rahmen (gilt auch für leere oder unbekannte Werte); nur ein explizites <code>N</code> schaltet auf den klassischen Kopf mit Rahmen zurück. Beide Stile sind je <code>MeasurementDetails</code>-Variante an den Datenspalten ausgerichtet.</td>
+</tr>
+<tr>
+<td><code>ExpUncType</code></td>
+<td>➖</td>
+<td><code>""</code></td>
+<td>Freitext für ergänzende Hinweise zur erweiterten Messunsicherheit (z. B. <code>k=2</code>-Anmerkungen).</td>
+</tr>
+<tr>
+<td><code>environmental_conditions</code></td>
+<td>➖</td>
+<td><code>""</code></td>
+<td>Name der Ressource, deren Klimabereich gedruckt wird. Der Bericht joint <code>resource.name = $P{environmental_conditions}</code> und liest deren Feld „Umgebungs­bedingungen“ (<code>environment_resources</code>) – ein Text mit <code>\|</code> als Trenner, links die Temperatur, rechts die Feuchte, jeweils mit Einheit, z. B. <code>21,0 ... 23,0 °C\|40 ... 60 %</code>. <strong>Jede Hälfte fällt für sich zurück:</strong> bleibt sie leer, druckt der Schein den an der Kalibrierung erfassten Wert (<code>C2311</code> + <code>°C</code> bzw. <code>C2312</code> + <code>%</code>). So steht der Klimabereich des Labors einmal an der Ressource statt in jedem Bericht erneut.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="params-textblocks">4.5 Normative Textbausteine</h3>
+<p>Alle Textbaustein-Parameter sind optional. Sie sind im JRXML mit DAkkS-konformen
+Standard­formulierungen (de/en gemäß <code>Sprache</code>) vorbelegt; durch Übergabe eines
+eigenen Werts wird der Standard überschrieben.</p>
+<p><strong>Die Prozedur schlägt den Parameter.</strong> Die drei <code>Calibration_*</code>-Bausteine sind
+reine Fallbacks: Liefert die zur Kalibrierung gehörende Prozedur einen Text,
+gewinnt sie. Gepflegt gehören diese Angaben deshalb an die Prozedur – sie gelten
+dort je Prüfmittel, der Parameter dagegen je Bericht. Welches Kalibrierfeld den
+Prozedurnamen trägt, entscheidet der Join <code>procedures.procedure_name = c.C2320</code>
+(V2: die Berichtsvariable <code>procedure_field</code>); ohne treffende Prozedur bleiben
+alle vier Prozedur-Abschnitte bei ihren Fallbacks.</p>
+<table>
+<thead>
+<tr>
+<th>Abschnitt</th>
+<th>Feld der Prozedur</th>
+<th>Fallback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kalibrier­verfahren</td>
+<td><code>procedure_description</code></td>
+<td><code>Calibration_procedure_1</code> → „Kalibrierverfahren nicht angegeben“</td>
+</tr>
+<tr>
+<td>Verfahrens­anweisung</td>
+<td><code>calibration_method</code></td>
+<td><code>Calibration_document</code> → „Verfahrensanweisung nicht angegeben“</td>
+</tr>
+<tr>
+<td>Messbedingungen</td>
+<td><code>measurement_conditions</code></td>
+<td>„im permanenten Labor“</td>
+</tr>
+<tr>
+<td>Geltungs­bereich</td>
+<td><code>scope</code></td>
+<td><code>calibration_item</code> → <code>standards</code> → <code>Calibration_procedure_2</code> → „--“</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Die Entscheidungsregel setzt den Abschnitt Konformität (calServer V2).</strong> Hat
+calServer Punkte der Kalibrierung bewertet, setzt es <code>Conformity_description_1</code>
+bis <code>_3</code> nach der Entscheidungs­regel der Kalibrierung (ISO/IEC 17025:2017
+7.8.6.2): Die Einleitung nennt die Regel mit ihrem Abschnitt in
+ILAC-G8:09/2019 und das Schutzband, Zeichen und Legende passen zur Regel. Die
+nichtbinäre Regel erklärt <code>?</code>, <code>!?</code>, <code>!</code> und <code>*</code> wie der Standardtext, die
+beiden binären Regeln nur <code>!</code> und <code>*</code>. Eine Berichts­variable mit Text geht
+vor, eine leere zählt als nicht gesetzt. Ohne von calServer bewertete Punkte
+(importiert, ohne Toleranz) und in V1 bleibt es bei den Standardtexten. Wer
+eigene Texte hinterlegt, hält die Zeichen neben ihren Absätzen: Zwischen zwei
+Zeichen in <code>_2</code> stehen so viele Leerzeilen, wie der Absatz zum oberen Zeichen
+in <code>_3</code> Zeilen hat.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Pflicht</th>
+<th>Standardwert</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Cert_description</code></td>
+<td>➖</td>
+<td>sprachabhängig</td>
+<td>Einleitender Vorspann zum Zertifikat (Geltungs­bereich, Verbreitung).</td>
+</tr>
+<tr>
+<td><code>Cert_description_1</code></td>
+<td>➖</td>
+<td>sprachabhängig</td>
+<td>Folgeabsatz zur Rückführbarkeit / Akkreditierung.</td>
+</tr>
+<tr>
+<td><code>Asset_description</code></td>
+<td>➖</td>
+<td>sprachabhängig</td>
+<td>Kurzbeschreibung des kalibrierten Messmittels (Asset).</td>
+</tr>
+<tr>
+<td><code>Results_description</code></td>
+<td>➖</td>
+<td>sprachabhängig</td>
+<td>Hinweistext zu den Mess­ergebnissen; nutzt <code>msg(..., Seite)</code> für dynamische Seitenverweise.</td>
+</tr>
+<tr>
+<td><code>Measurements_description</code></td>
+<td>➖</td>
+<td>sprachabhängig</td>
+<td>Erläuterung zur Methodik der Mess­unsicherheit (z. B. GUM).</td>
+</tr>
+<tr>
+<td><code>Measurements_description_1</code></td>
+<td>➖</td>
+<td>sprachabhängig</td>
+<td>Folgeabsatz zur Mess­unsicherheits­methodik.</td>
+</tr>
+<tr>
+<td><code>Uncertainty_description</code></td>
+<td>➖</td>
+<td>sprachabhängig</td>
+<td>Vollständiger Textblock zu Messunsicherheiten. Wird der Parameter gesetzt, ersetzt er den kompletten Standard­abschnitt.</td>
+</tr>
+<tr>
+<td><code>Conformity_description_1</code></td>
+<td>➖</td>
+<td>sprachabhängig</td>
+<td>Einleitung zur Konformitäts­bewertung. calServer V2 setzt sie nach der Entscheidungs­regel der Kalibrierung (siehe oben).</td>
+</tr>
+<tr>
+<td><code>Conformity_description_2</code></td>
+<td>➖</td>
+<td>sprachabhängig</td>
+<td>Mehrzeilige Kurzlegende zu den Konformitäts­symbolen, ein Zeichen je Absatz von <code>Conformity_description_3</code>: <code>?</code>, <code>!?</code>, <code>!</code>, <code>*</code> bei der nichtbinären Regel, <code>!</code> und <code>*</code> bei den binären.</td>
+</tr>
+<tr>
+<td><code>Conformity_description_3</code></td>
+<td>➖</td>
+<td>sprachabhängig</td>
+<td>Texte zu den Konformitäts­symbolen, ein Absatz je Zeichen von <code>Conformity_description_2</code>.</td>
+</tr>
+<tr>
+<td><code>Additional_information</code></td>
+<td>➖</td>
+<td>sprachabhängig</td>
+<td>Zusatzhinweise, u. a. zur internationalen DAkkS-Anerkennung.</td>
+</tr>
+<tr>
+<td><code>Calibration_procedure_1</code></td>
+<td>➖</td>
+<td>sprachabhängig</td>
+<td>Fallback für das angewendete Kalibrier­verfahren. Der bessere Ort ist das Feld „Beschreibung“ der Prozedur.</td>
+</tr>
+<tr>
+<td><code>Calibration_procedure_2</code></td>
+<td>➖</td>
+<td>sprachabhängig</td>
+<td>Fallback für den Geltungs­bereich, wenn weder Prozedur-Scope noch Kalibrier­gegenstand noch Normale gefüllt sind. Der bessere Ort ist das Feld „Geltungsbereich“ der Prozedur.</td>
+</tr>
+<tr>
+<td><code>Calibration_document</code></td>
+<td>➖</td>
+<td>sprachabhängig</td>
+<td>Fallback für die Verfahrens­anweisung bzw. das QMS-Dokument. Der bessere Ort ist das Feld „Kalibriermethode“ der Prozedur.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Textbausteine mit Bildern (calServer V2, Contract v1.15).</strong> calServer V2
+pflegt die Texte der Abschnitte Kalibrierverfahren, Messunsicherheiten und
+Weitere Hinweise als Textbausteine an der Prüfprozedur. Ein reiner Text kommt
+wie bisher als HTML im Parameter des Abschnitts an. Enthält ein Baustein ein
+Bild (Formel, Diagramm, Foto), setzt calServer zusätzlich einen der drei
+Systemparameter unten. Dann druckt an Stelle des Textfelds der Subreport
+<code>TextBlocks.jrxml</code> die Folge aus Texten und Bildern (siehe 5.3). Ohne Bild
+bleibt der Parameter leer, und der Abschnitt druckt exakt wie zuvor.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Pflicht</th>
+<th>Standardwert</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Text_blocks_method</code></td>
+<td>➖</td>
+<td>leer</td>
+<td>Kalibrierverfahren als JSON-Liste aus Text- und Bildeinträgen; gesetzt nur, wenn ein Baustein des Abschnitts ein Bild trägt.</td>
+</tr>
+<tr>
+<td><code>Text_blocks_uncertainty</code></td>
+<td>➖</td>
+<td>leer</td>
+<td>Dasselbe für die Messunsicherheiten.</td>
+</tr>
+<tr>
+<td><code>Text_blocks_notes</code></td>
+<td>➖</td>
+<td>leer</td>
+<td>Dasselbe für die weiteren Hinweise.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="params-showgroup">4.6 Abschnittsumschalter (<code>ShowGroup1*</code>)</h3>
+<p>Alle Abschnitts­parameter sind Strings (Default bzw. fehlender Parameter: <code>Y</code>)
+und können auf <code>Y</code> (anzeigen) oder <code>N</code> (ausblenden) gesetzt werden. Die Werte
+<code>0</code>, <code>false</code> oder <code>no</code> werden ebenfalls als „nicht anzeigen“ interpretiert.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Pflicht</th>
+<th>Standardwert</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ShowGroup1CalibrationItem</code></td>
+<td>➖</td>
+<td><code>Y</code></td>
+<td>Abschnitt „Kalibriergegenstand / Unit under test“.</td>
+</tr>
+<tr>
+<td><code>ShowGroup1IncomingDate</code></td>
+<td>➖</td>
+<td><code>Y</code></td>
+<td>Abschnitt „Datum der Anlieferung / Incoming Date“.</td>
+</tr>
+<tr>
+<td><code>ShowGroup1Condition</code></td>
+<td>➖</td>
+<td><code>Y</code></td>
+<td>Abschnitt „Zustand bei Eingang/Ausgang“.</td>
+</tr>
+<tr>
+<td><code>ShowGroup1Spacer</code></td>
+<td>➖</td>
+<td><code>Y</code></td>
+<td>Optionaler Abstand vor dem Verfahren.</td>
+</tr>
+<tr>
+<td><code>ShowGroup1Procedure</code></td>
+<td>➖</td>
+<td><code>Y</code></td>
+<td>Abschnitt „Kalibrierverfahren“ (Text aus der Prozedur, siehe 4.5).</td>
+</tr>
+<tr>
+<td><code>ShowGroup1ProcedureDocument</code></td>
+<td>➖</td>
+<td><code>Y</code></td>
+<td>Abschnitt „Verfahrens­anweisung / QMS-Dokument“ (Kalibriermethode der Prozedur, siehe 4.5).</td>
+</tr>
+<tr>
+<td><code>ShowGroup1MeasurementConditions</code></td>
+<td>➖</td>
+<td><code>Y</code></td>
+<td>Abschnitt „Messbedingungen“ (Feld „Messbedingungen“ der Prozedur, siehe 4.5).</td>
+</tr>
+<tr>
+<td><code>ShowGroup1CalibrationPlace</code></td>
+<td>➖</td>
+<td><code>Y</code></td>
+<td>Abschnitt „Ort der Kalibrierung“.</td>
+</tr>
+<tr>
+<td><code>ShowGroup1EnvironmentalConditions</code></td>
+<td>➖</td>
+<td><code>Y</code></td>
+<td>Abschnitt „Umgebungsbedingungen“ (Ressource aus <code>environmental_conditions</code>, siehe 4.4).</td>
+</tr>
+<tr>
+<td><code>ShowGroup1StandardsTraceability</code></td>
+<td>➖</td>
+<td><code>Y</code></td>
+<td>Abschnitt „Verwendete Normale / Rückführung“.</td>
+</tr>
+<tr>
+<td><code>ShowGroup1ResultsIntro</code></td>
+<td>➖</td>
+<td><code>Y</code></td>
+<td>Einleitung zu den Mess­ergebnissen.</td>
+</tr>
+<tr>
+<td><code>ShowGroup1MeasurementUncertainty</code></td>
+<td>➖</td>
+<td><code>Y</code></td>
+<td>Abschnitt „MESSUNSICHERHEITEN / UNCERTAINTY OF MEASUREMENTS“.</td>
+</tr>
+<tr>
+<td><code>ShowGroup1Conformity</code></td>
+<td>➖</td>
+<td><code>Y</code></td>
+<td>Abschnitt „KONFORMITÄT / CONFORMITY“.</td>
+</tr>
+<tr>
+<td><code>ShowGroup1AdditionalInformation</code></td>
+<td>➖</td>
+<td><code>Y</code></td>
+<td>Abschnitt „WEITERE HINWEISE / ADDITIONAL INFORMATION“.</td>
+</tr>
+<tr>
+<td><code>ShowGroup1ResultsDetails</code></td>
+<td>➖</td>
+<td><code>Y</code></td>
+<td>Tabellen­abschnitt „MESSERGEBNISSE / MEASUREMENTS RESULTS“.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="5-unterberichte">5. Unterberichte</h2>
+<p>Beide Unterberichte verwenden die gleiche Datenbank­verbindung wie der
+Hauptreport und teilen sich die Parameter <code>PrefixTable</code>, <code>Sprache</code>, <code>P_CTAG</code>
+sowie optional <code>P_Image_Path</code>. <code>Cert_field</code> wird zusätzlich an
+<code>Standard.jrxml</code> durchgereicht.</p>
+<h3 id="51-subreportsstandardjrxml">5.1 <code>subreports/Standard.jrxml</code></h3>
+<ul>
+<li><strong>Zweck:</strong> Tabelle der eingesetzten Normale (Referenz­geräte) inklusive
+  Inventar­nummer, Beschreibung, Hersteller, Typ sowie letztem und nächstem
+  Kalibrier­datum und Kalibrier­kennzeichen.</li>
+<li><strong>SQL-Grundlage:</strong>
+  <code>sql
+  SELECT DISTINCT i.I4201, i.I4202, i.I4203, i.I4204,
+                  c.C2301, c.C2303, c.C2364
+  FROM $P!{PrefixTable}standards t
+  LEFT JOIN $P!{PrefixTable}inventory  i ON t.C2430 = i.MTAG
+  LEFT JOIN $P!{PrefixTable}calibration c ON c.MTAG = i.MTAG AND c.C2339 = 1
+  WHERE t.CTAG = $P{P_CTAG};</code></li>
+<li><strong>Layout:</strong> Querformat-Tabelle mit sieben Spalten (<code>Inv.Nr</code>, <code>Beschreibung</code>,
+  <code>Hersteller</code>, <code>Typ</code>, <code>letzte Kal.</code>, <code>nächste Kal.</code>, <code>Kalibrier­kennzeichen</code>).
+  Die Spaltenüberschriften richten sich nach <code>Sprache</code>.</li>
+</ul>
+<h3 id="52-subreportsresultsjrxml">5.2 <code>subreports/Results.jrxml</code></h3>
+<ul>
+<li><strong>Zweck:</strong> Listet die Mess­ergebnisse der gewählten Kalibrierung. Je Zeile
+  werden Beschreibung, Sollwert, Messwert, zulässige Abweichungen, Mess­unsicher­heit
+  und Status­symbol ausgegeben.</li>
+<li><strong>SQL-Grundlage:</strong> Liest direkt aus <code>$P!{PrefixTable}results</code> und reduziert
+  alle Felder per <code>COALESCE(...)</code> auf Strings. Filter: <code>WHERE ctag = $P{P_CTAG}</code>.</li>
+<li><strong>Woher Sollwert und Messwert kommen:</strong> Beide stehen je nach Erfassungsweg in
+  einem von zwei Spaltenpaaren — <code>fixq</code>/<code>varq</code> (Sollwert des Prüfschritts und
+  Ablesung) oder <code>sys_actual</code>/<code>uut_ind</code> (Wert des Normals und Anzeige des
+  Prüflings). MET/CAL liefert beide Paare; die calServer-Messwertaufnahme füllt
+  <code>sys_actual</code>/<code>uut_ind</code> nur für numerische Schritte mit gesetztem <code>tol_ref</code>.
+  Jede Layout-Variante band früher genau ein Paar und druckte eine leere Spalte,
+  wenn der Wert im anderen stand — sichtbar als Ergebnistabelle ohne Zahlen bei
+  ungesetztem <code>MeasurementDetails</code>. Heute greifen die Variablen <code>FixqValue</code> /
+  <code>SysActualValue</code> / <code>VarqValue</code> / <code>UutIndValue</code> auf die Schwesterspalte zurück,
+  wenn die eigene leer ist; Präfix und Einheit folgen der Spalte, aus der der
+  Wert stammt. <strong>Sind beide Paare gefüllt, druckt jede Variante unverändert das
+  Paar, das sie schon immer gedruckt hat.</strong></li>
+<li><strong>Messbedingungen (<code>test_desc</code>):</strong> Die erste Spalte trägt die Bezeichnung des
+  Prüfschritts aus der Prozedur. Wer sie sprechend haben will („Kanal 1,
+  Anzeigeabweichung bei 15 °C“), pflegt sie in der Prozedur — der Bericht
+  formatiert sie nur.</li>
+<li><strong>Einheiten in den Wertespalten:</strong> Die Varianten <code>2</code>, <code>21</code>, <code>22</code>, <code>3</code> und <code>4</code>
+  setzen jede Wertespalte nach derselben Regel zusammen — Wert, SI-Vorsatz,
+  Einheit, Vorsatz und Einheit zusammengeschrieben (<code>9.9 mg</code>, nicht <code>9.9 m g</code>).
+  Trägt der Wert die Einheit schon im Text (<code>10 V</code>, <code>i.O.</code>), kommt nichts dazu;
+  geprüft wird der Rest hinter der Zahl, damit das <code>E</code> einer
+  Exponentialschreibweise nicht für eine Einheit gehalten wird. Variante <code>1</code> ist
+  die Basisdarstellung und druckt bewusst die Rohwerte ohne Vorsatz und Einheit;
+  ihre Spalten sind 54 px breit und nehmen keine Einheit mehr auf. Wer Einheiten
+  im Ausdruck braucht, nimmt <code>2</code> oder <code>22</code> — dieselben Spalten, formatiert.</li>
+<li><strong>Die Varianten auf einen Blick:</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Variante</th>
+<th>Spalten (links nach rechts)</th>
+<th>Sollwert / Messwert aus</th>
+<th>Einheiten in den Wertespalten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td>Messbedingungen · Sollwert · untere Spez. · Messwert · obere Spez. · % rel. Abw. · erw. MU · % Tol · Konformität</td>
+<td><code>fixq</code> / <code>varq</code></td>
+<td>nein (Basisdarstellung, Rohwerte)</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>wie <code>1</code>, breitere Spalten</td>
+<td><code>fixq</code> / <code>varq</code></td>
+<td>ja</td>
+</tr>
+<tr>
+<td><code>22</code></td>
+<td>wie <code>2</code></td>
+<td><code>sys_actual</code> / <code>uut_ind</code></td>
+<td>ja</td>
+</tr>
+<tr>
+<td><code>21</code></td>
+<td>Messbedingungen · Sollwert · Messwert · % rel. Abw. · erw. MU</td>
+<td><code>sys_actual</code> / <code>uut_ind</code></td>
+<td>ja</td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td>Messbedingungen · Sollwert · Messwert · % rel. Abw. · erw. MU · % Tol · Konformität</td>
+<td><code>fixq</code> / <code>varq</code></td>
+<td>ja</td>
+</tr>
+<tr>
+<td><code>4</code></td>
+<td>wie <code>3</code>, Unsicherheit aus <code>exp_uncert_iso_p</code> statt <code>exp_uncert_iso_e</code></td>
+<td><code>fixq</code> / <code>varq</code></td>
+<td>ja</td>
+</tr>
+<tr>
+<td><code>5</code></td>
+<td>Test · Bereich · Richtiger Wert / Messbedingung · Anzeige · Toleranz · Abweichung · erw. MU · % Tol. / Hinweise</td>
+<td><code>sys_actual</code> / <code>uut_ind</code></td>
+<td>ja</td>
+</tr>
+<tr>
+<td><code>51</code></td>
+<td>Test · Bereich · Richtiger Wert / Messbedingung · Anzeige · Toleranz · Abweichung · % Tol. · erw. MU · Hinweise</td>
+<td><code>sys_actual</code> / <code>uut_ind</code></td>
+<td>ja</td>
+</tr>
+<tr>
+<td><code>52</code></td>
+<td>wie <code>5</code>; % Tol. ohne die Wörter Pass/Fail, erw. MU mit zwei signifikanten Stellen und SI-Vorsatz</td>
+<td><code>sys_actual</code> / <code>uut_ind</code></td>
+<td>ja</td>
+</tr>
+</tbody>
+</table>
+<p>Jede Spalte jeder Variante hat eine Datenzelle, und jede Datenzelle steht
+  exakt unter ihrem Spaltenkopf — in beiden Kopfstilen. <code>21</code> und <code>22</code> drucken
+  bewusst das andere Spaltenpaar; welches von beiden der Sollwert ist, hängt am
+  Toleranzbezug der Prozedur, deshalb gibt es die Varianten überhaupt.</p>
+<ul>
+<li><strong>Varianten <code>5</code>, <code>51</code> und <code>52</code> (MET/CAL-Layout):</strong> Alle drei folgen dem Aufbau der
+  MET/CAL-Kalibrierscheine und lesen dafür Spalten, die die anderen Varianten
+  nicht brauchen. Jede davon darf leer sein.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>Quelle</th>
+<th>Rückfall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test</td>
+<td>Hauptnummer aus <code>test_step</code> (<code>1.001</code> wird <code>0001</code>); nicht-numerische Werte unverändert</td>
+<td>leer</td>
+</tr>
+<tr>
+<td>Bereich</td>
+<td><code>uut_range</code> (+<code>_p</code>/<code>_u</code>)</td>
+<td>leer</td>
+</tr>
+<tr>
+<td>Richtiger Wert</td>
+<td><code>sys_actual</code> (+<code>_p</code>/<code>_u</code>)</td>
+<td><code>fixq</code></td>
+</tr>
+<tr>
+<td>Messbedingung (zweite Zeile)</td>
+<td><code>condition2</code></td>
+<td><code>@</code> + <code>mod1</code> (+<code>_p</code>/<code>_u</code>)</td>
+</tr>
+<tr>
+<td>Anzeige</td>
+<td><code>uut_ind</code> (+<code>_p</code>/<code>_u</code>)</td>
+<td><code>varq</code></td>
+</tr>
+<tr>
+<td>Toleranz</td>
+<td><code>tol_pos</code> / <code>tol_neg</code> (+<code>_p</code>/<code>_u</code>)</td>
+<td><code>tol</code> (+<code>_p</code>/<code>_u</code>), sonst halbe Spanne aus <code>upper_limit</code> − <code>lower_limit</code></td>
+</tr>
+<tr>
+<td>Abweichung</td>
+<td><code>error</code> (+<code>_p</code>/<code>_u</code>)</td>
+<td>Anzeige − richtiger Wert, wenn beide dieselbe Einheit tragen</td>
+</tr>
+<tr>
+<td>erw. MU</td>
+<td><code>exp_uncert</code> (+<code>_p</code>/<code>_u</code>), <code>°C</code> wird <code>K</code></td>
+<td>leer</td>
+</tr>
+<tr>
+<td>% Tol.</td>
+<td><code>tol_err</code>, drei signifikante Stellen, dahinter <code>Pass</code> oder <code>Fail</code> aus <code>pass_fail</code></td>
+<td>leer</td>
+</tr>
+<tr>
+<td>Hinweise</td>
+<td><code>?</code>, <code>!?</code>, <code>!</code> aus <code>pass_fail</code>, dazu <code>*</code> aus <code>accred</code></td>
+<td>leer</td>
+</tr>
+</tbody>
+</table>
+<p>Toleranz und Abweichung druckt Variante <code>5</code> wie MET/CAL mit drei
+  signifikanten Stellen und dem passenden SI-Vorsatz (<code>0.63 °C</code> wird <code>630 mK</code>,
+  <code>0.0000105 V</code> wird <code>10.5 µV</code>); als Temperaturdifferenz steht <code>K</code> statt <code>°C</code>.
+  Einheiten ohne Vorsatz (<code>%rH</code>, <code>%</code>, <code>dB</code>) bleiben, wie sie erfasst sind. Eine
+  asymmetrische Toleranz steht zweizeilig als <code>+…</code> und <code>-…</code>. Variante <code>51</code>
+  druckt die Toleranz in der erfassten Einheit ohne Umrechnung (<code>0.63 °C</code>), die
+  Abweichung wie Variante <code>5</code>. <code>test_desc</code> hat in diesen Layouts keine Spalte;
+  Zwischenüberschriften kommen wie bei MET/CAL aus <code>remark</code>-Zeilen und stehen
+  in Normalschrift statt fett.</p>
+<p>Variante <code>52</code> ist Variante <code>5</code> mit zwei Unterschieden:</p>
+<ul>
+<li><strong>Konformität nur als Symbol.</strong> Hinter der Toleranzausnutzung steht kein
+    <code>Pass</code> oder <code>Fail</code>. Die Aussage tragen allein die Symbole der Legende im
+    Abschnitt Konformität: kein Symbol heißt innerhalb der Spezifikation, <code>?</code>
+    innerhalb, aber wegen der Messunsicherheit nicht eindeutig, <code>!?</code> außerhalb,
+    aber nicht eindeutig, <code>!</code> außerhalb. <code>*</code> kennzeichnet weiter die Zeilen
+    nach <code>accred</code>. Die Zuordnung aus <code>pass_fail</code> ist dieselbe wie in <code>5</code>.</li>
+<li><strong>Erweiterte Messunsicherheit im technischen Format.</strong> Der Zahlenwert wird
+    auf zwei signifikante Stellen gerundet (EA-4/02 M:2022, Abschnitt 6.3;
+    DAkkS-DKD-3) und mit einem SI-Vorsatz in Dreierschritten gedruckt, sodass
+    die Zahl zwischen 1 und 999 liegt: <code>0.31 K</code> wird <code>310 mK</code>, <code>0.000058 V</code>
+    wird <code>58 µV</code>, <code>0.003 mV</code> wird <code>3.0 µV</code>. <code>°C</code> wird wie bisher <code>K</code>. Gerundet
+    wird kaufmännisch; bei zwei Stellen verkleinert das den Wert nie um mehr
+    als 5 %, die Grenze, ab der EA-4/02 aufzurunden verlangt. Einen Vorsatz
+    bekommen nur Einheiten, die ihn tragen (<code>V</code>, <code>A</code>, <code>Ω</code>, <code>Hz</code>, <code>W</code>, <code>F</code>,
+    <code>H</code>, <code>S</code>, <code>K</code>, <code>s</code>, <code>m</code>, <code>g</code>, <code>Pa</code>, <code>bar</code>, <code>N</code>, <code>VA</code>); <code>%rH</code>, <code>%</code>, <code>dB</code>
+    und alles andere bleiben in ihrer Einheit und werden nur gerundet. Ist
+    <code>exp_uncert</code> keine Zahl, steht der Wert wie in Variante <code>5</code>.</li>
+</ul>
+<p>Was Variante <code>52</code> nicht tut: Sie rundet Anzeige und richtigen Wert nicht auf
+  die letzte Stelle der Messunsicherheit. Die Messwerte stehen, wie sie
+  erfasst sind; die Stellenzahl gibt die Prozedur vor.
+* <strong>Besonderheiten:</strong>
+  * Variante <code>1</code> druckt den Sollwert in der Spalte <code>Sollwert / True Value</code>, die
+    ihr Tabellenkopf seit jeher ausweist; bis dahin war die Spalte in beiden
+    Kopfstilen ohne Datenzelle und damit immer leer.
+  * <code>ToleranceRange</code> entscheidet automatisch zwischen ±-Anzeige und
+    Min/Max-Spalten.
+  * <code>RoundedRelError</code> rundet die relative Abweichung auf eine Nachkommastelle;
+    <code>RoundedTolErr</code> rundet die Toleranzausnutzung auf ganze Prozent und deckelt
+    sie bei <code>&gt;500</code>; Werte in Exponentialschreibweise (<code>3.22e-011</code>, so schreibt
+    MET/CAL eine Null) werden als Zahl gelesen statt unverändert gedruckt. Das Prozentzeichen steht im Spaltenkopf, nicht in der Zelle.
+  * <code>FormattedUncertainty</code> formatiert wissenschaftliche Schreib­weisen
+    (<code>×10ⁿ</code>), sofern keine HTML-Markups vorliegen.
+  * <code>ExpUncertaintyDisplay</code> setzt die erweiterte Messunsicherheit aus
+    <code>exp_uncert</code>, <code>exp_uncert_p</code> und <code>exp_uncert_u</code> zusammen (<code>°C</code> wird zu <code>K</code>);
+    die Varianten <code>3</code>/<code>4</code> ziehen den fertigen Text aus <code>exp_uncert_iso_e</code> bzw.
+    <code>exp_uncert_iso_p</code> vor, sofern er gefüllt ist.
+  * Die Konformitätsspalte übersetzt <code>pass_fail</code> in die Symbolik der Legende
+    (<code>i.T.</code>, <code>?</code>, <code>!?</code>, <code>!</code>). Sie erwartet MET/TEAMs Schreibweise (<code>Pass</code>,
+    <code>Fail</code>, <code>Pass Indeterminate</code>, <code>Fail Indeterminate</code>); alles andere — auch
+    ein bereits übersetztes Symbol — druckt eine leere Zelle.
+  * <strong>Kennzeichnung (<code>accred_mark</code>, <code>accred</code>):</strong> Das <code>*</code> kennzeichnet
+    Messergebnisse außerhalb des Akkreditierungsumfangs; was es bedeutet, sagt
+    die Legende (<code>Conformity_description_3</code>). Die Vorlage entscheidet in zwei
+    Stufen:</p>
+<div class="codehilite"><pre><span></span><code><span class="mf">1.</span><span class="w"> </span><span class="o">**</span><span class="n">Liefert</span><span class="w"> </span><span class="n">der</span><span class="w"> </span><span class="n">Datensatz</span><span class="w"> </span><span class="n">das</span><span class="w"> </span><span class="n">Druckfeld</span><span class="w"> </span><span class="n n-Quoted">`accred_mark`</span><span class="p">,</span><span class="w"> </span><span class="n">gilt</span><span class="w"> </span><span class="n">nur</span><span class="w"> </span><span class="n">dieses</span>
+<span class="w">   </span><span class="n">Feld</span><span class="p">.</span><span class="o">**</span><span class="w"> </span><span class="n n-Quoted">`*`</span><span class="w"> </span><span class="n">kennzeichnet</span><span class="w"> </span><span class="n">die</span><span class="w"> </span><span class="n">Zeile</span><span class="p">,</span><span class="w"> </span><span class="n">jeder</span><span class="w"> </span><span class="n">andere</span><span class="w"> </span><span class="n">Wert</span><span class="p">,</span><span class="w"> </span><span class="n">auch</span><span class="w"> </span><span class="n">der</span><span class="w"> </span><span class="n">leere</span><span class="p">,</span>
+<span class="w">   </span><span class="n">druckt</span><span class="w"> </span><span class="n">kein</span><span class="w"> </span><span class="n">Zeichen</span><span class="p">.</span><span class="w"> </span><span class="n">Wer</span><span class="w"> </span><span class="n">den</span><span class="w"> </span><span class="n">Datensatz</span><span class="w"> </span><span class="n">baut</span><span class="p">,</span><span class="w"> </span><span class="n">kennt</span><span class="w"> </span><span class="n">die</span><span class="w"> </span><span class="n">Herkunft</span><span class="w"> </span><span class="n">der</span>
+<span class="w">   </span><span class="n">Zeile</span><span class="w"> </span><span class="n">und</span><span class="w"> </span><span class="n">damit</span><span class="w"> </span><span class="n">die</span><span class="w"> </span><span class="n">Lesart</span><span class="w"> </span><span class="n">von</span><span class="w"> </span><span class="n n-Quoted">`accred`</span><span class="o">:</span><span class="w"> </span><span class="n">calServer</span><span class="w"> </span><span class="n">V2</span><span class="w"> </span><span class="n">schreibt</span>
+<span class="w">   </span><span class="n n-Quoted">`accred = 1`</span><span class="w"> </span><span class="n">für</span><span class="w"> </span><span class="n">„im</span><span class="w"> </span><span class="n">Umfang“</span><span class="p">,</span><span class="w"> </span><span class="n">MET</span><span class="o">/</span><span class="n">CAL</span><span class="w"> </span><span class="k">set</span><span class="n">zt</span><span class="w"> </span><span class="n">das</span><span class="w"> </span><span class="n">Flag</span><span class="w"> </span><span class="n">für</span><span class="w"> </span><span class="n">die</span>
+<span class="w">   </span><span class="n">gekennzeichnete</span><span class="w"> </span><span class="n">Zeile</span><span class="p">.</span><span class="w"> </span><span class="n">calServer</span><span class="w"> </span><span class="n">liefert</span><span class="w"> </span><span class="n">das</span><span class="w"> </span><span class="n">Feld</span><span class="w"> </span><span class="n">ab</span><span class="w"> </span><span class="n">dem</span><span class="w"> </span><span class="n">Vertrag</span>
+<span class="w">   </span><span class="n n-Quoted">`calibration-certificate`</span><span class="w"> </span><span class="n">v1</span><span class="mf">.14</span><span class="w"> </span><span class="p">(</span><span class="kt">JSON</span><span class="o">-</span><span class="n">Paket</span><span class="w"> </span><span class="n n-Quoted">`DAKKS-JSON-SAMPLE`</span><span class="p">).</span>
+<span class="mf">2.</span><span class="w"> </span><span class="o">**</span><span class="n">Fehlt</span><span class="w"> </span><span class="n">das</span><span class="w"> </span><span class="n">Feld</span><span class="p">,</span><span class="w"> </span><span class="n">gilt</span><span class="w"> </span><span class="n">wie</span><span class="w"> </span><span class="n">bisher</span><span class="w"> </span><span class="n">das</span><span class="w"> </span><span class="n">MET</span><span class="o">/</span><span class="n">CAL</span><span class="o">-</span><span class="n">Flag</span><span class="w"> </span><span class="n n-Quoted">`ACCRED`</span><span class="o">**</span>
+<span class="w">   </span><span class="p">(</span><span class="n">Results</span><span class="o">-</span><span class="n">Tabelle</span><span class="p">,</span><span class="w"> </span><span class="n">Spalte</span><span class="w"> </span><span class="n n-Quoted">`accred`</span><span class="p">).</span><span class="w"> </span><span class="n">Das</span><span class="w"> </span><span class="n">ist</span><span class="w"> </span><span class="n">der</span><span class="w"> </span><span class="n">Weg</span><span class="w"> </span><span class="n">dieses</span><span class="w"> </span><span class="k">SQL</span><span class="o">-</span><span class="n">Berichts</span>
+<span class="w">   </span><span class="p">(</span><span class="n">die</span><span class="w"> </span><span class="n">Abfrage</span><span class="w"> </span><span class="n">liefert</span><span class="w"> </span><span class="n n-Quoted">`accred_mark`</span><span class="w"> </span><span class="n">als</span><span class="w"> </span><span class="n n-Quoted">`NULL`</span><span class="p">)</span><span class="w"> </span><span class="n">und</span><span class="w"> </span><span class="n">jedes</span><span class="w"> </span><span class="n">älteren</span>
+<span class="w">   </span><span class="n">Datensatzes</span><span class="p">.</span><span class="w"> </span><span class="n n-Quoted">`ACCRED`</span><span class="w"> </span><span class="n">ist</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">der</span><span class="w"> </span><span class="n">Prozedur</span><span class="w"> </span><span class="n">standardmäßig</span><span class="w"> </span><span class="n n-Quoted">`No`</span><span class="w"> </span><span class="p">(</span><span class="n n-Quoted">`0`</span><span class="p">)</span><span class="w"> </span><span class="n">und</span>
+<span class="w">   </span><span class="n">wird</span><span class="w"> </span><span class="n">vom</span><span class="w"> </span><span class="n">Prozedurschreiber</span><span class="w"> </span><span class="n">gezielt</span><span class="w"> </span><span class="n">pro</span><span class="w"> </span><span class="n">Test</span><span class="w"> </span><span class="p">(</span><span class="n n-Quoted">`TSET`</span><span class="p">)</span><span class="w"> </span><span class="n">oder</span><span class="w"> </span><span class="n">für</span><span class="w"> </span><span class="n">die</span>
+<span class="w">   </span><span class="n">ganze</span><span class="w"> </span><span class="n">Prozedur</span><span class="w"> </span><span class="p">(</span><span class="n n-Quoted">`VSET`</span><span class="p">)</span><span class="w"> </span><span class="n">auf</span><span class="w"> </span><span class="n n-Quoted">`Yes`</span><span class="w"> </span><span class="p">(</span><span class="n n-Quoted">`1`</span><span class="p">)</span><span class="w"> </span><span class="n">gesetzt</span><span class="p">;</span><span class="w"> </span><span class="n">die</span><span class="w"> </span><span class="n">Werte</span>
+<span class="w">   </span><span class="n n-Quoted">`2`</span><span class="n">…</span><span class="n n-Quoted">`32767`</span><span class="w"> </span><span class="n">sind</span><span class="w"> </span><span class="n">weitere</span><span class="w"> </span><span class="n">Kennzeichnungsarten</span><span class="p">.</span><span class="w"> </span><span class="n">Das</span><span class="w"> </span><span class="n">Zeichen</span><span class="w"> </span><span class="n">folgt</span><span class="w"> </span><span class="n">dem</span>
+<span class="w">   </span><span class="n">Flag</span><span class="o">:</span>
+
+<span class="w">   </span><span class="o">|</span><span class="w"> </span><span class="n n-Quoted">`accred`</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Bedeutung</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Druck</span><span class="w"> </span><span class="o">|</span>
+<span class="w">   </span><span class="o">|</span><span class="w"> </span><span class="o">---</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="o">---</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="o">---</span><span class="w"> </span><span class="o">|</span>
+<span class="w">   </span><span class="o">|</span><span class="w"> </span><span class="n n-Quoted">`1`</span><span class="p">,</span><span class="w"> </span><span class="n n-Quoted">`y`</span><span class="p">,</span><span class="w"> </span><span class="n n-Quoted">`yes`</span><span class="p">,</span><span class="w"> </span><span class="n n-Quoted">`ja`</span><span class="p">,</span><span class="w"> </span><span class="n n-Quoted">`true`</span><span class="p">,</span><span class="w"> </span><span class="n n-Quoted">`2`</span><span class="n">…</span><span class="n n-Quoted">`32767`</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Flag</span><span class="w"> </span><span class="n">gesetzt</span><span class="p">,</span><span class="w"> </span><span class="n">Zeile</span><span class="w"> </span><span class="n">gekennzeichnet</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n n-Quoted">`*`</span><span class="w"> </span><span class="o">|</span>
+<span class="w">   </span><span class="o">|</span><span class="w"> </span><span class="n n-Quoted">`0`</span><span class="p">,</span><span class="w"> </span><span class="n n-Quoted">`n`</span><span class="p">,</span><span class="w"> </span><span class="n n-Quoted">`no`</span><span class="p">,</span><span class="w"> </span><span class="n n-Quoted">`nein`</span><span class="p">,</span><span class="w"> </span><span class="n n-Quoted">`false`</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Flag</span><span class="w"> </span><span class="n">nicht</span><span class="w"> </span><span class="n">gesetzt</span><span class="w"> </span><span class="p">(</span><span class="n">MET</span><span class="o">/</span><span class="n">CAL</span><span class="o">-</span><span class="n">Standard</span><span class="p">)</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">kein</span><span class="w"> </span><span class="n">Zeichen</span><span class="w"> </span><span class="o">|</span>
+<span class="w">   </span><span class="o">|</span><span class="w"> </span><span class="n">leer</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">nicht</span><span class="w"> </span><span class="n">erfasst</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">keine</span><span class="w"> </span><span class="n">Aussage</span><span class="w"> </span><span class="n">erfasst</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">kein</span><span class="w"> </span><span class="n">Zeichen</span><span class="w"> </span><span class="o">|</span>
+
+<span class="w">   </span><span class="n">Ein</span><span class="w"> </span><span class="n">Schein</span><span class="p">,</span><span class="w"> </span><span class="n">dessen</span><span class="w"> </span><span class="n">Prozedur</span><span class="w"> </span><span class="n n-Quoted">`ACCRED`</span><span class="w"> </span><span class="n">nie</span><span class="w"> </span><span class="k">set</span><span class="n">zt</span><span class="p">,</span><span class="w"> </span><span class="n">trägt</span><span class="w"> </span><span class="n">also</span><span class="w"> </span><span class="n">kein</span>
+<span class="w">   </span><span class="n">Zeichen</span><span class="p">;</span><span class="w"> </span><span class="n">die</span><span class="w"> </span><span class="n">Fußnote</span><span class="w"> </span><span class="n">erscheint</span><span class="w"> </span><span class="n">nur</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">den</span><span class="w"> </span><span class="n">Zeilen</span><span class="p">,</span><span class="w"> </span><span class="n">die</span><span class="w"> </span><span class="n">der</span>
+<span class="w">   </span><span class="n">Prozedurschreiber</span><span class="w"> </span><span class="n">ausdrücklich</span><span class="w"> </span><span class="n">gekennzeichnet</span><span class="w"> </span><span class="n">hat</span><span class="p">.</span>
+</code></pre></div>
+
+<ul>
+<li>Das Zeichen steht in den Varianten <code>1</code>, <code>2</code>, <code>22</code>, <code>3</code> und <code>4</code> hinter der
+    Konformitätsaussage. Variante <code>21</code> hat keine Konformitätsspalte und hängt
+    es deshalb an die Messbedingung — die Kennzeichnungspflicht gilt in jeder
+    Variante.</li>
+<li><strong>Zeilenumbruch statt Textverlust:</strong> Jede Zelle des Detailbands wächst mit
+    ihrem Inhalt (<code>textAdjust="StretchHeight"</code>), alle Zellen einer Zeile werden
+    gleich hoch (<code>stretchType="ContainerHeight"</code>) und der Text sitzt oben. Ein
+    langer Wert läuft damit in die nächste Zeile, statt am Spaltenrand
+    abgeschnitten zu werden — betroffen waren vor allem <code>test_desc</code>
+    („Messbedingungen“, 70 px in Variante <code>1</code>), Werte mit Vorsatz und
+    ausgeschriebener Einheit (<code>1234.5678 Milli Ampere</code>) und die gedeckelte
+    Toleranzausnutzung <code>&gt;500</code> in der 16 px schmalen Spalte <code>% Tol</code>. Kurze
+    Zeilen bleiben exakt 14 px hoch, die Seitenaufteilung bestehender Scheine
+    ändert sich dadurch nicht.</li>
+<li>Der Tabellenkopf existiert je <code>MeasurementDetails</code>-Variante in einer
+    modernen (Standard, ohne umlaufende Rahmen) und einer klassischen
+    Ausführung (<code>ModernResultsHeader=N</code>); beide sind an den Datenspalten
+    der jeweiligen Variante ausgerichtet.</li>
+<li><strong>Frame-Auswahl über <code>MeasurementDetails</code></strong> – siehe Parameter­tabelle, Abschnitt 4.4.</li>
+</ul>
+<h3 id="53-subreportstextblocksjrxml">5.3 <code>subreports/TextBlocks.jrxml</code></h3>
+<p>Druckt einen Abschnitt aus Text und Bildern in der gepflegten Reihenfolge. Er
+hat keine Datenbankverbindung: Datenquelle ist eine <code>JsonDataSource</code> über den
+Parameter des Abschnitts (<code>Text_blocks_method</code>, <code>_uncertainty</code>, <code>_notes</code>),
+dessen Wurzel eine Liste ist. Jeder Eintrag ist entweder</p>
+<ul>
+<li><code>{"kind": "text", "html": "…"}</code>: ein Textstück, gedruckt mit
+  <code>markup="html"</code> wie das Textfeld, das der Subreport ersetzt, oder</li>
+<li><code>{"kind": "image", "image": "&lt;Base64&gt;", "width": 25|50|75|100, "caption": "…"}</code>:
+  ein PNG-, JPEG- oder GIF-Bild in Prozent der Textbreite (535 pt), darunter
+  die Bildunterschrift in 8 pt. Auf einem deutschen Schein trägt sie Deutsch
+  und darunter Englisch kursiv.</li>
+</ul>
+<p>Jasper kann die Breite eines Elements nicht aus den Daten nehmen. Je Breite
+gibt es deshalb ein eigenes Band; das Bild skaliert darin mit <code>RealSize</code> und
+behält sein Seitenverhältnis. Zwischen zwei Einträgen stehen 8 pt Abstand.
+Übergeben werden nur <code>Sprache</code> und <code>REPORT_LOCALE</code>.</p>
+<h3 id="54-integration-pflege">5.4 Integration &amp; Pflege</h3>
+<ul>
+<li>Subreports werden im Hauptreport als kompiliertes <code>.jasper</code> referenziert
+  (<code>Standard.jasper</code> bzw. <code>Results.jasper</code>). Stelle sicher, dass die
+  <code>.jrxml</code>-Dateien vor dem Ausführen kompiliert werden, damit die
+  Subreport-Pfade auflösbar sind.</li>
+<li>Struktur- oder Parameter­änderungen sollten sowohl im Haupt- als auch im
+  jeweiligen Unterreport gepflegt werden.</li>
+<li>Durch konsequente Nutzung von <code>PrefixTable</code> lassen sich die Reports in
+  Mandanten­umgebungen mit Tabellen­präfixen wiederverwenden.</li>
+</ul>
+<hr>
+<h2 id="6-datenquellen-sql-des-hauptberichts">6. Datenquellen &amp; SQL des Hauptberichts</h2>
+<p>Die Hauptabfrage kombiniert drei Kernbereiche der calServer-Datenbank:</p>
+<ul>
+<li><code>$P!{PrefixTable}calibration c</code> – Zertifikats­daten inkl. Felder
+  <code>C2301</code>, <code>C2307</code>, <code>C2327</code>, <code>C2308</code>, <code>C2311</code>, <code>C2312</code>.</li>
+<li><code>$P!{PrefixTable}inventory  i</code> – Messmittel­stammdaten
+  (<code>I4201</code>–<code>I4206</code>, <code>I4224</code>).</li>
+<li><code>$P!{PrefixTable}customers cu</code> – Auftraggeber:in für Anschrift und Namen.</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">CASE</span><span class="w"> </span><span class="k">UPPER</span><span class="p">(</span><span class="k">COALESCE</span><span class="p">(</span><span class="err">$</span><span class="n">P</span><span class="err">{</span><span class="n">Cert_field</span><span class="err">}</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="p">))</span>
+<span class="w">         </span><span class="k">WHEN</span><span class="w"> </span><span class="s1">&#39;C2396&#39;</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="k">COALESCE</span><span class="p">(</span><span class="k">c</span><span class="p">.</span><span class="n">C2396</span><span class="p">,</span><span class="w"> </span><span class="ss">&quot;&quot;</span><span class="p">)</span>
+<span class="w">         </span><span class="k">WHEN</span><span class="w"> </span><span class="s1">&#39;C2364&#39;</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="k">COALESCE</span><span class="p">(</span><span class="k">c</span><span class="p">.</span><span class="n">C2364</span><span class="p">,</span><span class="w"> </span><span class="ss">&quot;&quot;</span><span class="p">)</span>
+<span class="w">         </span><span class="k">WHEN</span><span class="w"> </span><span class="s1">&#39;C2356&#39;</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="k">COALESCE</span><span class="p">(</span><span class="k">c</span><span class="p">.</span><span class="n">C2356</span><span class="p">,</span><span class="w"> </span><span class="ss">&quot;&quot;</span><span class="p">)</span>
+<span class="w">         </span><span class="k">ELSE</span><span class="w"> </span><span class="k">COALESCE</span><span class="p">(</span><span class="k">c</span><span class="p">.</span><span class="n">C2356</span><span class="p">,</span><span class="w"> </span><span class="ss">&quot;&quot;</span><span class="p">)</span>
+<span class="w">       </span><span class="k">END</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">cert_field</span><span class="p">,</span>
+<span class="w">       </span><span class="n">DATE_FORMAT</span><span class="p">(</span><span class="n">C2301</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;%Y-%m&#39;</span><span class="p">)</span><span class="w">   </span><span class="k">AS</span><span class="w"> </span><span class="n">cal_date</span><span class="p">,</span>
+<span class="w">       </span><span class="k">COALESCE</span><span class="p">(</span><span class="n">i</span><span class="p">.</span><span class="n">I4204</span><span class="p">,</span><span class="w"> </span><span class="ss">&quot;&quot;</span><span class="p">)</span><span class="w">          </span><span class="k">AS</span><span class="w"> </span><span class="n">I4204</span><span class="p">,</span>
+<span class="w">       </span><span class="k">COALESCE</span><span class="p">(</span><span class="n">i</span><span class="p">.</span><span class="n">I4201</span><span class="p">,</span><span class="w"> </span><span class="ss">&quot;&quot;</span><span class="p">)</span><span class="w">          </span><span class="k">AS</span><span class="w"> </span><span class="n">I4201</span><span class="p">,</span>
+<span class="w">       </span><span class="k">COALESCE</span><span class="p">(</span><span class="k">c</span><span class="p">.</span><span class="n">C2314</span><span class="p">,</span><span class="w"> </span><span class="ss">&quot;--&quot;</span><span class="p">)</span><span class="w">        </span><span class="k">AS</span><span class="w"> </span><span class="n">C2314</span>
+<span class="k">FROM</span><span class="w">   </span><span class="err">$</span><span class="n">P</span><span class="o">!</span><span class="err">{</span><span class="n">PrefixTable</span><span class="err">}</span><span class="n">calibration</span><span class="w"> </span><span class="k">c</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="err">$</span><span class="n">P</span><span class="o">!</span><span class="err">{</span><span class="n">PrefixTable</span><span class="err">}</span><span class="n">inventory</span><span class="w">  </span><span class="n">i</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">MTAG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">MTAG</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="err">$</span><span class="n">P</span><span class="o">!</span><span class="err">{</span><span class="n">PrefixTable</span><span class="err">}</span><span class="n">customers</span><span class="w"> </span><span class="n">cu</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">cu</span><span class="p">.</span><span class="n">KTAG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">KTAG</span>
+<span class="k">WHERE</span><span class="w">  </span><span class="k">c</span><span class="p">.</span><span class="n">CTAG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">$</span><span class="n">P</span><span class="err">{</span><span class="n">P_CTAG</span><span class="err">}</span><span class="p">;</span>
+</code></pre></div>
+
+<h3 id="prozedurtexte-tragen-auszeichnung-und-zwar-eine-begrenzte">Prozedurtexte tragen Auszeichnung — und zwar eine begrenzte</h3>
+<p>Die vier Prozedurfelder (<code>p.calibration_item</code>, <code>p.calibration_method</code>,
+<code>p.procedure_description</code>, <code>p.measurement_conditions</code>) landen in Textfeldern
+mit <code>markup="html"</code>. JasperReports schickt sie damit durch seinen
+Markup-Prozessor (<code>JEditorPaneHtmlMarkupProcessor</code>), und der ist <strong>kein
+Browser</strong>: Er parst mit Swings <code>HTMLEditorKit</code> und übernimmt aus dem Ergebnis
+ausschliesslich Zeichenlauf-Attribute.</p>
+<table>
+<thead>
+<tr>
+<th>Übernommen</th>
+<th>Verworfen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>b</code>/<code>strong</code>, <code>i</code>/<code>em</code>, <code>u</code>, <code>s</code>/<code>strike</code>/<code>del</code></td>
+<td>Tabellen, Bilder, alles Eingebettete</td>
+</tr>
+<tr>
+<td><code>sub</code>, <code>sup</code></td>
+<td><code>text-align</code>, Einzüge, <code>class</code>, alle CSS-Layoutregeln</td>
+</tr>
+<tr>
+<td><code>br</code>, <code>p</code> (Zeilen- und Absatzumbruch)</td>
+<td><code>div</code> und Unbekanntes (Inhalt bleibt, Hülle fällt)</td>
+</tr>
+<tr>
+<td><code>ul</code>, <code>ol</code>, <code>li</code> (Aufzählungszeichen, Nummerierung)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>font</code>/<code>span</code> mit Farbe, Grösse, Schriftfamilie; <code>a href</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Die letzte Zeile ist der Sonderfall: Der Prozessor kann sie, calServer
+<strong>schreibt sie trotzdem nicht</strong> in die Spalten. Eine Schriftfamilie aus dem
+Markup ersetzt die Berichtsschrift (DejaVu Sans) durch eine, die im PDF nicht
+eingebettet ist — Umlaute fallen dann auf ein Ersatzglyph zurück; Überschriften
+bringen über Swings Standard-Stylesheet ihre eigene Grösse mit. Der
+Prozedur-Editor in calServer bietet deshalb nur die erste Hälfte der linken
+Spalte an, und <code>App\Support\ReportHtml</code> setzt sie beim Speichern durch.</p>
+<p><strong>Für eine eigene Befüllung dieser Spalten heisst das zweierlei:</strong> Klartext muss
+escaped sein — ein „&lt;" verschluckt sonst still den Rest der Zeile („U &lt; 10 V"
+druckt als „U") —, und ein Zeilenumbruch muss als <code>&lt;br/&gt;</code> kommen, weil <code>\n</code> in
+HTML ein Leerzeichen ist.</p>
+<h3 id="typische-anpassungen">Typische Anpassungen</h3>
+<ul>
+<li><strong>Weitere Sprachen</strong> – zusätzliche Locale-Logik über <code>Sprache</code> ergänzen; die
+  eingebetteten Default-Texte können durch eigene Parameter­werte oder
+  optionale <code>resourceBundles</code> überschrieben werden.</li>
+<li><strong>Kundenspezifische Logos</strong> – Bildplatzhalter mit <code>P_Image_Path</code> befüllen
+  oder eigene Bildkomponenten einfügen.</li>
+<li><strong>Erweiterte Datenfelder</strong> – zusätzliche Felder via <code>LEFT JOIN</code> in der
+  Hauptabfrage ergänzen und als <code>&lt;field&gt;</code> registrieren.</li>
+<li><strong>Digitale Signaturen</strong> – <code>REPORT_CONNECTION</code> für Scriptlets nutzen, um
+  qualifizierte Signaturen einzubetten.</li>
+</ul>
+<hr>
+<h2 id="7-troubleshooting">7. Troubleshooting</h2>
+<ul>
+<li><strong>Leere Ausgabe</strong> – prüfen, ob <code>P_CTAG</code> auf eine vorhandene Kalibrierung
+  zeigt und ob der angemeldete Benutzer Zugriff auf die Tabellen hat.</li>
+<li><strong>Unterberichte fehlen</strong> – sicherstellen, dass <code>Reportpath</code> auf den Ordner mit
+  den <code>.jrxml</code>-Dateien zeigt (JasperReports kompiliert sie zur Laufzeit, falls
+  keine <code>.jasper</code>-Dateien bereitliegen).</li>
+<li><strong>Falsche Sprache</strong> – der Parameterwert muss exakt <code>Deutsch</code> oder <code>Englisch</code>
+  lauten; ansonsten greift der deutsche Default.</li>
+<li><strong>Zertifikatsnummer fehlt</strong> – optionalen Text über <code>Cert_field</code> setzen oder
+  den Datenbankwert in <code>C2396</code> prüfen.</li>
+<li><strong>Seitenumbrüche anpassen</strong> – der Haupttitel nutzt <code>isTitleNewPage="true"</code>;
+  bei Bedarf die Startseite über den Report-Parameter <code>isTitleNewPage</code> anpassen.</li>
+</ul>
+      </section>
+    </main>
+  </body>
+</html>

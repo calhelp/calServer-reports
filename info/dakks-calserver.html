@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DAkkS-Kalibrierschein – Info</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <p class="page__eyebrow"><a href="../">&larr; Zurück zu den Downloads</a></p>
+          <h1>DAkkS-Kalibrierschein</h1>
+          <p class="page__subhead">Artefakt: <code>dakks-calserver</code></p>
+        </div>
+      </header>
+      
+      <section class="card report-info">
+        <h1 id="dakks-calserver-dakks-kalibrierschein">DAKKS-CALSERVER: DAkkS-Kalibrierschein</h1>
+<p>Der DAkkS-Kalibrierschein, Standardbericht für calServer V2; löst <code>DAKKS-JSON-SAMPLE</code> (V0.8.2) ab
+(ab Runner 2.5.0, Stempelplätze für die Freigabe ab Runner 2.6.0).</p>
+<table>
+<thead>
+<tr>
+<th>Datei</th>
+<th>Zweck</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>layout.json</code></td>
+<td>die Vorlage als Layout (Deckblatt, Seitenkopf, Abschnitte), Format <code>calserver.report-layout</code></td>
+</tr>
+<tr>
+<td><code>main.typ</code>, <code>design.typ</code>, <code>jr.typ</code></td>
+<td>setzen das Layout (Kopien aus <code>engine-compare/typst-lib/</code>, nicht hier ändern)</td>
+</tr>
+<tr>
+<td><code>certificate.typ</code></td>
+<td>Bausteine des Scheins: Textbausteine mit Bildern, Umgebungsbedingungen, Normale, Konformitätslegende</td>
+</tr>
+<tr>
+<td><code>results.typ</code></td>
+<td>die Ergebnistabelle mit allen Messwertvarianten, Nachbau von <code>subreports/Results.jrxml</code></td>
+</tr>
+<tr>
+<td><code>kalibriermarke.typ</code></td>
+<td>die DAkkS-Kalibriermarke (quer/hoch, mit Symbol, nächster Kalibrierung, QR-Code)</td>
+</tr>
+<tr>
+<td><code>kalibriermarke/</code></td>
+<td>DAkkS-Symbol, farbig und schwarz-weiß (siehe unten)</td>
+</tr>
+<tr>
+<td><code>vendor/tiaoma/</code></td>
+<td>QR-Code-Erzeugung: tiaoma 0.4.0 (MIT und BSD-3-Clause, zint als WebAssembly), unverändert übernommen</td>
+</tr>
+<tr>
+<td><code>parameters.json</code></td>
+<td>Parameter-Katalog, nur die Parameter, die die Vorlage wirklich liest</td>
+</tr>
+<tr>
+<td><code>sample-data.json</code></td>
+<td>Beispieldatensatz (Vertrag <code>calibration-certificate</code>), für den Bau ohne calServer</td>
+</tr>
+<tr>
+<td><code>exports.json</code></td>
+<td>Zeilen und Spalten für CSV, CSVMeta und XLSX (schreibt calServer selbst)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="als-layout">Als Layout</h2>
+<p>Seit 2026-12-20 steht der Schein als <code>layout.json</code> im Paket, wie die übrigen Standardberichte
+(Maßblatt und Format: <code>engine-compare/typst-lib/LAYOUT.md</code>). Der KI-Berichtseditor von calServer
+öffnet ihn damit mit allen Parametern; eine Anpassung bleibt beim nächsten Paketstand erhalten.
+Maße, Texte und Parameter sind die der handgeschriebenen Fassung davor: im Vergleich aller Fälle
+und Parametervarianten gleiche Seiten und gleiche Wörter. Kleine Abweichungen zur Fassung davor:
+mehrzeilige Angaben auf dem Deckblatt stehen bis 3 pt tiefer, Fließtext driftet um höchstens
+1 pt, die Linie des kompakten Kopfs steht bei 41 statt 44 pt, die Seitenzahl in der Kopfmitte neben
+dem Kalibrierzeichen steht mittig auf der Seite, der Versionsvermerk am linken Rand, <code>/n</code> in
+einem Text mit HTML bricht jetzt die Zeile um (vorher ein Leerzeichen), zwischen HTML-Absätzen
+steht eine Zeile Abstand, und ein mehrzeiliges <code>ExpUncType</code> macht den Ergebniskopf 2 pt höher.</p>
+<h2 id="in-calserver-einsetzen">In calServer einsetzen</h2>
+<ol>
+<li>Administration › Berichte: einen Kalibrierbericht anlegen (Grid <code>calibration</code>, Format PDF).</li>
+<li>Das ZIP dieses Ordners hochladen. Der Dialog <strong>Report-Paket</strong> zeigt unter <strong>Vorlagen-Engine</strong>
+   „calServer-Vorlage“.</li>
+<li>Auf einer Kalibrierung den Bericht öffnen. Mit dem Recht <code>report_management_admin</code> gibt es
+   neben der Vorschau <strong>Parameter anpassen</strong>: die Werte aus dem Katalog, Vorschau live.</li>
+</ol>
+<p>Der Bericht erzeugt PDF (PDF/UA-1, getaggt) sowie CSV, CSVMeta und XLSX (<code>exports.json</code>) und liest immer den JSON-Datensatz, kein SQL.</p>
+<h2 id="parameter">Parameter</h2>
+<p>Werte kommen in dieser Reihenfolge, das Spätere gewinnt: Vorgabe aus <code>parameters.json</code>,
+<code>/_runner/params.json</code> (Berichtsvariablen, Werte am Dokument), einzelne <code>--input Name=Wert</code>.</p>
+<p>Angebunden: Kalibrierzeichen (<code>ShowCalibrationMark</code> Y/V/N, <code>MarkNumber1</code>, <code>MarkNumber2</code>, Folgeseiten,
+kompakter Kopf), Seitenzählung (Position samt „keine“, zweisprachig, mit Gesamtzahl, Versatz),
+alle <code>ShowGroup1*</code>-Abschnitte, die drei <code>*_override</code>, die Textbausteine (<code>Cert_description</code>,
+<code>Cert_description_1</code>, <code>Asset_description</code>, <code>Results_description</code> mit <code>{0}</code> für die Startseite der Ergebnisse,
+<code>Uncertainty_description</code>, <code>Conformity_description_1</code>, <code>Additional_information</code>,
+<code>Calibration_procedure_1</code>, <code>Calibration_document</code>), <code>Results_end_note</code>, <code>sign_names</code>,
+<code>ReportVersion</code> (leer oder „-“ druckt keinen Vermerk, Vorgabe), <code>environmental_conditions</code>, <code>ShowWorkstation</code>. Textbausteine dürfen HTML tragen wie bei Jasper; die
+Vorlage setzt Absatz, Zeilenumbruch, fett, kursiv, unterstrichen, durchgestrichen, hoch- und
+tiefgestellt sowie Listen um (Punkt bzw. Nummer, je Eintrag eine Zeile).</p>
+<p>Textbausteine mit Bildern: Enthält ein Baustein von Kalibriergegenstand, Kalibrierverfahren,
+Verfahrensanweisung, Messbedingungen, Messunsicherheiten oder Weiteren Hinweisen ein Bild, setzt
+calServer <code>Text_blocks_item</code>, <code>Text_blocks_method</code>, <code>Text_blocks_document</code>,
+<code>Text_blocks_conditions</code>, <code>Text_blocks_uncertainty</code> bzw. <code>Text_blocks_notes</code> (JSON-Liste aus
+Text- und Bildeinträgen). Die Vorlage druckt sie in
+der Reihenfolge, Bilder verhältnistreu auf ihren Breitenanteil (25 bis 100 %) mit
+Bildunterschrift; ohne Bild bleibt der Abschnitt wie bisher. Ab Vertrag 1.20 trägt jedes Bild
+seine Lage (<code>position</code>): <code>left</code> (Vorgabe), <code>center</code>, <code>right</code>, <code>left_with_text</code> bzw.
+<code>right_with_text</code> (der folgende Texteintrag steht in einer Spalte neben dem Bild, 12 pt Abstand)
+und <code>beside_previous</code> (in derselben Zeile wie das Bild davor, zu breite Zeilen schrumpfen
+gemeinsam). Die Vorschau im Textbaustein-Dialog von calServer rechnet dieselben Zeilen nach;
+wer <code>html()</code> (<code>jr.typ</code>) oder <code>text-blocks()</code> (<code>certificate.typ</code>) ändert, ändert sie mit. Reine Textbausteine der vier
+Prozedur-Abschnitte setzt calServer direkt in den <code>procedure</code>-Block des Datensatzes (Vertrag
+ab 1.19 für Gegenstand, Verfahrensanweisung und Messbedingungen). Den Prozedur-Block findet
+calServer auch ohne die Variable <code>procedure_field</code>.</p>
+<p><code>MarkNumber1</code> ersetzt die erste Zeile des Kalibrierzeichens (erstes Wort), leer steht dort die
+Scheinnummer. Die Umgebungsbedingungen kommen aus dem Klimabereich des Messplatzes der Kalibrierung,
+sonst aus dem Messplatz oder der Ressource, die <code>environmental_conditions</code> benennt
+(<code>environment.working_hours</code>, „Temp|Feuchte“, ab calServer 2026-12-21); trägt der Parameter selbst einen Text
+mit <code>|</code>, gilt er als Rückfall wie im JRXML, sonst die an der Kalibrierung erfassten Werte. Ist an der Kalibrierung ein
+Luftdruck eingetragen (<code>calibration.pressure</code>), steht er als dritte Zeile darunter (ohne Einheit im
+Wert: hPa), sonst fällt die Zeile weg.</p>
+<p>Ort der Kalibrierung: ab Vertrag 1.18 druckt die Vorlage <code>calibration.place_display</code>, den Ort,
+den calServer aus Labor und Messplatz rechnet (Kalibrierort des Bearbeitenden Labors, bei einem
+Messplatz im Außeneinsatz „Vor Ort: Kunde, PLZ Ort“), sonst wie bisher <code>calibration.place</code>.
+<code>ShowWorkstation</code> = Y hängt den Messplatz an („…, Messplatz Druck 2“; trägt der Name das Wort
+schon, nur der Name), außer im Außeneinsatz; calServer verlangt dann in der Abschlussprüfung
+einen Messplatz an jeder Kalibrierung. <code>CalibrationPlace_override</code> gewinnt weiter über alles.</p>
+<p>Bewusst nicht übernommen aus DAKKS-JSON-SAMPLE: <code>Calibration_procedure_2</code>, <code>Cert_field</code>,
+<code>Measurements_description(_1)</code>, <code>ReportVariantCode</code>, <code>ShowGroup1Spacer</code> (im JRXML ohne
+Wirkung), <code>P_CTAG</code>, <code>P_Image_Path</code>, <code>PrefixTable</code>, <code>Reportpath</code> (Systemreste) und
+<code>QR_Code_Value</code> (weißer QR auf dem Deckblatt; den QR-Code setzt <code>CalibrationMarkQr</code>).</p>
+<p>Wie im JRXML gehen bei Kalibrierverfahren und Verfahrensanweisung die Felder der Prüfprozedur
+vor, die Variablen sind nur Rückfall (über Kreuz benannt: <code>Calibration_document</code> speist das
+Kalibrierverfahren, <code>Calibration_procedure_1</code> die Verfahrensanweisung).</p>
+<h3 id="dakks-kalibriermarke">DAkkS-Kalibriermarke</h3>
+<p><code>CalibrationMarkStyle</code> wählt zwischen dem bisherigen Kasten (<code>classic</code>, Vorgabe) und der
+DAkkS-Kalibriermarke mit Haken-Symbol nach der DAkkS-Vorlage, quer (<code>horizontal</code>) oder hoch
+(<code>vertical</code>). Die Marke trägt Scheinnummer, Akkreditierungszeichen (<code>MarkNumber2</code>) und
+Kalibrierdatum, mit <code>CalibrationMarkNextCalibration</code> = Y auch die nächste Kalibrierung.
+<code>CalibrationMarkSymbol</code> setzt das Symbol farbig, schwarz-weiß oder lässt es weg.
+<code>CalibrationMarkQr</code> stellt einen QR-Code daneben bzw. darunter: die Gerätenummer
+(<code>asset_number</code>) oder den Geräte-QR-Link (<code>device_link</code>, <code>qr.url</code> aus dem Datensatz, die
+öffentliche Geräteseite wie auf dem Geräteaufkleber). Auf den Folgeseiten steht die Marke quer,
+ohne QR-Code, auf die Höhe des Kastens verkleinert. Die Marke gilt nur bei
+<code>ShowCalibrationMark</code> = Y; „nur Werte“ bleibt beim Kasten für Briefpapier.</p>
+<p><strong>Symbol-Dateien:</strong> Das Paket bringt das DAkkS-Symbol unter <code>kalibriermarke/</code> mit, farbig
+(<code>symbol-farbig.png</code>) und schwarz-weiß (<code>symbol-schwarz.png</code>, Bögen und Haken voll schwarz wie
+in der DAkkS-Vorlage). Verwenden darf die Marke nur ein akkreditiertes Labor im Rahmen seiner
+Akkreditierung. Wer eine eigene Fassung hat, ersetzt die Dateien im ZIP (PNG, Seitenverhältnis
+etwa 1,06 : 1, freigestellt) und lädt das Paket hoch.</p>
+<h3 id="ergebnistabelle">Ergebnistabelle</h3>
+<p><code>MeasurementDetails</code> wählt die Spaltenvariante wie im JRXML: 1 (Rohwerte), 2 und 22 (mit
+Einheiten, Sollwert aus <code>fixq</code>/<code>varq</code> bzw. <code>sys_actual</code>/<code>uut_ind</code>), 21 (kurz), 3 und 4
+(Messunsicherheit aus <code>exp_uncert_iso_e</code> bzw. <code>_p</code>), 5, 51 und 52 (MET/CAL-Layout mit Test,
+Bereich, Toleranz und Abweichung). Unbekannte Werte fallen auf 1 zurück, <code>ModernResultsHeader</code>
+= N schaltet auf den Kopf mit Rahmen, <code>ExpUncType</code> steht über der Tabelle. Zahlen rechnet
+<code>results.typ</code> wie BigDecimal im JRXML (Ziffern und Skala, keine Gleitkommazahl), damit
+Rundung auf drei bzw. zwei signifikante Stellen und SI-Vorsätze dieselbe Ziffer treffen. Einzige
+bekannte Abweichung: <code>% rel. Abw.</code> und <code>% Tol</code> runden bei exakter Hälfte auf die gerade Ziffer
+des erfassten Dezimalwerts; Jasper rundet den Binärwert (bei 0.15 kann Jasper 0.1 drucken,
+diese Vorlage 0.2).</p>
+<h3 id="konformitatslegende">Konformitätslegende</h3>
+<p>Zeichen aus <code>Conformity_description_2</code> (eines je Zeile), Texte aus <code>Conformity_description_3</code>
+(ein Absatz je Zeichen); calServer setzt beide nach der Entscheidungsregel der Kalibrierung.
+Leer gelten die V1-Vorgaben (?, !?, !, *). Zeichen und Text stehen paarweise in einer Zeile.</p>
+<h3 id="sprache">Sprache</h3>
+<p><code>Sprache</code> (von calServer aus der Locale gesetzt): „Deutsch“ druckt die zweisprachigen
+Vorgabetexte, „Englisch“ nur die englischen und die Seitenzahl zuerst englisch. Ohne Wert
+entscheidet die Locale des Auftrags. Die Beschriftungen bleiben wie im JRXML zweisprachig.</p>
+<h3 id="freigabe">Freigabe</h3>
+<p>Datum, Name und Unterschrift der Freigabe sind Stempelplätze (<code>stamp.release_date</code>,
+<code>stamp.release_name</code>, <code>stamp.release_signature</code>, Hilfsfunktion <code>stamp-slot</code>). Ab Runner
+2.6.0 meldet der Runner ihre Lage, calServer stempelt bei der Freigabe genau dorthin.</p>
+<h3 id="parameter-per-klick-in-der-vorschau">Parameter per Klick in der Vorschau</h3>
+<p>Die Vorlage kennzeichnet jedes Element mit den Parametern, die es liest (Kalibrierzeichen,
+Texte des Deckblatts, jeder Abschnitt mit seinem Schalter und Text, Umgebungsbedingungen,
+Seitenzahl, Ergebniskopf), mit <code>param-mark</code> (metadata mit Label <code>&lt;param-area&gt;</code>). Ab Runner 2.7.0
+meldet der Runner deren Lage, wenn die Vorschau im Parameter-Editor danach fragt; ein Klick
+auf einen gerahmten Bereich wählt dort den Parameter aus. Im PDF ändert sich nichts.</p>
+<h3 id="briefpapier">Briefpapier</h3>
+<p>Kommt wie bei Jasper als Hintergrund aus calServer (Berichtseinstellung Briefpapier), die
+Vorlage hält das obere Drittel des Deckblatts frei. <code>ShowCalibrationMark</code> = V druckt nur die
+Werte des Kalibrierzeichens für vorgedrucktes Papier.</p>
+      </section>
+    </main>
+  </body>
+</html>

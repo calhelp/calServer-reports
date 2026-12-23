@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Status: Standorte und Leihe für Kalibrierlabore – Info</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <p class="page__eyebrow"><a href="../">&larr; Zurück zu den Downloads</a></p>
+          <h1>Status: Standorte und Leihe für Kalibrierlabore</h1>
+          <p class="page__subhead">Artefakt: <code>status-location-dakks</code></p>
+        </div>
+      </header>
+      
+      <section class="card report-info">
+        <h1 id="standort-und-leihstatus-fur-kalibrierlabore">Standort- und Leihstatus für Kalibrierlabore</h1>
+<p>Startvorlage für das Statusmodell des Standortbereichs: wo ein Gerät steht und
+bei wem es gerade ist. Jede Zeile im Standortgrid ist eine <strong>Bewegung</strong> eines
+Geräts, und der Status sagt, worum es sich dabei handelt: eine Umsetzung im
+Haus, eine Reservierung, eine laufende Leihe oder deren Ende.</p>
+<h2 id="die-zustande">Die Zustände</h2>
+<table>
+<thead>
+<tr>
+<th>Reihenfolge</th>
+<th>Status</th>
+<th>Bedeutung</th>
+<th>Pflichtfeld</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>Standort</td>
+<td>Gerät steht an diesem Ort, keine Leihe</td>
+<td>Ort</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Reservation</td>
+<td>Zeitraum vorgemerkt, Gerät noch im Haus</td>
+<td>Ende Leihzeitraum</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Busy</td>
+<td>Gerät ist heraus (im Verleih)</td>
+<td>Ende Leihzeitraum</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Zurückgegeben</td>
+<td>Gerät zurück im Haus und geprüft, Eintrag ist Historie</td>
+<td>Ende Leihzeitraum</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Nicht zurückgegeben</td>
+<td>Rückgabetermin verstrichen, Verbleib ungeklärt</td>
+<td>Ende Leihzeitraum</td>
+</tr>
+</tbody>
+</table>
+<h2 id="warum-die-vorlage-busy-und-reservation-heit">Warum die Vorlage „Busy" und „Reservation" heißt</h2>
+<p>Drei der fünf Status liefert calServer bereits mit: <strong>Standort</strong>, <strong>Busy</strong> und
+<strong>Reservation</strong>. Wiedererkannt wird ein Status beim Import über Bereich und
+Titel — eine Vorlage mit „Verliehen" und „Reserviert" legte also Zwillinge
+neben die vorhandenen Werte, und die Leihzeilen einer Installation verteilten
+sich anschließend auf zwei Status mit derselben Bedeutung.</p>
+<p>Die Vorlage spricht deshalb die Titel, die im Produkt stehen, und ergänzt nur,
+was fehlt: das Ende einer Leihe. Wer die englischen Namen loswerden will,
+benennt sie <strong>nach</strong> dem Import in der Statusverwaltung um; der Schlüssel ist
+die interne uID, nicht die Beschriftung.</p>
+<h2 id="was-die-feldfunktionen-tun">Was die Feldfunktionen tun</h2>
+<p><strong>Ende Leihzeitraum wird Pflicht</strong> (Reservation, Busy, Zurückgegeben, Nicht
+zurückgegeben). Ab Werk ist das Feld sichtbar, aber freiwillig — und das ist
+die teuerste Lücke im Modul: Die Verfügbarkeitsprüfung rechnet mit Datumsfeldern,
+nicht mit Status. Eine Zeile ohne Ende blockiert nur ihren Starttag. Eine
+Reservierung ohne Enddatum reserviert also nichts, und ein Gerät, das laut Liste
+verliehen ist, lässt sich für denselben Zeitraum ein zweites Mal herausgeben.
+Bei „Zurückgegeben" trägt dasselbe Feld die tatsächliche Rückgabe und schließt
+den Zeitraum ab.</p>
+<p><strong>Ort wird sichtbar und Pflicht</strong> (Standort). Das Feld <code>location_2</code> steht ab
+Werk nicht im Formular, nur in der Ansicht. Ein Standorteintrag ohne Ort ist
+aber eine Bewegung ohne Ziel: Er beantwortet die Frage nicht, für die es ihn
+gibt (ISO/IEC 17025 6.4.13 c: der aktuelle Standort gehört zu den Angaben, die
+zu einem Ausrüstungsgegenstand geführt werden).</p>
+<p><strong>Kunde wird beim reinen Standort freiwillig.</strong> Ab Werk ist <code>customer_id</code>
+Pflichtfeld des Bereichs — sinnvoll für eine Leihe, falsch für ein Gerät, das
+nur von Halle 3 auf Prüfplatz 14 wandert. Ein Eintrag hat genau ein Ziel: Kunde,
+eigener Standort oder Freitext. Die Feldfunktion nimmt die Pflicht für diesen
+einen Status zurück, statt sie im ganzen Bereich zu lockern.</p>
+<p><strong>Kundenkontakt wird sichtbar</strong> (Busy). Der Leihschein und die Leihschein-Mail
+gehen an eine Person, nicht an eine Firma. Ab Werk steht das Feld nicht im
+Formular; im Verleihstatus gehört es dorthin — freiwillig, weil eine interne
+Ausleihe keinen Kundenkontakt hat.</p>
+<h2 id="warum-nicht-zuruckgegeben-ein-eigener-status-ist">Warum „Nicht zurückgegeben" ein eigener Status ist</h2>
+<p>Überfällig ist keine Statusfrage: Das Grid rechnet die Überschreitung aus dem
+Rückgabedatum aus und hebt die Zeile rot hervor, ohne dass jemand etwas setzt.</p>
+<p>„Nicht zurückgegeben" ist die Stufe danach und eine Entscheidung: nachgefragt,
+keine Klärung, Verbleib offen. Für ein Kalibrierlabor ist das kein
+Verwaltungsdetail, sondern ein Nachweisproblem. An einem Normal, dessen Zustand
+und Handhabung seit Monaten niemand kennt, hängen Kalibrierungen, die andere
+Ergebnisse stützen. Als eigener Status bleibt der Fall auffindbar, statt in der
+Menge der offenen Leihen zu verschwinden.</p>
+<h2 id="import">Import</h2>
+<p><strong>Administration → Statusverwaltung</strong>, Schaltfläche <strong>Paket</strong> (Berechtigung
+<code>status_import</code>). In der Vorgabe „Bestehende behalten" bleiben Standort, Busy
+und Reservation unverändert und bekommen nur die Feldfunktionen dazu; die
+beiden fehlenden Status werden angelegt. „Bestehende überschreiben" zieht
+zusätzlich Farbe, Kurzname, Beschreibung und Sortierung dieser Vorlage nach.</p>
+<h2 id="anpassen">Anpassen</h2>
+<div class="codehilite"><pre><span></span><code>python3<span class="w"> </span>scripts/build_config_manifest.py<span class="w"> </span>--write<span class="w"> </span>STATUS-LOCATION-DAKKS
+python3<span class="w"> </span>scripts/build_config_manifest.py<span class="w"> </span>--check
+</code></pre></div>
+
+<p>Passend dazu: <a href="../LOCATION-JSON-SAMPLE/"><code>LOCATION-JSON-SAMPLE</code></a> — der
+Leihschein als Versanddokument, und <a href="../STATUS-INVENTORY-DAKKS/"><code>STATUS-INVENTORY-DAKKS</code></a>
+für den Gerätestatus, der darüber entscheidet, ob ein Gerät überhaupt zur
+Ausleihe angeboten wird.</p>
+<h2 id="grenzen">Grenzen</h2>
+<ul>
+<li><strong>Die Schalter am Status kommen nicht mit.</strong> Das Paketformat trägt
+  Darstellung, Sortierung und Feldfunktionen; die Häkchen am Status
+  (Wiedervorlage, neuer Standort, Erinnerungsbericht) bleiben außen vor. Neu
+  angelegte Status bekommen die Vorgabe der Datenbank, die mitgelieferten
+  behalten ihre Einstellung, weil sie wiedererkannt und nicht neu angelegt
+  werden. Nach dem Import bei „Zurückgegeben" und „Nicht zurückgegeben" einmal
+  nachsehen.</li>
+<li><strong>Kein automatischer Statuswechsel bei Rückgabe.</strong> Statusregeln werten
+  derzeit nur den Inventarbereich aus. Dass eine Leihe beim Erreichen des
+  Rückgabedatums selbsttätig auf „Nicht zurückgegeben" springt, leistet die
+  Vorlage nicht.</li>
+<li><strong>Die Pflicht wirkt im Formular.</strong> Die Maske lässt einen Eintrag ohne
+  Rückgabedatum nicht speichern; die API verlangt für sich genommen nur das
+  Gerät. Ein Skript, das direkt gegen die API schreibt, umgeht die Regel.</li>
+<li><strong>Kein Grund bei „Nicht zurückgegeben".</strong> Ein freies Bemerkungsfeld führt der
+  Standortbereich ab Werk nur unter seinem V1-Code, und Feldfunktionen im Paket
+  tragen ausschließlich lesbare Feldnamen. Wer den Grund erzwingen will, legt in
+  der Feldverwaltung ein Textfeld für den Bereich Standort an und trägt es beim
+  Status als Pflicht-Zusatzfeld nach — oder vor dem Import in <code>statuses.json</code>:</li>
+</ul>
+<p><code>json
+  "field_rules": [
+    { "field": "return_issue", "edit_visible": true, "edit_mandatory": true, "view_visible": true }
+  ]</code></p>
+<ul>
+<li><strong>Keine Zeitvariable.</strong> Eine Leihdauer aus Statuswechseln zu messen wäre
+  doppelt: Der Zeitraum steht als Beginn und Ende an der Zeile selbst, und die
+  Detailseite rechnet Dauer und Restlaufzeit daraus aus. Ausgewertet würde sie
+  ohnehin nicht — Durchlaufzeiten werden bisher nur für Inventarvariablen
+  materialisiert.</li>
+<li><strong>Einsprachig (deutsch).</strong></li>
+</ul>
+      </section>
+    </main>
+  </body>
+</html>

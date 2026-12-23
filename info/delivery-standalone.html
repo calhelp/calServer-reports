@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lieferschein – Standalone (calServer V1) – Info</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <p class="page__eyebrow"><a href="../">&larr; Zurück zu den Downloads</a></p>
+          <h1>Lieferschein – Standalone (calServer V1)</h1>
+          <p class="page__subhead">Artefakt: <code>delivery-standalone</code></p>
+        </div>
+      </header>
+      
+      <section class="card report-info">
+        <h1 id="delivery-standalone-report">📦 Delivery Standalone Report</h1>
+<p>Dieser Ordner enthält den eigenständigen Lieferreport <strong>Free_Delivery</strong> und den Unterbericht <strong>Free_Delivery_Title</strong>. Der Report wurde mit der Update-ID <code>ab625419-31d4-8603-1cb3-f768af3b9fb0</code> angeliefert und soll als vollständige Lieferung bereitgestellt werden.</p>
+<h2 id="struktur">Struktur</h2>
+<ul>
+<li><code>main_reports/Free_Delivery.jrxml</code> – Hauptreport mit Positionstabelle und Subreport-Einbindung.</li>
+<li><code>subreports/Free_Delivery_Title.jrxml</code> – Titel-/Adressblock für Kopfbereich des Lieferscheins.</li>
+</ul>
+<h2 id="hinweise-zum-deploy">Hinweise zum Deploy</h2>
+<ul>
+<li>Beim Kompilieren muss der Unterbericht als <code>Free_Delivery_Title.jasper</code> im Unterordner <code>subreports</code> liegen, damit der Hauptreport ihn findet.</li>
+<li>Stelle sicher, dass <code>Reportpath</code> im calServer auf das Verzeichnis dieser Vorlage zeigt und der Unterberichtpfad <code>.../subreports/Free_Delivery_Title.jasper</code> enthält; Standard ist ein leerer Pfad, damit deploymentspezifische Ziele gesetzt werden können.</li>
+<li>Die Vorlagen sind für JasperReports Library 6.20.6 (Jaspersoft Studio 7.0.2.final) ausgelegt.</li>
+<li>Für eine korrekte Anzeige von Umlauten und Sonderzeichen nutzen die Vorlagen – analog zum DAkkS-Report – DejaVu-Sans-Fonts mit Identity-H-Encoding als Standardstil.</li>
+<li>Parameterwerte werden als UTF-8 erwartet; die früheren ISO-Workarounds wurden entfernt. Platzhalter wie <code>_s_</code> werden weiterhin in Leerzeichen übersetzt, damit Übergaben aus der Web-App ohne zusätzliche Vorverarbeitung funktionieren.</li>
+</ul>
+      </section>
+    </main>
+  </body>
+</html>

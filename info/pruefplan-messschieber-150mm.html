@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prüfplan: Messschieber 150 mm mit Endmaßsatz – Info</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <p class="page__eyebrow"><a href="../">&larr; Zurück zu den Downloads</a></p>
+          <h1>Prüfplan: Messschieber 150 mm mit Endmaßsatz</h1>
+          <p class="page__subhead">Artefakt: <code>pruefplan-messschieber-150mm</code></p>
+        </div>
+      </header>
+      
+      <section class="card report-info">
+        <h1 id="prufplan-messschieber-150-mm-mit-endmasatz">Prüfplan: Messschieber 150 mm mit Endmaßsatz</h1>
+<p>Vollständiger Prüfablauf für einen <strong>Messschieber 0–150 mm</strong>
+(Ziffernschrittwert 0,01 mm) gegen einen <strong>Endmaßsatz nach DIN EN ISO 3650
+Klasse 1</strong> — 34 Schritte in 3 Messgruppen, im kanonischen
+calServer-Vorlagenformat (<code>calserver.procedure</code>, Version 3), paketiert als
+<code>calserver.procedure-package</code>.</p>
+<h2 id="paketinhalt">Paketinhalt</h2>
+<table>
+<thead>
+<tr>
+<th>Datei</th>
+<th>Zweck</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>manifest.json</code></td>
+<td>Manifest: jede Datei mit SHA-256-Prüfsumme und Größe</td>
+</tr>
+<tr>
+<td><code>procedure.json</code></td>
+<td>Der Prüfplan (34 Schritte, 3 Messgruppen)</td>
+</tr>
+<tr>
+<td><code>README.md</code></td>
+<td>Diese Beschreibung</td>
+</tr>
+<tr>
+<td><code>images/messschieber-aussenmessung.svg</code></td>
+<td>Messanleitung Außenmessung (Endmaß zwischen den Messflächen)</td>
+</tr>
+<tr>
+<td><code>images/messschieber-innenmessung.svg</code></td>
+<td>Messanleitung Innenmessung (Einstellring)</td>
+</tr>
+<tr>
+<td><code>images/messschieber-tiefenmass.svg</code></td>
+<td>Messanleitung Tiefenmaß (Stufe aus Endmaßen)</td>
+</tr>
+</tbody>
+</table>
+<p>Das Manifest ist der Manipulationsanker des Formats: calServer lehnt beim
+Import jedes Paket ab, dessen Inhalt vom Manifest abweicht — in beide
+Richtungen. Das maschinenlesbare Schema:
+<a href="https://calhelp.github.io/calServer-reports/schema/procedure-package.schema.json"><code>procedure-package.schema.json</code></a>.</p>
+<h2 id="import-in-calserver-v2">Import in calServer V2</h2>
+<ol>
+<li><strong>Kalibrierungen → Prüfpläne</strong> (übergreifende Liste) öffnen</li>
+<li><strong>Importieren</strong> und das ZIP wählen — der Plan wird als neue Vorlage
+   <strong>Version 0.1</strong> angelegt (der Freigabestand eines Quellsystems wird nie
+   übernommen)</li>
+<li>Über das Ketten-Symbol der Prozedur zuordnen, dann wie gewohnt
+   genehmigen, freigeben, in eine Kalibrierung laden</li>
+</ol>
+<p>Alternativ nimmt derselbe Import-Knopf auch das nackte <code>procedure.json</code> —
+dann allerdings ohne die Bilder, die nur das Paket mitbringt.</p>
+<h2 id="schritt-bilder-dokumentversion-3">Schritt-Bilder (Dokumentversion 3)</h2>
+<p>Jeder Messgruppen-Kopf referenziert seine Messanleitung aus <code>images/</code> per
+<code>images</code>-Feld; calServer zeigt sie in der Messwertaufnahme und im
+Probelauf direkt am Schritt — wie messen, nicht nur was:</p>
+<p><img alt="Außenmessung: Endmaß zwischen den Messflächen, Schnabel nah am Balken" src="images/messschieber-aussenmessung.svg"></p>
+<p><img alt="Innenmessung: Einstellring mit den Innenmessschneiden antasten" src="images/messschieber-innenmessung.svg"></p>
+<p><img alt="Tiefenmaß: Stufe aus Endmaßen, Tiefenmaßstab auf der Planfläche" src="images/messschieber-tiefenmass.svg"></p>
+<h2 id="der-tur-ist-hier-absicht">Der TUR ist hier Absicht</h2>
+<p>Die Gruppe <strong>Außenmessflächen</strong> kommt auf TUR 4,3:1 und läuft warnungsfrei
+durch. <strong>Innenmessflächen</strong> (3:1) und <strong>Tiefenmaß</strong> (2,5:1) lösen die
+TUR-Warnung des Editors aus — und das ist die richtige Antwort: gegen eine
+Fehlergrenze von ±0,03 mm bei 0,01 mm Ziffernschrittwert bleibt kein Platz
+für 4:1, sobald die Anlage schlechter definiert ist. Wer dort 4:1 braucht,
+misst nicht mit dem Messschieber. Die beiden Gruppenköpfe sagen das im Feld
+„Durchführung" auch so.</p>
+<h2 id="zahlenwerte-prufen-bevor-sie-produktiv-gehen">Zahlenwerte prüfen, bevor sie produktiv gehen</h2>
+<p>Die Toleranz ist nach DIN 862 angesetzt (±0,03 mm im Bereich 0–150 mm,
+aufgerundet aus ±(20 µm + L/50)). <strong>Sie ist gegen das Datenblatt in der beim
+Prüfling gültigen Ausgabe zu prüfen</strong>, bevor damit bewertet wird. Die
+Unsicherheiten sind als plausible erweiterte Messunsicherheit (k = 2) des
+Aufbaus angesetzt und ersetzen kein eigenes Budget.</p>
+      </section>
+    </main>
+  </body>
+</html>

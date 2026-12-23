@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Feldnamen-Übersicht (calServer V1) – Info</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <p class="page__eyebrow"><a href="../">&larr; Zurück zu den Downloads</a></p>
+          <h1>Feldnamen-Übersicht (calServer V1)</h1>
+          <p class="page__subhead">Artefakt: <code>field-names</code></p>
+        </div>
+      </header>
+      
+      <section class="card report-info">
+        <h1 id="feld-sprachzuordnung-field-names-language-overviewjrxml">🗂️ Feld-/Sprachzuordnung (<code>field-names-language-overview.jrxml</code>)</h1>
+<p>Dieser Report liefert eine strukturierte Übersicht aller Felder eines Schemas und
+zeigt, welche Übersetzungen für eine ausgewählte Sprache hinterlegt sind. Er
+unterstützt Administrator:innen dabei, Übersetzungsstände zu prüfen, fehlende
+Labels zu identifizieren und gemeinsam mit Fachbereichen Mehrsprachigkeit im
+calServer zu pflegen.</p>
+<hr>
+<h2 id="funktionsumfang">🔍 Funktionsumfang</h2>
+<ul>
+<li>Gruppiert alle Felder nach Tabelle/Modul.</li>
+<li>Listet Standardbezeichnungen, Übersetzungen, Datentyp und Pflichtkennzeichen.</li>
+<li>Zeigt Hinweise (<code>hint</code>/Hilfetexte) inkl. Sprachvariante.</li>
+<li>Markiert fehlende Übersetzungen mit dem Platzhalter <code>(keine Übersetzung)</code>.</li>
+<li>Enthält Zeitstempel der letzten Aktualisierung aus der Übersetzungstabelle.</li>
+</ul>
+<hr>
+<h2 id="parameter">⚙️ Parameter</h2>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Typ</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SchemaName</code></td>
+<td>String</td>
+<td>Pflicht. Name des logischen Schemas/Moduls (z. B. <code>inventory</code>).</td>
+</tr>
+<tr>
+<td><code>LanguageCode</code></td>
+<td>String</td>
+<td>Pflicht. Sprachkürzel nach ISO-639-1 (<code>de</code>, <code>en</code>, …). <code>NULL</code> = alle Sprachen.</td>
+</tr>
+<tr>
+<td><code>PrefixTable</code></td>
+<td>String</td>
+<td>Optional. Tabellenpräfix bei mandantenfähigen Installationen (z. B. <code>tenant1_</code>).</td>
+</tr>
+<tr>
+<td><code>ReportVersion</code></td>
+<td>String</td>
+<td>Optional. Versionstext im Kopfbereich (Standard: <code>v1.0</code>).</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 <strong>SQL-Parameterbindung:</strong> <code>PrefixTable</code> wird als Tabellenpräfix in der
+SQL-Abfrage verwendet (<code>$P!{PrefixTable}</code>). <code>SchemaName</code> und <code>LanguageCode</code>
+filtern Datensätze via Prepared-Statement (<code>$P{...}</code>).</p>
+</blockquote>
+<hr>
+<h2 id="datenbasis">🗄️ Datenbasis</h2>
+<p>Die Vorlage greift auf folgende Tabellen zu:</p>
+<ul>
+<li><code>${PrefixTable}field_configuration</code></li>
+<li>Stammdaten der Felder, inklusive technischem Schlüssel, Datentyp und
+    Standardlabel.</li>
+<li><code>${PrefixTable}messages</code></li>
+<li>Enthält sprachspezifische Texte für Feldlabels, Hinweise und weitere UI-
+    Elemente.</li>
+<li><code>${PrefixTable}languages</code></li>
+<li>Referenztabelle mit verfügbaren Sprachen inklusive Kürzeln und Metadaten.</li>
+</ul>
+<blockquote>
+<p>⚠️ Passe Tabellen- und Spaltennamen an deine calServer-Instanz an, falls sie
+abweichen. Die Struktur orientiert sich an der Standardinstallation.</p>
+</blockquote>
+<hr>
+<h2 id="ausgabeformat">🧾 Ausgabeformat</h2>
+<table>
+<thead>
+<tr>
+<th>Bereich</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reporttitel</strong></td>
+<td>"Feld- &amp; Sprachübersicht" + Schema &amp; Sprache.</td>
+</tr>
+<tr>
+<td><strong>Gruppierung</strong></td>
+<td>Je Tabelle ein Abschnitt mit Überschrift.</td>
+</tr>
+<tr>
+<td><strong>Detailzeile</strong></td>
+<td>Feldname, Standardlabel, Übersetzung, Datentyp, Pflicht, Hinweis &amp; Änderungsdatum.</td>
+</tr>
+<tr>
+<td><strong>Zusammenfassung</strong></td>
+<td>Gesamtanzahl der gefundenen Felder.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="nutzung">▶️ Nutzung</h2>
+<ol>
+<li>Report in Jaspersoft Studio oder calServer hochladen.</li>
+<li>Parameter <code>SchemaName</code> und <code>LanguageCode</code> setzen.</li>
+<li>Optional: <code>PrefixTable</code> für mandantenfähige Datenbanken ausfüllen.</li>
+<li>Report ausführen – empfohlenes Format: PDF oder XLSX für Weiterverarbeitung.</li>
+<li>Fehlende Übersetzungen im Ergebnis prüfen und im calServer nachpflegen.</li>
+</ol>
+<hr>
+<h2 id="verknupfungen-subreports">🔗 Verknüpfungen &amp; Subreports</h2>
+<ul>
+<li>Der Report kommt ohne Subreports aus.</li>
+<li>Solltest du ergänzende Detailansichten (z. B. Historie, Feldverwendung) bauen,
+  lege die JRXML-Dateien im Ordner <code>FIELD-NAMES/subreports/</code> ab und binde sie
+  über zusätzliche Parameter (<code>Reportpath</code>, <code>SubreportPath</code>, …) ein.</li>
+</ul>
+<hr>
+<h2 id="tests-validierung">🧪 Tests &amp; Validierung</h2>
+<ul>
+<li>SQL-Abfrage mit Beispielparametern (<code>SchemaName=inventory</code>, <code>LanguageCode=de</code>)
+  gegen eine Testdatenbank ausführen.</li>
+<li>Prüfen, dass nur JRXML-Dateien in ZIP-Pakete aufgenommen werden (GitHub
+  Actions erledigen das automatisch mit dem aktualisierten Workflow).</li>
+</ul>
+<p>Viel Erfolg beim Einsatz des Feld-/Sprachreports! 💬</p>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Status: Kalibrierung für akkreditierte Labore – Info</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <p class="page__eyebrow"><a href="../">&larr; Zurück zu den Downloads</a></p>
+          <h1>Status: Kalibrierung für akkreditierte Labore</h1>
+          <p class="page__subhead">Artefakt: <code>status-calibration-dakks</code></p>
+        </div>
+      </header>
+      
+      <section class="card report-info">
+        <h1 id="kalibrierstatus-fur-akkreditierte-labore">Kalibrierstatus für akkreditierte Labore</h1>
+<p>Startvorlage für das Statusmodell des Kalibrierbereichs. Sechs Status entlang
+des Auftragswegs, dazu die Feldfunktionen, die dafür sorgen, dass ein Auftrag
+nicht ohne Ergebnis abgeschlossen werden kann.</p>
+<h2 id="der-ablauf">Der Ablauf</h2>
+<table>
+<thead>
+<tr>
+<th>Reihenfolge</th>
+<th>Status</th>
+<th>Pflichtfelder in diesem Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>Geplant</td>
+<td>—</td>
+</tr>
+<tr>
+<td>20</td>
+<td>In Arbeit</td>
+<td>—</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Messung abgeschlossen</td>
+<td>Kalibrierdatum, Techniker</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Freigabe ausstehend</td>
+<td>—</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Abgeschlossen</td>
+<td><strong>Prüfentscheid</strong>, Kalibrierdatum, Kalibrierscheinnummer</td>
+</tr>
+<tr>
+<td>60</td>
+<td>Storniert</td>
+<td>Bemerkung</td>
+</tr>
+</tbody>
+</table>
+<p>Dazu eine Zeitvariable <strong>Durchlaufzeit Kalibrierung</strong>, die von „Geplant" bis
+„Abgeschlossen" misst (Format <code>d:h:m</code>).</p>
+<h2 id="warum-der-prufentscheid-erst-am-ende-pflicht-ist">Warum der Prüfentscheid erst am Ende Pflicht ist</h2>
+<p>Das Feld <code>cal_result</code> (bestanden / nicht bestanden / mit Einschränkung) ist der
+Kern dieser Vorlage. Es steht <strong>nicht</strong> global auf Pflicht, sondern nur im
+Status „Abgeschlossen":</p>
+<ul>
+<li>Früher im Ablauf gibt es die Angabe schlicht noch nicht. Eine globale Pflicht
+  hieße, beim Anlegen etwas einzutragen, das erst die Messung ergibt — und was
+  einmal eingetragen ist, wird selten korrigiert.</li>
+<li>Am Ende ist sie unverzichtbar. calServer lässt den Übergang nach
+  „Abgeschlossen" nicht zu, solange das Feld leer ist; ein Kalibrierschein ohne
+  Konformitätsaussage entsteht damit gar nicht erst.</li>
+</ul>
+<p>Dasselbe gilt für die Kalibrierscheinnummer: Sie entsteht bei der Ausstellung,
+nicht bei der Auftragsannahme.</p>
+<p><strong>„Nicht bestanden" ist kein Status.</strong> Ein durchgefallenes Gerät durchläuft
+denselben Weg, der Unterschied steht im Prüfentscheid. Ein eigener Status
+dafür würde die Auswertung zerreißen: Der Auftrag wäre je nach Ergebnis in
+einem anderen Zustand, obwohl er in beiden Fällen fertig bearbeitet ist.</p>
+<h2 id="import">Import</h2>
+<p><strong>Administration → Statusverwaltung</strong>, Schaltfläche <strong>Paket</strong> (Berechtigung
+<code>status_import</code>). Wiedererkannt wird ein Status über Bereich und Titel; ein
+zweiter Import legt keine Zwillinge an.</p>
+<p>Die Feldfunktionen werden in beiden Modi geschrieben — auch dann, wenn es den
+Status schon gibt. Genau deshalb spielt man die Vorlage ein.</p>
+<p><strong>Feldnamen:</strong> Im Paket stehen die lesbaren Namen (<code>cal_result</code>,
+<code>certificate_number</code>, <code>technician</code>). Beim Import legt calServer sie auf die
+Spalte, die die jeweilige Installation verwendet — auf einer Installation mit
+V1-Codes also auf <code>C2323</code>, <code>C2306</code>, <code>C2307</code>. Ein Feld, das es dort nicht gibt,
+wird übersprungen und im Bericht genannt, statt den Import abzubrechen.</p>
+<h2 id="anpassen">Anpassen</h2>
+<p><code>statuses.json</code> lässt sich direkt bearbeiten und ohne Archiv hochladen. Nach
+Änderungen am Bundle das Manifest neu schreiben:</p>
+<div class="codehilite"><pre><span></span><code>python3<span class="w"> </span>scripts/build_config_manifest.py<span class="w"> </span>--write<span class="w"> </span>STATUS-CALIBRATION-DAKKS
+python3<span class="w"> </span>scripts/build_config_manifest.py<span class="w"> </span>--check
+</code></pre></div>
+
+<h2 id="grenzen">Grenzen</h2>
+<ul>
+<li><strong>Keine Folgeaktionen im Paket.</strong> E-Mail-Benachrichtigungen beim
+  Statuswechsel hängen an Mailvorlagen, die je Installation anders heißen; die
+  Vorlage bringt deshalb keine mit. Sie lassen sich nach dem Import in den
+  Statusregeln ergänzen.</li>
+<li><strong>Die Freigabestufe ersetzt keine Rechteprüfung.</strong> Dass die technische
+  Prüfung eine zweite Person macht, regelt die Rollenverteilung, nicht der
+  Status.</li>
+<li><strong>Einsprachig (deutsch).</strong> Für eine andere Sprache ein eigenes Paket pflegen.</li>
+</ul>
+      </section>
+    </main>
+  </body>
+</html>

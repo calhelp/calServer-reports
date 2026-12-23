@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reparaturbericht – Info</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <p class="page__eyebrow"><a href="../">&larr; Zurück zu den Downloads</a></p>
+          <h1>Reparaturbericht</h1>
+          <p class="page__subhead">Artefakt: <code>repair-calserver</code></p>
+        </div>
+      </header>
+      
+      <section class="card report-info">
+        <h1 id="repair-calserver-reparaturbericht">REPAIR-CALSERVER: Reparaturbericht</h1>
+<p>Standardbericht für calServer V2, löst <code>REPAIR-JSON-SAMPLE</code> ab. Vertrag <code>repair-report v1.0</code>.</p>
+<p>Seit 2026-12-19 eine <strong>Vorlage als Layout</strong>: Gestaltet wird in <code>layout.json</code>, nicht in Typst, und zwar im
+selben Format, das der KI-Berichtseditor von calServer schreibt. Ein in der Berichtsverwaltung importierter
+Bericht aus diesem Paket lässt sich dort im Editor öffnen und anpassen, mit seinen Parametern. Maße nach dem
+Maßblatt (<code>engine-compare/typst-lib/LAYOUT.md</code>), Familie Datenblatt. Der Engine-Vergleich gegen die
+Jasper-Vorlage läuft weiter, das Paket geht aber eigene Wege (<code>detached</code> in <code>engine-compare/cases.json</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Datei</th>
+<th>Zweck</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>layout.json</code></td>
+<td>die Vorlage als Layout (Format <code>calserver.report-layout</code> Version 1, Maße in pt)</td>
+</tr>
+<tr>
+<td><code>main.typ</code></td>
+<td>setzt <code>layout.json</code> mit <code>design.typ</code> (Kopie von <code>engine-compare/typst-lib/layout-main.typ</code>)</td>
+</tr>
+<tr>
+<td><code>design.typ</code>, <code>jr.typ</code></td>
+<td>Interpreter des Layouts und gemeinsame Bausteine (Kopien aus <code>engine-compare/typst-lib/</code>, nicht hier ändern)</td>
+</tr>
+<tr>
+<td><code>parameters.json</code></td>
+<td>Parameter-Katalog (<code>Company_footer</code>), einzige Quelle der Parameter</td>
+</tr>
+<tr>
+<td><code>sample-data.json</code></td>
+<td>Beispieldatensatz; aus ihm kennt der Editor die Felder</td>
+</tr>
+</tbody>
+</table>
+<p>Ändern: <code>layout.json</code> bearbeiten, <code>python3 scripts/check_layouts.py</code> und <code>python3 scripts/sync_typst_lib.py --check</code>
+laufen lassen. In calServer: Bericht mit Grid <code>repair</code> anlegen, das ZIP dieses Ordners hochladen. PDF barrierefrei
+getaggt (PDF/UA-1).</p>
+      </section>
+    </main>
+  </body>
+</html>

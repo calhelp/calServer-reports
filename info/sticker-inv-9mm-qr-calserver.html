@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QR-Etikett 9 mm – Info</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <p class="page__eyebrow"><a href="../">&larr; Zurück zu den Downloads</a></p>
+          <h1>QR-Etikett 9 mm</h1>
+          <p class="page__subhead">Artefakt: <code>sticker-inv-9mm-qr-calserver</code></p>
+        </div>
+      </header>
+      
+      <section class="card report-info">
+        <h1 id="sticker-inv-9mm-qr-calserver-qr-etikett-9-mm">STICKER-INV-9MM-QR-CALSERVER: QR-Etikett 9 mm</h1>
+<p>Standardbericht für calServer V2 (ab Runner 2.5.0), Vertrag <code>inventory-datasheet</code>. Nachbau des V1-Etiketts
+<code>QR_Code_View 9mm.jrxml</code> (SQL) als <strong>Vorlage als Layout</strong>: Gestaltet wird in <code>layout.json</code> im Format des
+KI-Berichtseditors von calServer; ein in der Berichtsverwaltung importierter Bericht aus diesem Paket lässt sich dort
+im Editor öffnen und anpassen. Eigenes Papier (70×25 pt ≈ 25×9 mm, Rand 0), ein Band je Etikett; im Stapeldruck
+kommen die Etiketten als Liste unter <code>stickers</code> (select), je Datensatz eine Seite.</p>
+<p>Links der QR-Code mit der Nummer aus den Barcode-Einstellungen des Mandanten (<code>barcode.value</code>, Grundeinstellungen ›
+Barcode &amp; Etikett, Feld; sonst <code>device.asset_number</code>), 23×23 pt samt vier Modulen Ruhezone, Fehlerkorrektur L wie in
+V1. Rechts daneben dieselbe Nummer als Klarschrift (8 pt, linksbündig, verkleinert sich bei langen Nummern). Mit der
+Vorgabe (Barcode-Feld Inventarnummer) codiert das Etikett genau wie V1 die Inventarnummer (<code>I4201</code>); wer eine
+Hausnummer aus einem Zusatzfeld codiert, braucht keine eigene Vorlage. Die Codeart der Einstellungen gilt hier nicht,
+das Etikett druckt immer QR. Der QR-Code trägt die Nummer, nicht den Geräte-Link: ein Handscanner liest sie als Text.
+Wer den Link auf die Geräteseite will, nimmt <code>STICKER-INV-40X30MM-QR-CALSERVER</code>. Ohne Nummer bleibt das Etikett leer.</p>
+<p>Das Paket hat keine Jasper-Vorlage zum Vergleich (die <code>*-JSON-SAMPLE</code>-Reihe wird nicht weitergeführt) und steht
+darum nicht in <code>engine-compare/cases.json</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Datei</th>
+<th>Zweck</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>layout.json</code></td>
+<td>die Vorlage als Layout (Format <code>calserver.report-layout</code> Version 1, Maße in pt)</td>
+</tr>
+<tr>
+<td><code>main.typ</code></td>
+<td>setzt <code>layout.json</code> mit <code>design.typ</code> (Kopie von <code>engine-compare/typst-lib/layout-main.typ</code>)</td>
+</tr>
+<tr>
+<td><code>design.typ</code>, <code>jr.typ</code>, <code>codes.typ</code>, <code>vendor/tiaoma/</code></td>
+<td>Interpreter des Layouts und gemeinsame Bausteine (Kopien aus <code>engine-compare/typst-lib/</code>, nicht hier ändern)</td>
+</tr>
+<tr>
+<td><code>parameters.json</code></td>
+<td>Parameter-Katalog (leer: das Etikett hat keine Parameter)</td>
+</tr>
+<tr>
+<td><code>sample-data.json</code></td>
+<td>Beispieldatensatz; aus ihm kennt der Editor die Felder</td>
+</tr>
+</tbody>
+</table>
+<p>Ändern: <code>layout.json</code> bearbeiten, <code>python3 scripts/check_layouts.py</code> und <code>python3 scripts/sync_typst_lib.py --check</code>
+laufen lassen. In calServer: Bericht mit Grid <code>inventory</code> anlegen, das ZIP dieses Ordners hochladen; der Dialog
+<strong>Report-Paket</strong> zeigt „calServer-Vorlage“. PDF barrierefrei getaggt (PDF/UA-1).</p>
+      </section>
+    </main>
+  </body>
+</html>

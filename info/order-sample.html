@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Auftragsbericht (calServer V1) – Info</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <p class="page__eyebrow"><a href="../">&larr; Zurück zu den Downloads</a></p>
+          <h1>Auftragsbericht (calServer V1)</h1>
+          <p class="page__subhead">Artefakt: <code>order-sample</code></p>
+        </div>
+      </header>
+      
+      <section class="card report-info">
+        <h1 id="auftrags-angebotsdokument-order-samplejrxml">📄 Auftrags-/Angebotsdokument (<code>order-sample.jrxml</code>)</h1>
+<p>Dieser Report erzeugt kundenfertige Dokumente für Angebote, Aufträge,
+Rechnungen oder Lieferungen. Er vereint Kopf- und Adressdaten, Positionslisten,
+Rabatte sowie Summenlogik. Die Vorlage liegt unter
+<code>ORDER-SAMPLE/main_reports/order-sample.jrxml</code> und bindet den Unterbericht
+<code>Statistics.jasper</code> für Summen- und Steuerberechnungen ein.</p>
+<table>
+<thead>
+<tr>
+<th>Zielgruppe</th>
+<th>Nutzen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Normale Nutzer:innen</strong></td>
+<td>Liefert ein fertig formatiertes Dokument mit allen relevanten Kunden-, Liefer- und Rechnungsinformationen.</td>
+</tr>
+<tr>
+<td><strong>Administrator:innen / Entwickler:innen</strong></td>
+<td>Bietet eine komplexe SQL-Abfrage als Ausgangspunkt für individuelle Dokumenttypen und Automatisierungen.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="schritt-fur-schritt-dokument-erzeugen">🚀 Schritt-für-Schritt: Dokument erzeugen</h2>
+<ol>
+<li><strong>Report starten</strong> – in der calServer-Reportverwaltung oder über JasperStarter.</li>
+<li><strong>Auftragskontext setzen</strong> – <code>Auftragsid</code> (Pflicht) und optional
+   <code>Auftragsnummer</code> mit dem gewünschten Geschäftsvorgang befüllen.</li>
+<li><strong>Dokumenttyp wählen</strong> – <code>Dokumenttyp</code> bestimmt Texte/Labels (z. B. Angebot,
+   Auftrag, Rechnung, Lieferung) und steuert logische Verzweigungen im Layout.</li>
+<li><strong>Artikeltypen filtern</strong> – die Parameter <code>Articletype1</code> bis <code>Articletype3</code>
+   definieren, welche Positionen aus <code>article</code> übernommen werden (Standard:
+   Inventar- und Artikelpositionen).</li>
+<li><strong>Kontaktdaten prüfen</strong> – optionale Parameter wie <code>Return_address</code>,
+   <code>Report_mail_address</code> oder <code>Report_phone_number</code> ergänzen Absenderdaten im
+   Dokument.</li>
+<li><strong>Report ausgeben</strong> – PDF empfohlen; XLSX/HTML stehen ebenfalls zur Verfügung.</li>
+</ol>
+<hr>
+<h2 id="1-fur-normale-nutzerinnen">1. Für normale Nutzer:innen</h2>
+<h3 id="was-zeigt-der-bericht">Was zeigt der Bericht?</h3>
+<ul>
+<li><strong>Kopfbereich</strong> – Dokumenttyp, Datum (<code>CurrentDate</code>), Referenzen und eigene
+  Kontaktdaten.</li>
+<li><strong>Adressblöcke</strong> – automatische Auswahl von Kunden-, Rechnungs- und
+  Lieferadresse inkl. Ansprechpartner:innen. Fehlen spezielle Kontakte, werden
+  Fallbacks aus den Kundenstammdaten genutzt.</li>
+<li><strong>Positionsliste</strong> – sortiert nach Positionsnummer und Artikeltyp, inklusive
+  Menge, Einheit, Einzelpreis, Rabatt und Zwischensummen.</li>
+<li><strong>Inventarbezug</strong> – wenn Artikel mit Messmitteln verknüpft sind, wird die
+  Inventarbezeichnung (<code>inventory_name</code>, <code>I4204</code>, <code>I4202</code>, <code>I4206</code>) angezeigt.</li>
+<li><strong>Summenbereich</strong> – netto, Rabatt, Steuer und Gesamtsumme (über den
+  Subreport <code>Statistics.jasper</code>) sowie ein freier Textblock aus
+  <code>Report_description</code> (z. B. Zahlungsbedingungen).</li>
+</ul>
+<h3 id="alltagstipps">Alltagstipps</h3>
+<ul>
+<li><strong>Sprachumschaltung:</strong> Über <code>Sprache</code> stehen deutsche und englische Labels zur
+  Verfügung. Weitere Sprachen können über Resource-Bundles ergänzt werden.</li>
+<li><strong>Absenderdaten:</strong> <code>Return_address</code>, <code>Report_mail_address</code> und
+  <code>Report_phone_number</code> füllen den Briefkopf ohne Layoutänderungen.</li>
+<li><strong>Artikelreihenfolge:</strong> <code>Articletype*</code> steuert, welche Positionsarten (z. B.
+  <code>inventory</code>, <code>article</code>, Dienstleistungen) angezeigt werden.</li>
+<li><strong>Freitext:</strong> <code>Report_description</code> wird am Ende des Dokuments ausgegeben und
+  eignet sich für Zahlungs- oder Lieferbedingungen.</li>
+</ul>
+<hr>
+<h2 id="2-fur-administratorinnen-entwicklerinnen">2. Für Administrator:innen &amp; Entwickler:innen</h2>
+<h3 id="datenquellen-tabellen">Datenquellen &amp; Tabellen</h3>
+<p>Die Hauptabfrage verbindet zahlreiche Kernmodule des calServer:</p>
+<ul>
+<li><code>$P!{PrefixTable}booking b</code> – Kopf- und Bewegungsdaten des Vorgangs.</li>
+<li><code>$P!{PrefixTable}article a</code> – Positionen, Preise, Mengen, Rabatte.</li>
+<li><code>$P!{PrefixTable}collective_invoices ci</code> – Sammelrechnungs-Bezüge.</li>
+<li><code>$P!{PrefixTable}customers c/bc/dc</code> – Kunden-, Rechnungs- und Lieferanschriften.</li>
+<li><code>$P!{PrefixTable}contact tc/ti/td</code> – Ansprechpartner:innen für die jeweiligen
+  Adressarten.</li>
+<li><code>$P!{PrefixTable}standard_article sa</code>, <code>$P!{PrefixTable}prices p</code>,
+  <code>$P!{PrefixTable}types t</code> – Artikelstammdaten und Preisgruppen.</li>
+<li><code>$P!{PrefixTable}inventory i</code> – Messmittelinformationen für inventarbasierte
+  Positionen.</li>
+</ul>
+<h3 id="sql-auszug">SQL-Auszug</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">uID</span><span class="p">,</span>
+<span class="w">       </span><span class="n">a</span><span class="p">.</span><span class="n">article_type</span><span class="p">,</span>
+<span class="w">       </span><span class="n">CONCAT_WS</span><span class="p">(</span><span class="ss">&quot; &quot;</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">K4613</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">K4602</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">customer_name</span><span class="p">,</span>
+<span class="w">       </span><span class="n">CONCAT_WS</span><span class="p">(</span><span class="ss">&quot;\n&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">ti</span><span class="p">.</span><span class="n">label</span><span class="p">,</span><span class="w"> </span><span class="n">ti</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">ti</span><span class="p">.</span><span class="n">street</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">billing_contact</span><span class="p">,</span>
+<span class="w">       </span><span class="k">IF</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">discount</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">ROUND</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">discount</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">discount</span>
+<span class="k">FROM</span><span class="w">   </span><span class="err">$</span><span class="n">P</span><span class="o">!</span><span class="err">{</span><span class="n">PrefixTable</span><span class="err">}</span><span class="n">booking</span><span class="w"> </span><span class="n">b</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="err">$</span><span class="n">P</span><span class="o">!</span><span class="err">{</span><span class="n">PrefixTable</span><span class="err">}</span><span class="n">article</span><span class="w"> </span><span class="n">a</span>
+<span class="w">       </span><span class="k">ON</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="p">.</span><span class="n">uID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">booking_uID</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="n">ci</span><span class="p">.</span><span class="n">other_booking_uID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">booking_uID</span><span class="p">)</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="err">$</span><span class="n">P</span><span class="o">!</span><span class="err">{</span><span class="n">PrefixTable</span><span class="err">}</span><span class="n">collective_invoices</span><span class="w"> </span><span class="n">ci</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">ci</span><span class="p">.</span><span class="n">invoice_uID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">uID</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="err">$</span><span class="n">P</span><span class="o">!</span><span class="err">{</span><span class="n">PrefixTable</span><span class="err">}</span><span class="n">customers</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">customer_KTAG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">KTAG</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="err">$</span><span class="n">P</span><span class="o">!</span><span class="err">{</span><span class="n">PrefixTable</span><span class="err">}</span><span class="n">contact</span><span class="w"> </span><span class="n">ti</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">ti</span><span class="p">.</span><span class="n">uID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">invoice_contact_id</span>
+<span class="k">WHERE</span><span class="w">  </span><span class="n">b</span><span class="p">.</span><span class="n">uID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">$</span><span class="n">P</span><span class="err">{</span><span class="n">Auftragsid</span><span class="err">}</span><span class="p">;</span>
+</code></pre></div>
+
+<h3 id="subreport-summenlogik">Subreport &amp; Summenlogik</h3>
+<ul>
+<li><strong><code>subreports/Statistics.jasper</code></strong> ermittelt Zwischensummen, Rabatt,
+  Steuerbeträge pro Steuersatz sowie die Gesamtsumme. Über den Parameter
+  <code>Report_description</code> wird außerdem ein freier Textblock ausgegeben.</li>
+<li>Der Unterbericht erhält sämtliche Artikeltyp-Parameter (<code>Articletype1-3</code>) und
+  <code>Dokumenttyp</code>, um gleiche Filterlogik wie der Hauptreport zu gewährleisten.</li>
+</ul>
+<h3 id="parameterubersicht-auswahl">Parameterübersicht (Auswahl)</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Auftragsid</code></td>
+<td><strong>Pflicht</strong> – eindeutige ID des Vorgangs (<code>booking.uID</code>).</td>
+</tr>
+<tr>
+<td><code>Auftragsnummer</code></td>
+<td>Optionale Anzeige der Buchungsnummer (<code>b.number</code>).</td>
+</tr>
+<tr>
+<td><code>Dokumenttyp</code></td>
+<td>Steuert Labels/Logik (z. B. Angebot, Auftrag, Rechnung).</td>
+</tr>
+<tr>
+<td><code>Articletype1-3</code></td>
+<td>Filtert erlaubte Positionsarten im SELECT.</td>
+</tr>
+<tr>
+<td><code>Reportpath</code></td>
+<td>Pfad zum Unterbericht <code>Statistics.jasper</code>.</td>
+</tr>
+<tr>
+<td><code>PrefixTable</code></td>
+<td>Tabellenpräfix für mandantenfähige Installationen.</td>
+</tr>
+<tr>
+<td><code>Return_address</code>, <code>Report_mail_address</code>, <code>Report_phone_number</code></td>
+<td>Ergänzen Absenderdaten im Kopf.</td>
+</tr>
+<tr>
+<td><code>Report_description</code></td>
+<td>Freitext für Geschäftsbedingungen.</td>
+</tr>
+<tr>
+<td><code>Sprache</code></td>
+<td>Setzt Labels (Deutsch/Englisch).</td>
+</tr>
+<tr>
+<td><code>ReportVersion</code></td>
+<td>Kennzeichnet die Version im Dokumentkopf.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="erweiterungsideen">Erweiterungsideen</h3>
+<ul>
+<li><strong>Zusätzliche Artikelgruppen</strong> – weitere Parameter (<code>Articletype4</code> …) oder
+  SQL-Bedingungen ergänzen.</li>
+<li><strong>Mehrsprachige Inhalte</strong> – statische Texte in Resource-Bundles auslagern oder
+  über <code>Sprache</code> erweitern.</li>
+<li><strong>Logo &amp; Briefpapier</strong> – Hintergrundbilder oder <code>P_Image_Path</code>-Konzepte aus
+  anderen Reports übernehmen.</li>
+<li><strong>Automatisierte Serienläufe</strong> – JasperStarter oder GitHub Actions nutzen, um
+  Dokumente stapelweise zu erzeugen.</li>
+</ul>
+<hr>
+<h2 id="3-troubleshooting-tipps">3. Troubleshooting &amp; Tipps</h2>
+<ul>
+<li><strong>Keine Positionen?</strong> – prüfen, ob die Artikeltypen mit den realen Werten in
+  <code>article.article_type</code> übereinstimmen und ob <code>a.uID</code> nicht <code>NULL</code> ist.</li>
+<li><strong>Falsche Adresse:</strong> falls spezielle Kontakte fehlen, werden Fallbacks genutzt –
+  ggf. <code>customer_contact_id</code>, <code>invoice_contact_id</code> oder <code>delivery_contact_id</code>
+  im calServer pflegen.</li>
+<li><strong>Rabatte wirken nicht:</strong> der Unterbericht berechnet Rabatte über <code>W4114</code>; ist
+  der Wert <code>0</code> oder <code>NULL</code>, wird kein Abzug ausgewiesen.</li>
+<li><strong>Mehrsprachigkeit:</strong> nicht erkannte Sprachwerte fallen auf Deutsch zurück –
+  den Parameter exakt schreiben (<code>Deutsch</code>, <code>Englisch</code>).</li>
+<li><strong>Leere Summen:</strong> sicherstellen, dass <code>Reportpath</code> korrekt auf das kompilierte
+  Unterreport-Verzeichnis zeigt.</li>
+</ul>
+<hr>
+<p>Dieser README liefert eine inhaltliche und technische Orientierung für das
+Auftrags-/Angebotsdokument.</p>
+      </section>
+    </main>
+  </body>
+</html>

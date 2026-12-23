@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kategorien: Inventar für Kalibrierlabore (DAkkS) – Info</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <p class="page__eyebrow"><a href="../">&larr; Zurück zu den Downloads</a></p>
+          <h1>Kategorien: Inventar für Kalibrierlabore (DAkkS)</h1>
+          <p class="page__subhead">Artefakt: <code>category-inventory-dakks</code></p>
+        </div>
+      </header>
+      
+      <section class="card report-info">
+        <h1 id="inventarkategorien-fur-kalibrierlabore-dakks-zuschnitt">Inventarkategorien für Kalibrierlabore (DAkkS-Zuschnitt)</h1>
+<p>Startvorlage für den Inventar-Kategoriebaum eines akkreditierten
+Kalibrierlabors. Oberste Ebene ist die <strong>Messgröße</strong>, darunter steht die
+<strong>Normalstufe</strong> — dieselbe Gliederung, nach der auch der Akkreditierungsumfang
+geschnitten ist, sodass sich Bestand und Umfang nebeneinanderlegen lassen.</p>
+<h2 id="was-drin-ist">Was drin ist</h2>
+<div class="codehilite"><pre><span></span><code>Elektrische Messgrößen          Länge und Winkel
+├── Bezugsnormale               ├── Bezugsnormale
+├── Gebrauchsnormale            ├── Gebrauchsnormale
+└── Prüfmittel                  └── Prüfmittel
+Temperatur und Feuchte          Druck und Vakuum
+Masse und Waagen                Kraft, Drehmoment und Härte
+Volumen und Durchfluss          Zeit und Frequenz
+Hilfs- und Betriebsmittel
+├── Adapter und Leitungen
+├── Klimaüberwachung
+└── Prüfvorrichtungen
+</code></pre></div>
+
+<p>36 Kategorien: acht Messgrößen mit je drei Normalstufen, dazu ein Ast für
+Ausstattung ohne eigene Messfunktion.</p>
+<table>
+<thead>
+<tr>
+<th>Stufe</th>
+<th>Bedeutung</th>
+<th>Pflichtfelder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bezugsnormale</td>
+<td>Höchste Rückführungsstufe des Labors, extern kalibriert</td>
+<td>Seriennummer, Hersteller, Kalibrierintervall</td>
+</tr>
+<tr>
+<td>Gebrauchsnormale</td>
+<td>Tägliche Arbeit, gegen die Bezugsnormale kalibriert</td>
+<td>Seriennummer, Kalibrierintervall</td>
+</tr>
+<tr>
+<td>Prüfmittel</td>
+<td>Messmittel ohne Normalcharakter</td>
+<td>Seriennummer sichtbar, nicht pflichtig</td>
+</tr>
+<tr>
+<td>Hilfs- und Betriebsmittel</td>
+<td>Nicht kalibrierpflichtig</td>
+<td>keine</td>
+</tr>
+</tbody>
+</table>
+<p>Die Pflichtfelder sind <strong>Kategoriefelder</strong> (<code>additional_field</code>): Sie wirken nur
+für Geräte dieser Kategorie und lassen den Rest des Bestands unberührt. Ein
+Bezugsnormal ohne Seriennummer ist nicht rückführbar — deshalb steht die
+Pflicht dort und nicht global in der Feldverwaltung.</p>
+<h2 id="import">Import</h2>
+<p>Berichtsverwaltung ist der falsche Ort; Kategorien gehören in die
+<strong>Administration → Kategorien</strong>. Dort öffnet die Schaltfläche <strong>Paket</strong> den
+Import (Berechtigung <code>category_import</code>).</p>
+<p>Der Import ist <strong>idempotent</strong>: Wiedererkannt wird eine Kategorie über Typ,
+übergeordnete Kategorie und Name. Ein zweiter Import legt keine Zwillinge an.
+Im Modus „Bestehende behalten" (Vorgabe) bleiben vorhandene Kategorien
+unverändert, es kommt nur dazu, was fehlt.</p>
+<p><strong>Nicht im Paket:</strong> Zuordnungen. Welches Gerät in welcher Kategorie hängt, ist
+Bestand der Installation und wird durch den Import nicht angefasst.</p>
+<h2 id="anpassen">Anpassen</h2>
+<p>Die Datei <code>categories.json</code> lässt sich direkt bearbeiten und ohne Archiv
+hochladen — calServer liest auch das nackte Dokument. Wer das ZIP anpasst, muss
+danach das Manifest neu schreiben:</p>
+<div class="codehilite"><pre><span></span><code>python3<span class="w"> </span>scripts/build_config_manifest.py<span class="w"> </span>--write<span class="w"> </span>CATEGORY-INVENTORY-DAKKS
+python3<span class="w"> </span>scripts/build_config_manifest.py<span class="w"> </span>--check
+</code></pre></div>
+
+<p>Ohne passende Prüfsummen lehnt calServer das Archiv ab. Das ist der Grund,
+warum ein Paket von einer Download-Seite überhaupt vertrauenswürdig ist.</p>
+<h2 id="grenzen">Grenzen</h2>
+<ul>
+<li><strong>Kategorien sind einsprachig.</strong> Dieses Paket ist deutsch; für eine andere
+  Sprache ein eigenes Paket pflegen.</li>
+<li><strong>Die Messgrößen sind ein Vorschlag, kein Umfang.</strong> Welche Größen ein Labor
+  führt, steht in seiner Akkreditierungsurkunde. Nicht benötigte Äste vor dem
+  Import löschen oder danach in calServer entfernen.</li>
+<li><strong>Keine Vererbung.</strong> Kategoriefelder wirken je Kategorie, nicht auf
+  Unterkategorien. Wer eine Pflicht für den ganzen Ast braucht, trägt sie in
+  jede betroffene Kategorie ein.</li>
+</ul>
+      </section>
+    </main>
+  </body>
+</html>

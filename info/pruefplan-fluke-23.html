@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prüfplan: Fluke 23 Series II mit Fluke 5520A – Info</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <p class="page__eyebrow"><a href="../">&larr; Zurück zu den Downloads</a></p>
+          <h1>Prüfplan: Fluke 23 Series II mit Fluke 5520A</h1>
+          <p class="page__subhead">Artefakt: <code>pruefplan-fluke-23</code></p>
+        </div>
+      </header>
+      
+      <section class="card report-info">
+        <h1 id="prufplan-fluke-23-series-ii-mit-fluke-5520a">Prüfplan: Fluke 23 Series II mit Fluke 5520A</h1>
+<p>Vollständiger Prüfablauf für ein <strong>Fluke 23 Series II</strong> Digitalmultimeter
+(3200 Digits) gegen einen <strong>Fluke 5520A</strong> Kalibrator — 76 Schritte in
+14 Messgruppen, im kanonischen calServer-Vorlagenformat
+(<code>calserver.procedure</code>, Version 3), paketiert als
+<code>calserver.procedure-package</code>.</p>
+<h2 id="paketinhalt">Paketinhalt</h2>
+<table>
+<thead>
+<tr>
+<th>Datei</th>
+<th>Zweck</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>manifest.json</code></td>
+<td>Manifest: jede Datei mit SHA-256-Prüfsumme und Größe</td>
+</tr>
+<tr>
+<td><code>procedure.json</code></td>
+<td>Der Prüfplan (76 Schritte, 14 Messgruppen)</td>
+</tr>
+<tr>
+<td><code>README.md</code></td>
+<td>Diese Beschreibung</td>
+</tr>
+<tr>
+<td><code>images/fluke-23-anschluss-v-ohm.svg</code></td>
+<td>Anschlussbild V/Ω/Diode (5520A ↔ Prüfling)</td>
+</tr>
+<tr>
+<td><code>images/fluke-23-anschluss-a.svg</code></td>
+<td>Anschlussbild mA/A (5520A ↔ Prüfling)</td>
+</tr>
+<tr>
+<td><code>images/fluke-23-lcd-testbild.svg</code></td>
+<td>LCD-Testbild für den Segmenttest</td>
+</tr>
+</tbody>
+</table>
+<p>Das Manifest ist der Manipulationsanker des Formats: calServer lehnt beim
+Import jedes Paket ab, dessen Inhalt vom Manifest abweicht — in beide
+Richtungen. Das maschinenlesbare Schema:
+<a href="https://calhelp.github.io/calServer-reports/schema/procedure-package.schema.json"><code>procedure-package.schema.json</code></a>.</p>
+<h2 id="import-in-calserver-v2">Import in calServer V2</h2>
+<ol>
+<li><strong>Kalibrierungen → Prüfpläne</strong> (übergreifende Liste) öffnen</li>
+<li><strong>Importieren</strong> und das ZIP wählen — der Plan wird als neue Vorlage
+   <strong>Version 0.1</strong> angelegt (der Freigabestand eines Quellsystems wird nie
+   übernommen)</li>
+<li>Über das Ketten-Symbol der Prozedur zuordnen, dann wie gewohnt
+   genehmigen, freigeben, in eine Kalibrierung laden</li>
+</ol>
+<p>Alternativ nimmt derselbe Import-Knopf auch das nackte <code>procedure.json</code> —
+dann allerdings ohne die Bilder, die nur das Paket mitbringt.</p>
+<h2 id="schritt-bilder-dokumentversion-3">Schritt-Bilder (Dokumentversion 3)</h2>
+<p>Die Schritte referenzieren die Bilder aus <code>images/</code> per <code>images</code>-Feld;
+calServer zeigt sie in der Messwertaufnahme und im Probelauf direkt am
+Schritt. Die Messgruppen-Köpfe tragen ihr Anschlussbild, der
+Abschlussschritt den Segmenttest als Ja/Nein-Frage (<code>TEXT(Y=PASS)</code>):</p>
+<p><img alt="Anschluss V/Ω/Diode: 5520A NORMAL an V/Ω und COM des Prüflings" src="images/fluke-23-anschluss-v-ohm.svg"></p>
+<p><img alt="Anschluss mA/A: 5520A AUX an mA bzw. A und COM des Prüflings" src="images/fluke-23-anschluss-a.svg"></p>
+<p><img alt="LCD-Testbild: alle Segmente, -1888, Annunciatoren und BAT sichtbar" src="images/fluke-23-lcd-testbild.svg"></p>
+<h2 id="was-die-gruppenebene-hier-tragt">Was die Gruppenebene hier trägt</h2>
+<p>Am Gruppenkopf stehen <code>test_value_p</code>, <code>test_value_u</code>, <code>range</code>, <code>resolution</code>,
+<code>tolerance</code>, <code>uncertainty</code>, <code>k</code> und <code>decision_rule</code>: 44 Messpunkte kommen
+ohne eine einzige eigene Toleranz-, Auflösungs- oder Unsicherheitsangabe
+aus. Ein Wechsel des Normals ist eine Änderung an vierzehn Gruppenköpfen
+statt an vierundvierzig Zeilen.</p>
+<p>Jede der fünf DC-Spannungsgruppen schließt mit einem <strong>Umpolungspunkt</strong> ab
+(−300 mV, −3 V, −30 V, −300 V, −1000 V): derselbe Betrag wie der größte
+positive Punkt der Gruppe, Normal umgepolt, Prüfling nicht umgeklemmt.</p>
+<h2 id="zahlenwerte-prufen-bevor-sie-produktiv-gehen">Zahlenwerte prüfen, bevor sie produktiv gehen</h2>
+<p>Die Toleranzen sind nach den Herstellerangaben für den Fluke 23 Series II
+angesetzt (<code>0.3% 1D</code> bei V DC, <code>1.5% 3D</code> bei V AC, <code>0.5% 2D</code> bei Ω, …).
+<strong>Sie sind gegen das Datenblatt in der beim Prüfling gültigen Ausgabe zu
+prüfen</strong>, bevor damit bewertet wird; Datenblattrevisionen unterscheiden
+sich, und die Fehlergrenze ist die eine Zahl, die man nicht aus einem
+Beispiel übernimmt.</p>
+<p>Dasselbe gilt für die Unsicherheiten: Sie sind als plausible erweiterte
+Messunsicherheit (k = 2) des jeweiligen Aufbaus angesetzt und ersetzen kein
+eigenes Budget. Der niedrigste TUR liegt bei 4,4:1 (10 % vom 10-A-Bereich);
+alle anderen Punkte liegen deutlich darüber.</p>
+      </section>
+    </main>
+  </body>
+</html>

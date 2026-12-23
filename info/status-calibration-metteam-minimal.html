@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Status: Kalibrierung mit MET/TEAM-Abgleich (minimal) – Info</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <p class="page__eyebrow"><a href="../">&larr; Zurück zu den Downloads</a></p>
+          <h1>Status: Kalibrierung mit MET/TEAM-Abgleich (minimal)</h1>
+          <p class="page__subhead">Artefakt: <code>status-calibration-metteam-minimal</code></p>
+        </div>
+      </header>
+      
+      <section class="card report-info">
+        <h1 id="kalibrierstatus-mit-metteam-abgleich-minimal">Kalibrierstatus mit MET/TEAM-Abgleich (minimal)</h1>
+<p>Das kleinste Statusmodell, das alle vier MET/TEAM-Stufen eines CallSheets
+abbildet: <code>Received</code>, <code>In Work</code>, <code>Complete</code> und <code>Closed</code>. Die ausführliche
+Fassung mit Freigabestufe und „Storniert“ liegt daneben in
+<code>STATUS-CALIBRATION-METTEAM</code>.</p>
+<h2 id="der-ablauf">Der Ablauf</h2>
+<table>
+<thead>
+<tr>
+<th>Reihenfolge</th>
+<th>Status in calServer</th>
+<th>MET/TEAM-Status</th>
+<th>Rückgabe</th>
+<th>Pflichtfelder in diesem Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>Eingegangen</td>
+<td><code>Received</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>20</td>
+<td>In Arbeit</td>
+<td><code>In Work</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Messung abgeschlossen</td>
+<td><code>Complete</code></td>
+<td>—</td>
+<td>Kalibrierdatum, Techniker</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Abgeschlossen</td>
+<td><code>Closed</code></td>
+<td>ja</td>
+<td><strong>Prüfentscheid</strong>, Kalibrierdatum, Kalibrierscheinnummer</td>
+</tr>
+</tbody>
+</table>
+<p>Dazu die Zeitvariable <strong>Durchlaufzeit Kalibrierung</strong> von „Eingegangen“ bis
+„Abgeschlossen“ (Format <code>d:h:m</code>).</p>
+<h2 id="wie-die-stufen-wirken">Wie die Stufen wirken</h2>
+<ul>
+<li><strong>Received, In Work, Complete</strong> schreibt calServer bei jedem Statuswechsel
+  ins verknüpfte CallSheet. Umgekehrt übernimmt calServer einen Wechsel, den
+  jemand in MET/TEAM macht: Die Kalibrierung bekommt den Status mit diesem
+  Wert.</li>
+<li><strong>„Abgeschlossen“</strong> trägt den Haken <strong>METTEAM Rückgabe</strong>. Der Wechsel dorthin
+  schließt das CallSheet über <code>spl_CallSheets_CLOSE</code>, mit „Returned by“ und
+  Rückgabedatum, und sperrt es in MET/TEAM. Das <code>Closed</code> in der Spalte
+  MET/TEAM-Status ist nur Beschriftung: Am Rückgabe-Status wertet calServer
+  die Zuordnung nicht aus.</li>
+<li>Es darf nur <strong>einen</strong> aktiven Rückgabe-Status geben. Ist schon ein anderer
+  aktiv (etwa der mitgelieferte „METTEAM Rückgabe“), setzt der Import den
+  Haken nicht und nennt den Grund im Bericht.</li>
+</ul>
+<p>Fehlt bei der Rückgabe ein Pflichtwert in MET/TEAM, bleibt das CallSheet offen
+und calServer meldet den Grund an der Kalibrierung.</p>
+<p>Neue CallSheets, die in MET/TEAM angelegt werden, holt der Abgleich erst im
+Status der <code>IN_condition</code> (ab Werk <code>Complete, Closed</code>). Von calServer eröffnete
+oder schon verknüpfte CallSheets verfolgt er bei jedem Wechsel.</p>
+<h2 id="import">Import</h2>
+<p><strong>Administration → Statusverwaltung</strong>, Schaltfläche <strong>Paket</strong> (Berechtigung
+<code>status_import</code>). Wiedererkannt wird ein Status über Bereich und Titel;
+Feldfunktionen, MET/TEAM-Status und Rückgabe-Haken werden in beiden Modi
+geschrieben.</p>
+<p>Der Rückgabe-Haken im Paket (<code>metteam_return</code>) braucht calServer ab
+calServer-yii#4763; ältere Versionen übergehen ihn, dann den Haken an
+„Abgeschlossen“ von Hand setzen.</p>
+<h2 id="anpassen">Anpassen</h2>
+<div class="codehilite"><pre><span></span><code>python3<span class="w"> </span>scripts/build_config_manifest.py<span class="w"> </span>--write<span class="w"> </span>STATUS-CALIBRATION-METTEAM-MINIMAL
+python3<span class="w"> </span>scripts/build_config_manifest.py<span class="w"> </span>--check
+</code></pre></div>
+      </section>
+    </main>
+  </body>
+</html>
