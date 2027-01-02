@@ -6,7 +6,7 @@ Der DAkkS-Kalibrierschein, Standardbericht für calServer V2; löst `DAKKS-JSON-
 | Datei | Zweck |
 |-------|-------|
 | `layout.json` | die Vorlage als Layout (Deckblatt, Seitenkopf, Abschnitte), Format `calserver.report-layout` |
-| `main.typ`, `design.typ`, `jr.typ` | setzen das Layout (Kopien aus `engine-compare/typst-lib/`, nicht hier ändern) |
+| `main.typ`, `design.typ`, `jr.typ` | setzen das Layout (in allen Standardberichten gleich, zentral gepflegt, nicht hier ändern) |
 | `certificate.typ` | Bausteine des Scheins: Textbausteine mit Bildern, Umgebungsbedingungen, Normale, Konformitätslegende |
 | `results.typ` | die Ergebnistabelle mit allen Messwertvarianten, Nachbau von `subreports/Results.jrxml` |
 | `kalibriermarke.typ` | die DAkkS-Kalibriermarke (quer/hoch, mit Symbol, nächster Kalibrierung, QR-Code) |
@@ -18,16 +18,14 @@ Der DAkkS-Kalibrierschein, Standardbericht für calServer V2; löst `DAKKS-JSON-
 
 ## Als Layout
 
-Seit 2026-12-20 steht der Schein als `layout.json` im Paket, wie die übrigen Standardberichte
-(Maßblatt und Format: `engine-compare/typst-lib/LAYOUT.md`). Der KI-Berichtseditor von calServer
-öffnet ihn damit mit allen Parametern; eine Anpassung bleibt beim nächsten Paketstand erhalten.
-Maße, Texte und Parameter sind die der handgeschriebenen Fassung davor: im Vergleich aller Fälle
-und Parametervarianten gleiche Seiten und gleiche Wörter. Kleine Abweichungen zur Fassung davor:
-mehrzeilige Angaben auf dem Deckblatt stehen bis 3 pt tiefer, Fließtext driftet um höchstens
-1 pt, die Linie des kompakten Kopfs steht bei 41 statt 44 pt, die Seitenzahl in der Kopfmitte neben
-dem Kalibrierzeichen steht mittig auf der Seite, der Versionsvermerk am linken Rand, `/n` in
-einem Text mit HTML bricht jetzt die Zeile um (vorher ein Leerzeichen), zwischen HTML-Absätzen
-steht eine Zeile Abstand, und ein mehrzeiliges `ExpUncType` macht den Ergebniskopf 2 pt höher.
+Seit 2026-12-20 steht der Schein als `layout.json` im Paket, wie die übrigen Standardberichte. Der KI-Berichtseditor
+von calServer öffnet ihn damit mit allen Parametern; eine Anpassung bleibt beim nächsten Paketstand erhalten. Maße,
+Texte und Parameter sind die der handgeschriebenen Fassung davor: im Vergleich aller Fälle und Parametervarianten
+gleiche Seiten und gleiche Wörter. Kleine Abweichungen zur Fassung davor: mehrzeilige Angaben auf dem Deckblatt stehen
+bis 3 pt tiefer, Fließtext driftet um höchstens 1 pt, die Linie des kompakten Kopfs steht bei 41 statt 44 pt, die
+Seitenzahl in der Kopfmitte neben dem Kalibrierzeichen steht mittig auf der Seite, der Versionsvermerk am linken Rand,
+`/n` in einem Text mit HTML bricht jetzt die Zeile um (vorher ein Leerzeichen), zwischen HTML-Absätzen steht eine
+Zeile Abstand, und ein mehrzeiliges `ExpUncType` macht den Ergebniskopf 2 pt höher.
 
 ## In calServer einsetzen
 

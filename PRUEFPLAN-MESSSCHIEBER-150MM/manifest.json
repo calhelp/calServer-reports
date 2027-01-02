@@ -18,13 +18,13 @@
   "files": [
     {
       "path": "procedure.json",
-      "sha256": "04d7c303f5eab0065e46e934babf944b7ba8f6e69f904dc5e78feebd67baa69f",
-      "size_bytes": 19147
+      "sha256": "59e4fadb1fa2538a75fbce5a9ace1a8c41940d367848d6016b0a3666b9e183ed",
+      "size_bytes": 19165
     },
     {
       "path": "README.md",
-      "sha256": "34de591a426a486e7181c7f4645ff059d11469a0fd0283d8ed00d09a8066dd50",
-      "size_bytes": 3187
+      "sha256": "7b461738e787006cfe631778a9aa827bc3d835ec8f531d434e022bf2ff88fa2b",
+      "size_bytes": 3591
     },
     {
       "path": "images/messschieber-aussenmessung.svg",

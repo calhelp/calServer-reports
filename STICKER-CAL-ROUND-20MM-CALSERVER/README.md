@@ -26,11 +26,11 @@ darum nicht in `engine-compare/cases.json`.
 | Datei | Zweck |
 |-------|-------|
 | `layout.json` | die Vorlage als Layout (Format `calserver.report-layout` Version 1, Maße in pt) |
-| `main.typ` | setzt `layout.json` mit `design.typ` (Kopie von `engine-compare/typst-lib/layout-main.typ`) |
-| `design.typ`, `jr.typ` | Interpreter des Layouts und gemeinsame Bausteine (Kopien aus `engine-compare/typst-lib/`, nicht hier ändern) |
+| `main.typ` | setzt `layout.json` mit `design.typ` (in allen Standardberichten gleich) |
+| `design.typ`, `jr.typ` | Interpreter des Layouts und gemeinsame Bausteine (in allen Standardberichten gleich, zentral gepflegt, nicht hier ändern) |
 | `parameters.json` | Parameter-Katalog (Hintergrundfarbe, Text oben) |
 | `sample-data.json` | Beispieldatensatz; aus ihm kennt der Editor die Felder |
 
-Ändern: `layout.json` bearbeiten, `python3 scripts/check_layouts.py` und `python3 scripts/sync_typst_lib.py --check`
-laufen lassen. In calServer: Bericht mit Grid `calibration` anlegen, das ZIP dieses Ordners hochladen; der Dialog
-**Report-Paket** zeigt „calServer-Vorlage“. PDF barrierefrei getaggt (PDF/UA-1).
+Ändern: im Berichtseditor von calServer oder direkt in `layout.json`; im Repository prüft danach
+`python3 scripts/check_layouts.py` das Layout. In calServer: Bericht mit Grid `calibration` anlegen, das ZIP dieses
+Ordners hochladen; der Dialog **Report-Paket** zeigt „calServer-Vorlage“. PDF barrierefrei getaggt (PDF/UA-1).
