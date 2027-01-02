@@ -24,15 +24,18 @@ Richtungen. Das maschinenlesbare Schema:
 
 ## Import in calServer V2
 
-1. **Kalibrierungen → Prüfpläne** (übergreifende Liste) öffnen
-2. **Importieren** und das ZIP wählen — der Plan wird als neue Vorlage
-   **Version 0.1** angelegt (der Freigabestand eines Quellsystems wird nie
-   übernommen)
-3. Über das Ketten-Symbol der Prozedur zuordnen, dann wie gewohnt
-   genehmigen, freigeben, in eine Kalibrierung laden
+1. Die Liste **Prüfpläne** öffnen oder den Reiter **Prüfpläne** der
+   Prozedur, zu der der Plan gehören soll
+2. **Prüfplan hinzufügen → calServer-Paket importieren** und das ZIP wählen.
+   In der Liste fragt der Dialog nach der Prozedur (vorhanden oder neu), im
+   Reiter steht sie fest. Es entsteht ein neuer Prüfplan **Version 0.1**; der
+   Freigabestand eines Quellsystems wird nie übernommen
+3. Wie gewohnt genehmigen und freigeben. Damit eine Kalibrierung den Plan
+   anbietet, muss die Prozedur dem Gerät oder seinem Gerätetyp zugeordnet
+   sein (Reiter **Gerätetypen** der Prozedur)
 
-Alternativ nimmt derselbe Import-Knopf auch das nackte `procedure.json` —
-dann allerdings ohne die Bilder, die nur das Paket mitbringt.
+Derselbe Eintrag nimmt auch das nackte `procedure.json`, dann allerdings ohne
+die Bilder, die nur das Paket mitbringt.
 
 ## Schritt-Bilder (Dokumentversion 3)
 
@@ -58,6 +61,10 @@ statt an vierundvierzig Zeilen.
 Jede der fünf DC-Spannungsgruppen schließt mit einem **Umpolungspunkt** ab
 (−300 mV, −3 V, −30 V, −300 V, −1000 V): derselbe Betrag wie der größte
 positive Punkt der Gruppe, Normal umgepolt, Prüfling nicht umgeklemmt.
+
+Die Messgruppen stehen auf `NUMERIC,UUT INDICATED`: Das Normal stellt den
+Sollwert, abgelesen wird der Prüfling. Der Prozentanteil der Toleranz gilt
+damit vom abgelesenen Wert, so wie ihn das Datenblatt angibt.
 
 ## Zahlenwerte prüfen, bevor sie produktiv gehen
 

@@ -99,7 +99,7 @@
       "tolerance": null,
       "uncertainty": null,
       "group_defaults": {
-        "config": "NUMERIC,NOMINAL",
+        "config": "NUMERIC,UUT INDICATED",
         "test_value_p": "m",
         "test_value_u": "V",
         "range": 320,
@@ -209,7 +209,7 @@
       "tolerance": null,
       "uncertainty": null,
       "group_defaults": {
-        "config": "NUMERIC,NOMINAL",
+        "config": "NUMERIC,UUT INDICATED",
         "test_value_u": "V",
         "range": 3.2,
         "resolution": 0.001,
@@ -318,7 +318,7 @@
       "tolerance": null,
       "uncertainty": null,
       "group_defaults": {
-        "config": "NUMERIC,NOMINAL",
+        "config": "NUMERIC,UUT INDICATED",
         "test_value_u": "V",
         "range": 32,
         "resolution": 0.01,
@@ -427,7 +427,7 @@
       "tolerance": null,
       "uncertainty": null,
       "group_defaults": {
-        "config": "NUMERIC,NOMINAL",
+        "config": "NUMERIC,UUT INDICATED",
         "test_value_u": "V",
         "range": 320,
         "resolution": 0.1,
@@ -536,7 +536,7 @@
       "tolerance": null,
       "uncertainty": null,
       "group_defaults": {
-        "config": "NUMERIC,NOMINAL",
+        "config": "NUMERIC,UUT INDICATED",
         "test_value_u": "V",
         "range": 1000,
         "resolution": 1,
@@ -629,7 +629,7 @@
       "tolerance": null,
       "uncertainty": null,
       "group_defaults": {
-        "config": "NUMERIC,NOMINAL",
+        "config": "NUMERIC,UUT INDICATED",
         "test_value_u": "V",
         "range": 3.2,
         "resolution": 0.001,
@@ -722,7 +722,7 @@
       "tolerance": null,
       "uncertainty": null,
       "group_defaults": {
-        "config": "NUMERIC,NOMINAL",
+        "config": "NUMERIC,UUT INDICATED",
         "test_value_u": "V",
         "range": 320,
         "resolution": 0.1,
@@ -799,7 +799,7 @@
       "tolerance": null,
       "uncertainty": null,
       "group_defaults": {
-        "config": "NUMERIC,NOMINAL",
+        "config": "NUMERIC,UUT INDICATED",
         "test_value_u": "Ω",
         "range": 320,
         "resolution": 0.1,
@@ -876,7 +876,7 @@
       "tolerance": null,
       "uncertainty": null,
       "group_defaults": {
-        "config": "NUMERIC,NOMINAL",
+        "config": "NUMERIC,UUT INDICATED",
         "test_value_p": "k",
         "test_value_u": "Ω",
         "range": 3.2,
@@ -954,7 +954,7 @@
       "tolerance": null,
       "uncertainty": null,
       "group_defaults": {
-        "config": "NUMERIC,NOMINAL",
+        "config": "NUMERIC,UUT INDICATED",
         "test_value_p": "k",
         "test_value_u": "Ω",
         "range": 32,
@@ -1032,7 +1032,7 @@
       "tolerance": null,
       "uncertainty": null,
       "group_defaults": {
-        "config": "NUMERIC,NOMINAL",
+        "config": "NUMERIC,UUT INDICATED",
         "test_value_p": "M",
         "test_value_u": "Ω",
         "range": 3.2,
@@ -1094,7 +1094,7 @@
       "tolerance": null,
       "uncertainty": null,
       "group_defaults": {
-        "config": "NUMERIC,NOMINAL",
+        "config": "NUMERIC,UUT INDICATED",
         "test_value_p": "m",
         "test_value_u": "A",
         "range": 320,
@@ -1172,7 +1172,7 @@
       "tolerance": null,
       "uncertainty": null,
       "group_defaults": {
-        "config": "NUMERIC,NOMINAL",
+        "config": "NUMERIC,UUT INDICATED",
         "test_value_u": "A",
         "range": 10,
         "resolution": 0.01,
@@ -1249,7 +1249,7 @@
       "tolerance": null,
       "uncertainty": null,
       "group_defaults": {
-        "config": "NUMERIC,NOMINAL",
+        "config": "NUMERIC,UUT INDICATED",
         "test_value_p": "m",
         "test_value_u": "A",
         "range": 320,

@@ -179,7 +179,7 @@
       "tolerance": null,
       "uncertainty": null,
       "group_defaults": {
-        "config": "NUMERIC,NOMINAL",
+        "config": "NUMERIC,UUT INDICATED",
         "test_value_u": "mm",
         "range": 150,
         "resolution": 0.01,
@@ -368,7 +368,7 @@
       "tolerance": null,
       "uncertainty": null,
       "group_defaults": {
-        "config": "NUMERIC,NOMINAL",
+        "config": "NUMERIC,UUT INDICATED",
         "test_value_u": "mm",
         "range": 150,
         "resolution": 0.01,
@@ -461,7 +461,7 @@
       "tolerance": null,
       "uncertainty": null,
       "group_defaults": {
-        "config": "NUMERIC,NOMINAL",
+        "config": "NUMERIC,UUT INDICATED",
         "test_value_u": "mm",
         "range": 150,
         "resolution": 0.01,
