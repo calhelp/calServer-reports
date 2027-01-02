@@ -58,7 +58,12 @@
           "stroke": 1
         },
         "align": "right",
-        "valign": "bottom"
+        "valign": "bottom",
+        "show": {
+          "param": "Accredited",
+          "is": "not_equals",
+          "value": "N"
+        }
       },
       {
         "id": "kalibrierzeichen_l",
@@ -75,6 +80,11 @@
         ],
         "valign": "middle",
         "show": [
+          {
+            "param": "Accredited",
+            "is": "not_equals",
+            "value": "N"
+          },
           {
             "param": "ShowCalibrationMark",
             "is": "equals",
@@ -103,6 +113,11 @@
         "style": "italic",
         "show": [
           {
+            "param": "Accredited",
+            "is": "not_equals",
+            "value": "N"
+          },
+          {
             "param": "ShowCalibrationMark",
             "is": "equals",
             "value": "Y"
@@ -113,6 +128,88 @@
             "value": "classic"
           }
         ]
+      },
+      {
+        "id": "werkschein_titel",
+        "type": "text",
+        "x": 313,
+        "y": 284,
+        "w": 222,
+        "h": 20,
+        "size": 14,
+        "content": [
+          {
+            "param": "Cert_title_factory"
+          }
+        ],
+        "weight": "bold",
+        "valign": "bottom",
+        "shrink": true,
+        "show": [
+          {
+            "param": "Accredited",
+            "is": "equals",
+            "value": "N"
+          },
+          {
+            "param": "Cert_title_factory",
+            "is": "present"
+          },
+          {
+            "param": "Cert_title_factory",
+            "is": "not_equals",
+            "value": "-"
+          }
+        ]
+      },
+      {
+        "id": "werkschein_titel_en",
+        "type": "text",
+        "x": 313,
+        "y": 304,
+        "w": 222,
+        "h": 12,
+        "size": 8,
+        "content": [
+          {
+            "text": "Factory calibration certificate"
+          }
+        ],
+        "style": "italic",
+        "show": [
+          {
+            "param": "Accredited",
+            "is": "equals",
+            "value": "N"
+          },
+          {
+            "param": "Cert_title_factory",
+            "is": "equals",
+            "value": "Werkskalibrierschein"
+          }
+        ]
+      },
+      {
+        "id": "werkschein_nummer",
+        "type": "text",
+        "x": 313,
+        "y": 318,
+        "w": 222,
+        "h": 16,
+        "size": 11,
+        "content": [
+          {
+            "field": "calibration.certificate_display",
+            "prefix": "Nr. "
+          }
+        ],
+        "valign": "middle",
+        "shrink": true,
+        "show": {
+          "param": "Accredited",
+          "is": "equals",
+          "value": "N"
+        }
       },
       {
         "id": "linie_oben",
@@ -596,7 +693,68 @@
           }
         ],
         "shrink": true,
-        "align": "justify"
+        "align": "justify",
+        "show": {
+          "param": "Accredited",
+          "is": "not_equals",
+          "value": "N"
+        }
+      },
+      {
+        "id": "scheintext_werk",
+        "type": "text",
+        "x": 313,
+        "y": 356,
+        "w": 222,
+        "h": 253,
+        "size": 9,
+        "content": [
+          {
+            "param": "Cert_description_factory",
+            "format": "html",
+            "show": {
+              "param": "Cert_description_factory",
+              "is": "present"
+            }
+          },
+          {
+            "text": "Dieser Kalibrierschein dokumentiert die Rückführung auf nationale Normale zur Darstellung der Einheiten in Übereinstimmung mit dem Internationalen Einheitensystem (SI). Für die Einhaltung einer angemessenen Frist zur Wiederholung der Kalibrierung ist der Benutzer verantwortlich. Die den Messwerten beigeordnete erweiterte Messunsicherheit ergibt sich aus der Standardmessunsicherheit durch Multiplikation mit dem Erweiterungsfaktor k = 2. Sie wurde nach dem Leitfaden zur Angabe der Messunsicherheit (GUM, JCGM 100:2008) ermittelt. Der Wert der Messgröße liegt mit einer Wahrscheinlichkeit von 95% im zugeordneten Werteintervall.",
+            "format": "html",
+            "show": [
+              {
+                "param": "Cert_description_factory",
+                "is": "empty"
+              },
+              {
+                "param": "Sprache",
+                "is": "not_equals",
+                "value": "Englisch"
+              }
+            ]
+          },
+          {
+            "text": "This calibration certificate documents the traceability to national standards, which realise the units of measurement according to the International System of Units (SI). The user is obliged to have the object recalibrated at appropriate intervals. The expanded uncertainty assigned to the measurement results is the standard uncertainty multiplied by the coverage factor k = 2. It was determined in accordance with the Guide to the expression of uncertainty in measurement (GUM, JCGM 100:2008). The value of the measurand lies within the assigned range of values with a probability of 95%.",
+            "format": "html",
+            "show": [
+              {
+                "param": "Cert_description_factory",
+                "is": "empty"
+              },
+              {
+                "param": "Sprache",
+                "is": "equals",
+                "value": "Englisch"
+              }
+            ]
+          }
+        ],
+        "shrink": true,
+        "align": "justify",
+        "show": {
+          "param": "Accredited",
+          "is": "equals",
+          "value": "N"
+        }
       },
       {
         "id": "scheintext_2",
@@ -624,7 +782,67 @@
             }
           }
         ],
-        "shrink": true
+        "shrink": true,
+        "show": {
+          "param": "Accredited",
+          "is": "not_equals",
+          "value": "N"
+        }
+      },
+      {
+        "id": "scheintext_2_werk",
+        "type": "text",
+        "x": 0,
+        "y": 618,
+        "w": 535,
+        "h": 38,
+        "size": 9,
+        "content": [
+          {
+            "param": "Cert_description_1_factory",
+            "format": "html",
+            "show": {
+              "param": "Cert_description_1_factory",
+              "is": "present"
+            }
+          },
+          {
+            "text": "Dieser Kalibrierschein darf nur vollständig und unverändert weiterverbreitet werden. Auszüge oder Änderungen bedürfen der Genehmigung des ausstellenden Kalibrierlaboratoriums. Kalibrierscheine ohne Unterschrift haben keine Gültigkeit.",
+            "format": "html",
+            "show": [
+              {
+                "param": "Cert_description_1_factory",
+                "is": "empty"
+              },
+              {
+                "param": "Sprache",
+                "is": "not_equals",
+                "value": "Englisch"
+              }
+            ]
+          },
+          {
+            "text": "This calibration certificate may not be reproduced other than in full. Extracts or modifications require the permission of the issuing calibration laboratory. Calibration certificates without signature are not valid.",
+            "format": "html",
+            "show": [
+              {
+                "param": "Cert_description_1_factory",
+                "is": "empty"
+              },
+              {
+                "param": "Sprache",
+                "is": "equals",
+                "value": "Englisch"
+              }
+            ]
+          }
+        ],
+        "shrink": true,
+        "show": {
+          "param": "Accredited",
+          "is": "equals",
+          "value": "N"
+        }
       },
       {
         "id": "linie_freigabe",
@@ -841,6 +1059,11 @@
         "valign": "middle",
         "show": [
           {
+            "param": "Accredited",
+            "is": "not_equals",
+            "value": "N"
+          },
+          {
             "param": "ShowCalibrationMark",
             "is": "not_equals",
             "value": "N"
@@ -864,6 +1087,11 @@
           "place": "header"
         },
         "show": [
+          {
+            "param": "Accredited",
+            "is": "not_equals",
+            "value": "N"
+          },
           {
             "param": "ShowCalibrationMark",
             "is": "not_equals",
@@ -914,6 +1142,147 @@
             "param": "ShowMarkOnFollowingPages",
             "is": "equals",
             "value": "Y"
+          }
+        ]
+      },
+      {
+        "id": "seitenzahl_werk",
+        "type": "block",
+        "block": "page_number",
+        "x": 0,
+        "y": 50,
+        "w": 535,
+        "h": 29,
+        "options": {
+          "place": "header"
+        },
+        "show": [
+          {
+            "param": "Accredited",
+            "is": "equals",
+            "value": "N"
+          },
+          {
+            "param": "ShowCalibrationMark",
+            "is": "not_equals",
+            "value": "N"
+          },
+          {
+            "param": "ShowMarkOnFollowingPages",
+            "is": "equals",
+            "value": "Y"
+          }
+        ]
+      },
+      {
+        "id": "werkschein_folge",
+        "type": "text",
+        "x": 0,
+        "y": 50,
+        "w": 535,
+        "h": 14,
+        "size": 10,
+        "content": [
+          {
+            "param": "Cert_title_factory",
+            "show": [
+              {
+                "param": "Cert_title_factory",
+                "is": "present"
+              },
+              {
+                "param": "Cert_title_factory",
+                "is": "not_equals",
+                "value": "-"
+              }
+            ]
+          },
+          {
+            "text": " ",
+            "show": [
+              {
+                "param": "Cert_title_factory",
+                "is": "present"
+              },
+              {
+                "param": "Cert_title_factory",
+                "is": "not_equals",
+                "value": "-"
+              }
+            ]
+          },
+          {
+            "field": "calibration.certificate_display",
+            "prefix": "Nr. "
+          }
+        ],
+        "align": "right",
+        "show": [
+          {
+            "param": "Accredited",
+            "is": "equals",
+            "value": "N"
+          },
+          {
+            "param": "PageNumberPosition",
+            "is": "not_equals",
+            "value": "HeaderRight"
+          }
+        ]
+      },
+      {
+        "id": "werkschein_folge_links",
+        "type": "text",
+        "x": 0,
+        "y": 50,
+        "w": 535,
+        "h": 14,
+        "size": 10,
+        "content": [
+          {
+            "param": "Cert_title_factory",
+            "show": [
+              {
+                "param": "Cert_title_factory",
+                "is": "present"
+              },
+              {
+                "param": "Cert_title_factory",
+                "is": "not_equals",
+                "value": "-"
+              }
+            ]
+          },
+          {
+            "text": " ",
+            "show": [
+              {
+                "param": "Cert_title_factory",
+                "is": "present"
+              },
+              {
+                "param": "Cert_title_factory",
+                "is": "not_equals",
+                "value": "-"
+              }
+            ]
+          },
+          {
+            "field": "calibration.certificate_display",
+            "prefix": "Nr. "
+          }
+        ],
+        "align": "left",
+        "show": [
+          {
+            "param": "Accredited",
+            "is": "equals",
+            "value": "N"
+          },
+          {
+            "param": "PageNumberPosition",
+            "is": "equals",
+            "value": "HeaderRight"
           }
         ]
       },
@@ -2026,6 +2395,11 @@
               "format": "html",
               "show": [
                 {
+                  "param": "Accredited",
+                  "is": "not_equals",
+                  "value": "N"
+                },
+                {
                   "param": "Uncertainty_description",
                   "is": "empty"
                 },
@@ -2040,6 +2414,51 @@
               "text": "<i>The uncertainties shown are the expanded uncertainties, which are calculated from the standard uncertainties, multiplied by a<br/>coverage factor k = 2. They were calculated in accordance with EA-4/02 M: 2022 Evaluation of the uncertainty of measurement<br/>in calibration and JCGM104:2009 Guide to the expression of uncertainty in measurement (GUM). The measured value is within<br/>the corresponding interval with a probability of > 95%.</i><br/><br/><i>The calculations of uncertainty were performed using the software „GUM-Workbench“, the results are documented.</i>",
               "format": "html",
               "show": [
+                {
+                  "param": "Accredited",
+                  "is": "not_equals",
+                  "value": "N"
+                },
+                {
+                  "param": "Uncertainty_description",
+                  "is": "empty"
+                },
+                {
+                  "param": "Sprache",
+                  "is": "equals",
+                  "value": "Englisch"
+                }
+              ]
+            },
+            {
+              "text": "Angegeben ist die erweiterte Messunsicherheit, die sich aus der Standardmessunsicherheit durch Multiplikation<br/>mit dem Erweiterungsfaktor k = 2 ergibt. Sie wurde nach dem Leitfaden zur Angabe der<br/>Messunsicherheit (GUM, JCGM 100:2008) ermittelt. Der Wert der Messgröße liegt mit einer Wahrscheinlichkeit von > 95 % im zugeordneten Werteintervall.<br/><br/><i>The uncertainties shown are the expanded uncertainties, which are calculated from the standard uncertainties, multiplied by a<br/>coverage factor k = 2. They were calculated in accordance with the Guide to the expression of<br/>uncertainty in measurement (GUM, JCGM 100:2008). The measured value is within the corresponding interval with a probability of > 95%.</i><br/><br/>Die Messunsicherheiten wurden mit der Software „GUM-Workbench“ abgeschätzt, die Ergebnisse werden<br/>dokumentiert.<br/><br/><i>The calculations of uncertainty were performed using the software „GUM-Workbench“, the results are documented.</i>",
+              "format": "html",
+              "show": [
+                {
+                  "param": "Accredited",
+                  "is": "equals",
+                  "value": "N"
+                },
+                {
+                  "param": "Uncertainty_description",
+                  "is": "empty"
+                },
+                {
+                  "param": "Sprache",
+                  "is": "not_equals",
+                  "value": "Englisch"
+                }
+              ]
+            },
+            {
+              "text": "<i>The uncertainties shown are the expanded uncertainties, which are calculated from the standard uncertainties, multiplied by a<br/>coverage factor k = 2. They were calculated in accordance with the Guide to the expression of<br/>uncertainty in measurement (GUM, JCGM 100:2008). The measured value is within the corresponding interval with a probability of > 95%.</i><br/><br/><i>The calculations of uncertainty were performed using the software „GUM-Workbench“, the results are documented.</i>",
+              "format": "html",
+              "show": [
+                {
+                  "param": "Accredited",
+                  "is": "equals",
+                  "value": "N"
+                },
                 {
                   "param": "Uncertainty_description",
                   "is": "empty"
@@ -2181,11 +2600,18 @@
       "id": "hinweise",
       "type": "band",
       "height": 55,
-      "show": {
-        "param": "ShowGroup1AdditionalInformation",
-        "is": "equals",
-        "value": "Y"
-      },
+      "show": [
+        {
+          "param": "Accredited",
+          "is": "not_equals",
+          "value": "N"
+        },
+        {
+          "param": "ShowGroup1AdditionalInformation",
+          "is": "equals",
+          "value": "Y"
+        }
+      ],
       "elements": [
         {
           "id": "hinweise_titel",
@@ -2285,6 +2711,148 @@
           "show": {
             "param": "Text_blocks_notes",
             "is": "present"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hinweise_werk",
+      "type": "band",
+      "height": 55,
+      "show": [
+        {
+          "param": "ShowGroup1AdditionalInformation",
+          "is": "equals",
+          "value": "Y"
+        },
+        {
+          "param": "Accredited",
+          "is": "equals",
+          "value": "N"
+        },
+        {
+          "param": "Additional_information_factory",
+          "is": "present"
+        },
+        {
+          "param": "Text_blocks_notes",
+          "is": "empty"
+        }
+      ],
+      "elements": [
+        {
+          "id": "hinweise_werk_titel",
+          "type": "text",
+          "x": 0,
+          "y": 3,
+          "w": 137,
+          "h": 20,
+          "size": 12,
+          "content": [
+            {
+              "text": "WEITERE HINWEISE"
+            }
+          ],
+          "weight": "bold",
+          "valign": "bottom"
+        },
+        {
+          "id": "hinweise_werk_titel_en",
+          "type": "text",
+          "x": 137,
+          "y": 2,
+          "w": 398,
+          "h": 20,
+          "size": 8,
+          "content": [
+            {
+              "text": "ADDITIONAL INFORMATION"
+            }
+          ],
+          "style": "italic",
+          "valign": "bottom"
+        },
+        {
+          "id": "hinweise_werk_text",
+          "type": "text",
+          "x": 0,
+          "y": 25,
+          "w": 535,
+          "h": 25,
+          "size": 10,
+          "content": [
+            {
+              "param": "Additional_information_factory",
+              "format": "html"
+            }
+          ],
+          "stretch": true
+        }
+      ]
+    },
+    {
+      "id": "hinweise_werk_bild",
+      "type": "band",
+      "height": 55,
+      "show": [
+        {
+          "param": "ShowGroup1AdditionalInformation",
+          "is": "equals",
+          "value": "Y"
+        },
+        {
+          "param": "Accredited",
+          "is": "equals",
+          "value": "N"
+        },
+        {
+          "param": "Text_blocks_notes",
+          "is": "present"
+        }
+      ],
+      "elements": [
+        {
+          "id": "hinweise_wbild_titel",
+          "type": "text",
+          "x": 0,
+          "y": 3,
+          "w": 137,
+          "h": 20,
+          "size": 12,
+          "content": [
+            {
+              "text": "WEITERE HINWEISE"
+            }
+          ],
+          "weight": "bold",
+          "valign": "bottom"
+        },
+        {
+          "id": "hinweise_wbild_titel_en",
+          "type": "text",
+          "x": 137,
+          "y": 2,
+          "w": 398,
+          "h": 20,
+          "size": 8,
+          "content": [
+            {
+              "text": "ADDITIONAL INFORMATION"
+            }
+          ],
+          "style": "italic",
+          "valign": "bottom"
+        },
+        {
+          "id": "hinweise_wbild_bausteine",
+          "type": "block",
+          "block": "text_blocks",
+          "x": 0,
+          "y": 25,
+          "w": 535,
+          "h": 25,
+          "options": {
+            "param": "Text_blocks_notes"
           }
         }
       ]

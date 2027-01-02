@@ -119,6 +119,46 @@
       "order": 90
     },
     {
+      "name": "Accredited",
+      "label": {
+        "de": "Akkreditierter Schein",
+        "en": "Accredited certificate"
+      },
+      "description": {
+        "de": "„nein“ druckt den Schein ohne Bezug auf eine Akkreditierung, etwa als Werkskalibrierschein: kein Kalibrierzeichen, an seiner Stelle Titel und Scheinnummer, neutrale Texte auf der Titelseite, keine Hinweise auf EA und ILAC und keine Kennzeichnung nach Akkreditierungsumfang. Trägt ein Briefpapier des Berichts die Angabe „Akkreditierter Schein“, setzt calServer den Wert danach.",
+        "en": "\"no\" prints the certificate without any reference to an accreditation, for example as a factory calibration certificate: no calibration mark, title and certificate number in its place, neutral texts on the title page, no reference to EA and ILAC and no marking by accreditation scope. If a letterhead of the report states \"Accredited certificate\", calServer sets the value accordingly."
+      },
+      "role": "variable",
+      "group": "Kalibrierzeichen",
+      "order": 68,
+      "input": "select",
+      "options": [
+        {
+          "value": "Y",
+          "label": {
+            "de": "ja",
+            "en": "yes"
+          },
+          "description": {
+            "de": "Der Schein im Rahmen der Akkreditierung, mit Kalibrierzeichen und DAkkS-Texten.",
+            "en": "The certificate within the accreditation, with calibration mark and DAkkS texts."
+          }
+        },
+        {
+          "value": "N",
+          "label": {
+            "de": "nein, Werkskalibrierschein",
+            "en": "no, factory calibration certificate"
+          },
+          "description": {
+            "de": "Der Schein außerhalb der Akkreditierung. Eigene Texte stehen in den Parametern „… ohne Akkreditierung“.",
+            "en": "The certificate outside the accreditation. Your own texts go into the parameters \"… without accreditation\"."
+          }
+        }
+      ],
+      "default": "Y"
+    },
+    {
       "name": "MarkNumber2",
       "label": {
         "de": "Kalibrierzeichen Zeile 2",
@@ -1982,6 +2022,51 @@
       "input": "textarea"
     },
     {
+      "name": "Cert_title_factory",
+      "label": {
+        "de": "Titel ohne Akkreditierung",
+        "en": "Title without accreditation"
+      },
+      "description": {
+        "de": "Titel über der Scheinnummer, nur bei „Akkreditierter Schein“ = nein. „-“ druckt keinen Titel, für Briefpapier, das ihn schon trägt.",
+        "en": "Title above the certificate number, only if \"Accredited certificate\" = no. \"-\" prints no title, for letterhead that already carries it."
+      },
+      "role": "variable",
+      "group": "Textbausteine",
+      "order": 402,
+      "default": "Werkskalibrierschein"
+    },
+    {
+      "name": "Cert_description_factory",
+      "label": {
+        "de": "Normtext Titelseite ohne Akkreditierung",
+        "en": "Title-page normative text without accreditation"
+      },
+      "description": {
+        "de": "Ersetzt „Normtext Titelseite“ bei „Akkreditierter Schein“ = nein. Leer lassen für einen neutralen Text zu Rückführung und Messunsicherheit.",
+        "en": "Replaces \"Title-page normative text\" if \"Accredited certificate\" = no. Leave empty for a neutral text on traceability and measurement uncertainty."
+      },
+      "role": "variable",
+      "group": "Textbausteine",
+      "order": 404,
+      "input": "textarea"
+    },
+    {
+      "name": "Cert_description_1_factory",
+      "label": {
+        "de": "Weiterverbreitungs-Hinweis ohne Akkreditierung",
+        "en": "Redistribution notice without accreditation"
+      },
+      "description": {
+        "de": "Ersetzt „Weiterverbreitungs-Hinweis“ bei „Akkreditierter Schein“ = nein. Leer lassen für den Text, der nur die Genehmigung des ausstellenden Labors verlangt.",
+        "en": "Replaces \"Redistribution notice\" if \"Accredited certificate\" = no. Leave empty for the text that only requires the permission of the issuing laboratory."
+      },
+      "role": "variable",
+      "group": "Textbausteine",
+      "order": 406,
+      "input": "textarea"
+    },
+    {
       "name": "Asset_description",
       "label": {
         "de": "Beschreibung Kalibriergegenstand",
@@ -2084,6 +2169,21 @@
       "role": "variable",
       "group": "Textbausteine",
       "order": 490,
+      "input": "textarea"
+    },
+    {
+      "name": "Additional_information_factory",
+      "label": {
+        "de": "Weitere Hinweise ohne Akkreditierung",
+        "en": "Additional information without accreditation"
+      },
+      "description": {
+        "de": "Ersetzt „Weitere Hinweise“ bei „Akkreditierter Schein“ = nein. Leer entfällt der Abschnitt. Ein Textbaustein der Prüfprozedur geht vor.",
+        "en": "Replaces \"Additional information\" if \"Accredited certificate\" = no. If empty, the section is omitted. A text block of the test procedure takes precedence."
+      },
+      "role": "variable",
+      "group": "Textbausteine",
+      "order": 495,
       "input": "textarea"
     },
     {

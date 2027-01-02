@@ -8,6 +8,8 @@
 // ("0.3 K" wird "300 mK", nicht "300.0 mK") und die Rundung auf drei bzw.
 // zwei signifikante Stellen trifft dieselbe Ziffer wie Jasper.
 
+#import "jr.typ": param
+
 // ---------- Felder ----------
 #let fld(r, name) = {
   let v = r.at(name, default: none)
@@ -171,7 +173,10 @@
   }
   sup-text(ohm(iso))
 }
+// Ein Schein ohne Akkreditierung (Accredited = N) hat keinen Umfang, von dem
+// ein Punkt abweichen könnte: kein Sternchen, keine Legende dazu.
 #let accred-mark(r) = {                                   // AccredMark
+  if param("Accredited") == "N" { return "" }
   let m = r.at("accred_mark", default: none)
   if m != none { return if str(m).trim() == "*" { "*" } else { "" } }
   if lower(fld(r, "accred")).match(regex("^([1-9][0-9]*|y|yes|ja|true|t)$")) != none { "*" } else { "" }
