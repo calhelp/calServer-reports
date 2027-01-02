@@ -111,6 +111,32 @@ in der DAkkS-Vorlage). Verwenden darf die Marke nur ein akkreditiertes Labor im 
 Akkreditierung. Wer eine eigene Fassung hat, ersetzt die Dateien im ZIP (PNG, Seitenverhältnis
 etwa 1,06 : 1, freigestellt) und lädt das Paket hoch.
 
+### Schein ohne Akkreditierung
+
+`Accredited` = N druckt den Schein ohne Bezug auf eine Akkreditierung, etwa als
+Werkskalibrierschein. Ohne Wert gilt Y: der Schein wie bisher, mit Kalibrierzeichen und
+DAkkS-Texten. Mit N
+
+- entfällt das Kalibrierzeichen auf allen Seiten, in jeder Ausführung. An seiner Stelle stehen
+  `Cert_title_factory` (Vorgabe „Werkskalibrierschein“, „-“ druckt keinen Titel, etwa wenn das
+  Briefpapier ihn trägt) und die Scheinnummer, auf den Folgeseiten beide neben der Seitenzahl,
+- gelten eigene Textbausteine: `Cert_description_factory`, `Cert_description_1_factory` und
+  `Additional_information_factory`. Leer druckt die Titelseite einen neutralen Text, der
+  Abschnitt „Weitere Hinweise“ entfällt. Die Texte des akkreditierten Scheins
+  (`Cert_description`, `Cert_description_1`, `Additional_information`) druckt dieser Schein nie,
+- nennt der Vorgabetext zur Messunsicherheit nur den GUM. Ein eigener Text
+  (`Uncertainty_description`) und die Textbausteine der Prüfprozedur gelten für beide Arten,
+- entfällt das Sternchen für Messwerte außerhalb des Akkreditierungsumfangs, an den Ergebnissen
+  und in der Konformitätslegende. In eigenen Legendentexten trennt dafür eine Leerzeile die
+  Absätze, je Zeichen einer.
+
+Die Kalibrierscheinnummern der verwendeten Normale bleiben, wie sie erfasst sind.
+
+In calServer wählt das Briefpapier die Fassung: Ist an der Zeile der Briefpapierliste, die zur
+Kategorie der Kalibrierung gehört, „Akkreditierter Schein“ abgewählt, setzt calServer
+`Accredited` = N. Kennt die Briefpapierliste diese Angabe noch nicht, setzt eine
+Berichtsvariable den Wert für den ganzen Bericht.
+
 ### Ergebnistabelle
 
 `MeasurementDetails` wählt die Spaltenvariante wie im JRXML: 1 (Rohwerte), 2 und 22 (mit
@@ -129,6 +155,7 @@ diese Vorlage 0.2).
 Zeichen aus `Conformity_description_2` (eines je Zeile), Texte aus `Conformity_description_3`
 (ein Absatz je Zeichen); calServer setzt beide nach der Entscheidungsregel der Kalibrierung.
 Leer gelten die V1-Vorgaben (?, !?, !, *). Zeichen und Text stehen paarweise in einer Zeile.
+Mit `Accredited` = N fehlt die Zeile zum Sternchen.
 
 ### Sprache
 

@@ -236,7 +236,9 @@
 // Zeichen aus Conformity_description_2 (eines je Zeile), Texte aus
 // Conformity_description_3 (ein Absatz je Zeichen); leer gelten die
 // V1-Vorgaben. Zeichen und Absatz stehen paarweise in einer Zeile, das
-// Zeichen in einer Spalte von 55 pt.
+// Zeichen in einer Spalte von 55 pt. Ein Schein ohne Akkreditierung
+// (Parameter Accredited = N) erklärt kein „*“: es kennzeichnet Punkte
+// außerhalb des Akkreditierungsumfangs, und results.typ druckt es dort nicht.
 #let _legend-symbols() = {
   let own = param("Conformity_description_2")
   let raw = if own != "" { own } else { "?\n\n\n!?\n\n\n!\n\n*" }
@@ -262,6 +264,8 @@
   let symbols = _legend-symbols()
   let texts = _legend-texts()
   let n = calc.max(symbols.len(), texts.len())
+  let rows = range(n).map(i => (symbols.at(i, default: ""), texts.at(i, default: "")))
+  let rows = if param("Accredited") == "N" { rows.filter(r => r.at(0) != "*") } else { rows }
   block(width: width, above: 0pt, below: 0pt, running(grid(columns: (symbol-w, width - symbol-w), row-gutter: 1.164 * 10pt,
-    ..range(n).map(i => (html(symbols.at(i, default: "")), html(texts.at(i, default: "")))).flatten())))
+    ..rows.map(r => r.map(html)).flatten())))
 }

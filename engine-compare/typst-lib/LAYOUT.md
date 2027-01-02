@@ -186,6 +186,12 @@ geändert hat sich nur, dass er jetzt ein Layout ist. Dafür kennt das Format:
   Bildern aus calServer, Parameter in `options.param`), `environment`
   (Umgebungsbedingungen, Modul `environment`), `standards` (Normale der
   Rückführung) und `legend` (Konformitätslegende, Modul `legend`).
+- Schein ohne Akkreditierung: Setzt calServer `Accredited` = N
+  (Briefpapierliste des Berichts), lassen `legend` und die Ergebnistabelle
+  das Sternchen für Punkte außerhalb des Akkreditierungsumfangs weg. Was das
+  Layout selbst druckt (Kalibrierzeichen, Texte), schaltet es mit `show` auf
+  diesen Parameter um, wie in DAKKS-CALSERVER; `not_equals` N, damit ein
+  fehlender Wert akkreditiert bedeutet.
 - Freigabe: Ein Text mit `slot` (`stamp.release_name`,
   `stamp.release_date`, `stamp.release_signature`) ist der Platz, den
   calServer nach dem Erzeugen mit Name, Datum und Unterschrift der
