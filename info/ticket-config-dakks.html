@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ticketmanagement: Risiken und Chancen nach ISO/IEC 17025 (zwei Methoden) – Info</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <p class="page__eyebrow"><a href="../">&larr; Zurück zu den Downloads</a></p>
+          <h1>Ticketmanagement: Risiken und Chancen nach ISO/IEC 17025 (zwei Methoden)</h1>
+          <p class="page__subhead">Artefakt: <code>ticket-config-dakks</code></p>
+        </div>
+      </header>
+      
+      <section class="card report-info">
+        <h1 id="ticketmanagement-fur-ein-akkreditiertes-labor-zwei-methoden">Ticketmanagement für ein akkreditiertes Labor (zwei Methoden)</h1>
+<p>Startvorlage für das Ticketmanagement von calServer V2, zugeschnitten auf ein
+Labor nach ISO/IEC 17025: die Vorgangsarten, die Themenfelder, die Prioritäten
+und die vollständige Risikobewertung mit <strong>zwei</strong> Methoden
+(Auswirkung × Wahrscheinlichkeit, Werte 1 bis 25).</p>
+<p>Wer mit drei Methoden bewertet (zusätzlich die Erkennbarkeit, Werte bis 125),
+nimmt stattdessen <a href="../TICKET-CONFIG-DAKKS-3D/"><code>TICKET-CONFIG-DAKKS-3D</code></a>. Alles
+andere ist in beiden Paketen identisch.</p>
+<h2 id="was-drin-ist">Was drin ist</h2>
+<table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Typen</td>
+<td>8 Vorgangsarten: Risiko, Chance, Abweichung, Beschwerde, Korrekturmaßnahme, Verbesserung, Auditfeststellung, Änderung</td>
+</tr>
+<tr>
+<td>Kategorien</td>
+<td>20 Themenfelder entlang der Normabschnitte, von der Unparteilichkeit (4) bis zur Managementbewertung (8.9)</td>
+</tr>
+<tr>
+<td>Prioritäten</td>
+<td>Niedrig, Normal, Hoch, Kritisch</td>
+</tr>
+<tr>
+<td>Auswirkung (<code>[Risk_1]</code>)</td>
+<td>Skala 1 bis 5, beschrieben in der Sprache des Labors: von „intern bemerkt" bis „Akkreditierung gefährdet"</td>
+</tr>
+<tr>
+<td>Wahrscheinlichkeit (<code>[Risk_2]</code>)</td>
+<td>Skala 1 bis 5, an Häufigkeiten festgemacht statt an Gefühlen</td>
+</tr>
+<tr>
+<td>Risiko-Matrix</td>
+<td>4 Bänder über 1 bis 25, je mit Farbe und automatisch gesetzter Priorität</td>
+</tr>
+<tr>
+<td>Formel</td>
+<td><code>[Risk_1] * [Risk_2]</code></td>
+</tr>
+</tbody>
+</table>
+<p>Nicht drin: <strong>Ticket-Status</strong>. Die liegen in calServer im gemeinsamen
+Statuskatalog und haben ihr eigenes Format. Der passende Ablauf (Neu, Bewertet,
+Maßnahme geplant, In Umsetzung, Wirksamkeit prüfen, Abgeschlossen, Kein
+Handlungsbedarf) steht in <a href="../STATUS-TICKETS-DAKKS/"><code>STATUS-TICKETS-DAKKS</code></a> und
+wird unter Administration → Statusverwaltung importiert. Beide Pakete gehören
+zusammen.</p>
+<p>Ebenfalls nicht drin: Tickets. Ein Paket trägt die Einrichtung, nicht den
+Bestand.</p>
+<h2 id="warum-risiken-und-chancen-in-einem-system">Warum Risiken und Chancen in einem System</h2>
+<p>ISO/IEC 17025 behandelt beide im selben Abschnitt (8.5, „Maßnahmen zum Umgang
+mit Risiken und Chancen"), und beide brauchen denselben Nachweis: erkannt,
+bewertet, entschieden, und bei Handlung wirksam geworden. Ein zweites Werkzeug
+für Chancen hieße nur, den zweiten Nachweis woanders zu suchen.</p>
+<p>Die Bewertung funktioniert für Chancen mit derselben Matrix, nur anders
+gelesen:</p>
+<table>
+<thead>
+<tr>
+<th>Ebene</th>
+<th>Beim Risiko</th>
+<th>Bei der Chance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auswirkung</td>
+<td>Schaden, wenn es eintritt</td>
+<td>Nutzen, wenn sie gelingt</td>
+</tr>
+<tr>
+<td>Wahrscheinlichkeit</td>
+<td>wie oft mit dem Eintritt zu rechnen ist</td>
+<td>wie sicher sich der Nutzen einstellt</td>
+</tr>
+<tr>
+<td>Ergebnis</td>
+<td>Risikowert: hoch heißt „abstellen"</td>
+<td>Bedeutung: hoch heißt „einplanen"</td>
+</tr>
+</tbody>
+</table>
+<p>Das ist eine Konvention, keine Rechenregel des Systems. Sie steht hier, damit
+sie im Labor einheitlich angewendet wird, und gehört so in die
+Verfahrensanweisung.</p>
+<h2 id="die-regeln-zum-ergebnis">Die Regeln zum Ergebnis</h2>
+<p>calServer setzt aus dem Risikowert Farbe, Priorität und <strong>Frist</strong>. Die Frist ist
+seit Dokumentversion 2 Teil des Pakets (<code>due_days</code> je Band) und wird vom Produkt
+gerechnet, nicht nur vorgeschlagen: Ein bewertetes Ticket bekommt ein
+Fälligkeitsdatum, und wer die Frist reißt, hört davon. Was inhaltlich zu tun ist
+und wer entscheidet, bleibt Sache des Labors — hier der Vorschlag, der zu den
+vier Bändern passt und sich in der Begutachtung erklären lässt:</p>
+<table>
+<thead>
+<tr>
+<th>Band</th>
+<th>Priorität</th>
+<th>Entscheidung</th>
+<th>Frist (<code>due_days</code>)</th>
+<th>Vorwarnung (<code>warn_days</code>)</th>
+<th>Nachweis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–4</td>
+<td>Niedrig</td>
+<td>Akzeptieren. Status „Kein Handlungsbedarf" mit Begründung, oder Sammelposten für die Managementbewertung</td>
+<td>keine</td>
+<td>—</td>
+<td>Eintrag genügt</td>
+</tr>
+<tr>
+<td>5–9</td>
+<td>Normal</td>
+<td>Maßnahme durch die fachlich zuständige Person</td>
+<td>3 Monate (90 Tage)</td>
+<td>14 Tage</td>
+<td>Maßnahme dokumentiert, Wirksamkeit beim Abschluss beurteilt</td>
+</tr>
+<tr>
+<td>10–14</td>
+<td>Hoch</td>
+<td>Maßnahme mit benannter Verantwortlicher, Freigabe durch die Qualitätsmanagement-Beauftragte</td>
+<td>1 Monat (30 Tage)</td>
+<td>7 Tage</td>
+<td>Wirksamkeit gesondert belegt (Kontrollmessung, Audit, Kennzahl)</td>
+</tr>
+<tr>
+<td>15–25</td>
+<td>Kritisch</td>
+<td>Sofortmaßnahme prüfen: Arbeit anhalten, Ergebnisse zurückrufen, Kunden informieren (7.10). Entscheidung durch die Laborleitung</td>
+<td>1 Woche (7 Tage)</td>
+<td>2 Tage</td>
+<td>Wirksamkeit belegt, Vorgang in der Managementbewertung berichtet</td>
+</tr>
+</tbody>
+</table>
+<p>Kalendertage, gerechnet ab dem Tag der <strong>Bewertung</strong>, nicht ab dem Anlegen: Ein
+Vorgang, der drei Wochen unbewertet lag, bekommt sonst eine Frist, die bei der
+ersten Bewertung schon halb verbraucht ist. Das niedrigste Band bleibt bewusst
+ohne Frist — ein akzeptiertes Risiko hat keinen Termin, es hat eine Begründung.</p>
+<p>Verschärft sich die Bewertung, verkürzt sich die Frist; entschärft sie sich,
+bleibt die kürzere stehen. Wer eine Frist von Hand setzt, behält sie auch über
+eine Neubewertung hinweg.</p>
+<p>Zwei Punkte, die in der Begutachtung regelmäßig gefragt werden und die diese
+Vorlage deshalb bewusst so schneidet:</p>
+<ul>
+<li><strong>Ein akzeptiertes Risiko ist eine Entscheidung, kein Vergessen.</strong> Deshalb der
+  Status „Kein Handlungsbedarf" statt „erledigt": Wer die Liste später liest,
+  sieht die Begründung.</li>
+<li><strong>Wirksamkeit ist ein eigener Schritt.</strong> Der Status „Wirksamkeit prüfen" liegt
+  zwischen Umsetzung und Abschluss, weil 8.7 genau das verlangt: geprüft wird
+  die Wirkung, nicht die Erledigung.</li>
+</ul>
+<h2 id="import">Import</h2>
+<p><strong>Administration → Ticket-Verwaltung</strong>, Schaltfläche <strong>Paket</strong> (Berechtigung
+<code>support_config_import</code>). Wiedererkannt wird ein Eintrag am Titel, eine
+Matrixzeile an ihrem Band; ein zweiter Import legt keine Zwillinge an.</p>
+<p>Reihenfolge auf einer frischen Installation:</p>
+<ol>
+<li><code>TICKET-CONFIG-DAKKS</code> (dieses Paket) unter Ticket-Verwaltung</li>
+<li><code>STATUS-TICKETS-DAKKS</code> unter Statusverwaltung</li>
+</ol>
+<p>Auf einer Installation, die schon Prioritäten oder Bewertungsstufen führt, gilt
+der Modus:</p>
+<ul>
+<li><strong>Bestehende behalten</strong> (Vorgabe): ergänzt nur, was fehlt. Formel und
+  Ebenennamen werden übernommen, solange sie noch auf der Werksvorgabe stehen.</li>
+<li><strong>Bestehende überschreiben</strong>: zieht zusätzlich Gewichte, Farben und
+  Beschreibungen nach und setzt Formel und Ebenennamen auch dann, wenn dort
+  schon eigene stehen.</li>
+</ul>
+<p>Der Bericht nach dem Import nennt jede Zahl einzeln und jede Zeile, die nicht
+durchkam.</p>
+<h2 id="anpassen">Anpassen</h2>
+<p><code>ticket-config.json</code> lässt sich direkt bearbeiten und ohne Archiv hochladen.
+Zwei Stellen, an denen ein Labor typischerweise ansetzt:</p>
+<ul>
+<li><strong>Kategorien kürzen.</strong> 20 Themenfelder sind vollständig, nicht verbindlich.
+  Wer die Liste kürzt, verliert nichts außer Auswahl — die Normabschnitte in
+  den Titeln sind Orientierung für die Anwender, keine Logik.</li>
+<li><strong>Skalen umformulieren.</strong> Die Gewichte 1 bis 5 müssen bleiben, damit die
+  Matrixbänder passen; die Beschreibungen sollen die eigene Praxis treffen.</li>
+</ul>
+<p>Nach Änderungen am Bundle das Manifest neu schreiben:</p>
+<div class="codehilite"><pre><span></span><code>python3<span class="w"> </span>scripts/build_config_manifest.py<span class="w"> </span>--write<span class="w"> </span>TICKET-CONFIG-DAKKS
+python3<span class="w"> </span>scripts/build_config_manifest.py<span class="w"> </span>--check
+</code></pre></div>
+
+<p>Wer die Zwei-Methoden-Fassung ändert, zieht die Drei-Methoden-Fassung nach —
+sie wird daraus abgeleitet:</p>
+<div class="codehilite"><pre><span></span><code>python3<span class="w"> </span>scripts/build_ticket_config_3d.py<span class="w"> </span>--write
+python3<span class="w"> </span>scripts/build_config_manifest.py<span class="w"> </span>--write<span class="w"> </span>TICKET-CONFIG-DAKKS-3D
+</code></pre></div>
+
+<h2 id="grenzen">Grenzen</h2>
+<ul>
+<li><strong>Die Fristen setzt calServer durch, die Zuständigkeiten nicht.</strong> Aus der
+  Bewertung folgt ein Fälligkeitsdatum, aus dessen Überschreitung eine Meldung
+  an Bearbeiter und Eskalationsgruppe. Wer entscheidet, wer freigibt und was
+  eine Sofortmaßnahme ist, steht weiter in der Verfahrensanweisung.</li>
+<li><strong>Empfänger und Endstatus sind Einstellungen, kein Paketinhalt.</strong> Welche
+  Gruppe eine Überschreitung erfährt und welche Ticket-Status „fertig" heißen,
+  hängt an den Gruppen und Status dieser Installation und wird deshalb einmalig
+  in der Ticket-Verwaltung eingestellt, nicht importiert.</li>
+<li><strong>Keine Feldfunktionen.</strong> Ticket-Status tragen in calServer keine
+  Pflichtfeldregeln (anders als Kalibrier- oder Reparaturstatus). Dass ein
+  Ticket vor dem Abschluss eine Wirksamkeitsbeurteilung trägt, ist damit
+  organisatorisch geregelt, nicht technisch erzwungen.</li>
+<li><strong>Einsprachig (deutsch).</strong> Die Ebenennamen werden als Übersetzungen der
+  Schlüssel <code>Risk 1</code> bis <code>Risk 3</code> in der Kategorie <code>support</code> geschrieben; für
+  eine weitere Sprache ein eigenes Paket pflegen.</li>
+<li><strong>Die Skalen sind ein Vorschlag, keine Norm.</strong> ISO/IEC 17025 verlangt eine
+  Risikobetrachtung, schreibt aber weder Skalen noch Bänder vor. Wer eine
+  bestehende, gelebte Systematik hat, behält sie und importiert dieses Paket
+  nicht.</li>
+</ul>
+      </section>
+    </main>
+  </body>
+</html>

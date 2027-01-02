@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Status: Kalibrierung mit MET/TEAM-Abgleich – Info</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <p class="page__eyebrow"><a href="../">&larr; Zurück zu den Downloads</a></p>
+          <h1>Status: Kalibrierung mit MET/TEAM-Abgleich</h1>
+          <p class="page__subhead">Artefakt: <code>status-calibration-metteam</code></p>
+        </div>
+      </header>
+      
+      <section class="card report-info">
+        <h1 id="kalibrierstatus-mit-metteam-abgleich">Kalibrierstatus mit MET/TEAM-Abgleich</h1>
+<p>Startvorlage für Labore, deren calServer mit MET/TEAM abgleicht und dabei
+führt. Dieselben Status und Feldfunktionen wie die DAkkS-Vorlage
+(<code>STATUS-CALIBRATION-DAKKS</code>), dazu je Status der MET/TEAM-Status, den das
+verknüpfte CallSheet bekommt (<code>CallSheets.cCallSheetStatus</code>). Die Fassung
+mit nur vier Status liegt in <code>STATUS-CALIBRATION-METTEAM-MINIMAL</code>.</p>
+<h2 id="der-ablauf">Der Ablauf</h2>
+<table>
+<thead>
+<tr>
+<th>Reihenfolge</th>
+<th>Status in calServer</th>
+<th>MET/TEAM-Status</th>
+<th>Pflichtfelder in diesem Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>Eingegangen</td>
+<td><code>Received</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>20</td>
+<td>In Arbeit</td>
+<td><code>In Work</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Messung abgeschlossen</td>
+<td><code>In Work</code></td>
+<td>Kalibrierdatum, Techniker</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Freigabe ausstehend</td>
+<td><code>Complete</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Abgeschlossen (METTEAM Rückgabe)</td>
+<td><code>Closed</code></td>
+<td><strong>Prüfentscheid</strong>, Kalibrierdatum, Kalibrierscheinnummer</td>
+</tr>
+<tr>
+<td>60</td>
+<td>Storniert</td>
+<td>unverändert</td>
+<td>Bemerkung</td>
+</tr>
+</tbody>
+</table>
+<p>Dazu die Zeitvariable <strong>Durchlaufzeit Kalibrierung</strong> von „Eingegangen" bis
+„Abgeschlossen" (Format <code>d:h:m</code>).</p>
+<h2 id="wie-der-status-nach-metteam-kommt">Wie der Status nach MET/TEAM kommt</h2>
+<ul>
+<li><strong>Beim Anlegen</strong> bekommt ein neues CallSheet den MET/TEAM-Status, der zum
+  aktuellen Status der Kalibrierung gehört. Ohne Zuordnung bliebe es ohne
+  Status, und der Abruf aus MET/TEAM übersieht es.</li>
+<li><strong>Bei jedem Statuswechsel</strong> schreibt calServer den zugeordneten Wert. Ein
+  geschlossenes CallSheet bleibt unberührt.</li>
+<li><strong><code>Closed</code></strong> setzt nur der Rückgabe-Status. In dieser Vorlage ist das
+  „Abgeschlossen“ (Haken <strong>METTEAM Rückgabe</strong>, <code>metteam_return</code>): der Wechsel
+  dorthin schließt das CallSheet über <code>spl_CallSheets_CLOSE</code>, mit „Returned
+  by“ und Rückgabedatum. Es darf nur einen aktiven Rückgabe-Status geben; ist
+  schon ein anderer aktiv, setzt der Import den Haken nicht und nennt den
+  Grund.</li>
+<li><strong>Leer</strong> heißt: calServer lässt den MET/TEAM-Status unverändert
+  („Storniert").</li>
+</ul>
+<p>Die Werte <code>Received</code>, <code>In Work</code>, <code>Complete</code> und <code>Closed</code> sind die
+Schreibweise, die MET/TEAM selbst verwendet. Wer andere führt, prüft vorher:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">cCallSheetStatus</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">CallSheets</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">cCallSheetStatus</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">DESC</span>
+</code></pre></div>
+
+<p><strong>Abruf aus MET/TEAM:</strong> Neue CallSheets holt der Abgleich ab Werk erst im
+Status <code>Complete</code> oder <code>Closed</code> (Einstellung <code>IN_condition</code>). Verknüpfte
+CallSheets verfolgt er bei jedem Wechsel: Ändert jemand den Status in
+MET/TEAM, bekommt die Kalibrierung den ersten Status mit diesem Wert.</p>
+<h2 id="import">Import</h2>
+<p><strong>Administration → Statusverwaltung</strong>, Schaltfläche <strong>Paket</strong> (Berechtigung
+<code>status_import</code>). Wiedererkannt wird ein Status über Bereich und Titel; ein
+zweiter Import legt keine Zwillinge an. Feldfunktionen und MET/TEAM-Status
+werden in beiden Modi geschrieben, auch für Status, die es schon gibt.</p>
+<p>Braucht calServer ab der Version, die die Spalte „MET/TEAM-Status" in der
+Statusverwaltung zeigt. Ältere Versionen importieren die Status und
+Feldfunktionen und übergehen die Zuordnung.</p>
+<p>Heißen die eigenen Status anders, die Titel in <code>statuses.json</code> anpassen oder
+den MET/TEAM-Status nach dem Import in der Statusverwaltung je Status
+eintragen.</p>
+<h2 id="anpassen">Anpassen</h2>
+<p><code>statuses.json</code> lässt sich direkt bearbeiten und ohne Archiv hochladen. Nach
+Änderungen am Bundle das Manifest neu schreiben:</p>
+<div class="codehilite"><pre><span></span><code>python3<span class="w"> </span>scripts/build_config_manifest.py<span class="w"> </span>--write<span class="w"> </span>STATUS-CALIBRATION-METTEAM
+python3<span class="w"> </span>scripts/build_config_manifest.py<span class="w"> </span>--check
+</code></pre></div>
+
+<h2 id="grenzen">Grenzen</h2>
+<ul>
+<li><strong>Keine Folgeaktionen im Paket</strong>, wie bei der DAkkS-Vorlage.</li>
+<li><strong>Nur Kalibrierstatus.</strong> Geräte (Assets) führen in MET/TEAM keinen
+  Arbeitsstatus, den calServer setzt.</li>
+<li><strong>Einsprachig (deutsch).</strong></li>
+</ul>
+      </section>
+    </main>
+  </body>
+</html>

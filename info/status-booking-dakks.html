@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Status: Aufträge für Kalibrierlabore – Info</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <p class="page__eyebrow"><a href="../">&larr; Zurück zu den Downloads</a></p>
+          <h1>Status: Aufträge für Kalibrierlabore</h1>
+          <p class="page__subhead">Artefakt: <code>status-booking-dakks</code></p>
+        </div>
+      </header>
+      
+      <section class="card report-info">
+        <h1 id="auftragsstatus-fur-kalibrierlabore">Auftragsstatus für Kalibrierlabore</h1>
+<p>Startvorlage für das Statusmodell des Auftragsbereichs: vom Angebot bis zur
+Rückgabe der Geräte. Der Auftrag ist die Klammer um alles, was zu einer
+Kundensendung gehört — Kalibrierungen, Reparaturen, Lieferschein und Rechnung.</p>
+<h2 id="der-ablauf">Der Ablauf</h2>
+<table>
+<thead>
+<tr>
+<th>Reihenfolge</th>
+<th>Status</th>
+<th>Pflichtfelder in diesem Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>Angebot</td>
+<td>—</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Auftrag bestätigt</td>
+<td>Kunde</td>
+</tr>
+<tr>
+<td>30</td>
+<td>In Bearbeitung</td>
+<td>—</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Versandbereit</td>
+<td>—</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Abgeschlossen</td>
+<td>—</td>
+</tr>
+<tr>
+<td>60</td>
+<td>Storniert</td>
+<td>Bemerkung (Grund)</td>
+</tr>
+</tbody>
+</table>
+<p>Dazu eine Zeitvariable <strong>Durchlaufzeit Auftrag</strong>, die von „Auftrag bestätigt"
+bis „Abgeschlossen" misst (Format <code>d:h:m</code>). Sie misst bewusst nicht ab dem
+Angebot: wie lange ein Kunde überlegt, ist keine Leistung des Labors.</p>
+<h2 id="zwei-feldfunktionen-zwei-verschiedene-zwecke">Zwei Feldfunktionen, zwei verschiedene Zwecke</h2>
+<p><strong>Kunde bei „Auftrag bestätigt".</strong> Ein Angebot darf ohne Kunden im System
+entstehen (Anfrage per Telefon, Interessent ohne Stammdatensatz). Sobald daraus
+ein Auftrag wird, muss der Kunde stehen — sonst gibt es später nichts zu
+adressieren und nichts zu berechnen. Die Pflicht sitzt deshalb genau an diesem
+Übergang und nicht global auf dem Feld.</p>
+<p><strong>Bemerkung bei „Storniert".</strong> Das Feld ist in der Werksvorgabe gar nicht in
+der Maske sichtbar. Die Feldfunktion blendet es in diesem einen Status ein und
+macht es zugleich zur Pflicht — genau dafür sind Zusatzfelder da. Ein
+stornierter Auftrag ohne Grund ist im Nachhinein nicht mehr auseinanderzuhalten:
+Kunde abgesprungen, Angebot zu teuer, Gerät doch nicht kalibrierpflichtig, oder
+Doppelerfassung.</p>
+<h2 id="import">Import</h2>
+<p><strong>Administration → Statusverwaltung</strong>, Schaltfläche <strong>Paket</strong> (Berechtigung
+<code>status_import</code>). Wiedererkannt wird ein Status über Bereich und Titel; ein
+zweiter Import legt keine Zwillinge an.</p>
+<h2 id="anpassen">Anpassen</h2>
+<div class="codehilite"><pre><span></span><code>python3<span class="w"> </span>scripts/build_config_manifest.py<span class="w"> </span>--write<span class="w"> </span>STATUS-BOOKING-DAKKS
+python3<span class="w"> </span>scripts/build_config_manifest.py<span class="w"> </span>--check
+</code></pre></div>
+
+<h2 id="grenzen">Grenzen</h2>
+<ul>
+<li><strong>Kein Rechnungsstatus.</strong> „Abgeschlossen" heißt hier: Geräte zurück,
+  Auftrag abgerechnet. Wer den Zahlungseingang im Auftrag führen will, ergänzt
+  einen Status „Berechnet" vor „Abgeschlossen" — das hängt daran, ob die
+  Buchhaltung in calServer oder daneben läuft.</li>
+<li><strong>Die Auftragsnummer vergibt calServer.</strong> <code>number</code> ist ein Zählerfeld
+  (<code>StatusCounter</code>) und wird beim Statuswechsel gezogen, nicht per Feldfunktion
+  gesetzt. Welcher Status den Zähler auslöst, steht in der Statusverwaltung am
+  Status selbst.</li>
+<li><strong>Keine automatische Verknüpfung mit Kalibrierungen.</strong> Dass ein Auftrag erst
+  „Versandbereit" wird, wenn alle Positionen fertig sind, prüft niemand
+  automatisch. Das wäre eine Folgeaktion in den Statusregeln und hängt an den
+  Statusnamen der jeweiligen Installation.</li>
+<li><strong>Einsprachig (deutsch).</strong></li>
+</ul>
+      </section>
+    </main>
+  </body>
+</html>

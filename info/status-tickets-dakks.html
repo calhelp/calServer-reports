@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Status: Risiken, Chancen und Maßnahmen im Ticketsystem – Info</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <p class="page__eyebrow"><a href="../">&larr; Zurück zu den Downloads</a></p>
+          <h1>Status: Risiken, Chancen und Maßnahmen im Ticketsystem</h1>
+          <p class="page__subhead">Artefakt: <code>status-tickets-dakks</code></p>
+        </div>
+      </header>
+      
+      <section class="card report-info">
+        <h1 id="ticket-status-fur-ein-akkreditiertes-labor">Ticket-Status für ein akkreditiertes Labor</h1>
+<p>Der Ablauf, den ein Vorgang aus Risiko-, Chancen- und Maßnahmenmanagement nach
+ISO/IEC 17025 durchläuft. Gehört zu den Ticketmanagement-Paketen
+<a href="../TICKET-CONFIG-DAKKS/"><code>TICKET-CONFIG-DAKKS</code></a> (zwei Methoden) bzw.
+<a href="../TICKET-CONFIG-DAKKS-3D/"><code>TICKET-CONFIG-DAKKS-3D</code></a> (drei Methoden), die
+Vorgangsarten, Themenfelder und die Risikobewertung mitbringen.</p>
+<h2 id="der-ablauf">Der Ablauf</h2>
+<table>
+<thead>
+<tr>
+<th>Reihenfolge</th>
+<th>Status</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>Neu</td>
+<td>Erfasst, noch nicht bewertet</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Bewertet</td>
+<td>Auswirkung und Wahrscheinlichkeit stehen, der Risikowert ist berechnet</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Maßnahme geplant</td>
+<td>Maßnahme, Verantwortliche und Termin sind festgelegt</td>
+</tr>
+<tr>
+<td>40</td>
+<td>In Umsetzung</td>
+<td>Die Maßnahme läuft</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Wirksamkeit prüfen</td>
+<td>Umgesetzt, Wirksamkeit noch nicht belegt</td>
+</tr>
+<tr>
+<td>60</td>
+<td>Abgeschlossen</td>
+<td>Wirksamkeit belegt, Restrisiko akzeptiert</td>
+</tr>
+<tr>
+<td>70</td>
+<td>Kein Handlungsbedarf</td>
+<td>Bewertet und bewusst nicht behandelt, mit Begründung</td>
+</tr>
+</tbody>
+</table>
+<h2 id="warum-die-wirksamkeit-einen-eigenen-status-hat">Warum die Wirksamkeit einen eigenen Status hat</h2>
+<p>Abschnitt 8.7 verlangt, die Wirksamkeit ergriffener Korrekturmaßnahmen zu
+bewerten. Wer „umgesetzt" und „wirksam" in einem Status zusammenfasst, hat
+diesen Nachweis nicht — und merkt es erst, wenn in der Begutachtung nach der
+Wirksamkeitsbeurteilung gefragt wird. Der Zwischenstatus macht die offene
+Prüfung sichtbar: Alles in „Wirksamkeit prüfen" ist Arbeit, die noch aussteht.</p>
+<h2 id="warum-kein-handlungsbedarf-kein-abschluss-ist">Warum „Kein Handlungsbedarf" kein Abschluss ist</h2>
+<p>Ein akzeptiertes Risiko ist eine Entscheidung, kein Vergessen. 8.5.1 c) erlaubt
+ausdrücklich, ein Risiko zu akzeptieren; verlangt wird, dass die Entscheidung
+nachvollziehbar ist. Als eigener Status bleibt sie auffindbar, statt in der
+Menge der abgeschlossenen Vorgänge zu verschwinden — und die Liste der
+akzeptierten Risiken ist eine brauchbare Eingabe für die Managementbewertung
+(8.9.2).</p>
+<h2 id="import">Import</h2>
+<p><strong>Administration → Statusverwaltung</strong>, Schaltfläche <strong>Paket</strong> (Berechtigung
+<code>status_import</code>). Wiedererkannt wird ein Status über Bereich und Titel; ein
+zweiter Import legt keine Zwillinge an.</p>
+<h2 id="grenzen">Grenzen</h2>
+<ul>
+<li><strong>Keine Feldfunktionen.</strong> Ticket-Status führen in calServer keine
+  Feldregistry, anders als Kalibrier- oder Reparaturstatus. Dass ein Ticket vor
+  dem Abschluss eine Wirksamkeitsbeurteilung trägt, lässt sich damit nicht
+  technisch erzwingen; der Status macht es sichtbar, die Verfahrensanweisung
+  verbindlich.</li>
+<li><strong>Keine Folgeaktionen im Paket.</strong> E-Mail-Benachrichtigungen beim
+  Statuswechsel hängen an Mailvorlagen, die je Installation anders heißen. Sie
+  lassen sich nach dem Import in den Statusregeln ergänzen.</li>
+<li><strong>Einsprachig (deutsch).</strong> Für eine andere Sprache ein eigenes Paket pflegen.</li>
+</ul>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trace-Backward – Rückführungskette (calServer V1) – Info</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <p class="page__eyebrow"><a href="../">&larr; Zurück zu den Downloads</a></p>
+          <h1>Trace-Backward – Rückführungskette (calServer V1)</h1>
+          <p class="page__subhead">Artefakt: <code>trace-backward</code></p>
+        </div>
+      </header>
+      
+      <section class="card report-info">
+        <h1 id="traceability-reports-ruckfuhrbarkeit">Traceability Reports (Rückführbarkeit)</h1>
+<p>Kalibrierungen verknüpfen ein <strong>Messmittel</strong> (DUT – Device Under Test) mit
+einem oder mehreren <strong>Referenznormalen</strong> (Standards). Jedes Normal besitzt
+selbst eine Kalibrier-Historie und kann wiederum mit höherwertigen Normalen
+kalibriert worden sein. So entsteht eine Kette – die <strong>messtechnische
+Rückführbarkeit (Traceability)</strong>.</p>
+<p>Diese beiden Berichte machen die Kette in beide Richtungen sichtbar:</p>
+<hr>
+<h2 id="wirkungsanalyse-impact-analysis-forward_tracejrxml">Wirkungsanalyse / Impact Analysis (<code>Forward_Trace.jrxml</code>)</h2>
+<blockquote>
+<p><em>„Unser Referenznormal zeigt Abweichungen – welche Geräte sind betroffen?"</em></p>
+</blockquote>
+<p>Ausgehend von einem <strong>Normal</strong> listet der Bericht alle Messmittel auf, die
+direkt oder indirekt damit kalibriert wurden. Das ist z. B. nötig, wenn:</p>
+<ul>
+<li>ein Normal <strong>außerhalb der Toleranz</strong> liegt und geprüft werden muss,
+  welche Kalibrierungen möglicherweise ungültig sind,</li>
+<li>ein Normal <strong>aus dem Verkehr gezogen</strong> wird und die betroffenen Geräte
+  einem anderen Normal zugeordnet werden sollen,</li>
+<li>im Rahmen einer <strong>Rückrufaktion</strong> schnell alle abhängigen Instrumente
+  ermittelt werden müssen.</li>
+</ul>
+<p>Der Bericht zeigt im Kopfbereich die Stammdaten des Normals (Inv.-Nr.,
+Seriennummer, Beschreibung, Typ, Hersteller, Modell) und darunter die
+betroffenen Geräte, gegliedert nach Tiefenstufe.</p>
+<hr>
+<h2 id="ruckfuhrungskette-traceability-chain-backward_tracejrxml">Rückführungskette / Traceability Chain (<code>Backward_Trace.jrxml</code>)</h2>
+<blockquote>
+<p><em>„Mit welchen Normalen wurde dieses Gerät kalibriert – und wer hat die
+Normale kalibriert?"</em></p>
+</blockquote>
+<p>Ausgehend von einem <strong>Messmittel</strong> zeigt der Bericht die vollständige
+Normalkette aufwärts bis zum höchsten Referenznormal. Typische Einsatz-
+situationen:</p>
+<ul>
+<li><strong>Audit-Nachweis:</strong> Prüfer:innen und Akkreditierungsstellen verlangen
+  den lückenlosen Nachweis der messtechnischen Rückführbarkeit.</li>
+<li><strong>Kalibrierzertifikate:</strong> Beim Erstellen eines Zertifikats soll
+  dokumentiert werden, mit welchen Normalen (und deren eigener
+  Kalibrier-Historie) das Gerät kalibriert wurde.</li>
+<li><strong>Qualitätssicherung:</strong> Sicherstellen, dass alle eingesetzten Normale
+  selbst gültig kalibriert sind.</li>
+</ul>
+<p>Der Bericht zeigt im Kopfbereich die Stammdaten des Messmittels und
+darunter die Normalkette, gegliedert nach Tiefenstufe.</p>
+<hr>
+<h2 id="parameter">Parameter</h2>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Typ</th>
+<th>Pflicht</th>
+<th>Standard</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P_MTAG</code></td>
+<td>String</td>
+<td>Ja</td>
+<td><code>""</code></td>
+<td>MTAG des Start-Instruments (Normal bei Forward Trace, DUT bei Backward Trace).</td>
+</tr>
+<tr>
+<td><code>maxDepth</code></td>
+<td>String</td>
+<td>Nein</td>
+<td><code>5</code></td>
+<td>Maximale Tiefe der Analyse (1–5 Stufen).</td>
+</tr>
+<tr>
+<td><code>PrefixTable</code></td>
+<td>String</td>
+<td>Nein</td>
+<td><code>""</code></td>
+<td>Tabellenpräfix für Mandantentrennung (z. B. <code>thermo_</code>).</td>
+</tr>
+<tr>
+<td><code>Sprache</code></td>
+<td>String</td>
+<td>Nein</td>
+<td><code>Deutsch</code></td>
+<td>Spaltenüberschriften auf Deutsch oder Englisch.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="beispiel-jasperstarter">Beispiel: JasperStarter</h3>
+<div class="codehilite"><pre><span></span><code>jasperstarter<span class="w"> </span>process<span class="w"> </span>Forward_Trace.jrxml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span><span class="s2">&quot;../pdf/Forward-Trace&quot;</span><span class="w"> </span>-f<span class="w"> </span>pdf<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-t<span class="w"> </span>mysql<span class="w"> </span>-H<span class="w"> </span>mysql_db<span class="w"> </span>-n<span class="w"> </span>calserver<span class="w"> </span>-u<span class="w"> </span>user<span class="w"> </span>-p<span class="w"> </span>pass<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-P<span class="w"> </span><span class="nv">P_MTAG</span><span class="o">=</span>0038e950-df7f-bf73-f5d7-fc371a1a94f0<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span><span class="nv">maxDepth</span><span class="o">=</span><span class="m">5</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span><span class="nv">PrefixTable</span><span class="o">=</span>thermo_<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span><span class="nv">Sprache</span><span class="o">=</span>Deutsch<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span><span class="nv">REPORT_LOCALE</span><span class="o">=</span>de_DE
+</code></pre></div>
+
+<hr>
+<h2 id="was-zeigt-der-bericht">Was zeigt der Bericht?</h2>
+<h3 id="kopfbereich-gerate-stammdaten">Kopfbereich (Geräte-Stammdaten)</h3>
+<p>Beide Berichte zeigen im Kopf die Stammdaten des analysierten Instruments:
+Inventar-Nr., Seriennummer, Beschreibung, Typ, Hersteller, Modell und MTAG.</p>
+<h3 id="ergebnistabelle">Ergebnistabelle</h3>
+<p>Die Tabelle listet die gefundenen Instrumente mit folgenden Spalten
+(zweisprachig Deutsch/Englisch):</p>
+<table>
+<thead>
+<tr>
+<th>Spalte</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stufe</td>
+<td>Wie viele Schritte vom Start-Instrument entfernt</td>
+</tr>
+<tr>
+<td>Inv.-Nr.</td>
+<td>Inventar-/Asset-Nummer des Instruments</td>
+</tr>
+<tr>
+<td>Seriennr.</td>
+<td>Seriennummer</td>
+</tr>
+<tr>
+<td>Beschreibung</td>
+<td>Gerätebeschreibung (eingerückt je Stufe)</td>
+</tr>
+<tr>
+<td>Hersteller</td>
+<td>Hersteller des Instruments</td>
+</tr>
+<tr>
+<td>Modell</td>
+<td>Modellbezeichnung</td>
+</tr>
+<tr>
+<td>Kal.-Datum</td>
+<td>Datum der letzten Kalibrierung</td>
+</tr>
+<tr>
+<td>Ergebnis</td>
+<td>Kalibrierungsergebnis (z. B. bestanden/nicht bestanden)</td>
+</tr>
+<tr>
+<td>Zertifikat-Nr.</td>
+<td>Nummer des Kalibrierzertifikats</td>
+</tr>
+<tr>
+<td>Fälligkeit</td>
+<td>Nächstes Kalibrierdatum</td>
+</tr>
+<tr>
+<td>Kal.-Kennz.</td>
+<td>Kalibrierkennzeichnung</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fuzeile">Fußzeile</h3>
+<p>Anzahl der gefundenen Instrumente und Seitennummerierung.</p>
+<hr>
+<h2 id="hinweise">Hinweise</h2>
+<ul>
+<li><strong>Seitenformat:</strong> A4 Querformat – genug Platz für alle elf Spalten.</li>
+<li><strong>Nur aktive Kalibrierungen:</strong> Beide Berichte berücksichtigen
+  ausschließlich die jeweils aktive Kalibrierung eines Instruments
+  (<code>C2339 = 1</code>).</li>
+<li><strong>Zyklen-Schutz:</strong> Zirkuläre Verweise (A kalibriert B, B kalibriert A)
+  werden erkannt und ausgeschlossen.</li>
+<li><strong>Max. 5 Stufen:</strong> In der Praxis sind Kalibrierungsketten selten tiefer
+  als 3–4 Stufen. Der Parameter <code>maxDepth</code> begrenzt die Tiefe auf
+  maximal 5.</li>
+<li><strong>MySQL 5.7+:</strong> Kompatibel ab MySQL 5.7 (keine CTEs erforderlich).</li>
+</ul>
+      </section>
+    </main>
+  </body>
+</html>

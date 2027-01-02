@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Status: Geräte-Lebenszyklus für Kalibrierlabore – Info</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <p class="page__eyebrow"><a href="../">&larr; Zurück zu den Downloads</a></p>
+          <h1>Status: Geräte-Lebenszyklus für Kalibrierlabore</h1>
+          <p class="page__subhead">Artefakt: <code>status-inventory-dakks</code></p>
+        </div>
+      </header>
+      
+      <section class="card report-info">
+        <h1 id="geratestatus-fur-kalibrierlabore">Gerätestatus für Kalibrierlabore</h1>
+<p>Startvorlage für das Statusmodell des Inventarbereichs: der Lebenszyklus eines
+Messmittels vom Betrieb bis zur Aussonderung, samt der Regel, dass eine
+Sperrung begründet werden muss.</p>
+<h2 id="die-zustande">Die Zustände</h2>
+<table>
+<thead>
+<tr>
+<th>Reihenfolge</th>
+<th>Status</th>
+<th>Im Umlauf</th>
+<th>Pflichtfeld</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>In Betrieb</td>
+<td>ja</td>
+<td>—</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Eingelagert</td>
+<td>ja</td>
+<td>—</td>
+</tr>
+<tr>
+<td>30</td>
+<td>In Kalibrierung</td>
+<td>nein</td>
+<td>—</td>
+</tr>
+<tr>
+<td>40</td>
+<td>In Reparatur</td>
+<td>nein</td>
+<td>—</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Gesperrt</td>
+<td>nein</td>
+<td>siehe unten</td>
+</tr>
+<tr>
+<td>60</td>
+<td>Ausgesondert</td>
+<td>nein, ausgeblendet</td>
+<td>siehe unten</td>
+</tr>
+</tbody>
+</table>
+<p>„Im Umlauf" ist keine Beschriftung, sondern Verhalten: calServer bietet Geräte
+in Status mit <code>active = false</code> oder <code>hide = true</code> im Leihmodul nicht an und
+zählt sie nicht als blockierenden Teil eines Sets. Ein Gerät in Kalibrierung
+oder Reparatur ist damit für die Ausleihe unsichtbar, ohne dass jemand es
+manuell sperren muss.</p>
+<h2 id="kein-pflichtfeld-ab-werk-und-warum-nicht">Kein Pflichtfeld ab Werk — und warum nicht</h2>
+<p>Naheliegend wäre, im Status „Gesperrt" eine Begründung zu verlangen: Warum
+stand das Gerät still, ab wann, wer hat entschieden? Genau so ist das
+<a href="../STATUS-CALIBRATION-DAKKS/">Kalibrierstatus-Paket</a> geschnitten.</p>
+<p>Der Inventarbereich führt werksseitig aber <strong>kein freies Bemerkungsfeld</strong> — die
+Werksregistry kennt nur <code>description</code>, und das ist die Gerätebezeichnung, nicht
+der Sperrgrund. Eine Feldfunktion auf ein nicht vorhandenes Feld würde beim
+Import stillschweigend übersprungen (mit Warnung im Bericht) und wäre damit
+eine Zusage, die die Vorlage nicht hält.</p>
+<p><strong>So rüstet ein Labor sie nach:</strong> In der Feldverwaltung ein Textfeld für den
+Bereich Inventar anlegen (etwa <code>blocking_reason</code>), dann in der
+Statusverwaltung beim Status „Gesperrt" als Zusatzfeld auf Pflicht setzen —
+oder vor dem Import in <code>statuses.json</code> eintragen:</p>
+<div class="codehilite"><pre><span></span><code><span class="nt">&quot;field_rules&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;field&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;blocking_reason&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;edit_visible&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;edit_mandatory&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;view_visible&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+<span class="p">]</span>
+</code></pre></div>
+
+<p>Für die Aussonderung gilt dasselbe, dort zusätzlich mit <code>hide = true</code>: Das
+Gerät verschwindet aus den Standardlisten, seine Historie bleibt aber
+vollständig erhalten. Löschen wäre der falsche Weg — an einem ausgesonderten
+Normal hängen Kalibrierungen, die andere Ergebnisse stützen.</p>
+<h2 id="import">Import</h2>
+<p><strong>Administration → Statusverwaltung</strong>, Schaltfläche <strong>Paket</strong> (Berechtigung
+<code>status_import</code>). Wiedererkannt wird ein Status über Bereich und Titel.</p>
+<h2 id="anpassen">Anpassen</h2>
+<div class="codehilite"><pre><span></span><code>python3<span class="w"> </span>scripts/build_config_manifest.py<span class="w"> </span>--write<span class="w"> </span>STATUS-INVENTORY-DAKKS
+python3<span class="w"> </span>scripts/build_config_manifest.py<span class="w"> </span>--check
+</code></pre></div>
+
+<h2 id="grenzen">Grenzen</h2>
+<ul>
+<li><strong>Die Umlaufregel ist eine Setzung.</strong> Wer Geräte auch während der
+  Kalibrierung verleihen will (etwa bei interner Kalibrierung im Haus), setzt
+  <code>active</code> für „In Kalibrierung" auf <code>true</code>.</li>
+<li><strong>Kein automatischer Statuswechsel.</strong> Dass ein Gerät bei nicht bestandener
+  Kalibrierung auf „Gesperrt" geht, ist eine Folgeaktion in den Statusregeln
+  und nicht Teil dieser Vorlage — sie hängt an den Statusnamen der jeweiligen
+  Installation.</li>
+<li><strong>Einsprachig (deutsch).</strong></li>
+</ul>
+      </section>
+    </main>
+  </body>
+</html>

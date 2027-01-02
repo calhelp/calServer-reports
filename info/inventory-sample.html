@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inventar-/Messmittelbericht (calServer V1) – Info</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <p class="page__eyebrow"><a href="../">&larr; Zurück zu den Downloads</a></p>
+          <h1>Inventar-/Messmittelbericht (calServer V1)</h1>
+          <p class="page__subhead">Artefakt: <code>inventory-sample</code></p>
+        </div>
+      </header>
+      
+      <section class="card report-info">
+        <h1 id="inventory-report-inventory-samplejrxml">📘 Inventory Report (<code>inventory-sample.jrxml</code>)</h1>
+<p>Dieser Report liefert eine kompakte <strong>Übersicht über ein Messmittel</strong> und vereint Stammdaten,
+Nutzungs- und Kalibrierungsinformationen. Die Vorlage liegt im Verzeichnis
+<code>INVENTORY-SAMPLE/main_reports/inventory-sample.jrxml</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Zielgruppe</th>
+<th>Nutzen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Normale Nutzer:innen</strong></td>
+<td>Schneller Überblick über Gerätedaten, Eigentümer, aktuelle Nutzung und Kalibrierstatus.</td>
+</tr>
+<tr>
+<td><strong>Administrator:innen / Entwickler:innen</strong></td>
+<td>Technische Details zu Datenquellen, SQL-Query, Parametern und Erweiterungsmöglichkeiten.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="schritt-fur-schritt-bericht-erzeugen">🚀 Schritt-für-Schritt: Bericht erzeugen</h2>
+<ol>
+<li><strong>Report starten</strong> – z. B. direkt im calServer oder per JasperStarter.</li>
+<li><strong>Gerät auswählen</strong> – Parameter <code>P_MTAG</code> mit der gewünschten Messmittelnummer füllen.</li>
+<li><strong>Ausgabeformat wählen</strong> – typischerweise <code>PDF</code>, optional weitere Jasper-Formate.</li>
+<li><strong>Bericht prüfen</strong> – Gerätedaten, Eigentümer, aktueller Nutzender, Barcode/QR-Code und letzte Kalibrierung erscheinen kompakt auf einer Seite.</li>
+</ol>
+<hr>
+<h2 id="1-fur-normale-nutzerinnen">1. Für normale Nutzer:innen</h2>
+<h3 id="was-zeigt-der-bericht">Was zeigt der Bericht?</h3>
+<ul>
+<li><strong>Gerätedaten</strong> – Inventarnummer, Seriennummer, Hersteller, Typ.</li>
+<li><strong>Eigentümer (Kunde)</strong> – Firma oder Abteilung, der das Gerät zugeordnet ist.</li>
+<li><strong>Nutzende Person</strong> – letzter Standorteintrag, inklusive Ansprechpartner.</li>
+<li><strong>Standortadresse</strong> – Anschrift bzw. Abteilung aus der jüngsten Standortbuchung.</li>
+<li><strong>Barcode/QR-Code</strong> – direkt scannbar für Inventur und Geräteverwaltung.</li>
+<li><strong>Kalibrierung</strong> – Datum und Bearbeiter der letzten Kalibrierung.</li>
+</ul>
+<h3 id="anpassungsideen-ohne-programmierung">Anpassungsideen ohne Programmierung</h3>
+<ul>
+<li><strong>Felder verschieben oder ausblenden</strong> – per Drag &amp; Drop im Layout (Jaspersoft Studio).</li>
+<li><strong>Beschriftungen ändern</strong> – z. B. „Kunde“ → „Auftraggeber“.</li>
+<li><strong>Adressdarstellung reduzieren</strong> – nur Name anzeigen, falls Straße/PLZ nicht benötigt werden.</li>
+<li><strong>Sprache wechseln</strong> – über den Parameter <code>Sprache</code> (DE/EN) Labels austauschen.</li>
+</ul>
+<hr>
+<h2 id="2-fur-administratorinnen-entwicklerinnen">2. Für Administrator:innen &amp; Entwickler:innen</h2>
+<h3 id="datenquellen-tabellen">Datenquellen &amp; Tabellen</h3>
+<p>Der Report greift auf folgende Tabellen der Datenbank <code>calserver</code> zu:</p>
+<ul>
+<li><code>$P!{PrefixTable}inventory i</code> – Stammdaten zum Messmittel.</li>
+<li><code>$P!{PrefixTable}customers c</code> – Eigentümer:in (Auftraggeber:in).</li>
+<li><code>$P!{PrefixTable}barcode b</code> – Barcode-/QR-Code-Werte.</li>
+<li><code>$P!{PrefixTable}location l</code> – letzter Standorteintrag (<code>L2815 = 1</code>).</li>
+<li><code>$P!{PrefixTable}customers uc</code> – aktuelle nutzende Person (<code>l.L2801 = uc.KTAG</code>).</li>
+<li><code>$P!{PrefixTable}calibration cal</code> – letzte Kalibrierung (<code>C2339 = 1</code>).</li>
+</ul>
+<h3 id="sql-query-vereinfacht">SQL-Query (vereinfacht)</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">SELECT</span>
+<span class="w">  </span><span class="c1">-- Inventory</span>
+<span class="w">  </span><span class="n">i</span><span class="p">.</span><span class="n">I4201</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">inv_I4201</span><span class="p">,</span>
+<span class="w">  </span><span class="n">i</span><span class="p">.</span><span class="n">I4202</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">inv_I4202</span><span class="p">,</span>
+<span class="w">  </span><span class="c1">-- ... weitere Felder ...</span>
+<span class="w">  </span><span class="c1">-- Customer (Eigentümer)</span>
+<span class="w">  </span><span class="k">c</span><span class="p">.</span><span class="n">K4602</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">cust_K4602</span><span class="p">,</span>
+<span class="w">  </span><span class="k">c</span><span class="p">.</span><span class="n">K4603</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">cust_K4603</span><span class="p">,</span>
+<span class="w">  </span><span class="c1">-- ...</span>
+<span class="w">  </span><span class="c1">-- Barcode</span>
+<span class="w">  </span><span class="n">b</span><span class="p">.</span><span class="n">barcode_value</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">bc_barcode_value</span><span class="p">,</span>
+<span class="w">  </span><span class="n">b</span><span class="p">.</span><span class="n">barcode_type</span><span class="w">  </span><span class="k">AS</span><span class="w"> </span><span class="n">bc_barcode_type</span><span class="p">,</span>
+<span class="w">  </span><span class="c1">-- Location</span>
+<span class="w">  </span><span class="n">l</span><span class="p">.</span><span class="n">L2801</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">loc_L2801</span><span class="p">,</span>
+<span class="w">  </span><span class="n">l</span><span class="p">.</span><span class="n">L2802</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">loc_L2802</span><span class="p">,</span>
+<span class="w">  </span><span class="n">l</span><span class="p">.</span><span class="n">L2809</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">loc_L2809</span><span class="p">,</span>
+<span class="w">  </span><span class="c1">-- ...</span>
+<span class="w">  </span><span class="c1">-- User-Customer (aktueller Nutzender)</span>
+<span class="w">  </span><span class="n">uc</span><span class="p">.</span><span class="n">K4602</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ucust_K4602</span><span class="p">,</span>
+<span class="w">  </span><span class="n">uc</span><span class="p">.</span><span class="n">K4603</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ucust_K4603</span><span class="p">,</span>
+<span class="w">  </span><span class="n">uc</span><span class="p">.</span><span class="n">K4604</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ucust_K4604</span><span class="p">,</span>
+<span class="w">  </span><span class="n">uc</span><span class="p">.</span><span class="n">K4605</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ucust_K4605</span><span class="p">,</span>
+<span class="w">  </span><span class="n">uc</span><span class="p">.</span><span class="n">K4606</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ucust_K4606</span><span class="p">,</span>
+<span class="w">  </span><span class="c1">-- Calibration</span>
+<span class="w">  </span><span class="n">cal</span><span class="p">.</span><span class="n">C2301</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">cal_C2301</span><span class="p">,</span>
+<span class="w">  </span><span class="n">cal</span><span class="p">.</span><span class="n">C2307</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">cal_C2307</span><span class="p">,</span>
+<span class="w">  </span><span class="n">cal</span><span class="p">.</span><span class="n">C2314</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">cal_C2314</span>
+<span class="w">  </span><span class="c1">-- ...</span>
+<span class="k">FROM</span><span class="w"> </span><span class="err">$</span><span class="n">P</span><span class="o">!</span><span class="err">{</span><span class="n">PrefixTable</span><span class="err">}</span><span class="n">inventory</span><span class="w"> </span><span class="n">i</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="err">$</span><span class="n">P</span><span class="o">!</span><span class="err">{</span><span class="n">PrefixTable</span><span class="err">}</span><span class="n">customers</span><span class="w"> </span><span class="k">c</span><span class="w">  </span><span class="k">ON</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">KTAG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">KTAG</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="err">$</span><span class="n">P</span><span class="o">!</span><span class="err">{</span><span class="n">PrefixTable</span><span class="err">}</span><span class="n">barcode</span><span class="w"> </span><span class="n">b</span><span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">MTAG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">barcode_key</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="err">$</span><span class="n">P</span><span class="o">!</span><span class="err">{</span><span class="n">PrefixTable</span><span class="err">}</span><span class="k">location</span><span class="w"> </span><span class="n">l</span><span class="w">   </span><span class="k">ON</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">MTAG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">MTAG</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">L2815</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="err">$</span><span class="n">P</span><span class="o">!</span><span class="err">{</span><span class="n">PrefixTable</span><span class="err">}</span><span class="n">customers</span><span class="w"> </span><span class="n">uc</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">L2801</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uc</span><span class="p">.</span><span class="n">KTAG</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="err">$</span><span class="n">P</span><span class="o">!</span><span class="err">{</span><span class="n">PrefixTable</span><span class="err">}</span><span class="n">calibration</span><span class="w"> </span><span class="n">cal</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">cal</span><span class="p">.</span><span class="n">MTAG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">MTAG</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">cal</span><span class="p">.</span><span class="n">C2339</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">MTAG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">$</span><span class="n">P</span><span class="err">{</span><span class="n">P_MTAG</span><span class="err">}</span><span class="p">;</span>
+</code></pre></div>
+
+<h3 id="feld-prafixe-im-report">Feld-Präfixe im Report</h3>
+<ul>
+<li><code>inv_*</code> → Felder aus <code>inventory</code></li>
+<li><code>cust_*</code> → Eigentümer:in aus <code>customers</code></li>
+<li><code>bc_*</code> → Barcode-/QR-Code-Werte</li>
+<li><code>loc_*</code> → aktueller Standort (location)</li>
+<li><code>ucust_*</code> → aktuelle nutzende Person</li>
+<li><code>cal_*</code> → letzte Kalibrierung</li>
+</ul>
+<h3 id="beispiel-ausgabe-der-nutzenden-person">Beispiel: Ausgabe der nutzenden Person</h3>
+<div class="codehilite"><pre><span></span><code><span class="p">(</span>
+<span class="w">  </span><span class="p">(</span><span class="n">$F</span><span class="p">{</span><span class="n">ucust_K4602</span><span class="p">}</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">$F</span><span class="p">{</span><span class="n">ucust_K4602</span><span class="p">}</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">  </span><span class="p">(</span><span class="n">$F</span><span class="p">{</span><span class="n">ucust_K4603</span><span class="p">}</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">$F</span><span class="p">{</span><span class="n">ucust_K4603</span><span class="p">}</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">  </span><span class="p">(</span><span class="n">$F</span><span class="p">{</span><span class="n">ucust_K4604</span><span class="p">}</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;\n&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">$F</span><span class="p">{</span><span class="n">ucust_K4604</span><span class="p">}</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">  </span><span class="p">(</span><span class="n">$F</span><span class="p">{</span><span class="n">ucust_K4605</span><span class="p">}</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">$F</span><span class="p">{</span><span class="n">ucust_K4605</span><span class="p">}</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">  </span><span class="p">(</span><span class="n">$F</span><span class="p">{</span><span class="n">ucust_K4606</span><span class="p">}</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">$F</span><span class="p">{</span><span class="n">ucust_K4606</span><span class="p">}</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">)</span>
+<span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="p">(</span><span class="n">$F</span><span class="p">{</span><span class="n">loc_L2809</span><span class="p">}</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">  </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;\nStart: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">java</span><span class="p">.</span><span class="na">text</span><span class="p">.</span><span class="na">SimpleDateFormat</span><span class="p">(</span><span class="s">&quot;yyyy-MM-dd HH:mm&quot;</span><span class="p">).</span><span class="na">format</span><span class="p">(</span><span class="n">$F</span><span class="p">{</span><span class="n">loc_L2809</span><span class="p">})</span>
+<span class="w">  </span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&quot;</span>
+<span class="p">)</span>
+</code></pre></div>
+
+<h3 id="parameterubersicht">Parameterübersicht</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Reportpath</code></td>
+<td>Basisverzeichnis, in dem Subreports gesucht werden.</td>
+</tr>
+<tr>
+<td><code>PrefixTable</code></td>
+<td>Optionales Tabellenpräfix (z. B. <code>cal_</code>).</td>
+</tr>
+<tr>
+<td><code>Sprache</code></td>
+<td>Sprachumschaltung für Labels (<code>DE</code> / <code>EN</code>).</td>
+</tr>
+<tr>
+<td><code>QR_Code_Value</code></td>
+<td>Daten oder URL für den QR-Code.</td>
+</tr>
+<tr>
+<td><code>P_MTAG</code></td>
+<td><strong>Pflichtparameter</strong> – eindeutige Geräte-ID (Messmittelnummer).</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="3-anpassungen-erweiterungen">3. Anpassungen &amp; Erweiterungen</h2>
+<ul>
+<li><strong>Neue Datenfelder</strong> – im <code>SELECT</code> ergänzen und als <code>&lt;field&gt;</code> im JRXML anlegen.</li>
+<li><strong>Layout-Updates</strong> – Texte, Reihenfolge, Farben frei im Designer bearbeiten.</li>
+<li><strong>Adressformat</strong> – wahlweise im SQL per <code>CONCAT_WS</code> oder direkt im Bericht zusammenstellen.</li>
+<li><strong>Zusätzliche Tabellen</strong> – per <code>LEFT JOIN</code> anbinden (z. B. Dokumente, Messwerte).</li>
+</ul>
+<hr>
+<h2 id="4-troubleshooting-tipps">4. Troubleshooting &amp; Tipps</h2>
+<ul>
+<li><strong>Leere Felder?</strong> – Prüfen, ob die Werte in der Datenbank gepflegt sind.</li>
+<li><strong>Mehrere Standort- oder Kalibrierungseinträge?</strong> – Der Report holt immer nur den aktuellsten (<code>L2815 = 1</code>, <code>C2339 = 1</code>).</li>
+<li><strong>Performance optimieren</strong> – bei großen Datenmengen empfiehlt sich ein vorbereiteter View in MySQL.</li>
+</ul>
+      </section>
+    </main>
+  </body>
+</html>

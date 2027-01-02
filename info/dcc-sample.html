@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DCC – Digitaler Kalibrierschein (calServer V1) – Info</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <p class="page__eyebrow"><a href="../">&larr; Zurück zu den Downloads</a></p>
+          <h1>DCC – Digitaler Kalibrierschein (calServer V1)</h1>
+          <p class="page__subhead">Artefakt: <code>dcc-sample</code></p>
+        </div>
+      </header>
+      
+      <section class="card report-info">
+        <h1 id="digital-calibration-certificate-dcc">🧾 Digital Calibration Certificate (DCC)</h1>
+<p>Der Ordner enthält einen eigenständigen DCC-Report (<code>dcc-sample.jrxml</code>) inklusive
+Subreports (<code>DCC-Standard.jrxml</code>, <code>DCC-Results.jrxml</code>). Er baut auf den gleichen
+Daten wie der DAkkS-Sample-Report auf, verwendet aber eigene Namen/IDs und kann
+parallel deployed werden.</p>
+<h2 id="inhalte">Inhalte</h2>
+<ul>
+<li><strong>Hauptreport:</strong> <code>DCC/main_reports/dcc-sample.jrxml</code></li>
+<li><strong>Unterberichte:</strong> <code>DCC/subreports/DCC-Standard.jrxml</code>, <code>DCC/subreports/DCC-Results.jrxml</code></li>
+<li><strong>Schema &amp; Beispiel:</strong> <code>schema/dcc-certificate.xsd</code>, <code>sample-data/dcc-sample.json</code></li>
+<li><strong>XML-Writer:</strong> <code>scripts/dcc_xml_writer.py</code> erzeugt ein DCC-XML aus denselben
+  Daten, die auch der JasperReport nutzt (MeasurementDetails=22 als Standard).</li>
+</ul>
+<h2 id="nutzung-im-calserver">Nutzung im calServer</h2>
+<ol>
+<li>Lege ein separates Report-Verzeichnis für den DCC an (z. B. <code>/calserver/reports/DCC</code>).</li>
+<li>Lade <code>dcc-sample.jrxml</code> als Hauptreport hoch und setze <code>Reportpath</code> auf das
+   neue Verzeichnis.</li>
+<li>Hinterlege als Unterberichte <code>DCC-Standard.jasper</code> und <code>DCC-Results.jasper</code>
+   im Subfolder <code>subreports</code> deines DCC-Pfades.</li>
+<li><code>MeasurementDetails</code> ist im DCC standardmäßig auf <strong>22</strong> gesetzt (DCC-Layout
+   für die Messergebnisse). Andere Layouts (1/2/3/4) sind weiterhin verfügbar.
+   Die Kurzform <code>21</code> des DAkkS-Scheins gibt es hier nicht; sie fällt — wie jeder
+   andere unbekannte Wert — auf Variante <code>1</code> zurück, statt eine leere
+   Ergebnistabelle zu drucken.</li>
+<li>Die Varianten <code>2</code>, <code>22</code>, <code>3</code> und <code>4</code> drucken Wert, SI-Vorsatz und Einheit als
+   eine Angabe (<code>9.9 mg</code>). Variante <code>1</code> ist die Basisdarstellung und druckt die
+   Rohwerte ohne Vorsatz und Einheit.</li>
+<li>Das <code>*</code> hinter der Konformitätsaussage folgt dem MET/CAL-Flag <code>ACCRED</code>
+   (<code>accred</code>): <code>1</code>/<code>ja</code>/<code>true</code> und <code>2</code>…<code>32767</code> drucken <code>*</code>, <code>0</code>/<code>nein</code>/<code>false</code>
+   (der MET/CAL-Standard) und ein leeres Feld drucken kein Zeichen.</li>
+</ol>
+<h2 id="xml-pdf-im-paar">XML + PDF im Paar</h2>
+<ol>
+<li>Exportiere/baue den PDF-Report wie gewohnt (z. B. via Workflow oder calServer-UI).</li>
+<li>Rufe den XML-Writer auf derselben Datenbasis auf:
+   <code>bash
+   python scripts/dcc_xml_writer.py \
+     --input DCC/main_reports/sample-data/dcc-sample.json \
+     --output build/dcc-sample.xml \
+     --measurement-option 22 \
+     --report-id 517d5a02-281b-4564-95c0-bdaf3cab5604 \
+     --validate</code>
+   - <code>--input</code> erwartet JSON mit den Feldern aus der Hauptabfrage und dem
+     <code>results</code>-Subreport.
+   - <code>--validate</code> prüft das Ergebnis gegen <code>schema/dcc-certificate.xsd</code>
+     (benötigt das Python-Paket <code>xmlschema</code>).
+   - <code>--measurement-option</code> bleibt ohne Angabe automatisch bei <strong>22</strong>.</li>
+<li>Lege PDF und XML gemeinsam im Ablageverzeichnis ab (gleicher Basisname
+   empfohlen), um das digitale Zertifikat maschinenlesbar verfügbar zu machen.</li>
+</ol>
+<h2 id="hinweise">Hinweise</h2>
+<ul>
+<li>Die DAkkS-Dateien bleiben unangetastet; der DCC nutzt eigene Namen, UUIDs und
+  Pfade.</li>
+<li>Die Beispielwerte in <code>sample-data/dcc-sample.json</code> spiegeln das SQL des
+  Hauptreports wider und können direkt als Fixture verwendet werden.</li>
+<li>Für automatisierten Upload liegt unter <code>scripts/</code> ein eigenes
+  <code>dcc_upload_sample.bat</code> bereit.</li>
+</ul>
+      </section>
+    </main>
+  </body>
+</html>
